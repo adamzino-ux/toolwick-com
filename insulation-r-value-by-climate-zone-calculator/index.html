@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recommended Insulation R-Value by Climate Zone Calculator</title>
+<meta name="description" content="Find the recommended insulation R-value by climate zone for your attic, walls, floor, basement and slab, plus how many inches to add. Free IECC-based tool.">
+<link rel="canonical" href="https://toolwick.com/insulation-r-value-by-climate-zone-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Recommended Insulation R-Value by Climate Zone Calculator", "url": "https://toolwick.com/insulation-r-value-by-climate-zone-calculator/", "description": "Find the recommended insulation R-value by climate zone for your attic, walls, floor, basement and slab, plus how many inches to add. Free IECC-based tool.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Recommended Insulation R-Value by Climate Zone Calculator", "item": "https://toolwick.com/insulation-r-value-by-climate-zone-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the recommended insulation R-value by climate zone for an attic?", "acceptedAnswer": {"@type": "Answer", "text": "Under the 2021 IECC, attics need R-30 in Zone 1, R-49 in Zones 2 and 3, and R-60 in Zones 4 through 8. The 2018 edition asks for R-30, R-38 and R-49 in the same zones. Many homeowners install the higher number because the extra cost is small."}}, {"@type": "Question", "name": "How do I find my climate zone?", "acceptedAnswer": {"@type": "Answer", "text": "The IECC and the Department of Energy publish a county-level climate zone map. Look up your county, and note any letter (A moist, B dry, C marine). If your county touches two zones, use the colder one."}}, {"@type": "Question", "name": "Is R-60 in the attic worth it in Zone 4?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, if you are adding loose-fill. Going from R-49 to R-60 costs only a few more inches of material, and the savings repeat every year. The gain is smaller than going from R-19 to R-38, so prioritize air sealing and thin attics first."}}, {"@type": "Question", "name": "Can I use R-13 batts in 2×4 walls in a cold climate?", "acceptedAnswer": {"@type": "Answer", "text": "Only as part of a combined assembly. In Zones 4 through 8, the 2021 IECC calls for R-13 + R-10 ci with 2×4 walls, or R-20 + R-5 ci in 2×6 walls, or R-30 in the cavity if the wall is deep enough. The continuous layer also reduces thermal bridging through the studs."}}, {"@type": "Question", "name": "What does \"ci\" mean in insulation requirements?", "acceptedAnswer": {"@type": "Answer", "text": "It stands for continuous insulation, a layer of rigid foam or mineral wool that runs uninterrupted over the framing. \"R-13 + 5 ci\" means a cavity insulated to R-13 plus a separate R-5 continuous layer."}}, {"@type": "Question", "name": "Does insulation lose R-value when it settles?", "acceptedAnswer": {"@type": "Answer", "text": "Loose-fill fiberglass and cellulose settle over time, so a 12 inch blow today may measure 10 inches in a few years. This tool uses conservative R-per-inch values and rounds inches up to allow for it. Always measure the settled depth when you check an existing attic."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0;padding:.9rem 0}
+nav a{font-weight:700;font-size:1.15rem;color:#0077b6;text-decoration:none}
+h1{font-size:1.75rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2.25rem 0 .6rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:1.5rem 0 2rem}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram .cap{font-size:.8rem;color:#666;text-align:center;margin:.25rem 0 0}
+svg text{font-family:inherit;fill:#1a1a2e}
+svg .nm{font-size:9.5px;letter-spacing:.04em;fill:#444}
+svg .vl{font-size:13px;font-weight:700;fill:#0077b6}
+svg .sm{font-size:10px}
+.field{margin-bottom:1.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;min-height:44px;background:#fff;color:#1a1a2e;font-family:inherit}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+.hint{font-size:.85rem;color:#666;margin:.35rem 0 0}
+.errmsg{display:none;color:#c0392b;font-size:.85rem;margin-top:.35rem}
+.has-error select{border-color:#e74c3c}
+.has-error .errmsg{display:block}
+.btn{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;font-family:inherit}
+.btn:hover{background:#006299}
+.btn.main{width:100%}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;margin-top:1rem;font-size:.9rem;padding:10px 18px}
+.copy:hover{background:#f0f8fc}
+#results{margin-top:1.5rem}
+.res{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.keybox{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1.25rem}
+.keybox .lbl{font-size:.85rem;color:#444;font-weight:500}
+.big{font-size:2.9rem;font-weight:800;color:#0077b6;line-height:1.15}
+.sub{font-size:.9rem;color:#555;margin:0}
+.bar{height:12px;background:#e4e4e4;border-radius:6px;overflow:hidden;margin:.5rem 0}
+.bar span{display:block;height:100%;background:#0077b6}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:.6rem .75rem;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:.6rem .75rem;border-bottom:1px solid #e8e8e8;vertical-align:top}
+tr:nth-child(even) td{background:#fafafa}
+th.n,td.n{text-align:right}
+tr.sel td{background:#e6f3fa;font-weight:600}
+.note{font-size:.85rem;color:#555;background:#f8f9fa;border-left:3px solid #0077b6;padding:.75rem 1rem;border-radius:0 6px 6px 0;margin-top:1rem}
+.res h3{font-size:1.05rem;margin:1.5rem 0 .4rem}
+ul{padding-left:1.25rem;margin:0 0 1rem}
+li{margin-bottom:.5rem}
+details{border-bottom:1px solid #e0e0e0;padding:.5rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 .75rem}
+.ad-slot{min-height:0;margin:0}
+.related{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.related li{margin:0}
+.related a{display:inline-block;padding:10px 14px;border:1px solid #e0e0e0;border-radius:6px;background:#f8f9fa;min-height:44px}
+footer{border-top:1px solid #e0e0e0;margin-top:2.5rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#555}
+footer a{margin-right:1rem}
+@media(max-width:640px){.card{padding:1.25rem}.btn{width:100%}h1{font-size:1.5rem}.big{font-size:2.4rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/insulation-r-value-by-climate-zone-calculator/">
+<meta property="og:title" content="Recommended Insulation R-Value by Climate Zone Calculator">
+<meta property="og:description" content="Find the recommended insulation R-value by climate zone for your attic, walls, floor, basement and slab, plus how many inches to add. Free IECC-based tool.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Recommended Insulation R-Value by Climate Zone Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>Pick your climate zone and get the recommended insulation R-value by climate zone for your attic, walls, floors, basement, slab edge and crawlspace. Add what you already have in the attic and the tool shows how many more inches to install.</p>
+
+<section class="card" aria-label="Insulation R-value calculator">
+<div class="diagram">
+<svg id="diagram" viewBox="0 0 360 250" role="img" aria-labelledby="dgT">
+<title id="dgT">House cross-section showing recommended insulation R-values for attic, wall, floor, foundation wall and slab edge</title>
+<defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8z" fill="#1a1a2e"/></marker></defs>
+<rect x="0" y="185" width="360" height="65" fill="#f1f2f4"/>
+<line x1="0" y1="185" x2="360" y2="185" stroke="#c9c9c9" stroke-dasharray="5 4"/>
+<polygon points="100,90 180,25 260,90" fill="none" stroke="#0077b6" stroke-width="2"/>
+<rect x="126" y="70" width="108" height="20" fill="#cfe8f5" stroke="#0077b6"/>
+<line x1="110" y1="90" x2="250" y2="90" stroke="#0077b6" stroke-width="2"/>
+<line x1="110" y1="90" x2="110" y2="225" stroke="#0077b6" stroke-width="2"/>
+<line x1="250" y1="90" x2="250" y2="225" stroke="#0077b6" stroke-width="2"/>
+<line x1="110" y1="225" x2="250" y2="225" stroke="#0077b6" stroke-width="2"/>
+<line x1="110" y1="170" x2="250" y2="170" stroke="#0077b6" stroke-width="2"/>
+<rect x="112" y="92" width="7" height="76" fill="#cfe8f5" stroke="#0077b6"/>
+<rect x="241" y="92" width="7" height="76" fill="#cfe8f5" stroke="#0077b6"/>
+<rect x="120" y="172" width="120" height="5" fill="#cfe8f5" stroke="#0077b6"/>
+<rect x="112" y="180" width="6" height="43" fill="#cfe8f5" stroke="#0077b6"/>
+<rect x="242" y="180" width="6" height="43" fill="#cfe8f5" stroke="#0077b6"/>
+<line x1="180" y1="70" x2="180" y2="90" stroke="#1a1a2e" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="svDepth" class="sm" x="180" y="60" text-anchor="middle">≈ — in</text>
+<polyline points="234,78 266,50" fill="none" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="nm" x="270" y="42">ATTIC</text><text id="svAttic" class="vl" x="270" y="57">R-?</text>
+<line x1="248" y1="130" x2="266" y2="130" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="nm" x="270" y="118">WALL</text><text id="svWall" class="vl" x="270" y="133">R-?</text><text id="svWall2" class="sm" x="270" y="147"></text>
+<line x1="250" y1="205" x2="266" y2="205" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="nm" x="270" y="196">FOUNDATION</text><text id="svFound" class="vl" x="270" y="211">R-?</text>
+<polyline points="112,174 94,150" fill="none" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="nm" x="92" y="130" text-anchor="end">FLOOR</text><text id="svFloor" class="vl" x="92" y="145" text-anchor="end">R-?</text>
+<line x1="110" y1="208" x2="94" y2="208" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="nm" x="92" y="198" text-anchor="end">SLAB EDGE</text><text id="svSlab" class="vl" x="92" y="213" text-anchor="end">R-?</text>
+</svg>
+<p class="cap">Illustration not to scale. Shaded layers show where insulation goes; values update when you calculate.</p>
+</div>
+
+<div class="field" id="zoneField">
+<label for="zone">Climate zone</label>
+<select id="zone" aria-describedby="zoneHint zoneErr">
+<option value="">Select your climate zone…</option>
+<option value="1">Zone 1 — Miami, southern Hawaii</option>
+<option value="2">Zone 2 — Houston, Tampa, Phoenix</option>
+<option value="3">Zone 3 — Atlanta, Dallas, Charlotte, Los Angeles</option>
+<option value="4">Zone 4 (not marine) — Washington DC, St. Louis, Nashville</option>
+<option value="4C">Zone 4C (marine) — Seattle, Portland</option>
+<option value="5">Zone 5 — Chicago, Boston, Denver, Detroit</option>
+<option value="6">Zone 6 — Minneapolis, Burlington VT, Helena</option>
+<option value="7">Zone 7 — Duluth, International Falls</option>
+<option value="8">Zone 8 — Fairbanks</option>
+</select>
+<p class="hint" id="zoneHint">Zones are assigned by county. If your county sits on a border, choose the colder zone.</p>
+<div class="errmsg" id="zoneErr">Please choose a climate zone to see recommended R-values.</div>
+</div>
+
+<div class="field">
+<label for="ed">Code edition</label>
+<select id="ed">
+<option value="2021" selected>2021 IECC (newer, higher attic R-values)</option>
+<option value="2018">2018 IECC</option>
+</select>
+</div>
+
+<div class="field">
+<label for="fr">Wall framing</label>
+<select id="fr">
+<option value="15">2×4 studs (3.5 in cavity)</option>
+<option value="21">2×6 studs (5.5 in cavity)</option>
+</select>
+</div>
+
+<div class="field">
+<label for="mat">Attic insulation type (existing and added)</label>
+<select id="mat">
+<option value="2.2">Blown fiberglass (R-2.2 per inch)</option>
+<option value="3.2">Blown cellulose (R-3.2 per inch)</option>
+<option value="3.1">Fiberglass batt (R-3.1 per inch)</option>
+</select>
+<p class="hint">Conservative per-inch values, at the low end of typical, so you never under-install.</p>
+</div>
+
+<div class="field">
+<label for="depth">Existing attic insulation depth: <strong><span id="dv">0</span> in</strong></label>
+<input type="range" id="depth" min="0" max="24" step="0.5" value="0" aria-describedby="depthHint">
+<div class="ticks" aria-hidden="true"><span>0 in</span><span>12 in</span><span>24 in</span></div>
+<p class="hint" id="depthHint">Measure the settled depth with a ruler. Leave at 0 if the attic is bare.</p>
+</div>
+
+<button class="btn main" id="calcBtn" type="button">Calculate Recommended R-Values</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</section>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/insulation-r-value-by-climate-zone-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Recommended Insulation R-Value by Climate Zone Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/insulation-r-value-by-climate-zone-calculator/&quot;&gt;Recommended Insulation R-Value by Climate Zone Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/insulation-r-value-by-climate-zone-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<section>
+<h2>How to Use This Recommended Insulation R-Value by Climate Zone Calculator</h2>
+<p>Choose your climate zone, the code edition you want to follow and your wall framing. Then enter the type and depth of insulation already in your attic. The calculator returns the minimum R-value for the attic, walls, floors, basement walls, slab edges and crawlspace walls, and shows how many extra inches of attic insulation to add. A comparison table highlights your zone next to all the others.</p>
+
+<h2>Why This Matters</h2>
+<p>Insulation is one of the few home upgrades that pays you back every month for decades. The U.S. Department of Energy estimates that air sealing and insulating can trim heating and cooling bills by about 15 percent on average. In an older house with a thin attic layer, the savings are often larger. A typical 1,500 square foot attic that goes from R-11 to R-49 can cut the heat loss through that ceiling by roughly three quarters.</p>
+<p>The right target depends on where you live. A Miami homeowner gains little from stacking R-60 in the attic, because the money is better spent on radiant barriers and duct sealing. A homeowner in Minneapolis who stops at R-30 is leaving comfort and money behind, and risks ice dams on the roof edge. Builders, remodelers, energy auditors and homeowners planning a weekend blow-in job all need the same starting number: what does the code expect for this zone?</p>
+<p>It also helps when you compare contractor quotes. If one bid says "R-38" and your zone calls for R-49 or R-60, you can ask why. Having the table in front of you before a conversation with an inspector or supplier saves time and prevents a failed inspection on new work or an addition.</p>
+
+<h2>How It's Calculated</h2>
+<p>The recommended R-values come from the prescriptive table in the International Energy Conservation Code (IECC), Table R402.1.2, for the 2021 and 2018 editions. Each of the eight U.S. climate zones (plus marine Zone 4C) has a minimum R-value for each building component. The tool looks up your zone and edition and displays the matching row.</p>
+<p>For the attic upgrade, the math is simple:</p>
+<p><strong>Existing R = depth (in) × R-value per inch<br>Shortfall = target R − existing R<br>Inches to add = shortfall ÷ R-value per inch, rounded up to the next 0.5 in</strong></p>
+<p>Rounding is always on the safe side. Inches are rounded up, and the per-inch values are set at the low end of typical for each material. Wall results use your framing: a 2×4 cavity holds about R-13 to R-15, and a 2×6 cavity holds about R-19 to R-21. When the code asks for more than a cavity can hold, the tool picks a combination such as R-20 + R-5 ci. Here, "ci" means continuous insulation, rigid foam or mineral wool across the studs. Local amendments, utility programs and the climate-zone map for your county may differ, so confirm with your local building department. These results are a planning guide, not a permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>A homeowner in Chicago (Zone 5) wants to follow the 2021 IECC. The house has 2×4 walls and 6 inches of blown fiberglass in the attic.</p>
+<ul>
+<li>Attic target for Zone 5, 2021 IECC: <strong>R-60</strong>.</li>
+<li>Existing R: 6 in × 2.2 = <strong>R-13.2</strong>.</li>
+<li>Shortfall: 60 − 13.2 = 46.8.</li>
+<li>Inches to add: 46.8 ÷ 2.2 = 21.27, rounded up to <strong>21.5 in</strong>. Total depth at target is about 27.5 in.</li>
+<li>Walls with 2×4 framing: R-13 cavity + R-10 continuous insulation, because R-30 or R-20 + R-5 will not fit in a 3.5 in cavity.</li>
+<li>Floor over unheated space R-30, basement wall R-15 continuous or R-19 cavity, slab edge R-10 down 4 ft.</li>
+</ul>
+<p>The calculator returns the same values when you select Zone 5, 2021, 2×4 framing, blown fiberglass and a 6 in depth.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Air seal before you insulate.</strong> Sealing gaps around wiring, plumbing and light fixtures often matters as much as the R-value. Insulation over leaky ceilings works far below its rating.</li>
+<li><strong>Keep soffit vents open.</strong> Install baffles at the eaves so insulation never blocks airflow. Blocked vents lead to moisture, mold and roof damage.</li>
+<li><strong>Keep clearances.</strong> Keep loose-fill and batts away from flues and chimneys, and use IC-rated fixtures or covers over recessed lights. Follow the clearances in your local code.</li>
+<li><strong>Don't compress batts.</strong> Squeezing an R-19 batt into a 3.5 in cavity lowers its real R-value. Match the product to the cavity depth.</li>
+<li><strong>Choose the colder zone near a border</strong> and round up when unsure. Extra attic insulation is cheap, and the cost of too little shows up every winter.</li>
+<li><strong>Mind moisture.</strong> In cold zones, keep the vapor control layer on the right side of the assembly, and ask a pro about basements with water problems.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What is the recommended insulation R-value by climate zone for an attic?</summary><p>Under the 2021 IECC, attics need R-30 in Zone 1, R-49 in Zones 2 and 3, and R-60 in Zones 4 through 8. The 2018 edition asks for R-30, R-38 and R-49 in the same zones. Many homeowners install the higher number because the extra cost is small.</p></details>
+<details><summary>How do I find my climate zone?</summary><p>The IECC and the Department of Energy publish a county-level climate zone map. Look up your county, and note any letter (A moist, B dry, C marine). If your county touches two zones, use the colder one.</p></details>
+<details><summary>Is R-60 in the attic worth it in Zone 4?</summary><p>Usually yes, if you are adding loose-fill. Going from R-49 to R-60 costs only a few more inches of material, and the savings repeat every year. The gain is smaller than going from R-19 to R-38, so prioritize air sealing and thin attics first.</p></details>
+<details><summary>Can I use R-13 batts in 2×4 walls in a cold climate?</summary><p>Only as part of a combined assembly. In Zones 4 through 8, the 2021 IECC calls for R-13 + R-10 ci with 2×4 walls, or R-20 + R-5 ci in 2×6 walls, or R-30 in the cavity if the wall is deep enough. The continuous layer also reduces thermal bridging through the studs.</p></details>
+<details><summary>What does "ci" mean in insulation requirements?</summary><p>It stands for continuous insulation, a layer of rigid foam or mineral wool that runs uninterrupted over the framing. "R-13 + 5 ci" means a cavity insulated to R-13 plus a separate R-5 continuous layer.</p></details>
+<details><summary>Does insulation lose R-value when it settles?</summary><p>Loose-fill fiberglass and cellulose settle over time, so a 12 inch blow today may measure 10 inches in a few years. This tool uses conservative R-per-inch values and rounds inches up to allow for it. Always measure the settled depth when you check an existing attic.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="related">
+<li><a href="/floor-insulation-calculator/">Floor Insulation Calculator</a></li>
+<li><a href="/continuous-insulation-calculator/">Exterior Continuous Insulation Calculator</a></li>
+<li><a href="/cathedral-ceiling-insulation-calculator/">Cathedral Ceiling Insulation Calculator</a></li>
+<li><a href="/garage-insulation-calculator/">Garage Insulation Calculator</a></li>
+<li><a href="/attic-insulation-depth-r-value-calculator/">Attic Insulation Depth &amp; R-Value Calculator</a></li>
+<li><a href="/rim-joist-insulation-calculator/">Rim Joist Insulation Calculator</a></li>
+</ul>
+</section>
+
+<nav class="cluster-nav" aria-label="More Insulation Calculators" style="max-width:640px;margin:2rem auto;padding:0 1.5rem"><h2 style="font-size:1.1rem;margin-bottom:.5rem">More Insulation Calculators</h2><ul style="padding-left:1.1rem;line-height:1.9"><li><a href="/attic-insulation-depth-r-value-calculator/">Attic Insulation Depth &amp; R-Value Calculator</a></li><li><a href="/blown-in-insulation-coverage-calculator/">Blown-In Insulation Coverage Calculator</a></li><li><a href="/continuous-insulation-calculator/">Exterior Continuous Insulation Calculator</a></li><li><a href="/fiberglass-batt-insulation-calculator/">Fiberglass Batt Insulation Calculator</a></li><li><a href="/insulation-installation-cost-calculator/">Insulation Installation Cost Calculator</a></li><li><a href="/spray-foam-insulation-calculator/">Spray Foam Insulation Coverage Calculator</a></li><li><a href="/crawl-space-vapor-barrier-calculator/">Crawl Space Vapor Barrier Calculator</a></li></ul></nav>
+<div class="ad-slot" id="ad-bottom"></div>
+</main>
+
+<footer>
+<div class="wrap">
+<p><a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> <a href="/contact/">Contact</a></p>
+<p>© <span id="yr">2025</span> toolwick.com. Values follow the prescriptive tables of the 2021 and 2018 IECC. Local codes vary; this tool is not a permit, engineering or inspection approval.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+var W3=['20','13+5ci','0+15ci'],W4=['30','20+5ci','13+10ci','0+20ci'],W18a=['20','13+5ci'],W18b=['20+5ci','13+10ci'];
+// [attic, wall options, mass wall, floor, basement wall, slab R, slab depth ft, crawl wall]
+var D={
+'2021':{'1':[30,['13'],'3/4',13,'0',0,0,'0'],'2':[49,['13'],'4/6',13,'0',0,0,'0'],'3':[49,W3,'8/13',19,'5/13',10,2,'5/13'],'4':[60,W4,'8/13',19,'10/13',10,4,'10/13'],'4C':[60,W4,'13/17',30,'15/19',10,4,'15/19'],'5':[60,W4,'13/17',30,'15/19',10,4,'15/19'],'6':[60,W4,'15/20',30,'15/19',10,4,'15/19'],'7':[60,W4,'19/21',38,'15/19',10,4,'15/19'],'8':[60,W4,'19/21',38,'15/19',10,4,'15/19']},
+'2018':{'1':[30,['13'],'3/4',13,'0',0,0,'0'],'2':[38,['13'],'4/6',13,'0',0,0,'0'],'3':[38,W18a,'8/13',19,'5/13',10,2,'5/13'],'4':[49,W18a,'8/13',19,'10/13',10,4,'10/13'],'4C':[49,W18a,'13/17',30,'15/19',10,4,'15/19'],'5':[49,W18a,'13/17',30,'15/19',10,4,'15/19'],'6':[49,W18b,'15/20',30,'15/19',10,4,'15/19'],'7':[49,W18b,'19/21',38,'15/19',10,4,'15/19'],'8':[49,W18b,'19/21',38,'15/19',10,4,'15/19']}
+};
+var ZL=['1','2','3','4','4C','5','6','7','8'];
+var ZN={'1':'Zone 1','2':'Zone 2','3':'Zone 3','4':'Zone 4','4C':'Zone 4C (marine)','5':'Zone 5','6':'Zone 6','7':'Zone 7','8':'Zone 8'};
+var $=function(i){return document.getElementById(i)};
+var lastText='';
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function wo(o){var p=o.split('+');if(p.length==1)return 'R-'+p[0];var c=parseInt(p[1],10);return p[0]=='0'?'R-'+c+' ci':'R-'+p[0]+' + R-'+c+' ci'}
+function pair(s){if(s==='0')return 'None required';var a=s.split('/');return 'R-'+a[0]+' continuous or R-'+a[1]+' cavity'}
+function pick(opts,cap){var b=null,bc=-1;opts.forEach(function(o){var c=parseInt(o.split('+')[0],10);if(c<=cap&&c>bc){b=o;bc=c}});return b||opts[opts.length-1]}
+function slab(r,d){return r?'R-'+r+', down '+d+' ft':'None required'}
+function setSvg(v){
+  $('svAttic').textContent=v.attic;$('svWall').textContent=v.wall;$('svWall2').textContent=v.wall2;
+  $('svFloor').textContent=v.floor;$('svFound').textContent=v.found;$('svSlab').textContent=v.slab;$('svDepth').textContent=v.depth;
+}
+function resetSvg(){setSvg({attic:'R-?',wall:'R-?',wall2:'',floor:'R-?',found:'R-?',slab:'R-?',depth:'≈ — in'})}
+function clearAll(){$('results').innerHTML='';lastText='';requestAnimationFrame(resetSvg)}
+function calculate(){
+  var z=$('zone').value,ed=$('ed').value;
+  if(!z){
+    $('zoneField').classList.add('has-error');$('zone').setAttribute('aria-invalid','true');
+    clearAll();return;
+  }
+  $('zoneField').classList.remove('has-error');$('zone').removeAttribute('aria-invalid');
+  var row=D[ed][z],cap=parseFloat($('fr').value),frLabel=cap>16?'2×6':'2×4';
+  var rpi=parseFloat($('mat').value),depth=parseFloat($('depth').value)||0;
+  var matName=$('mat').options[$('mat').selectedIndex].text.split(' (')[0];
+  var target=row[0],cur=depth*rpi,short=Math.max(0,target-cur);
+  var add=Math.ceil(short/rpi*2)/2,total=Math.ceil(target/rpi*2)/2;
+  var pct=Math.min(100,cur/target*100);
+  var best=pick(row[1],cap);
+  var wallAll=row[1].map(wo).join(' or ');
+  var mass=row[2].split('/');
+  var massTxt='R-'+mass[0]+' / R-'+mass[1];
+  var bs=pair(row[4]),cr=pair(row[7]),sl=slab(row[5],row[6]);
+  var edName=ed+' IECC';
+  var rows=[
+    ['Attic / ceiling','R-'+target],
+    ['Wood-frame wall (any option)',wallAll],
+    ['Wall for your '+frLabel+' framing',wo(best)],
+    ['Mass wall (see note)',massTxt],
+    ['Floor over unheated space','R-'+row[3]],
+    ['Basement wall',bs],
+    ['Slab edge',sl],
+    ['Crawlspace wall',cr]
+  ];
+  var t1=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>'}).join('');
+  var t2=ZL.map(function(k){var r=D[ed][k];return '<tr'+(k===z?' class="sel"':'')+'><td>'+ZN[k]+'</td><td class="n">R-'+r[0]+'</td><td class="n">'+wo(r[1][0])+'</td><td class="n">R-'+r[3]+'</td></tr>'}).join('');
+  var up;
+  if(short<=0){
+    up='<p>Your existing '+fmt(depth,1)+' in of '+matName.toLowerCase()+' is about <strong>R-'+fmt(cur,1)+'</strong>, which meets or exceeds the R-'+target+' target. No added attic insulation is needed for code.</p>';
+  }else{
+    up='<p>Existing: <strong>R-'+fmt(cur,1)+'</strong> ('+fmt(depth,1)+' in of '+matName.toLowerCase()+'). Target: <strong>R-'+target+'</strong>.</p>'+
+    '<div class="bar" role="img" aria-label="Existing insulation is '+fmt(pct,0)+' percent of target"><span style="width:'+pct.toFixed(1)+'%"></span></div>'+
+    '<p class="sub">'+fmt(pct,0)+'% of target. Shortfall: R-'+fmt(short,1)+'.</p>'+
+    '<p style="margin-top:.75rem"><strong>Add about '+fmt(add,1)+' in</strong> of '+matName.toLowerCase()+' (rounded up). Total depth at target: about '+fmt(total,1)+' in.</p>';
+  }
+  var html='<div class="res">'+
+  '<div class="keybox"><div class="lbl">Recommended attic / ceiling insulation</div><div class="big">R-'+target+'</div><p class="sub">'+ZN[z]+' · '+edName+' prescriptive minimum</p></div>'+
+  '<h3>Your attic upgrade</h3>'+up+
+  '<h3>Recommended R-values for '+ZN[z]+'</h3>'+
+  '<div class="tw"><table><thead><tr><th>Component</th><th class="n">Minimum R-value</th></tr></thead><tbody>'+t1+'</tbody></table></div>'+
+  '<h3>All zones compared</h3>'+
+  '<div class="tw"><table><thead><tr><th>Zone</th><th class="n">Attic</th><th class="n">Wall</th><th class="n">Floor</th></tr></thead><tbody>'+t2+'</tbody></table></div>'+
+  '<p class="note"><strong>Notes:</strong> "ci" = continuous insulation over the framing. Basement and crawlspace values read "continuous / cavity". For mass walls, the second value applies when more than half of the insulation is on the interior. Based on '+edName+' Table R402.1.2. Local amendments, county zone maps and your building department may require more. This is a planning guide, not a permit or inspection approval.</p>'+
+  '<button class="btn copy" id="copyBtn" type="button">Copy results</button></div>';
+  lastText='Recommended insulation R-values — '+ZN[z]+', '+edName+'\n'+rows.map(function(r){return r[0]+': '+r[1]}).join('\n')+
+    '\nExisting attic: R-'+fmt(cur,1)+' ('+fmt(depth,1)+' in '+matName.toLowerCase()+')'+(short>0?'\nAdd about '+fmt(add,1)+' in to reach R-'+target:'\nAttic meets target')+
+    '\nSource: IECC prescriptive table; local codes vary. Not a permit approval.';
+  var w2=row[1].length>1?'or R-'+row[1][1].replace('ci','')+' ci'.replace(' ci',''):'';
+  if(row[1].length>1){var p=row[1][1].split('+');w2='or R-'+p[0]+'+'+parseInt(p[1],10)+(p[0]==='13'?' ci':' ci')}
+  requestAnimationFrame(function(){
+    $('results').innerHTML=html;
+    setSvg({attic:'R-'+target,wall:wo(row[1][0]),wall2:w2,floor:'R-'+row[3],found:row[4]==='0'?'None req.':'R-'+row[4],slab:row[5]?'R-'+row[5]+', '+row[6]+' ft':'None req.',depth:'≈ '+fmt(total,1)+' in'});
+  });
+}
+function run(){requestAnimationFrame(calculate)}
+$('calcBtn').addEventListener('click',run);
+['zone','ed','fr','mat','depth'].forEach(function(id){
+  $(id).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run()}});
+});
+$('zone').addEventListener('change',function(){if(this.value){$('zoneField').classList.remove('has-error');this.removeAttribute('aria-invalid')}});
+$('depth').addEventListener('input',function(){$('dv').textContent=fmt(parseFloat(this.value),1).replace(/\.0$/,'')});
+$('results').addEventListener('click',function(e){
+  var b=e.target.closest('#copyBtn');if(!b||!lastText)return;
+  var done=function(){b.textContent='Copied!';setTimeout(function(){var c=$('copyBtn');if(c)c.textContent='Copy results'},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){fb()})}else{fb()}
+  function fb(){var t=document.createElement('textarea');t.value=lastText;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(t)}
+});
+$('yr').textContent=new Date().getFullYear();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
