@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free Pole Barn Insulation Calculator | Toolwick</title>
+<meta name="description" content="Free pole barn insulation calculator: estimate wall and ceiling area, insulation thickness, R-value, board feet and material cost for your barn or shop.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://toolwick.com/pole-barn-insulation-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Pole Barn Insulation Calculator", "url": "https://toolwick.com/pole-barn-insulation-calculator/", "description": "Free pole barn insulation calculator: estimate wall and ceiling area, insulation thickness, R-value, board feet and material cost for your barn or shop.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Pole Barn Insulation Calculator", "item": "https://toolwick.com/pole-barn-insulation-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost to insulate a pole barn?", "acceptedAnswer": {"@type": "Answer", "text": "Materials alone often run $0.50 to $1.50 per square foot of wall for batts or blown-in products, while installed spray foam can reach $2 to $6 per square foot depending on thickness. Use the cost fields above to match local quotes."}}, {"@type": "Question", "name": "What R-value do I need for a pole barn?", "acceptedAnswer": {"@type": "Answer", "text": "For a conditioned shop or living space, IECC 2021 calls for roughly R-13 to R-30 in the walls and R-30 to R-49 in the ceiling depending on climate zone. An unheated storage barn may need none, so check local requirements."}}, {"@type": "Question", "name": "What is the best insulation for a pole barn?", "acceptedAnswer": {"@type": "Answer", "text": "Closed-cell spray foam delivers the most R-value per inch and doubles as an air and vapor barrier, but it costs the most. Fiberglass batts with a vapor control layer and blown-in ceiling insulation are the budget route."}}, {"@type": "Question", "name": "Do I need a vapor barrier in a pole barn?", "acceptedAnswer": {"@type": "Answer", "text": "Most steel-clad barns need some condensation control, either a house-wrap or reflective layer behind the metal or a foam that stops air movement. The right choice depends on your climate and heating, so confirm with your local inspector."}}, {"@type": "Question", "name": "How thick should pole barn wall insulation be?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your target R-value by the material's R per inch. R-20 needs about 3.3 in of closed-cell foam or 6.5 in of fiberglass. The calculator rounds up to the next half inch and warns you if it will not fit your wall cavity."}}, {"@type": "Question", "name": "Should I insulate the ceiling or the roof?", "acceptedAnswer": {"@type": "Answer", "text": "A flat ceiling with blown-in insulation above is cheaper and gives higher R-values. Insulating the roof underside makes sense when you want vaulted space or have no attic, but it needs careful moisture control."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;margin:2rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:1.5rem 0 2rem}
+#diagram{width:100%;height:auto;display:block;background:#f8f9fa;border-radius:8px;margin-bottom:1.5rem}
+#diagram text{font:13px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#1a1a2e}
+fieldset{border:0;margin:0 0 1.25rem;padding:1rem;background:#f8f9fa;border-radius:8px;min-width:0}
+legend{font-weight:700;padding:0 .4rem;font-size:1rem}
+.row{display:grid;grid-template-columns:1fr;gap:1rem;margin-bottom:1rem}
+.row:last-child,.field:last-child{margin-bottom:0}
+@media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:1rem;color:#1a1a2e;background:#fff}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;background:transparent}
+input:focus,select:focus,button:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input:disabled,select:disabled{background:#eee;color:#666}
+.invalid input,.invalid select{border-color:#e74c3c}
+.err{display:none;color:#c0392b;font-size:.85rem;margin-top:.3rem}
+.invalid .err{display:block}
+.hint{font-size:.85rem;color:#666;margin:.5rem 0 0}
+button{min-height:44px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+button:hover{background:#006299}
+#calcBtn{width:100%}
+#results{margin-top:1.5rem}
+.fade{animation:fi .3s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+.stats{display:grid;grid-template-columns:1fr;gap:1rem;margin-bottom:1.25rem}
+@media(min-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#f8f9fa;border-radius:8px;padding:1rem;text-align:center}
+.stat b{display:block;font-size:2rem;line-height:1.2;color:#0077b6}
+.stat span{font-size:.85rem;color:#444}
+h3{font-size:1.05rem;margin:1.25rem 0 .5rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e5e5e5}
+tr:nth-child(even) td{background:#fafafa}
+.n{text-align:right;white-space:nowrap}
+td small{display:block;color:#666;font-size:.78rem}
+.notes{background:#f8f9fa;border-radius:8px;padding:1rem 1rem 1rem 2rem;margin:1.25rem 0;font-size:.92rem}
+.notes li{margin-bottom:.4rem}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;padding:8px 16px;min-height:44px;font-size:.9rem}
+.copy:hover{background:#f0f7fb}
+details{border-bottom:1px solid #e0e0e0;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;padding:.6rem 0;min-height:44px}
+details p{margin:.25rem 0 1rem}
+ul.l{padding-left:1.25rem}
+ul.l li{margin-bottom:.5rem}
+pre.f{background:#f8f9fa;padding:1rem;border-radius:8px;overflow-x:auto;font-size:.88rem;line-height:1.6}
+.ad-slot{min-height:0;margin:0}
+.rel li{margin-bottom:.4rem}
+footer{border-top:1px solid #e0e0e0;margin-top:2rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#666}
+footer a{color:#0077b6;text-decoration:underline}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/pole-barn-insulation-calculator/">
+<meta property="og:title" content="Pole Barn Insulation Calculator">
+<meta property="og:description" content="Free pole barn insulation calculator: estimate wall and ceiling area, insulation thickness, R-value, board feet and material cost for your barn or shop.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Pole Barn Insulation Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>This pole barn insulation calculator works out how much wall and ceiling insulation your post-frame building needs. Enter the building size, doors and windows, climate zone and insulation type to get net surface area, the thickness required for your target R-value, board feet and an estimated material cost.</p>
+
+<div class="card">
+<svg id="diagram" viewBox="0 0 400 280" role="img" aria-label="Pole barn end-wall diagram showing width, eave height and roof rise" preserveAspectRatio="xMidYMid meet">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<g id="dg"></g>
+</svg>
+
+<form id="form" novalidate>
+<fieldset><legend>Building size</legend>
+<div class="row">
+<div class="field" id="f-length"><label for="length">Length (ft)</label><input id="length" type="number" inputmode="decimal" step="any" value="40" aria-describedby="e-length"><div class="err" id="e-length"></div></div>
+<div class="field" id="f-width"><label for="width">Width (ft)</label><input id="width" type="number" inputmode="decimal" step="any" value="30" aria-describedby="e-width"><div class="err" id="e-width"></div></div>
+</div>
+<div class="row">
+<div class="field" id="f-eave"><label for="eave">Eave wall height (ft)</label><input id="eave" type="number" inputmode="decimal" step="any" value="12" aria-describedby="e-eave"><div class="err" id="e-eave"></div></div>
+<div class="field"><label for="ceilType">Ceiling / roof insulation</label>
+<select id="ceilType"><option value="flat">Flat ceiling (insulate above)</option><option value="roof">Underside of roof (sloped)</option><option value="none">None — walls only</option></select></div>
+</div>
+<div class="row">
+<div class="field"><label for="pitch">Roof pitch: <span id="pitchOut">4</span>:12</label><input id="pitch" type="range" min="0" max="12" step="0.5" value="4"></div>
+<div class="field"><label for="waste">Waste allowance: <span id="wasteOut">10</span>%</label><input id="waste" type="range" min="0" max="25" step="1" value="10"></div>
+</div>
+</fieldset>
+
+<fieldset><legend>Openings to subtract</legend>
+<div class="row">
+<div class="field" id="f-ohQty"><label for="ohQty">Overhead doors (qty)</label><input id="ohQty" type="number" inputmode="numeric" value="2" aria-describedby="e-ohQty"><div class="err" id="e-ohQty"></div></div>
+<div class="field" id="f-walkQty"><label for="walkQty">Walk doors (qty, ~20 sq ft each)</label><input id="walkQty" type="number" inputmode="numeric" value="1" aria-describedby="e-walkQty"><div class="err" id="e-walkQty"></div></div>
+</div>
+<div class="row">
+<div class="field" id="f-ohW"><label for="ohW">Overhead door width (ft)</label><input id="ohW" type="number" inputmode="decimal" step="any" value="10" aria-describedby="e-ohW"><div class="err" id="e-ohW"></div></div>
+<div class="field" id="f-ohH"><label for="ohH">Overhead door height (ft)</label><input id="ohH" type="number" inputmode="decimal" step="any" value="10" aria-describedby="e-ohH"><div class="err" id="e-ohH"></div></div>
+</div>
+<div class="row">
+<div class="field" id="f-winQty"><label for="winQty">Windows (qty)</label><input id="winQty" type="number" inputmode="numeric" value="2" aria-describedby="e-winQty"><div class="err" id="e-winQty"></div></div>
+<div class="field" id="f-winArea"><label for="winArea">Area per window (sq ft)</label><input id="winArea" type="number" inputmode="decimal" step="any" value="9" aria-describedby="e-winArea"><div class="err" id="e-winArea"></div></div>
+</div>
+</fieldset>
+
+<fieldset><legend>Insulation goals</legend>
+<div class="row">
+<div class="field"><label for="zone">Climate zone (IECC 2021 presets)</label>
+<select id="zone">
+<option value="custom">Custom — enter my own R-values</option>
+<option value="1">Zone 1 — Hot-humid (S. Florida, Hawaii)</option>
+<option value="2">Zone 2 — Hot (Gulf Coast, S. Texas, S. Arizona)</option>
+<option value="3">Zone 3 — Warm (Georgia, Carolinas, N. Texas)</option>
+<option value="4">Zone 4 — Mixed (Tennessee, Missouri, Virginia)</option>
+<option value="5" selected>Zone 5 — Cool (Illinois, Ohio, Iowa, New York)</option>
+<option value="6">Zone 6 — Cold (Wisconsin, Montana, Vermont)</option>
+<option value="7">Zone 7 — Very cold (N. Minnesota, N. Dakota)</option>
+<option value="8">Zone 8 — Subarctic (Interior Alaska)</option>
+</select></div>
+<div class="field"><label for="cavity">Wall cavity depth</label>
+<select id="cavity"><option value="3.5">3.5 in (2×4 framing)</option><option value="5.5" selected>5.5 in (2×6 framing)</option><option value="7.25">7.25 in (2×8 / double girt)</option></select></div>
+</div>
+<div class="row">
+<div class="field" id="f-wallR"><label for="wallR">Wall target R-value</label><input id="wallR" type="number" inputmode="decimal" step="any" value="30" aria-describedby="e-wallR"><div class="err" id="e-wallR"></div></div>
+<div class="field" id="f-ceilR"><label for="ceilR">Ceiling target R-value</label><input id="ceilR" type="number" inputmode="decimal" step="any" value="49" aria-describedby="e-ceilR"><div class="err" id="e-ceilR"></div></div>
+</div>
+<div class="row">
+<div class="field"><label for="wallMat">Wall insulation type</label><select id="wallMat"></select></div>
+<div class="field"><label for="ceilMat">Ceiling insulation type</label><select id="ceilMat"></select></div>
+</div>
+<div class="row">
+<div class="field" id="f-wallCost"><label for="wallCost">Wall cost ($ per board-foot)</label><input id="wallCost" type="number" inputmode="decimal" step="any" aria-describedby="e-wallCost"><div class="err" id="e-wallCost"></div></div>
+<div class="field" id="f-ceilCost"><label for="ceilCost">Ceiling cost ($ per board-foot)</label><input id="ceilCost" type="number" inputmode="decimal" step="any" aria-describedby="e-ceilCost"><div class="err" id="e-ceilCost"></div></div>
+</div>
+<p class="hint">A board-foot is 1 sq ft of insulation 1 in thick. Prices are editable mid-range estimates; spray foam prices are typically installed, others materials only. Not sure of your zone? Try the <a href="/insulation-r-value-by-climate-zone-calculator/">R-value by climate zone calculator</a>.</p>
+</fieldset>
+
+<button type="submit" id="calcBtn">Calculate Insulation</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/pole-barn-insulation-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Pole Barn Insulation Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/pole-barn-insulation-calculator/&quot;&gt;Pole Barn Insulation Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/pole-barn-insulation-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<section>
+<h2>How to Use This Pole Barn Insulation Calculator</h2>
+<p>Start with the building length, width and eave wall height, then set the roof pitch with the slider. Add your overhead doors, walk doors and windows so their area is subtracted from the wall total. Pick a climate zone to preload target R-values, or choose Custom and type your own, then choose an insulation type for the walls and ceiling. The results show net area, order area with waste, thickness, R-value achieved, board feet and estimated cost, and the diagram above updates to match your building.</p>
+
+<h2>Why This Matters</h2>
+<p>A pole barn is a cheap, fast shell, but a bare steel-skinned building is miserable to work in. It swings with the outdoor temperature, and on cold mornings warm air meets the cold metal and drips as "barn rain," which rusts tools and soaks stored goods. Insulation fixes both problems. It is also the biggest lever on operating cost once you add a heater.</p>
+<p>Take a 30×40 shop with 12-foot walls. It has roughly 1,800 square feet of wall and 1,200 square feet of ceiling, so you are buying about 3,000 square feet of insulation before waste. At R-30 in the walls and R-49 overhead, that is a five-figure project if you hire out spray foam, or a few thousand dollars if you blow in the attic yourself. Getting the quantity right before you call for quotes keeps you from overbuying or being underquoted. Hobby woodworkers, farm owners converting a machine shed to a heated workshop, and people finishing a barndominium all face this decision. Knowing the numbers early also tells you whether your wall framing is deep enough for the R-value you want.</p>
+
+<h2>How It's Calculated</h2>
+<p>Every figure comes from simple geometry plus a conservative rounding rule.</p>
+<pre class="f">Perimeter walls = 2 × (Length + Width) × Eave height
+Roof rise       = (Width ÷ 2) × (Pitch ÷ 12)
+Gable triangles = Width × Rise   (two ends combined)
+Net wall area   = Perimeter walls + Gables − Openings
+Flat ceiling    = Length × Width
+Sloped roof     = Length × Width × √(1 + (Pitch ÷ 12)²)
+Order area      = Area × (1 + waste %)
+Thickness       = Target R ÷ R per inch, rounded UP to next 0.5 in
+R achieved      = Rounded thickness × R per inch
+Board feet      = Order area × Thickness
+Cost            = Board feet × $ per board-foot</pre>
+<p>R-per-inch values are deliberately on the low side of manufacturer data (for example R-6.0 per inch for closed-cell foam and R-3.1 for fiberglass batts), and thickness is always rounded up, so you land at or above your target rather than below it. Roof overhangs are not counted. The waste allowance covers cutting and trimming.</p>
+<p>The climate zone presets follow IECC 2021 Table R402.1.3 for residential and conditioned space: wall cavity R-13 in zones 1–2, R-20 in zone 3 and R-30 in zones 4–8 (a conservative choice versus the 20+5 continuous option), and ceiling R-30 in zone 1 and R-49 in zones 2–8. Many agricultural and unheated barns have no energy-code requirement at all, and local codes vary. These results are planning estimates, not engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>Take a 40 × 30 ft barn with 12 ft eave walls, a 4:12 pitch, two 10×10 overhead doors, one walk door, two 9 sq ft windows, 10% waste, zone 5.</p>
+<ul class="l">
+<li>Perimeter walls: 2 × (40 + 30) × 12 = 1,680 sq ft.</li>
+<li>Rise = 15 × 4 ÷ 12 = 5.0 ft, so gables = 30 × 5 = 150 sq ft. Gross wall = 1,830 sq ft.</li>
+<li>Openings: 200 + 20 + 18 = 238 sq ft. Net wall = 1,592 sq ft; with 10% waste, 1,751 sq ft to order.</li>
+<li>Walls at R-30 with closed-cell spray foam: 30 ÷ 6.0 = 5.0 in, which fits a 5.5 in cavity. Board feet = 1,751 × 5 = 8,756; at $1.20 that is about $10,507.</li>
+<li>Flat ceiling: 40 × 30 = 1,200 sq ft, or 1,320 with waste. R-49 with loose-fill at R-3.5 per inch needs 14.0 in. Board feet = 18,480; at $0.18 that is about $3,326.</li>
+<li>Total order area is about 3,071 sq ft and the estimate is about $13,834.</li>
+</ul>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul class="l">
+<li><strong>Check cavity depth first.</strong> Fiberglass batts at R-30 need nearly 10 inches. If your framing is 5.5 inches deep, use a higher R-per-inch product or add continuous insulation.</li>
+<li><strong>Don't ignore condensation.</strong> Insulating the underside of a steel roof without an air and vapor control layer traps moisture against the metal. Use closed-cell foam or a proper vapor retarder, and confirm details with your installer.</li>
+<li><strong>Cover foam where required.</strong> Exposed foam plastics in occupied or shop spaces generally need a thermal barrier such as ½-inch gypsum (IRC R316 and IBC 2603). Ask your local building department.</li>
+<li><strong>Posts and girts leak heat.</strong> Framing members bridge the insulation, so real-world wall performance runs lower than the nominal R-value. Continuous insulation helps.</li>
+<li><strong>Insulate the ceiling first</strong> if your budget is tight. Heat rises, and ceiling insulation is cheaper per R-value than wall insulation.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How much does it cost to insulate a pole barn?</summary><p>Materials alone often run $0.50 to $1.50 per square foot of wall for batts or blown-in products, while installed spray foam can reach $2 to $6 per square foot depending on thickness. Use the cost fields above to match local quotes.</p></details>
+<details><summary>What R-value do I need for a pole barn?</summary><p>For a conditioned shop or living space, IECC 2021 calls for roughly R-13 to R-30 in the walls and R-30 to R-49 in the ceiling depending on climate zone. An unheated storage barn may need none, so check local requirements.</p></details>
+<details><summary>What is the best insulation for a pole barn?</summary><p>Closed-cell spray foam delivers the most R-value per inch and doubles as an air and vapor barrier, but it costs the most. Fiberglass batts with a vapor control layer and blown-in ceiling insulation are the budget route.</p></details>
+<details><summary>Do I need a vapor barrier in a pole barn?</summary><p>Most steel-clad barns need some condensation control, either a house-wrap or reflective layer behind the metal or a foam that stops air movement. The right choice depends on your climate and heating, so confirm with your local inspector.</p></details>
+<details><summary>How thick should pole barn wall insulation be?</summary><p>Divide your target R-value by the material's R per inch. R-20 needs about 3.3 in of closed-cell foam or 6.5 in of fiberglass. The calculator rounds up to the next half inch and warns you if it will not fit your wall cavity.</p></details>
+<details><summary>Should I insulate the ceiling or the roof?</summary><p>A flat ceiling with blown-in insulation above is cheaper and gives higher R-values. Insulating the roof underside makes sense when you want vaulted space or have no attic, but it needs careful moisture control.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/insulation-r-value-by-climate-zone-calculator/">Recommended Insulation R-Value by Climate Zone Calculator</a></li>
+<li><a href="/floor-insulation-calculator/">Floor Insulation Calculator</a></li>
+<li><a href="/continuous-insulation-calculator/">Exterior Continuous Insulation Calculator</a></li>
+<li><a href="/cathedral-ceiling-insulation-calculator/">Cathedral Ceiling Insulation Calculator</a></li>
+<li><a href="/garage-insulation-calculator/">Garage Insulation Calculator</a></li>
+<li><a href="/attic-insulation-depth-r-value-calculator/">Attic Insulation Depth &amp; R-Value Calculator</a></li>
+</ul>
+</section>
+
+<nav class="cluster-nav" aria-label="More Insulation Calculators" style="max-width:640px;margin:2rem auto;padding:0 1.5rem"><h2 style="font-size:1.1rem;margin-bottom:.5rem">More Insulation Calculators</h2><ul style="padding-left:1.1rem;line-height:1.9"><li><a href="/attic-insulation-depth-r-value-calculator/">Attic Insulation Depth &amp; R-Value Calculator</a></li><li><a href="/blown-in-insulation-coverage-calculator/">Blown-In Insulation Coverage Calculator</a></li><li><a href="/continuous-insulation-calculator/">Exterior Continuous Insulation Calculator</a></li><li><a href="/fiberglass-batt-insulation-calculator/">Fiberglass Batt Insulation Calculator</a></li><li><a href="/insulation-installation-cost-calculator/">Insulation Installation Cost Calculator</a></li><li><a href="/insulation-r-value-by-climate-zone-calculator/">Recommended Insulation R-Value by Climate Zone Calculator</a></li><li><a href="/spray-foam-insulation-calculator/">Spray Foam Insulation Coverage Calculator</a></li><li><a href="/crawl-space-vapor-barrier-calculator/">Crawl Space Vapor Barrier Calculator</a></li></ul></nav>
+<div class="ad-slot" id="ad-bottom"></div>
+</main>
+<footer><div class="wrap"><a href="/about/">About</a> | <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> | <a href="/contact/">Contact</a><p style="margin-top:.75rem">© <span id="yr">2025</span> toolwick.com</p></div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const f1=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+const MAT={
+batt:{n:'Fiberglass batts',r:3.1,c:0.20},
+loose:{n:'Blown-in fiberglass / cellulose',r:3.5,c:0.18},
+wool:{n:'Mineral wool batts',r:4.0,c:0.40},
+oc:{n:'Open-cell spray foam',r:3.6,c:0.50,foam:1},
+cc:{n:'Closed-cell spray foam',r:6.0,c:1.20,foam:1},
+iso:{n:'Polyiso rigid board',r:5.6,c:0.65,foam:1,rigid:1},
+xps:{n:'XPS rigid board',r:5.0,c:0.60,foam:1,rigid:1}
+};
+const ZONE={1:[13,30],2:[13,49],3:[20,49],4:[30,49],5:[30,49],6:[30,49],7:[30,49],8:[30,49]};
+let summary='';
+(function init(){
+let o='';for(const k in MAT)o+='<option value="'+k+'">'+MAT[k].n+' (R-'+MAT[k].r.toFixed(1)+'/in)</option>';
+$('wallMat').innerHTML=o;$('ceilMat').innerHTML=o;
+$('wallMat').value='cc';$('ceilMat').value='loose';
+$('wallCost').value=MAT.cc.c;$('ceilCost').value=MAT.loose.c;
+$('yr').textContent=new Date().getFullYear();
+})();
+function setErr(id,msg){const f=$('f-'+id);f.classList.add('invalid');$('e-'+id).textContent=msg;$(id).setAttribute('aria-invalid','true');}
+function clearErr(){document.querySelectorAll('.field.invalid').forEach(f=>{f.classList.remove('invalid');f.querySelector('.err').textContent='';f.querySelector('input,select').removeAttribute('aria-invalid');});}
+function num(id,min,max,int){
+const raw=$(id).value.trim(),v=Number(raw);
+if(raw===''||!isFinite(v)){setErr(id,'Enter a number.');return null;}
+if(int&&!Number.isInteger(v)){setErr(id,'Enter a whole number.');return null;}
+if(v<min||v>max){setErr(id,'Enter a value between '+fmt(min)+' and '+fmt(max)+'.');return null;}
+return v;}
+function sec(name,area,R,key,cost,waste){
+const m=MAT[key],t=Math.ceil(R/m.r*2-1e-9)/2,ach=t*m.r,ord=area*waste,bf=ord*t;
+return{name,m,area,ord,R,t,ach,bf,cost:bf*cost};}
+function draw(W,E,rise,pitch,ct,wr,cr,L){
+const ppf=Math.min(220/W,170/(E+rise)),w=W*ppf,eh=E*ppf,rh=rise*ppf,x0=200-w/2,x1=x0+w,gy=225,ey=gy-eh,py=ey-rh;
+let s='<g stroke="#e0e0e0" stroke-dasharray="3 3"><line x1="'+x0+'" y1="'+gy+'" x2="'+x0+'" y2="'+(gy+34)+'"/><line x1="'+x1+'" y1="'+gy+'" x2="'+x1+'" y2="'+(gy+34)+'"/><line x1="'+x0+'" y1="'+ey+'" x2="'+(x0-30)+'" y2="'+ey+'"/><line x1="'+x0+'" y1="'+gy+'" x2="'+(x0-30)+'" y2="'+gy+'"/><line x1="200" y1="'+py+'" x2="'+(x1+30)+'" y2="'+py+'"/><line x1="'+x1+'" y1="'+ey+'" x2="'+(x1+30)+'" y2="'+ey+'"/></g>';
+s+='<polygon points="'+x0+','+ey+' 200,'+py+' '+x1+','+ey+'" fill="#f0f7fb" stroke="#0077b6" stroke-width="2" stroke-linejoin="round"/>';
+s+='<rect x="'+x0+'" y="'+ey+'" width="'+w+'" height="'+eh+'" fill="#f0f7fb" stroke="#0077b6" stroke-width="2"/>';
+let n=Math.max(1,Math.round(W/8));if(w/n<10)n=1;
+for(let i=0;i<=n;i++){s+='<rect x="'+(x0+i*w/n-3)+'" y="'+ey+'" width="6" height="'+(eh+12)+'" fill="#cfe6f2" stroke="#0077b6"/>';}
+s+='<line x1="20" y1="'+gy+'" x2="380" y2="'+gy+'" stroke="#1a1a2e" stroke-width="1.5"/>';
+const ds=' fill="none" stroke="#0077b6" stroke-width="4" stroke-dasharray="6 4" opacity=".75"';
+if(ct==='flat')s+='<line x1="'+x0+'" y1="'+(ey-5)+'" x2="'+x1+'" y2="'+(ey-5)+'"'+ds+'/>';
+if(ct==='roof')s+='<polyline points="'+(x0+4)+','+(ey-2)+' 200,'+(py+9)+' '+(x1-4)+','+(ey-2)+'"'+ds+'/>';
+const L1=' stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"';
+s+='<line x1="'+x0+'" y1="'+(gy+30)+'" x2="'+x1+'" y2="'+(gy+30)+'"'+L1+'/>';
+s+='<text x="200" y="'+(gy+48)+'" text-anchor="middle">Width '+f1(W)+' ft × Length '+f1(L)+' ft</text>';
+s+='<line x1="'+(x0-24)+'" y1="'+ey+'" x2="'+(x0-24)+'" y2="'+gy+'"'+L1+'/>';
+s+='<text text-anchor="end" x="'+(x0-30)+'" y="'+((ey+gy)/2-4)+'">Eave</text><text text-anchor="end" x="'+(x0-30)+'" y="'+((ey+gy)/2+12)+'">'+f1(E)+' ft</text>';
+if(rh>8)s+='<line x1="'+(x1+24)+'" y1="'+py+'" x2="'+(x1+24)+'" y2="'+ey+'"'+L1+'/>';
+s+='<text x="'+(x1+32)+'" y="'+((py+ey)/2-2)+'">Rise</text><text x="'+(x1+32)+'" y="'+((py+ey)/2+14)+'">'+f1(rise)+' ft</text>';
+s+='<text x="200" y="'+(py-8)+'" text-anchor="middle" font-weight="600">'+f1(pitch)+':12 pitch</text>';
+s+='<text x="10" y="16">Wall insulation: R-'+f1(wr)+'</text><text x="10" y="32">Ceiling: '+(ct==='none'?'none':'R-'+f1(cr)+(ct==='flat'?' (flat)':' (roof underside)'))+'</text>';
+$('dg').innerHTML=s;
+$('diagram').setAttribute('aria-label','Pole barn end wall: width '+f1(W)+' ft, eave height '+f1(E)+' ft, roof rise '+f1(rise)+' ft at '+f1(pitch)+':12 pitch. Wall R-'+f1(wr)+(ct==='none'?'.':', ceiling R-'+f1(cr)+'.'));
+}
+function calc(){
+clearErr();
+const ct=$('ceilType').value,useC=ct!=='none';
+const v={L:num('length',6,500),W:num('width',6,300),E:num('eave',6,40),oq:num('ohQty',0,20,1),ow:num('ohW',0,40),oh:num('ohH',0,30),wq:num('walkQty',0,20,1),nq:num('winQty',0,50,1),na:num('winArea',0,100),wr:num('wallR',1,60),wc:num('wallCost',0,50),cr:useC?num('ceilR',1,100):0,cc:useC?num('ceilCost',0,50):0};
+if(Object.values(v).some(x=>x===null)){$('results').innerHTML='';const f=document.querySelector('.field.invalid input');if(f)f.focus();return;}
+const pitch=+$('pitch').value,wastePct=+$('waste').value,waste=1+wastePct/100,cav=+$('cavity').value;
+const rise=v.W/2*pitch/12,gable=v.W*rise,per=2*(v.L+v.W)*v.E,gross=per+gable;
+const ohA=v.oq*v.ow*v.oh,wkA=v.wq*20,wnA=v.nq*v.na,open=ohA+wkA+wnA,net=gross-open;
+if(net<=0){setErr('ohQty','Openings ('+fmt(open)+' sq ft) are as large as the wall area ('+fmt(gross)+' sq ft). Reduce door/window sizes or counts.');$('results').innerHTML='';$('ohQty').focus();return;}
+const flat=v.L*v.W,roofA=flat*Math.sqrt(1+Math.pow(pitch/12,2));
+const cA=ct==='flat'?flat:ct==='roof'?roofA:0;
+const rows=[sec('Walls &amp; gables',net,v.wr,$('wallMat').value,v.wc,waste)];
+if(useC)rows.push(sec(ct==='flat'?'Flat ceiling':'Roof underside',cA,v.cr,$('ceilMat').value,v.cc,waste));
+const totA=rows.reduce((a,r)=>a+r.ord,0),totC=rows.reduce((a,r)=>a+r.cost,0);
+const notes=['<strong>Basis:</strong> Zone presets follow IECC 2021 Table R402.1.3 (residential / conditioned space). Unheated barns may have no energy-code minimum, and local codes vary. This is a planning estimate, not engineering, permit or inspection approval.'];
+const w=rows[0];
+if(w.t>cav)notes.push('<strong>Wall cavity warning:</strong> '+w.m.n+' needs '+fmt(w.t,1)+' in for R-'+f1(v.wr)+', but your cavity is '+fmt(cav,2)+' in (about R-'+fmt(cav*w.m.r,1)+' when filled). Add continuous insulation, deepen the framing, or choose a higher R-per-inch product.');
+if(rows.some(r=>r.m.foam))notes.push('<strong>Foam plastics:</strong> Exposed foam in occupied or shop areas generally needs a thermal barrier such as ½-in gypsum (IRC R316 / IBC 2603). Confirm with your local building department.');
+if(ct==='roof')notes.push('<strong>Roof underside:</strong> Insulating under metal roofing can trap condensation. Use closed-cell foam or a continuous air/vapor control layer, and confirm details with your installer.');
+rows.forEach(r=>{if(r.m.rigid)notes.push('<strong>'+r.name+':</strong> about '+fmt(Math.ceil(r.ord/32))+' sheets of 4×8 board per layer; stack layers or use thicker boards to total '+fmt(r.t,1)+' in.');});
+notes.push('<strong>Thermal bridging:</strong> Posts and girts conduct heat around the insulation, so whole-wall performance is typically lower than the nominal R-value.');
+let h='<div class="fade"><div class="stats"><div class="stat"><b>'+fmt(totA)+' sq ft</b><span>Insulation to order (incl. '+wastePct+'% waste)</span></div><div class="stat"><b>$'+fmt(totC)+'</b><span>Estimated material cost</span></div></div>';
+h+='<h3>Surface areas</h3><div class="tw"><table><tbody>';
+const ar=(a,b)=>'<tr><td>'+a+'</td><td class="n">'+b+'</td></tr>';
+h+=ar('Perimeter walls',fmt(per)+' sq ft')+ar('Gable triangles (rise '+fmt(rise,1)+' ft)',fmt(gable)+' sq ft')+ar('Openings deducted','−'+fmt(open)+' sq ft')+ar('<strong>Net wall area</strong>','<strong>'+fmt(net)+' sq ft</strong>');
+if(useC)h+=ar(ct==='flat'?'Flat ceiling area':'Sloped roof area',fmt(cA)+' sq ft');
+h+='</tbody></table></div><h3>Insulation plan</h3><div class="tw"><table><thead><tr><th>Section</th><th class="n">Order sq ft</th><th class="n">Thickness</th><th class="n">R achieved</th><th class="n">Board ft</th><th class="n">Est. cost</th></tr></thead><tbody>';
+rows.forEach(r=>{h+='<tr><td>'+r.name+'<small>'+r.m.n+', target R-'+f1(r.R)+'</small></td><td class="n">'+fmt(r.ord)+'</td><td class="n">'+fmt(r.t,1)+' in</td><td class="n">R-'+fmt(r.ach,1)+'</td><td class="n">'+fmt(r.bf)+'</td><td class="n">$'+fmt(r.cost)+'</td></tr>';});
+h+='<tr><td><strong>Total</strong></td><td class="n"><strong>'+fmt(totA)+'</strong></td><td></td><td></td><td class="n"><strong>'+fmt(rows.reduce((a,r)=>a+r.bf,0))+'</strong></td><td class="n"><strong>$'+fmt(totC)+'</strong></td></tr></tbody></table></div>';
+h+='<ul class="notes">'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul><button type="button" class="copy" id="copyBtn">Copy results</button></div>';
+summary='Pole barn insulation estimate ('+f1(v.L)+' x '+f1(v.W)+' ft, eave '+f1(v.E)+' ft, '+f1(pitch)+':12 pitch)\nNet wall area: '+fmt(net)+' sq ft\n'+(useC?(ct==='flat'?'Flat ceiling: ':'Roof underside: ')+fmt(cA)+' sq ft\n':'')+rows.map(r=>r.name.replace('&amp;','&')+': '+r.m.n+', '+fmt(r.t,1)+' in = R-'+fmt(r.ach,1)+', '+fmt(r.ord)+' sq ft, '+fmt(r.bf)+' board ft, $'+fmt(r.cost)).join('\n')+'\nTotal: '+fmt(totA)+' sq ft, about $'+fmt(totC)+'\n(Planning estimate only; local codes vary.)';
+requestAnimationFrame(()=>{$('results').innerHTML=h;draw(v.W,v.E,rise,pitch,ct,v.wr,v.cr,v.L);});
+}
+function copyTxt(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);return new Promise(r=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(x){}a.remove();r();});}
+$('results').addEventListener('click',e=>{
+if(e.target.id!=='copyBtn')return;
+const b=e.target;copyTxt(summary).then(()=>{b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy results';},2000);});
+});
+$('form').addEventListener('submit',e=>{e.preventDefault();requestAnimationFrame(calc);});
+$('pitch').addEventListener('input',()=>{$('pitchOut').textContent=$('pitch').value;});
+$('waste').addEventListener('input',()=>{$('wasteOut').textContent=$('waste').value;});
+$('zone').addEventListener('change',()=>{const z=ZONE[$('zone').value];if(z){$('wallR').value=z[0];$('ceilR').value=z[1];}});
+['wallR','ceilR'].forEach(i=>$(i).addEventListener('input',()=>{$('zone').value='custom';}));
+$('wallMat').addEventListener('change',()=>{$('wallCost').value=MAT[$('wallMat').value].c;});
+$('ceilMat').addEventListener('change',()=>{$('ceilCost').value=MAT[$('ceilMat').value].c;});
+$('ceilType').addEventListener('change',()=>{const d=$('ceilType').value==='none';['ceilR','ceilMat','ceilCost'].forEach(i=>{$(i).disabled=d;});});
+requestAnimationFrame(calc);
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
