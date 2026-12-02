@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Sod Calculator | Toolwick</title>
+<meta name="description" content="Free sod calculator: find how many sod rolls, pallets, weight and cost you need for any lawn shape, with waste allowance and metric support.">
+<link rel="canonical" href="https://toolwick.com/sod-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #eee}
+nav a{display:inline-block;font-weight:700;font-size:1.1rem;color:#0077b6;text-decoration:none;min-height:44px;line-height:44px}
+h1{font-size:1.9rem;line-height:1.2;margin:1.5rem 0 .5rem}
+h2{font-size:1.35rem;margin:2rem 0 .6rem;line-height:1.3}
+h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.lead{color:#444;margin-bottom:1.5rem}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:2rem}
+.dg{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.25rem}
+.dg svg{width:100%;height:auto;display:block}
+.lb{font-size:14px;fill:#1a1a2e;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.cp{font-size:13px;font-weight:600}
+.g{display:none}.g.on{display:inline}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;min-height:44px;background:#fff;color:#1a1a2e;font-family:inherit}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.bad{border-color:#e74c3c}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+.field{margin-bottom:1rem}
+.err{color:#c0392b;font-size:.85rem;margin-top:.3rem}
+.hint{color:#666;font-size:.85rem}
+.ticks{display:flex;justify-content:space-between;color:#666;font-size:.8rem}
+.row{display:grid;gap:0 1rem}
+@media(min-width:641px){.row{grid-template-columns:1fr 1fr}.tabs{grid-template-columns:repeat(4,1fr)!important}}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:1.25rem}
+.tab{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;min-height:44px;padding:8px 10px;font-size:.95rem;font-weight:600;cursor:pointer;font-family:inherit}
+.tab:hover{background:#eaf4fb}
+.tab.on,.tab.on:hover{background:#0077b6;color:#fff}
+.panel{display:none}.panel.on{display:block}
+.opt{background:#f8f9fa;border-radius:8px;padding:1rem 1rem .1rem;margin-bottom:1rem}
+.opt strong{display:block;font-size:.9rem;margin-bottom:.75rem}
+.btn{display:block;width:100%;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;min-height:44px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#006299}
+.res{opacity:0;transition:opacity .3s ease;margin-top:2rem}
+.res.show{opacity:1}
+.res[hidden]{display:none}
+.hero{text-align:center;background:#f8f9fa;border-radius:8px;padding:1.25rem 1rem;margin-bottom:1.25rem}
+.big{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.15}
+.hero p{margin:.4rem 0 0;color:#444}
+.tw{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#fafafa}
+td:last-child,th:last-child{text-align:right}
+.n th,.n td{text-align:right}.n th:first-child,.n td:first-child{text-align:left}
+tr.cur td{font-weight:700;background:#eaf4fb}
+.note{color:#666;font-size:.85rem}
+.sm{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:8px 16px;min-height:44px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit}
+.sm:hover{background:#eaf4fb}
+details{border-bottom:1px solid #e0e0e0;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 1rem}
+li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0;display:grid;gap:.5rem}
+.rel a{display:block;padding:12px 16px;background:#f8f9fa;border-radius:6px;min-height:44px}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #eee;margin-top:2rem;padding:1.5rem 0 2rem;color:#666;font-size:.9rem}
+footer a{color:#0077b6;text-decoration:underline;display:inline-block;padding:10px 6px}
+@media(max-width:640px){.card{padding:1.25rem 1rem}h1{font-size:1.6rem}.big{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){.res{transition:none}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/sod-calculator/">
+<meta property="og:title" content="Sod Calculator">
+<meta property="og:description" content="Free sod calculator: find how many sod rolls, pallets, weight and cost you need for any lawn shape, with waste allowance and metric support.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Sod Calculator</h1>
+<p class="lead">Use this sod calculator to work out how many rolls, pallets and square feet of sod your lawn needs, including a waste allowance, estimated weight and optional cost.</p>
+
+<section class="card" aria-label="Sod calculator">
+<div class="dg"><svg id="dgm" viewBox="0 0 360 226" role="img" aria-label="Lawn diagram. Enter dimensions and press calculate.">
+<defs>
+<pattern id="sod" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eef7fc"/><path d="M0 12H12M0 0V12" stroke="#e0e0e0" stroke-width="1" fill="none"/></pattern>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#0077b6"/></marker>
+</defs>
+<g id="g-rect" class="g on">
+<rect id="r-shape" fill="url(#sod)" stroke="#0077b6" stroke-width="2" x="75" y="28" width="240" height="120"/>
+<line id="r-hd" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line id="r-vd" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="r-ht" class="lb" text-anchor="middle"></text>
+<text id="r-vt" class="lb" text-anchor="middle"></text>
+</g>
+<g id="g-circle" class="g">
+<circle fill="url(#sod)" stroke="#0077b6" stroke-width="2" cx="195" cy="88" r="62"/>
+<line x1="133" x2="257" y1="88" y2="88" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="c-dt" class="lb" x="195" y="78" text-anchor="middle"></text>
+</g>
+<g id="g-tri" class="g">
+<polygon id="t-shape" fill="url(#sod)" stroke="#0077b6" stroke-width="2"/>
+<line id="t-hd" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line id="t-vl" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="t-ht" class="lb" text-anchor="middle"></text>
+<text id="t-vt" class="lb" text-anchor="start"></text>
+</g>
+<g id="g-area" class="g">
+<rect fill="url(#sod)" stroke="#0077b6" stroke-width="2" stroke-dasharray="6 4" x="75" y="28" width="240" height="120"/>
+<text id="a-t" class="lb" x="195" y="93" text-anchor="middle"></text>
+</g>
+<text id="cap1" class="lb cp" x="180" y="204" text-anchor="middle"></text>
+<text id="cap2" class="lb cp" x="180" y="220" text-anchor="middle"></text>
+</svg></div>
+
+<form id="f" novalidate>
+<div class="tabs" role="group" aria-label="Lawn shape">
+<button type="button" class="tab on" data-s="rect" aria-pressed="true">Rectangle</button>
+<button type="button" class="tab" data-s="circle" aria-pressed="false">Circle</button>
+<button type="button" class="tab" data-s="tri" aria-pressed="false">Triangle</button>
+<button type="button" class="tab" data-s="area" aria-pressed="false">Known area</button>
+</div>
+
+<div class="field"><label for="unit">Measurement unit</label>
+<select id="unit"><option value="ft">Feet (ft)</option><option value="yd">Yards (yd)</option><option value="m">Meters (m)</option></select></div>
+
+<div class="panel on" id="p-rect"><div class="row">
+<div class="field"><label for="len">Length (<span class="u">ft</span>)</label><input id="len" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 40" aria-describedby="len-e"><div class="err" id="len-e"></div></div>
+<div class="field"><label for="wid">Width (<span class="u">ft</span>)</label><input id="wid" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 25" aria-describedby="wid-e"><div class="err" id="wid-e"></div></div>
+</div></div>
+<div class="panel" id="p-circle">
+<div class="field"><label for="dia">Diameter (<span class="u">ft</span>)</label><input id="dia" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 20" aria-describedby="dia-e"><div class="err" id="dia-e"></div></div></div>
+<div class="panel" id="p-tri"><div class="row">
+<div class="field"><label for="base">Base (<span class="u">ft</span>)</label><input id="base" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 30" aria-describedby="base-e"><div class="err" id="base-e"></div></div>
+<div class="field"><label for="hgt">Perpendicular height (<span class="u">ft</span>)</label><input id="hgt" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 18" aria-describedby="hgt-e"><div class="err" id="hgt-e"></div></div>
+</div></div>
+<div class="panel" id="p-area">
+<div class="field"><label for="area">Total lawn area (sq <span class="u">ft</span>)</label><input id="area" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 1000" aria-describedby="area-e"><div class="err" id="area-e"></div></div></div>
+
+<div class="row">
+<div class="field"><label for="qty">Number of identical areas</label><input id="qty" type="number" inputmode="numeric" step="1" min="1" value="1" aria-describedby="qty-e"><div class="err" id="qty-e"></div></div>
+<div class="field"><label for="excl">Area to exclude (sq <span class="u">ft</span>)</label><input id="excl" type="number" inputmode="decimal" step="any" min="0" placeholder="Patio, beds, trees" aria-describedby="excl-e"><div class="err" id="excl-e"></div></div>
+</div>
+
+<div class="field"><label for="waste">Waste and cutting allowance: <strong id="wout">10%</strong></label>
+<input id="waste" type="range" min="0" max="25" step="1" value="10">
+<div class="ticks" aria-hidden="true"><span>0%</span><span>10%</span><span>25%</span></div>
+<div class="hint">5% for plain rectangles, 10% typical, 15% or more for curves and diagonal cuts.</div></div>
+
+<div class="field"><label for="rollType">Sod piece size</label>
+<select id="rollType">
+<option value="r10" data-a="10" data-n="roll" selected>Standard roll — 10 sq ft (2 ft × 5 ft)</option>
+<option value="r12" data-a="12" data-n="roll">Roll — 12 sq ft (2 ft × 6 ft)</option>
+<option value="p267" data-a="2.6667" data-n="piece">Small slab — 2.67 sq ft (16 in × 24 in)</option>
+<option value="b50" data-a="50" data-n="big roll">Big roll — 50 sq ft (2 ft × 25 ft)</option>
+<option value="custom" data-a="0" data-n="piece">Custom size…</option>
+</select></div>
+<div class="field" id="cf" style="display:none"><label for="custom">Custom piece size (sq ft)</label><input id="custom" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 15" aria-describedby="custom-e"><div class="err" id="custom-e"></div></div>
+
+<div class="opt"><strong>Optional: pallet and pricing</strong>
+<div class="row">
+<div class="field"><label for="pallet">Sq ft per pallet</label><input id="pallet" type="number" inputmode="decimal" step="any" min="0" value="450" aria-describedby="pallet-e"><div class="err" id="pallet-e"></div></div>
+<div class="field"><label for="price">Price per sq ft ($)</label><input id="price" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 0.65" aria-describedby="price-e"><div class="err" id="price-e"></div></div>
+</div>
+<div class="field"><label for="delivery">Delivery fee ($)</label><input id="delivery" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 75" aria-describedby="delivery-e"><div class="err" id="delivery-e"></div></div>
+</div>
+<div class="err" id="form-e" style="margin-bottom:.75rem"></div>
+<button type="submit" class="btn" id="go">Calculate sod needed</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div class="res" id="resW" hidden>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+<button type="button" class="sm" id="copy">Copy results</button>
+</div>
+</section>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<section>
+<h2>How to Use This Sod Calculator</h2>
+<p>Pick the shape that matches your yard (rectangle, circle, triangle, or a known total area) and enter the dimensions in feet, yards or meters. Subtract patios, driveways and garden beds in the "Area to exclude" box, set a waste allowance with the slider, and choose your sod piece size. Press Calculate to see the number of rolls to order, total square footage, pallets, estimated weight and an optional cost.</p>
+
+<h2>Why This Matters</h2>
+<p>Sod is perishable. Unlike a bag of seed or a sack of concrete mix, a pallet of sod starts to heat up and yellow within 24 to 48 hours of being cut, so you cannot simply order extra and return it. Order too little and you are left with bare strips while the crew waits for a second delivery, often with a second delivery fee. Order too much and you have paid for green material that ends up in the compost pile.</p>
+<p>The money adds up quickly. A 5,000 sq ft backyard at about $0.60 per sq ft is roughly $3,000 of sod, so a 10% miss in either direction is a $300 mistake. Homeowners laying a new lawn after construction, landscapers bidding jobs, HOA managers patching common areas and sports field crews all need a reliable quantity before they phone a supplier. Real yards are rarely perfect rectangles, so this tool lets you work in rectangles, circles, triangles or a known area, subtract the parts that stay as hardscape, and add a cutting allowance for curves, edges and sprinkler heads. For an L-shaped or kidney-shaped lawn, run the calculator once per section and add the pallet counts together.</p>
+
+<h2>How It's Calculated</h2>
+<p>The calculator converts everything to square feet (1 yd = 3 ft, 1 m = 3.28084 ft), then applies these formulas:</p>
+<ul>
+<li><strong>Rectangle:</strong> area = length × width</li>
+<li><strong>Circle:</strong> area = π × (diameter ÷ 2)²</li>
+<li><strong>Triangle:</strong> area = ½ × base × perpendicular height</li>
+<li><strong>Net area</strong> = (shape area × number of areas) − excluded area</li>
+<li><strong>Area to order</strong> = net area × (1 + waste % ÷ 100)</li>
+<li><strong>Pieces</strong> = area to order ÷ piece size, always rounded <em>up</em> to a whole roll</li>
+</ul>
+<p>Pallets are the area to order divided by the square feet per pallet; the tool shows the fraction and the whole-pallet count. Weight uses a conservative 5 lb per sq ft, a typical figure for fresh, wet sod, so check your truck or trailer capacity against the higher number. The result is a planning estimate, not a quote: roll sizes, pallet coverage and pricing vary by grower and region, and local watering rules or HOA requirements vary too, so confirm quantities with your supplier before ordering.</p>
+
+<h2>Worked Example</h2>
+<p>A lawn measures 40 ft × 25 ft with an 80 sq ft patio you are keeping. You choose standard 10 sq ft rolls, a 10% waste allowance, 450 sq ft per pallet, $0.65 per sq ft and a $75 delivery fee.</p>
+<ol>
+<li>Lawn area: 40 × 25 = 1,000 sq ft</li>
+<li>Net area: 1,000 − 80 = 920 sq ft</li>
+<li>With waste: 920 × 1.10 = 1,012 sq ft to order</li>
+<li>Rolls: 1,012 ÷ 10 = 101.2, rounded up to <strong>102 rolls</strong> (1,020 sq ft purchased)</li>
+<li>Pallets: 1,012 ÷ 450 = 2.25, so about 2.3 pallets or 3 whole pallets</li>
+<li>Weight: 1,020 × 5 = about 5,100 lb</li>
+<li>Cost: 1,020 × $0.65 = $663.00, plus $75 delivery = $738.00</li>
+</ol>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure twice, and measure the real shape.</strong> Pace out the lawn or use a tape wheel, and split curved beds into simple shapes instead of guessing.</li>
+<li><strong>Do not skip the waste allowance.</strong> Trimming around curves, trees and sprinkler heads wastes 5% to 15% of the material, and a short order means a second delivery.</li>
+<li><strong>Use perpendicular height for triangles.</strong> The sloping side is longer than the true height and will overstate the area.</li>
+<li><strong>Schedule delivery for installation day.</strong> Lay sod within 24 hours of delivery, and keep it shaded and moist in hot weather.</li>
+<li><strong>Prepare the soil first.</strong> Grade, loosen and level the ground before the truck arrives, because rolled sod cannot be fixed once it is down.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How many rolls of sod do I need for 1,000 square feet?</summary><p>With standard 10 sq ft rolls you need 100 rolls for exactly 1,000 sq ft. Adding a typical 10% waste allowance brings that to about 110 rolls, which is why the calculator rounds up.</p></details>
+<details><summary>How much waste should I allow when ordering sod?</summary><p>Use about 5% for a simple rectangle, 10% for a typical yard and 15% or more for curved beds, many obstacles or diagonal layouts. Buying slightly too much is cheaper than paying for a second delivery.</p></details>
+<details><summary>How much sod is on a pallet?</summary><p>Most pallets cover between 400 and 500 sq ft, and 450 sq ft is a common figure, though it varies by grower and grass type. Change the "Sq ft per pallet" field to match your supplier's number.</p></details>
+<details><summary>How much does sod cost per square foot?</summary><p>The sod itself commonly runs from roughly $0.35 to $0.95 per sq ft depending on grass variety and region. Delivery and professional installation are extra, so enter your own price for an accurate total.</p></details>
+<details><summary>How long can sod sit before it is laid?</summary><p>Ideally lay it the day it arrives and no later than 24 to 48 hours after harvest. Stacked sod generates heat and can yellow or die, particularly in summer.</p></details>
+<details><summary>How do I measure an irregular lawn?</summary><p>Break the lawn into rectangles, circles and triangles and calculate each one. Add the net areas together, or enter the combined total in the "Known area" tab.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/raised-garden-bed-soil-calculator/">Raised Garden Bed Soil Calculator</a></li>
+<li><a href="/gambrel-roof-calculator/">Gambrel Roof Calculator</a></li>
+<li><a href="/pole-barn-insulation-calculator/">Pole Barn Insulation Calculator</a></li>
+<li><a href="/insulation-r-value-by-climate-zone-calculator/">Recommended Insulation R-Value by Climate Zone Calculator</a></li>
+<li><a href="/floor-insulation-calculator/">Floor Insulation Calculator</a></li>
+<li><a href="/right-triangle-calculator/">Right Triangle Calculator (Rise, Run &amp; Diagonal)</a></li>
+</ul>
+</section>
+
+</main>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/sod-calculator/">Toolwick</a></p>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const TOFT={ft:1,yd:3,m:3.280839895};
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const S=(id,o)=>{const e=$(id);for(const k in o)e.setAttribute(k,o[k])};
+const T=(id,t)=>{$(id).textContent=t};
+const SH=['rect','circle','tri','area'];
+let shape='rect',has=false,failed=false,lastText='';
+$('yr').textContent=new Date().getFullYear();
+
+function fit(a,b){const r=a/b;let w,h;if(r>270/120){w=270;h=270/r}else{h=120;w=120*r}return[Math.max(w,18),Math.max(h,18)]}
+function drawRect(a,b,la,lb){
+ const[w,h]=fit(a,b),cx=195,cy=88,x=cx-w/2,y=cy-h/2,dy=y+h+14,dx=x-14;
+ S('r-shape',{x:x,y:y,width:w,height:h});
+ S('r-hd',{x1:x,x2:x+w,y1:dy,y2:dy});
+ S('r-vd',{x1:dx,x2:dx,y1:y,y2:y+h});
+ S('r-ht',{x:cx,y:dy+18});T('r-ht',la);
+ S('r-vt',{x:dx-6,y:cy,transform:'rotate(-90 '+(dx-6)+' '+cy+')'});T('r-vt',lb);
+}
+function drawTri(b,h,lb,lh){
+ const[w,hh]=fit(b,h),cx=195,cy=88,x=cx-w/2,y1=cy+hh/2,dy=y1+14;
+ S('t-shape',{points:x+','+y1+' '+(x+w)+','+y1+' '+cx+','+(y1-hh)});
+ S('t-hd',{x1:x,x2:x+w,y1:dy,y2:dy});
+ S('t-ht',{x:cx,y:dy+18});T('t-ht',lb);
+ S('t-vl',{x1:cx,x2:cx,y1:y1-hh,y2:y1});
+ S('t-vt',{x:cx+8,y:cy+5});T('t-vt',lh);
+}
+function caps(a,b){T('cap1',a);T('cap2',b)}
+function resetDgm(){drawRect(2,1,'Length','Width');drawTri(2,1.2,'Base','Height');T('c-dt','Diameter');T('a-t','Known area');caps('Enter dimensions, then calculate','');$('dgm').setAttribute('aria-label','Lawn diagram. Enter dimensions and press calculate.')}
+function hideRes(){has=false;const w=$('resW');w.classList.remove('show');w.hidden=true;$('results').innerHTML=''}
+function units(){const u=$('unit').value;document.querySelectorAll('.u').forEach(e=>{e.textContent=u})}
+function show(s){
+ shape=s;
+ document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.s===s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+ SH.forEach(k=>{$('p-'+k).classList.toggle('on',k===s);$('g-'+k).classList.toggle('on',k===s)});
+ hideRes();resetDgm();
+}
+function clearErr(){
+ document.querySelectorAll('.err').forEach(e=>{e.textContent=''});
+ document.querySelectorAll('input.bad').forEach(e=>{e.classList.remove('bad');e.removeAttribute('aria-invalid')});
+}
+function bad(id,msg){const el=$(id);el.classList.add('bad');el.setAttribute('aria-invalid','true');$(id+'-e').textContent=msg;failed=true}
+function num(id,o){
+ const raw=$(id).value.trim();
+ if(raw===''){if(o.req){bad(id,'Please enter a value.');return null}return o.def===undefined?0:o.def}
+ const v=Number(raw);
+ if(!isFinite(v)){bad(id,'Enter a valid number.');return null}
+ if(v<0){bad(id,'Value cannot be negative.');return null}
+ if(o.pos&&v<=0){bad(id,'Enter a number greater than 0.');return null}
+ if(o.int&&!Number.isInteger(v)){bad(id,'Enter a whole number.');return null}
+ if(o.max!==undefined&&v>o.max){bad(id,'That looks too large. Maximum is '+fmt(o.max)+'.');return null}
+ return v;
+}
+function calc(){
+ failed=false;clearErr();
+ const u=$('unit').value,f=TOFT[u],f2=f*f,M=100000;
+ let single=null,dm={};
+ if(shape==='rect'){
+  const L=num('len',{req:1,pos:1,max:M}),W=num('wid',{req:1,pos:1,max:M});
+  if(L!==null&&W!==null){single=L*W*f2;dm={a:L,b:W}}
+ }else if(shape==='circle'){
+  const d=num('dia',{req:1,pos:1,max:M});
+  if(d!==null){single=Math.PI*Math.pow(d/2,2)*f2;dm={a:d}}
+ }else if(shape==='tri'){
+  const b=num('base',{req:1,pos:1,max:M}),h=num('hgt',{req:1,pos:1,max:M});
+  if(b!==null&&h!==null){single=0.5*b*h*f2;dm={a:b,b:h}}
+ }else{
+  const a=num('area',{req:1,pos:1,max:1e7});
+  if(a!==null){single=a*f2}
+ }
+ const qty=num('qty',{def:1,pos:1,int:1,max:100});
+ let ex=num('excl',{def:0,max:1e7});
+ const sel=$('rollType').selectedOptions[0];
+ let pa=+sel.dataset.a;
+ if(sel.value==='custom'){pa=num('custom',{req:1,pos:1,max:5000})}
+ const pallet=num('pallet',{def:450,pos:1,max:100000});
+ const price=num('price',{def:0,max:1000});
+ const del=num('delivery',{def:0,max:100000});
+ const waste=+$('waste').value;
+ let gross=0,net=0;
+ if(single!==null&&qty!==null){
+  gross=single*qty;
+  if(gross>5e6){$('form-e').textContent='That is over 5,000,000 sq ft. Please check your units and dimensions.';failed=true}
+  else if(ex!==null){
+   ex=ex*f2;
+   if(ex>=gross){bad('excl','Excluded area must be smaller than the lawn area ('+fmt(gross,1)+' sq ft).')}
+  }
+ }
+ if(failed||single===null||qty===null||ex===null||pa===null||pallet===null||price===null||del===null){
+  requestAnimationFrame(()=>{hideRes();const b=document.querySelector('input.bad');if(b)b.focus()});
+  return;
+ }
+ net=gross-ex;
+ const order=net*(1+waste/100);
+ const pieces=Math.max(1,Math.ceil(order/pa-1e-9));
+ const bought=pieces*pa;
+ const noun=sel.dataset.n+(pieces===1?'':'s');
+ const pal=Math.ceil(order/pallet*10)/10,palW=Math.ceil(order/pallet-1e-9);
+ const lb=bought*5,kg=lb*0.45359237;
+ const sodCost=bought*price,total=sodCost+del,hasCost=price>0||del>0;
+ const sqm=n=>n*0.09290304;
+ const ws=[...new Set([0,5,10,15,20,waste])].sort((a,b)=>a-b);
+ const rows=ws.map(w=>{
+  const oa=net*(1+w/100),pc=Math.max(1,Math.ceil(oa/pa-1e-9));
+  return '<tr'+(w===waste?' class="cur"':'')+'><td>'+w+'%</td><td>'+fmt(oa,1)+'</td><td>'+fmt(pc)+'</td>'+(price>0?'<td>'+money(pc*pa*price)+'</td>':'')+'</tr>';
+ }).join('');
+ let t='<div class="hero"><div class="big">'+fmt(pieces)+' '+noun+'</div><p>Cover <strong>'+fmt(net,1)+' sq ft</strong> plus '+waste+'% waste: order about <strong>'+fmt(order,1)+' sq ft</strong> of sod.</p></div>';
+ t+='<div class="tw"><table><thead><tr><th>Detail</th><th>Value</th></tr></thead><tbody>';
+ t+='<tr><td>Lawn area'+(qty>1?' ('+qty+' areas)':'')+'</td><td>'+fmt(gross,1)+' sq ft</td></tr>';
+ if(ex>0)t+='<tr><td>Excluded area</td><td>−'+fmt(ex,1)+' sq ft</td></tr>';
+ t+='<tr><td>Net area to cover</td><td>'+fmt(net,1)+' sq ft</td></tr>';
+ t+='<tr><td>Waste allowance ('+waste+'%)</td><td>+'+fmt(net*waste/100,1)+' sq ft</td></tr>';
+ t+='<tr><td>Area to order</td><td>'+fmt(order,1)+' sq ft</td></tr>';
+ t+='<tr><td>Metric / yards</td><td>'+fmt(sqm(order),1)+' sq m / '+fmt(order/9,1)+' sq yd</td></tr>';
+ t+='<tr><td>Piece size</td><td>'+fmt(pa,2)+' sq ft</td></tr>';
+ t+='<tr><td>Sod purchased (rounded up)</td><td>'+fmt(bought,1)+' sq ft</td></tr>';
+ t+='<tr><td>Pallets ('+fmt(pallet)+' sq ft each)</td><td>≈ '+fmt(pal,1)+' ('+fmt(palW)+' whole)</td></tr>';
+ t+='<tr><td>Estimated weight (5 lb/sq ft)</td><td>≈ '+fmt(lb)+' lb ('+fmt(kg)+' kg)</td></tr>';
+ if(hasCost){
+  if(price>0)t+='<tr><td>Sod cost ('+fmt(bought,1)+' sq ft × '+money(price)+')</td><td>'+money(sodCost)+'</td></tr>';
+  if(del>0)t+='<tr><td>Delivery</td><td>'+money(del)+'</td></tr>';
+  t+='<tr><td><strong>Estimated total</strong></td><td><strong>'+money(total)+'</strong></td></tr>';
+ }
+ t+='</tbody></table></div>';
+ t+='<h3>Waste allowance comparison</h3><div class="tw"><table class="n"><thead><tr><th>Waste</th><th>Sq ft to order</th><th>Pieces</th>'+(price>0?'<th>Sod cost</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+ t+='<p class="note">Planning estimate only. Pieces are rounded up. Roll sizes, pallet coverage and prices vary by supplier, so confirm with your grower before ordering.</p>';
+ lastText='Sod Calculator results (toolwick.com)\nNet area: '+fmt(net,1)+' sq ft\nWaste allowance: '+waste+'%\nArea to order: '+fmt(order,1)+' sq ft\nOrder: '+fmt(pieces)+' '+noun+' ('+fmt(pa,2)+' sq ft each, '+fmt(bought,1)+' sq ft total)\nPallets: about '+fmt(pal,1)+'\nEstimated weight: about '+fmt(lb)+' lb'+(hasCost?'\nEstimated total: '+money(total):'');
+ const c1=(qty>1?qty+' × ':'')+fmt(single,1)+(ex>0?' − '+fmt(ex,1):'')+' = '+fmt(net,1)+' sq ft net';
+ const c2='+'+waste+'% waste = '+fmt(order,1)+' sq ft to order';
+ requestAnimationFrame(()=>{
+  const w=$('resW');
+  w.classList.remove('show');w.hidden=false;
+  $('results').innerHTML=t;
+  has=true;
+  if(shape==='rect'){drawRect(dm.a,dm.b,'Length '+fmt(dm.a,2)+' '+u,'Width '+fmt(dm.b,2)+' '+u)}
+  else if(shape==='circle'){T('c-dt','Dia. '+fmt(dm.a,2)+' '+u)}
+  else if(shape==='tri'){drawTri(dm.a,dm.b,'Base '+fmt(dm.a,2)+' '+u,'Height '+fmt(dm.b,2)+' '+u)}
+  else{T('a-t',fmt(single,1)+' sq ft')}
+  caps(c1,c2);
+  $('dgm').setAttribute('aria-label','Lawn diagram: '+c1+', '+c2);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('show')));
+ });
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+$('f').addEventListener('submit',e=>{e.preventDefault();requestAnimationFrame(calc)});
+$('unit').addEventListener('change',()=>{units();if(has)requestAnimationFrame(calc)});
+$('waste').addEventListener('input',()=>{$('wout').textContent=$('waste').value+'%';if(has)requestAnimationFrame(calc)});
+$('rollType').addEventListener('change',()=>{$('cf').style.display=$('rollType').value==='custom'?'block':'none';if(has||$('rollType').value!=='custom')if(has)requestAnimationFrame(calc)});
+function fallback(){const t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();ok()}
+function ok(){const b=$('copy');b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy results'},2000)}
+$('copy').addEventListener('click',()=>{
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(ok,fallback)}else fallback();
+});
+units();resetDgm();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
