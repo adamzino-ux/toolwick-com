@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Hip Roof Calculator | Toolwick</title>
+<meta name="description" content="Free hip roof calculator: find rafter length, hip length, ridge length, roof area and shingle bundles from your building size, pitch and overhang.">
+<link rel="canonical" href="https://toolwick.com/hip-roof-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Hip Roof Calculator", "url": "https://toolwick.com/hip-roof-calculator/", "description": "Free hip roof calculator: find rafter length, hip length, ridge length, roof area and shingle bundles from your building size, pitch and overhang.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Hip Roof Calculator", "item": "https://toolwick.com/hip-roof-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate hip roof rafter length?", "acceptedAnswer": {"@type": "Answer", "text": "Common rafter length is half the building width (plus overhang) times the slope factor √(1 + (pitch ÷ 12)²). Hip rafter length is √(2 × run² + rise²), where run is the half-width including overhang and rise is run × pitch ÷ 12."}}, {"@type": "Question", "name": "How do you find the ridge length of a hip roof?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the building width from the building length. A 40 × 30 ft building has a 10 ft ridge. Overhang does not change this value because it adds the same amount to both sides."}}, {"@type": "Question", "name": "What pitch is best for a hip roof?", "acceptedAnswer": {"@type": "Answer", "text": "Most hip roofs are between 4/12 and 9/12. Lower pitches are cheaper and easier to walk, while steeper pitches shed snow and water faster but cost more and need fall protection. Asphalt shingles are generally not permitted below 2/12."}}, {"@type": "Question", "name": "How many bundles of shingles are in a square?", "acceptedAnswer": {"@type": "Answer", "text": "Most architectural and 3-tab shingles come three bundles to a square (100 sq ft). Some premium products use four or five bundles, so check the manufacturer's coverage before ordering."}}, {"@type": "Question", "name": "Can I use this for a square house?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When length and width are equal, the ridge is 0 and the roof becomes a pyramid with four hips meeting at a point. There are no common rafters in that case, only hips and jacks."}}, {"@type": "Question", "name": "Does this work for L-shaped or cross-hip roofs?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Split the plan into rectangles, calculate each one, and treat the valleys where wings meet as separate framing members. Add the areas, then add extra waste for the valley cuts."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.w{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0}
+nav a{display:inline-block;font-weight:700;font-size:1.1rem;color:#0077b6;text-decoration:none;line-height:44px;min-height:44px}
+h1{font-size:1.8rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;line-height:1.3;margin:2.5rem 0 .75rem}
+h3{font-size:1.05rem;margin:1.5rem 0 .25rem}
+a{color:#0077b6;text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus,select:focus{outline:2px solid #0077b6;outline-offset:2px}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;background:#fff;color:#1a1a2e}
+input:focus,select:focus{border-color:#0077b6}
+input.bad{border-color:#e74c3c}
+input[type=range]{padding:0;border:0;accent-color:#0077b6}
+.err{color:#c0392b;font-size:.85rem;margin-top:.25rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.f{margin-bottom:1rem}
+.row .f{margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+.primary{width:100%;min-height:44px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:.5rem}
+.primary:hover{background:#006299}
+.cap{font-size:.82rem;color:#666;text-align:center;margin:-1rem 0 1.5rem}
+#results{margin-top:1.5rem}
+.fade{animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+.keyres{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin:1rem 0}
+.big{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.1}
+.sub{color:#444;font-size:.95rem;margin-top:.4rem}
+.copy{min-height:44px;background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:8px 14px;font-size:.9rem;font-weight:600;cursor:pointer}
+.copy:hover{background:#f0f8fd}
+.note{background:#fff8e6;border-left:4px solid #b7791f;padding:.75rem 1rem;font-size:.9rem;margin:.75rem 0;border-radius:0 6px 6px 0}
+.tw{overflow-x:auto;margin:.5rem 0 1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tbody tr:nth-child(even) td{background:#fafafa}
+th.r,td.r{text-align:right}
+.s{display:block;font-size:.8rem;color:#666}
+.x{display:none}
+.all .x{display:table-row}
+.small{font-size:.85rem;color:#555}
+#diagram text{fill:#1a1a2e;font-size:12.5px}
+#diagram .h{font-size:11px;font-weight:700;fill:#555;letter-spacing:.04em}
+#diagram .l{font-weight:600;paint-order:stroke;stroke:#fafafa;stroke-width:4px;stroke-linejoin:round}
+#diagram .dim{stroke:#1a1a2e;stroke-width:1}
+code{background:#f8f9fa;padding:2px 6px;border-radius:4px;font-size:.9rem}
+details{border:1px solid #e0e0e0;border-radius:6px;padding:0 1rem;margin:.5rem 0}
+summary{cursor:pointer;padding:10px 0;font-weight:600;min-height:44px}
+details p{margin:0 0 1rem}
+.rel{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.rel a{display:block;padding:12px 16px;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;min-height:44px}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #e0e0e0;margin-top:3rem;padding:1.5rem 0 2rem;font-size:.9rem;color:#666}
+footer a{margin:0 .25rem}
+@media(max-width:640px){.card{padding:1.25rem}.row,.rel{grid-template-columns:1fr}.big{font-size:2rem}h1{font-size:1.55rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/hip-roof-calculator/">
+<meta property="og:title" content="Hip Roof Calculator">
+<meta property="og:description" content="Free hip roof calculator: find rafter length, hip length, ridge length, roof area and shingle bundles from your building size, pitch and overhang.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<nav><div class="w"><a href="/">Toolwick</a></div></nav>
+<main class="w">
+<h1>Hip Roof Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>This hip roof calculator finds your common rafter length, hip rafter length, ridge length, roof surface area and shingle bundles for a four-sided hip roof. Enter the building size, roof pitch and overhang, and you get a complete rafter and material list in seconds.</p>
+
+<div class="card">
+<svg id="diagram" viewBox="0 0 400 412" role="img" aria-labelledby="dT dD" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto 1.5rem">
+<title id="dT">Hip roof plan view and cross-section</title>
+<desc id="dD">Plan view showing building length, width, ridge and hip rafters, and a cross-section showing rise, run and common rafter length.</desc>
+<defs><marker id="ar" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L6,3L0,6z" fill="#1a1a2e"/></marker></defs>
+<rect x="4" y="4" width="392" height="190" rx="6" fill="#fafafa" stroke="#e0e0e0"/>
+<rect x="4" y="204" width="392" height="204" rx="6" fill="#fafafa" stroke="#e0e0e0"/>
+<text class="h" x="14" y="21">PLAN VIEW</text>
+<text class="h" x="14" y="221">SECTION THROUGH WIDTH</text>
+<path d="M60 140V164M340 140V164M60 40H38M60 140H38" stroke="#e0e0e0" fill="none"/>
+<rect x="60" y="40" width="280" height="100" fill="#eaf4fb" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M60 40L110 90L60 140M340 40L290 90L340 140M110 90H290" fill="none" stroke="#0077b6" stroke-width="2"/>
+<line class="dim" x1="60" y1="158" x2="340" y2="158" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line class="dim" x1="44" y1="40" x2="44" y2="140" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="tLen" class="l" x="200" y="177" text-anchor="middle">Length</text>
+<text id="tWid" class="l" x="28" y="90" text-anchor="middle" transform="rotate(-90 28 90)">Width</text>
+<text id="tRidge" class="l" x="200" y="82" text-anchor="middle">Ridge</text>
+<text id="tHip" class="l" x="300" y="128" text-anchor="end">Hip rafter</text>
+<path d="M60 362V386M200 362V386" stroke="#e0e0e0" fill="none"/>
+<polygon id="roofPoly" points="60,362 200,292 340,362" fill="#eaf4fb" stroke="#0077b6" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="36" y1="362" x2="364" y2="362" stroke="#1a1a2e" stroke-width="1.5"/>
+<line id="riseLine" x1="200" y1="292" x2="200" y2="362" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line class="dim" x1="60" y1="380" x2="200" y2="380" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="tRun" class="l" x="130" y="400" text-anchor="middle">Run</text>
+<text id="tRise" class="l" x="194" y="331" text-anchor="end">Rise</text>
+<text id="tRaf" class="l" x="122" y="319" text-anchor="end">Rafter</text>
+<text id="tPitch" class="l" x="388" y="240" text-anchor="end">Pitch 6/12</text>
+</svg>
+<p class="cap">Schematic, not to scale. Rafter lengths include the overhang; rise and run are measured from the outside wall line.</p>
+
+<form id="f" novalidate>
+<div class="row">
+<div><label for="len">Building length (ft)</label><input id="len" type="number" inputmode="decimal" step="any" value="40" aria-describedby="lenErr"><div class="err" id="lenErr"></div></div>
+<div><label for="wid">Building width (ft)</label><input id="wid" type="number" inputmode="decimal" step="any" value="30" aria-describedby="widErr"><div class="err" id="widErr"></div></div>
+</div>
+<div class="f">
+<label for="pitch">Roof pitch (inches of rise per 12 in. of run)</label>
+<input id="pitch" type="number" inputmode="decimal" step="any" value="6" aria-describedby="pitchErr"><div class="err" id="pitchErr"></div>
+<label for="pslide" style="margin-top:.75rem">Adjust pitch with slider</label>
+<input id="pslide" type="range" min="1" max="24" step="0.5" value="6">
+<div class="ticks" aria-hidden="true"><span>1/12</span><span>12/12</span><span>24/12</span></div>
+</div>
+<div class="row">
+<div><label for="ovh">Eave overhang (inches)</label><input id="ovh" type="number" inputmode="decimal" step="any" value="12" aria-describedby="ovhErr"><div class="err" id="ovhErr"></div></div>
+<div><label for="sp">Rafter spacing (on center)</label><select id="sp"><option value="12">12 in.</option><option value="16" selected>16 in.</option><option value="19.2">19.2 in.</option><option value="24">24 in.</option></select></div>
+</div>
+<div class="f"><label for="wf">Shingle waste allowance</label><select id="wf"><option value="10">10%</option><option value="12">12%</option><option value="15" selected>15% (typical for hip roofs)</option><option value="20">20% (complex or cut-up roofs)</option></select></div>
+<button class="primary" id="calcBtn" type="submit">Calculate Hip Roof</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/hip-roof-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Hip Roof Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/hip-roof-calculator/&quot;&gt;Hip Roof Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/hip-roof-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<h2>How to Use This Hip Roof Calculator</h2>
+<p>Enter the outside length and width of the building in feet (decimals are fine, so 12 ft 6 in. is 12.5), the roof pitch as inches of rise per 12 inches of run, and your eave overhang in inches. Choose your rafter spacing and shingle waste allowance, then press Calculate. You receive the total roof area in square feet and roofing squares, common, hip and jack rafter lengths, ridge length, ridge cap needs, and shingle bundles. The diagram above updates with your numbers.</p>
+
+<h2>Why This Matters</h2>
+<p>A hip roof slopes down on all four sides. It tends to perform better in high winds than a gable roof because there are no flat gable-end walls to catch the wind, and the eaves are the same height all the way around. The price of that extra strength is geometry. Every hip adds diagonal rafters, jack rafters of changing length and more cut shingles, so guessing a material list from the floor plan alone usually leaves you short.</p>
+<p>Take a 40 × 30 ft house with a 6/12 pitch and 12-inch overhangs. The floor plan is 1,200 sq ft, but the roof surface is about 1,503 sq ft, roughly 25% more than the footprint suggests. Roofers use this kind of number to bid jobs, homeowners use it to compare quotes, and builders use it to order rafter stock before framing starts. Ordering lumber one length too short means a delay, while ordering too many shingle bundles ties up money in leftovers. Checking the numbers early also exposes problems, such as a hip rafter longer than a 24 ft stock board that would need a splice or an engineered member.</p>
+
+<h2>How It's Calculated</h2>
+<p>The formulas below are standard framing-square geometry for a rectangular hip roof with the same pitch on all four sides. Let <code>a</code> be the longer side and <code>b</code> the shorter side, both including overhang.</p>
+<ul>
+<li><strong>Plan size with overhang:</strong> <code>a = length + 2 × overhang</code>, <code>b = width + 2 × overhang</code></li>
+<li><strong>Run:</strong> <code>b ÷ 2</code></li>
+<li><strong>Slope factor:</strong> <code>√(1 + (pitch ÷ 12)²)</code></li>
+<li><strong>Common rafter:</strong> <code>run × slope factor</code></li>
+<li><strong>Hip rafter:</strong> <code>√(2 × run² + rise²)</code>, where rise = run × pitch ÷ 12. The hip runs diagonally at 45° in plan, so its horizontal run is run × 1.4142.</li>
+<li><strong>Ridge length:</strong> <code>length − width</code>. A square building gives a ridge of 0, which makes a pyramid roof.</li>
+<li><strong>Roof area:</strong> <code>a × b × slope factor</code>. Every face has the same pitch, so each face is its plan area times the slope factor.</li>
+<li><strong>Jack rafter n:</strong> <code>n × spacing × slope factor</code></li>
+</ul>
+<p>All results are rounded conservatively. Lengths round up to the next 1/8 inch, bundles round up to whole bundles, and the minimum stock length rounds up to the next standard board length. The tool assumes 3 bundles per square and 25 linear feet of ridge cap per bundle with 10% extra, so check your product's label. Rafter sizing, spacing and connections are not calculated here. They must come from the span tables in IRC R802 (2021 International Residential Code), an engineer, or your local code, which may differ from the model code. This is a planning estimate, not a permit, plan-review or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>A 40 × 30 ft house, 6/12 pitch, 12 in. overhang, 16 in. spacing, 15% waste:</p>
+<ol>
+<li>Plan size with overhang: 40 + 2 = 42 ft by 30 + 2 = 32 ft. Run = 16 ft.</li>
+<li>Slope factor: √(1 + 0.5²) = 1.1180. Rise to the eave tip = 16 × 6 ÷ 12 = 8 ft.</li>
+<li>Common rafter: 16 × 1.1180 = 17.89 ft (17′ 10 3/4″ rounded up). Minimum stock length: 18 ft.</li>
+<li>Hip rafter: √(2 × 16² + 8²) = √576 = 24.00 ft. This needs 24 ft stock, so it is at the limit of standard lumber.</li>
+<li>Ridge: 40 − 30 = 10 ft. Ridge height above the top plate: 15 × 0.5 = 7.5 ft.</li>
+<li>Area: 42 × 32 × 1.1180 = 1,502.64 sq ft, or 15.03 squares. The two long trapezoid faces are about 465.1 sq ft each and the two end triangles about 286.2 sq ft each.</li>
+<li>With 15% waste: 17.28 squares × 3 = 51.84, which rounds up to 52 bundles.</li>
+<li>Hip and ridge cap: 4 × 24 + 10 = 106 ft, plus 10% = 116.6 ft, which at 25 ft per bundle is 5 bundles.</li>
+<li>Jacks at 16 in.: 11 per hip side, so 88 total. The longest is about 16.40 ft.</li>
+</ol>
+<p>These are the figures the calculator returns for those inputs.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure outside wall to outside wall</strong>, not interior room sizes. Using interior dimensions understates the roof by a foot or more.</li>
+<li><strong>Treat rafter lengths as theoretical.</strong> They run along the slope to the eave tip, so deduct half the ridge board thickness and add your plumb-cut and tail-cut allowances before you cut.</li>
+<li><strong>The pitch must be the same on all four faces.</strong> Mixed pitches, L-shaped plans, dormers and valleys need each section figured separately.</li>
+<li><strong>Check low pitches.</strong> Asphalt shingles are generally not allowed under 2/12, and pitches between 2/12 and 4/12 need double underlayment (see IRC R905.2). Confirm local requirements.</li>
+<li><strong>Don't skip waste.</strong> Hip roofs generate more cut-offs than gables, so 12–15% is realistic, and more for architectural shingles with patterns to match.</li>
+<li><strong>Size rafters from span tables, not this tool.</strong> Hips are commonly one size deeper than the commons, but the actual size depends on span, load, species and grade.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How do you calculate hip roof rafter length?</summary><p>Common rafter length is half the building width (plus overhang) times the slope factor √(1 + (pitch ÷ 12)²). Hip rafter length is √(2 × run² + rise²), where run is the half-width including overhang and rise is run × pitch ÷ 12.</p></details>
+<details><summary>How do you find the ridge length of a hip roof?</summary><p>Subtract the building width from the building length. A 40 × 30 ft building has a 10 ft ridge. Overhang does not change this value because it adds the same amount to both sides.</p></details>
+<details><summary>What pitch is best for a hip roof?</summary><p>Most hip roofs are between 4/12 and 9/12. Lower pitches are cheaper and easier to walk, while steeper pitches shed snow and water faster but cost more and need fall protection. Asphalt shingles are generally not permitted below 2/12.</p></details>
+<details><summary>How many bundles of shingles are in a square?</summary><p>Most architectural and 3-tab shingles come three bundles to a square (100 sq ft). Some premium products use four or five bundles, so check the manufacturer's coverage before ordering.</p></details>
+<details><summary>Can I use this for a square house?</summary><p>Yes. When length and width are equal, the ridge is 0 and the roof becomes a pyramid with four hips meeting at a point. There are no common rafters in that case, only hips and jacks.</p></details>
+<details><summary>Does this work for L-shaped or cross-hip roofs?</summary><p>Not directly. Split the plan into rectangles, calculate each one, and treat the valleys where wings meet as separate framing members. Add the areas, then add extra waste for the valley cuts.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/gambrel-roof-calculator/">Gambrel Roof Calculator</a></li>
+<li><a href="/roof-cricket-calculator/">Roof Cricket Calculator</a></li>
+<li><a href="/roof-overhang-calculator/">Roof Overhang Calculator</a></li>
+<li><a href="/roof-sheathing-calculator/">Roof Sheathing Calculator</a></li>
+<li><a href="/roof-replacement-cost-calculator/">Roof Replacement Cost Calculator</a></li>
+<li><a href="/roof-underlayment-calculator/">Roof Underlayment Calculator</a></li>
+</ul>
+</main>
+
+<div class="w"><nav class="cluster-nav" aria-label="More Roofing &amp; Exterior Calculators" style="max-width:640px;margin:2rem auto;padding:0 1.5rem"><h2 style="font-size:1.1rem;margin-bottom:.5rem">More Roofing &amp; Exterior Calculators</h2><ul style="padding-left:1.1rem;line-height:1.9"><li><a href="/drip-edge-roof-trim-calculator/">Drip Edge &amp; Roof Trim Calculator</a></li><li><a href="/gambrel-roof-calculator/">Gambrel Roof Calculator</a></li><li><a href="/roof-attic-ventilation-calculator/">Roof Attic Ventilation Calculator</a></li><li><a href="/roof-cricket-calculator/">Roof Cricket Calculator</a></li><li><a href="/roof-overhang-calculator/">Roof Overhang Calculator</a></li><li><a href="/roof-pitch-rafter-calculator/">Roof Pitch &amp; Rafter Length Calculator</a></li><li><a href="/roof-replacement-cost-calculator/">Roof Replacement Cost Calculator</a></li><li><a href="/roof-sheathing-calculator/">Roof Sheathing Calculator</a></li><li><a href="/roofing-calculators/"><strong>All Roofing &amp; Exterior calculators →</strong></a></li></ul></nav>
+<div class="ad-slot" id="ad-bottom"></div></div>
+
+<footer><div class="w"><a href="/about/">About</a> | <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> | <a href="/contact/">Contact</a><p>© <span id="yr">2025</span> toolwick.com</p></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const FR=['','1/8','1/4','3/8','1/2','5/8','3/4','7/8'];
+const STD=[8,10,12,14,16,18,20,22,24];
+let done=false,lastText='';
+function ftIn(ft){const e=Math.ceil(ft*96-1e-7),f=Math.floor(e/96),r=e-f*96,w=Math.floor(r/8),q=r%8;return f.toLocaleString('en-US')+"′ "+w+(q?" "+FR[q]:"")+"″";}
+function stock(x){const s=STD.find(v=>v>=x-1e-9);return s?s+' ft':'Over 24 ft: splice or engineered member';}
+function num(id){const v=$(id).value.trim();return v===''?NaN:Number(v);}
+function err(id,m){const i=$(id);i.classList.add('bad');i.setAttribute('aria-invalid','true');$(id+'Err').textContent=m;}
+function clr(){document.querySelectorAll('input').forEach(i=>{i.classList.remove('bad');i.removeAttribute('aria-invalid');});document.querySelectorAll('.err').forEach(e=>e.textContent='');}
+function core(L,W,p,oIn){
+  const o=oIn/12,a=Math.max(L,W)+2*o,b=Math.min(L,W)+2*o;
+  const sf=Math.sqrt(1+(p/12)*(p/12)),run=b/2,rise=run*p/12;
+  return {a,b,sf,run,rise,common:run*sf,hip:Math.sqrt(2*run*run+rise*rise),ridge:Math.abs(L-W),area:a*b*sf,
+    angle:Math.atan(p/12)*180/Math.PI,hipPitch:p/Math.SQRT2,hipAngle:Math.atan(rise/(run*Math.SQRT2))*180/Math.PI};
+}
+function place(p){
+  const ry=Math.min(112,Math.max(40,140*p/12)),ay=362-ry,my=(ay+362)/2;
+  $('roofPoly').setAttribute('points','60,362 200,'+ay+' 340,362');
+  $('riseLine').setAttribute('y1',ay);
+  $('tRise').setAttribute('y',my+4);
+  $('tRaf').setAttribute('y',my-8);
+}
+function drawDiag(L,W,r,p){
+  const hi=Math.max(L,W),lo=Math.min(L,W);
+  $('tLen').textContent='Length '+fmt(hi,1)+' ft';
+  $('tWid').textContent='Width '+fmt(lo,1)+' ft';
+  $('tRidge').textContent=r.ridge>0.005?'Ridge '+fmt(r.ridge,1)+' ft':'Ridge 0 ft (pyramid)';
+  $('tHip').textContent='Hip '+fmt(r.hip,2)+' ft';
+  $('tRun').textContent='Run '+fmt(lo/2,1)+' ft';
+  $('tRise').textContent='Rise '+fmt(lo/2*p/12,2)+' ft';
+  $('tRaf').textContent='Rafter '+fmt(r.common,2)+' ft';
+  $('tPitch').textContent='Pitch '+parseFloat(p.toFixed(2))+'/12 · '+fmt(r.angle,1)+'°';
+  place(p);
+}
+function row(a,b){return '<tr><td>'+a+'</td><td class="r">'+b+'</td></tr>';}
+function tbl(h,rows,id){return '<div class="tw"'+(id?' id="'+id+'"':'')+'><table><thead><tr>'+h.map((x,i)=>'<th'+(i?' class="r"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';}
+const ln=x=>fmt(x,2)+' ft<span class="s">'+ftIn(x)+'</span>';
+function calc(){
+  clr();
+  const L=num('len'),W=num('wid'),p=num('pitch'),o=num('ovh');
+  let ok=true;
+  if(!(L>0)){err('len','Enter a building length greater than 0 ft.');ok=false}else if(L>300){err('len','Length over 300 ft is outside this tool\'s range.');ok=false}
+  if(!(W>0)){err('wid','Enter a building width greater than 0 ft.');ok=false}else if(W>300){err('wid','Width over 300 ft is outside this tool\'s range.');ok=false}
+  if(!(p>=0.5&&p<=24)){err('pitch','Enter a pitch between 0.5 and 24 (inches of rise per 12 in. of run).');ok=false}
+  if(!(o>=0)){err('ovh','Enter the overhang in inches (use 0 if none).');ok=false}else if(o>60){err('ovh','Overhang over 60 in. is unusual. Please check your entry.');ok=false}
+  if(!ok){$('results').innerHTML='';done=false;return}
+  done=true;
+  const sIn=+$('sp').value,wf=+$('wf').value/100,sft=sIn/12;
+  const r=core(L,W,p,o);
+  const hi=Math.max(L,W),lo=Math.min(L,W);
+  let m=0;while((m+1)*sft<r.b/2-1e-9)m++;
+  const pairs=r.ridge>0.01?Math.ceil(r.ridge/sft-1e-9)+1:0,commons=pairs*2,jacks=m*8;
+  const areaW=r.area*(1+wf),sq=r.area/100,sqW=areaW/100;
+  const bund=Math.ceil(sqW*3-1e-9);
+  const capLf=4*r.hip+r.ridge,capB=Math.ceil(capLf*1.1/25-1e-9);
+  const pl=parseFloat(p.toFixed(2)),ol=parseFloat(o.toFixed(2));
+  const trap=(r.a+r.ridge)/2*r.common,tri=0.5*r.b*r.common;
+  let notes='';
+  if(p<2)notes+='<div class="note">Pitch below 2/12: asphalt shingles are generally not permitted (IRC R905.2). Low-slope roofing materials are required.</div>';
+  else if(p<4)notes+='<div class="note">Pitch between 2/12 and 4/12: asphalt shingles typically require double underlayment (IRC R905.2). Confirm with your local code.</div>';
+  if(p>=9)notes+='<div class="note">Steep roof (9/12 or more): plan for roof jacks, toe boards and fall protection during framing and roofing.</div>';
+  if(r.hip>24+1e-9||r.common>24+1e-9)notes+='<div class="note">A rafter exceeds 24 ft stock length. Plan for an engineered member or a design-approved splice.</div>';
+  notes+='<div class="note">Planning estimate only, based on equal-pitch hip roof geometry. It is not engineering, a permit or an inspection approval. Size rafters from IRC R802 span tables or an engineer, and check your local code.</div>';
+  let jr='';
+  for(let n=1;n<=m;n++){const jl=n*sft*r.sf;jr+='<tr'+(n>10?' class="x"':'')+'><td>'+n+'</td><td class="r">'+fmt(n*sIn,1)+'″</td><td class="r">'+fmt(jl,2)+'</td><td class="r">'+ftIn(jl)+'</td></tr>';}
+  let cmp='';
+  [4,6,8,10,12].forEach(q=>{const c=core(L,W,q,o);const hl=q===pl;cmp+='<tr><td>'+(hl?'<strong>'+q+'/12</strong>':q+'/12')+'</td><td class="r">'+fmt(c.area,0)+'</td><td class="r">'+fmt(c.hip,2)+'</td><td class="r">'+fmt(c.common,2)+'</td></tr>';});
+  const dims=tbl(['Measurement','Value'],
+    row('Plan size with overhang',fmt(r.a,2)+' × '+fmt(r.b,2)+' ft')+
+    row('Roof pitch',pl+'/12 ('+fmt(r.angle,1)+'°)')+
+    row('Slope factor',fmt(r.sf,4))+
+    row('Ridge height above top plate',ln(lo/2*p/12))+
+    row('Ridge length',r.ridge>0.005?ln(r.ridge):'0 ft (pyramid roof)')+
+    row('Common rafter (with overhang)',ln(r.common))+
+    row('Hip rafter (with overhang)',ln(r.hip))+
+    row('Hip pitch (per 12 in. diagonal run)',fmt(r.hipPitch,2)+'/12 ('+fmt(r.hipAngle,1)+'°)')+
+    row('Longest common or hip stock needed',stock(Math.max(r.common,r.hip)))+
+    row('Eave perimeter (drip edge / gutter)',fmt(2*(r.a+r.b),1)+' ft')+
+    row('Two long faces (trapezoids), each',fmt(trap,1)+' sq ft')+
+    row('Two end faces (triangles), each',fmt(tri,1)+' sq ft'));
+  const mats=tbl(['Item','Quantity'],
+    row('Roof area, no waste',fmt(r.area,2)+' sq ft ('+fmt(sq,2)+' squares)')+
+    row('Roof area with '+fmt(wf*100,0)+'% waste',fmt(areaW,2)+' sq ft ('+fmt(sqW,2)+' squares)')+
+    row('Shingle bundles (3 per square)','<strong>'+fmt(bund,0)+'</strong>')+
+    row('Hip + ridge length',fmt(capLf,1)+' ft')+
+    row('Ridge cap bundles (25 ft each, +10%)','<strong>'+fmt(capB,0)+'</strong>')+
+    row('Hip rafters','4')+
+    row('Common rafters ('+sIn+' in. o.c.)',fmt(commons,0))+
+    row('Jack rafters ('+m+' per hip side × 8)',fmt(jacks,0)));
+  const jt=tbl(['Jack #','From corner','Length (ft)','Length (ft-in)'],jr,'jw');
+  const html='<div class="fade"><h2 style="margin-top:0">Your Hip Roof Results</h2>'+
+    '<div class="keyres"><div class="big">'+fmt(r.area,1)+' sq ft</div><div class="sub">Total roof surface · '+fmt(sq,2)+' squares before waste<br>Order '+fmt(bund,0)+' bundles of shingles with '+fmt(wf*100,0)+'% waste</div></div>'+
+    '<button type="button" class="copy" id="copyBtn">Copy results</button>'+notes+
+    '<h3>Rafter &amp; Ridge Dimensions</h3>'+dims+
+    '<h3>Materials &amp; Counts</h3>'+mats+
+    '<h3>Jack Rafter Lengths</h3><p class="small">Lengths for one hip side, spaced from the eave corner. Eight identical sets (two per hip). Theoretical length along the slope, before ridge and hip deductions and cut allowances.</p>'+
+    (m>0?jt:'<p class="small">No jack rafters fit at this spacing.</p>')+
+    (m>10?'<button type="button" class="copy" id="showAll" aria-expanded="false">Show all '+m+' jack rafters</button>':'')+
+    '<h3>Pitch Comparison</h3><p class="small">Same building and overhang at other pitches. A steeper roof adds area, material and longer rafters.</p>'+
+    tbl(['Pitch','Area (sq ft)','Hip (ft)','Common (ft)'],cmp)+'</div>';
+  lastText=['Hip Roof Calculator results (toolwick.com)',
+    'Building: '+fmt(L,1)+' x '+fmt(W,1)+' ft, pitch '+pl+'/12, overhang '+ol+' in, rafters '+sIn+' in o.c.',
+    'Roof area: '+fmt(r.area,2)+' sq ft ('+fmt(sq,2)+' squares)',
+    'With '+fmt(wf*100,0)+'% waste: '+fmt(areaW,2)+' sq ft, '+bund+' shingle bundles',
+    'Common rafter: '+fmt(r.common,2)+' ft ('+ftIn(r.common)+')',
+    'Hip rafter: '+fmt(r.hip,2)+' ft ('+ftIn(r.hip)+')',
+    'Ridge length: '+fmt(r.ridge,2)+' ft',
+    'Ridge height above plate: '+fmt(lo/2*p/12,2)+' ft',
+    'Hip + ridge cap: '+fmt(capLf,1)+' ft, '+capB+' bundles',
+    'Rafters: 4 hips, '+commons+' commons, '+jacks+' jacks',
+    'Planning estimate only; not engineering or permit approval.'].join('\n');
+  requestAnimationFrame(()=>{$('results').innerHTML=html;drawDiag(L,W,r,p);});
+}
+function fb(t,cb){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);cb();}
+function copy(t,b){const ok=()=>{b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy results'},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>fb(t,ok))}else fb(t,ok);}
+$('f').addEventListener('submit',e=>{e.preventDefault();requestAnimationFrame(calc);});
+$('pitch').addEventListener('input',()=>{const v=parseFloat($('pitch').value);if(v>=1&&v<=24)$('pslide').value=v;});
+$('pslide').addEventListener('input',()=>{$('pitch').value=$('pslide').value;if(done)requestAnimationFrame(calc);});
+$('results').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='copyBtn')copy(lastText,b);
+  else if(b.id==='showAll'){const w=$('jw');w.classList.toggle('all');const on=w.classList.contains('all');b.textContent=on?'Show fewer':'Show all '+w.querySelectorAll('tbody tr').length+' jack rafters';b.setAttribute('aria-expanded',on);}
+});
+$('yr').textContent=new Date().getFullYear();
+place(6);
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
