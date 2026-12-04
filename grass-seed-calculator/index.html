@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Grass Seed Calculator | Toolwick</title>
+<meta name="description" content="Grass seed calculator: enter your lawn size, grass type and project to get pounds of seed and bags needed, with waste allowance and cost.">
+<link rel="canonical" href="https://toolwick.com/grass-seed-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Grass Seed Calculator", "url": "https://toolwick.com/grass-seed-calculator/", "description": "Grass seed calculator: enter your lawn size, grass type and project to get pounds of seed and bags needed, with waste allowance and cost.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Grass Seed Calculator", "item": "https://toolwick.com/grass-seed-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much grass seed do I need per square foot?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the grass. Tall fescue uses about 0.008 lbs per sq ft for a new lawn (8 lbs per 1,000 sq ft), Kentucky bluegrass about 0.003 lbs, and Bermuda about 0.002 lbs. Overseeding uses roughly half to two-thirds of the new-lawn rate."}}, {"@type": "Question", "name": "How many pounds of grass seed for 5,000 square feet?", "acceptedAnswer": {"@type": "Answer", "text": "For tall fescue at 8 lbs per 1,000 sq ft, 5,000 sq ft needs 40 lbs, or about 44 lbs with a 10% allowance. Kentucky bluegrass at 3 lbs needs only 15 lbs, about 16.5 with allowance. Use the calculator for your exact grass and bag size."}}, {"@type": "Question", "name": "How much seed do I need to overseed a lawn?", "acceptedAnswer": {"@type": "Answer", "text": "Overseeding typically uses 50% to 70% of the new-lawn rate because existing grass already fills part of the space. Choose \"Overseeding\" above and the calculator applies the lower rate automatically. Mow short and dethatch first for the best seed-to-soil contact."}}, {"@type": "Question", "name": "Should I use more seed on slopes or in shade?", "acceptedAnswer": {"@type": "Answer", "text": "Slopes lose seed to runoff, so a 10% to 20% waste allowance is sensible, along with straw or erosion blanket. Shady areas germinate more slowly, so use a shade-tolerant blend rather than extra seed. Stay near the label rate."}}, {"@type": "Question", "name": "How long does grass seed take to germinate?", "acceptedAnswer": {"@type": "Answer", "text": "Perennial ryegrass often sprouts in 5 to 10 days, tall and fine fescue in 7 to 14 days, Bermuda in 7 to 21 days, and Kentucky bluegrass in 14 to 30 days. Soil temperature and consistent moisture drive the timing."}}, {"@type": "Question", "name": "Can I put down too much grass seed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Overcrowded seedlings compete for light and water, grow thin and are more prone to fungal disease such as damping-off. Staying at the recommended rate gives a denser, healthier lawn than dumping on extra."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1a2e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.hide{display:none}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=text],select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;background:#fff;color:#1a1a2e}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,input[type=range]:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.bad{border:1px solid #e74c3c!important}
+.err{display:block;color:#c0392b;font-size:.85rem;min-height:0;margin-top:.25rem}
+.field{margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.hint{font-size:.8rem;color:#666;margin-top:.25rem}
+input[type=range]{width:100%;min-height:44px;accent-color:#0077b6}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+output{font-weight:700;color:#0077b6}
+button.main{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;min-height:44px;font-size:1rem;font-weight:600;cursor:pointer;width:100%;font-family:inherit}
+button.main:hover{background:#006299}
+button.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:8px 16px;min-height:44px;font-size:.85rem;cursor:pointer;margin-top:1rem;font-family:inherit}
+#resWrap{margin-top:2rem}
+.fade{animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.big{font-size:2.6rem;font-weight:800;color:#0077b6;line-height:1.15}
+.sub{color:#444;margin:.25rem 0 1.25rem}
+.tw{overflow-x:auto;margin-bottom:1.25rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e5e5e5}
+tr:nth-child(odd) td{background:#fafafa}
+tr:nth-child(even) td{background:#fff}
+th.n,td.n{text-align:right}
+h3{font-size:1rem;margin:1.25rem 0 .5rem}
+.note{background:#f8f9fa;border-left:4px solid #0077b6;padding:.75rem 1rem;font-size:.85rem;color:#444;border-radius:4px}
+.formula{background:#f8f9fa;padding:1rem;border-radius:6px;font-family:Consolas,Menlo,monospace;font-size:.88rem;overflow-x:auto}
+details{border-bottom:1px solid #e5e5e5;padding:.5rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 .75rem}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0}.rel li{margin:0}.rel a{display:block;padding:12px 0;border-bottom:1px solid #eee;min-height:44px}
+.ad-slot{min-height:0;margin:0}
+footer{margin-top:3rem;padding:1.5rem 0 2rem;border-top:1px solid #eee;font-size:.9rem;color:#666}
+footer a{color:#0077b6;text-decoration:underline;margin-right:1rem;display:inline-block;padding:10px 0}
+@media(max-width:640px){.row{grid-template-columns:1fr}.card{padding:1.25rem}h1{font-size:1.6rem}.big{font-size:2.1rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/grass-seed-calculator/">
+<meta property="og:title" content="Grass Seed Calculator">
+<meta property="og:description" content="Grass seed calculator: enter your lawn size, grass type and project to get pounds of seed and bags needed, with waste allowance and cost.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<main>
+<h1>Grass Seed Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>This grass seed calculator tells you how many pounds of seed and how many bags you need to seed a new lawn, overseed an existing one, or patch bare spots. Enter your lawn size, pick a grass type, and get a rounded-up shopping number.</p>
+
+<div class="card">
+<div class="diagram" aria-label="Lawn diagram showing dimensions and seed needed" role="img">
+<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<g id="s-rect">
+<line x1="70" y1="155" x2="70" y2="180" stroke="#e0e0e0" stroke-dasharray="4 3"/><line x1="330" y1="155" x2="330" y2="180" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line x1="330" y1="35" x2="362" y2="35" stroke="#e0e0e0" stroke-dasharray="4 3"/><line x1="330" y1="155" x2="362" y2="155" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<rect x="70" y="35" width="260" height="120" fill="#e8f4fa" stroke="#0077b6" stroke-width="2"/>
+<line x1="72" y1="173" x2="328" y2="173" stroke="#0077b6" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="358" y1="37" x2="358" y2="153" stroke="#0077b6" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="t-len" x="200" y="191" text-anchor="middle" font-size="13" fill="#1a1a2e">Length</text>
+<text id="t-wid" x="380" y="95" text-anchor="middle" font-size="13" fill="#1a1a2e" transform="rotate(90 380 95)">Width</text>
+</g>
+<g id="s-circle" class="hide">
+<circle cx="200" cy="95" r="62" fill="#e8f4fa" stroke="#0077b6" stroke-width="2"/>
+<line x1="140" y1="95" x2="260" y2="95" stroke="#0077b6" stroke-dasharray="5 3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="t-dia" x="200" y="85" text-anchor="middle" font-size="13" fill="#1a1a2e">Diameter</text>
+</g>
+<g id="s-tri" class="hide">
+<polygon points="90,155 310,155 200,35" fill="#e8f4fa" stroke="#0077b6" stroke-width="2"/>
+<line x1="200" y1="37" x2="200" y2="153" stroke="#0077b6" stroke-dasharray="5 3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="92" y1="173" x2="308" y2="173" stroke="#0077b6" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="t-hgt" x="208" y="85" font-size="13" fill="#1a1a2e">Height</text>
+<text id="t-bas" x="200" y="191" text-anchor="middle" font-size="13" fill="#1a1a2e">Base</text>
+</g>
+<g id="s-area" class="hide">
+<rect x="70" y="35" width="260" height="120" fill="#e8f4fa" stroke="#0077b6" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="200" y="100" text-anchor="middle" font-size="14" fill="#1a1a2e">Known lawn area</text>
+</g>
+<g id="s-ex" class="hide"><rect x="205" y="100" width="50" height="35" fill="#fff" stroke="#1a1a2e" stroke-dasharray="4 3"/><text x="230" y="122" text-anchor="middle" font-size="10" fill="#1a1a2e">excl.</text></g>
+<text id="t-sum" x="200" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a2e">Enter your lawn size below</text>
+</svg>
+</div>
+
+<form id="f" novalidate>
+<div class="row">
+<div class="field"><label for="shape">Lawn shape</label>
+<select id="shape"><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="tri">Triangle</option><option value="area">I know the total area</option></select></div>
+<div class="field"><label for="unit">Units</label>
+<select id="unit"><option value="ft">Feet (sq ft)</option><option value="m">Meters (sq m)</option></select></div>
+</div>
+
+<div id="g-rect" class="row">
+<div class="field"><label for="len">Length (<span class="u">ft</span>)</label><input type="text" id="len" inputmode="decimal" value="60" aria-describedby="len-e"><span class="err" id="len-e"></span></div>
+<div class="field"><label for="wid">Width (<span class="u">ft</span>)</label><input type="text" id="wid" inputmode="decimal" value="90" aria-describedby="wid-e"><span class="err" id="wid-e"></span></div>
+</div>
+<div id="g-circle" class="hide">
+<div class="field"><label for="dia">Diameter (<span class="u">ft</span>)</label><input type="text" id="dia" inputmode="decimal" value="40" aria-describedby="dia-e"><span class="err" id="dia-e"></span></div>
+</div>
+<div id="g-tri" class="row hide">
+<div class="field"><label for="bas">Base (<span class="u">ft</span>)</label><input type="text" id="bas" inputmode="decimal" value="50" aria-describedby="bas-e"><span class="err" id="bas-e"></span></div>
+<div class="field"><label for="hgt">Height (<span class="u">ft</span>)</label><input type="text" id="hgt" inputmode="decimal" value="40" aria-describedby="hgt-e"><span class="err" id="hgt-e"></span></div>
+</div>
+<div id="g-area" class="hide">
+<div class="field"><label for="ara">Total lawn area (<span class="ua">sq ft</span>)</label><input type="text" id="ara" inputmode="decimal" value="5400" aria-describedby="ara-e"><span class="err" id="ara-e"></span></div>
+</div>
+
+<div class="field"><label for="exc">Area to subtract: house, driveway, beds (<span class="ua">sq ft</span>, optional)</label>
+<input type="text" id="exc" inputmode="decimal" value="1400" aria-describedby="exc-e"><span class="err" id="exc-e"></span></div>
+
+<div class="row">
+<div class="field"><label for="proj">Project type</label>
+<select id="proj"><option value="new">New lawn</option><option value="over">Overseeding</option><option value="rep">Repairing bare patches</option></select></div>
+<div class="field"><label for="grass">Grass type</label>
+<select id="grass"><option value="kbg">Kentucky bluegrass</option><option value="pry">Perennial ryegrass</option><option value="tf" selected>Tall fescue</option><option value="ff">Fine fescue</option><option value="mix">Cool-season sun &amp; shade mix</option><option value="ber">Bermuda (hulled)</option><option value="zoy">Zoysia</option></select></div>
+</div>
+
+<div class="field"><label for="rate">Seeding rate (lbs per 1,000 sq ft)</label>
+<input type="text" id="rate" inputmode="decimal" value="8" aria-describedby="rate-h rate-e"><span class="err" id="rate-e"></span>
+<div class="hint" id="rate-h">Auto-filled from grass type and project. Edit it to match your seed bag label.</div></div>
+
+<div class="field"><label for="waste">Extra seed for waste, birds and uneven spreading: <output id="wv" for="waste">10%</output></label>
+<input type="range" id="waste" min="0" max="25" step="5" value="10">
+<div class="ticks"><span>0%</span><span>25%</span></div></div>
+
+<div class="row">
+<div class="field"><label for="bag">Bag size</label>
+<select id="bag"><option value="3">3 lb</option><option value="5">5 lb</option><option value="10" selected>10 lb</option><option value="20">20 lb</option><option value="25">25 lb</option><option value="50">50 lb</option></select></div>
+<div class="field"><label for="price">Price per bag ($, optional)</label><input type="text" id="price" inputmode="decimal" placeholder="e.g. 38" aria-describedby="price-e"><span class="err" id="price-e"></span></div>
+</div>
+<button type="submit" class="main" id="go">Calculate Grass Seed</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="resWrap" class="hide">
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+<button type="button" class="copy" id="cp">Copy results</button>
+</div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/grass-seed-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Grass Seed Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/grass-seed-calculator/&quot;&gt;Grass Seed Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/grass-seed-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<section>
+<h2>How to Use This Grass Seed Calculator</h2>
+<p>Choose your lawn shape and enter its dimensions, or type in a total area if you already know it. Subtract any areas that won't get seed, such as the house footprint, driveway or garden beds. Then pick your project type and grass species, adjust the waste allowance if you like, and choose the bag size you'll buy. The results show total pounds of seed, whole bags to purchase, leftover seed and an optional cost estimate, plus a comparison across project types.</p>
+
+<h2>Why This Matters</h2>
+<p>Grass seed is one of those purchases where being off by 30% hurts either way. Buy too little and you'll make a second trip mid-project, only to find the same seed blend is sold out or the lot number has changed, which can leave you with visible color patches. Buy too much and you've spent money on seed that loses germination strength year after year in a hot garage.</p>
+<p>The stakes are higher than they look. A 5,000 sq ft lot seeded with tall fescue at 8 lbs per 1,000 sq ft needs 40 lbs. At roughly $3 to $6 per pound for a quality blend, that's $120 to $240 before fertilizer, straw and water. Homeowners starting a new lawn after construction, landlords refreshing a yard between tenants, and anyone overseeding thin turf in early fall all face the same question: how much do I actually need?</p>
+<p>Seeding rate also affects results. Too little seed gives a thin stand that weeds colonize. Too much causes seedlings to compete, stay weak and invite disease. Calculating by net area and a species-specific rate keeps you in the productive middle.</p>
+
+<h2>How It's Calculated</h2>
+<p>The calculator works in four steps. First it finds the gross area from your shape, then subtracts excluded areas, applies the seeding rate per 1,000 sq ft, and adds your waste allowance.</p>
+<div class="formula">Rectangle = length × width<br>Circle = π × (diameter ÷ 2)²<br>Triangle = ½ × base × height<br>Net area = gross area − excluded area<br>Seed (lbs) = net area ÷ 1,000 × rate × (1 + waste %)<br>Bags = ⌈ seed ÷ bag size ⌉</div>
+<p>Metric inputs are converted with 1 sq m = 10.7639 sq ft, and kilograms use 1 lb = 0.4536 kg. Pounds are rounded up to the next tenth and bags are always rounded up, so a result is never short. Default rates below follow the upper-middle of typical university extension ranges for each species; repair patches use the new-lawn rate.</p>
+<div class="tw"><table>
+<thead><tr><th>Grass type</th><th class="n">New lawn</th><th class="n">Overseed</th></tr></thead>
+<tbody>
+<tr><td>Kentucky bluegrass</td><td class="n">3</td><td class="n">2</td></tr>
+<tr><td>Perennial ryegrass</td><td class="n">8</td><td class="n">5</td></tr>
+<tr><td>Tall fescue</td><td class="n">8</td><td class="n">5</td></tr>
+<tr><td>Fine fescue</td><td class="n">5</td><td class="n">3</td></tr>
+<tr><td>Cool-season mix</td><td class="n">6</td><td class="n">4</td></tr>
+<tr><td>Bermuda (hulled)</td><td class="n">2</td><td class="n">1</td></tr>
+<tr><td>Zoysia</td><td class="n">2</td><td class="n">1</td></tr>
+</tbody></table></div>
+<p class="note">Rates are lbs per 1,000 sq ft and are general guidance only. The label on your seed bag takes priority, and local climate, soil and seed coating can change the right amount. This is a planning estimate, not an agronomic guarantee. Results are rounded up so you lean toward having enough seed.</p>
+
+<h2>Worked Example</h2>
+<p>Say you have a 60 ft × 90 ft yard and want a new tall fescue lawn, with 1,400 sq ft taken up by the house, driveway and a garden bed. The bag size is 10 lbs.</p>
+<ul>
+<li><strong>Gross area:</strong> 60 × 90 = 5,400 sq ft.</li>
+<li><strong>Net area:</strong> 5,400 − 1,400 = 4,000 sq ft.</li>
+<li><strong>Base seed:</strong> 4,000 ÷ 1,000 × 8 = 32 lbs.</li>
+<li><strong>With 10% waste:</strong> 32 × 1.10 = 35.2 lbs.</li>
+<li><strong>Bags:</strong> 35.2 ÷ 10 = 3.52, rounded up to 4 bags (40 lbs).</li>
+<li><strong>Leftover:</strong> 40 − 35.2 = 4.8 lbs for touch-ups.</li>
+</ul>
+<p>At $38 per bag, that's $152. If you were only overseeding the same area at 5 lbs per 1,000 sq ft, you'd need 22 lbs, which is 3 bags.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure, don't guess.</strong> Pacing a yard can be off by 20%. Use a tape or wheel, and break odd shapes into rectangles and triangles, then add the areas.</li>
+<li><strong>Don't double the rate for "faster" results.</strong> Heavy seeding creates crowded, weak seedlings and raises disease risk. Use more bags only if the area really is larger.</li>
+<li><strong>Prepare the soil.</strong> Seed needs soil contact. Loosen the top 1/4 inch, rake smooth, and lightly rake seed in. Seed sitting on compacted soil or thatch germinates poorly.</li>
+<li><strong>Match grass to conditions.</strong> Fescue and shade mixes suit shade, while Bermuda and zoysia need full sun and warm weather. Seed cool-season grass in early fall and warm-season grass in late spring.</li>
+<li><strong>Check the label for coated seed.</strong> Coated seed contains filler, so its weight is partly coating. Follow the label's coverage figure when it differs from the standard rate here.</li>
+<li><strong>Keep seed moist.</strong> Light, frequent watering until germination matters more than almost anything else you do.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How much grass seed do I need per square foot?</summary><p>It depends on the grass. Tall fescue uses about 0.008 lbs per sq ft for a new lawn (8 lbs per 1,000 sq ft), Kentucky bluegrass about 0.003 lbs, and Bermuda about 0.002 lbs. Overseeding uses roughly half to two-thirds of the new-lawn rate.</p></details>
+<details><summary>How many pounds of grass seed for 5,000 square feet?</summary><p>For tall fescue at 8 lbs per 1,000 sq ft, 5,000 sq ft needs 40 lbs, or about 44 lbs with a 10% allowance. Kentucky bluegrass at 3 lbs needs only 15 lbs, about 16.5 with allowance. Use the calculator for your exact grass and bag size.</p></details>
+<details><summary>How much seed do I need to overseed a lawn?</summary><p>Overseeding typically uses 50% to 70% of the new-lawn rate because existing grass already fills part of the space. Choose "Overseeding" above and the calculator applies the lower rate automatically. Mow short and dethatch first for the best seed-to-soil contact.</p></details>
+<details><summary>Should I use more seed on slopes or in shade?</summary><p>Slopes lose seed to runoff, so a 10% to 20% waste allowance is sensible, along with straw or erosion blanket. Shady areas germinate more slowly, so use a shade-tolerant blend rather than extra seed. Stay near the label rate.</p></details>
+<details><summary>How long does grass seed take to germinate?</summary><p>Perennial ryegrass often sprouts in 5 to 10 days, tall and fine fescue in 7 to 14 days, Bermuda in 7 to 21 days, and Kentucky bluegrass in 14 to 30 days. Soil temperature and consistent moisture drive the timing.</p></details>
+<details><summary>Can I put down too much grass seed?</summary><p>Yes. Overcrowded seedlings compete for light and water, grow thin and are more prone to fungal disease such as damping-off. Staying at the recommended rate gives a denser, healthier lawn than dumping on extra.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/arc-length-calculator/">Arc Length Calculator (Radius, Chord &amp; Rise)</a></li>
+<li><a href="/hip-roof-calculator/">Hip Roof Calculator</a></li>
+<li><a href="/hvac-installation-cost-calculator/">HVAC Installation Cost Calculator</a></li>
+<li><a href="/sod-calculator/">Sod Calculator</a></li>
+<li><a href="/raised-garden-bed-soil-calculator/">Raised Garden Bed Soil Calculator</a></li>
+<li><a href="/gambrel-roof-calculator/">Gambrel Roof Calculator</a></li>
+</ul>
+</section>
+</main>
+<div class="ad-slot" id="ad-bottom"></div>
+<footer>
+<a href="/about/">About</a><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a>
+<div>© <span id="yr">2025</span> toolwick.com</div>
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const G={kbg:['Kentucky bluegrass',3,2],pry:['Perennial ryegrass',8,5],tf:['Tall fescue',8,5],ff:['Fine fescue',5,3],mix:['Cool-season mix',6,4],ber:['Bermuda (hulled)',2,1],zoy:['Zoysia',2,1]};
+const SH={rect:['rect','len','wid'],circle:['circle','dia'],tri:['tri','bas','hgt'],area:['area','ara']};
+const f=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fa=n=>f(n,n<100&&n%1?1:0);
+let lastText='';
+$('yr').textContent=new Date().getFullYear();
+
+function setRate(){const g=G[$('grass').value];$('rate').value=$('proj').value==='over'?g[2]:g[1];}
+function setShape(){
+ const s=$('shape').value;
+ ['rect','circle','tri','area'].forEach(k=>{$('g-'+k).classList.toggle('hide',k!==s);$('s-'+k).classList.toggle('hide',k!==s);});
+}
+function setUnit(){
+ const m=$('unit').value==='m';
+ document.querySelectorAll('.u').forEach(e=>e.textContent=m?'m':'ft');
+ document.querySelectorAll('.ua').forEach(e=>e.textContent=m?'sq m':'sq ft');
+}
+$('grass').addEventListener('change',setRate);
+$('proj').addEventListener('change',setRate);
+$('shape').addEventListener('change',setShape);
+$('unit').addEventListener('change',setUnit);
+$('waste').addEventListener('input',()=>{$('wv').textContent=$('waste').value+'%';});
+
+function err(id,msg){$(id).classList.add('bad');$(id).setAttribute('aria-invalid','true');$(id+'-e').textContent=msg;}
+function clearErrs(){
+ document.querySelectorAll('.bad').forEach(e=>{e.classList.remove('bad');e.removeAttribute('aria-invalid');});
+ document.querySelectorAll('.err').forEach(e=>e.textContent='');
+}
+function read(id,label,o){
+ o=o||{};const req=o.req!==false,max=o.max||1e6;
+ const raw=$(id).value.trim().replace(/,/g,'');
+ if(raw===''){if(req){err(id,'Enter '+label+'.');return null;}return 0;}
+ const v=Number(raw);
+ if(!isFinite(v)){err(id,'Enter a valid number, like 25 or 12.5.');return null;}
+ if(v<0){err(id,'Value cannot be negative.');return null;}
+ if(req&&v===0){err(id,'Value must be greater than zero.');return null;}
+ if(v>max){err(id,'That value is too large. Maximum is '+f(max)+'.');return null;}
+ return v;
+}
+function hideRes(){$('resWrap').classList.add('hide');$('results').innerHTML='';lastText='';$('t-sum').textContent='Enter your lawn size below';}
+
+function calc(){
+ clearErrs();
+ const shape=$('shape').value,m=$('unit').value==='m',F=m?10.7639104:1,u=m?'m':'ft',ua=m?'sq m':'sq ft';
+ let ok=true,gross=0,d={};
+ const R=(id,l,o)=>{const v=read(id,l,o);if(v===null)ok=false;return v;};
+ if(shape==='rect'){d.l=R('len','the length');d.w=R('wid','the width');gross=d.l*d.w;}
+ else if(shape==='circle'){d.d=R('dia','the diameter');gross=Math.PI*Math.pow(d.d/2,2);}
+ else if(shape==='tri'){d.b=R('bas','the base');d.h=R('hgt','the height');gross=d.b*d.h/2;}
+ else{gross=R('ara','the lawn area',{max:5e7});}
+ const ex=R('exc','',{req:false,max:5e7});
+ const rate=R('rate','the seeding rate',{max:50});
+ const price=R('price','',{req:false,max:1e5});
+ if(!ok){hideRes();return;}
+ if(ex>=gross){err('exc','Excluded area must be smaller than the total lawn area ('+fa(gross)+' '+ua+').');hideRes();return;}
+ const netU=gross-ex,net=netU*F;
+ if(net>2e7){err(shape==='area'?'ara':SH[shape][1],'That area is over 20 million sq ft, which is beyond this calculator.');hideRes();return;}
+ const waste=+$('waste').value,bag=+$('bag').value,mult=1+waste/100;
+ const total=net/1000*rate*mult,base=net/1000*rate;
+ const totalR=Math.ceil(total*10-1e-9)/10;
+ const bags=Math.max(1,Math.ceil(total/bag-1e-9)),bought=bags*bag,left=bought-total;
+ const cover=bag/(rate*mult)*1000;
+ const cost=price>0?bags*price:null;
+ const g=G[$('grass').value],pj=$('proj').value;
+ const pjName={new:'New lawn',over:'Overseeding',rep:'Repairing patches'}[pj];
+ const sc=[['New lawn',g[1]],['Overseeding',g[2]],['Repairing patches',g[1]]].map(x=>{const l=net/1000*x[1]*mult;return [x[0],x[1],l,Math.ceil(l/bag-1e-9)];});
+ const bo=[3,5,10,20,25,50].map(b=>{const n=Math.max(1,Math.ceil(total/b-1e-9));return [b,n,n*b];});
+ const kg=x=>f(x*0.45359237,1);
+
+ let h='<div class="fade"><div class="big">'+f(bags)+(bags===1?' bag':' bags')+'</div>';
+ h+='<div class="sub">of '+bag+'-lb grass seed ('+f(bought)+' lbs). You need at least '+f(totalR,1)+' lbs ('+kg(totalR)+' kg) of '+g[0]+' for '+pjName.toLowerCase()+'.</div>';
+ h+='<h3>Your breakdown</h3><div class="tw"><table><thead><tr><th>Item</th><th class="n">Value</th></tr></thead><tbody>';
+ const rows=[['Lawn area (gross)',fa(gross)+' '+ua],['Excluded area','− '+fa(ex)+' '+ua],['Net area to seed',fa(netU)+' '+ua+(m?' ('+f(net,0)+' sq ft)':'')],['Seeding rate',f(rate,rate%1?2:0)+' lbs / 1,000 sq ft'],['Seed at base rate',f(base,1)+' lbs'],['Waste allowance','+ '+waste+'%'],['Total seed needed',f(totalR,1)+' lbs / '+kg(totalR)+' kg'],['Bags to buy',f(bags)+' × '+bag+' lb = '+f(bought)+' lbs'],['Leftover seed',f(left,1)+' lbs'],['One bag covers about',f(cover,0)+' sq ft']];
+ if(cost!==null)rows.push(['Estimated seed cost','$'+f(cost,2)]);
+ rows.forEach(r=>{h+='<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>';});
+ h+='</tbody></table></div>';
+ h+='<h3>Compare project types ('+g[0]+')</h3><div class="tw"><table><thead><tr><th>Project</th><th class="n">Rate</th><th class="n">Lbs</th><th class="n">Bags</th></tr></thead><tbody>';
+ sc.forEach(r=>{h+='<tr><td>'+r[0]+'</td><td class="n">'+f(r[1],r[1]%1?1:0)+'</td><td class="n">'+f(Math.ceil(r[2]*10-1e-9)/10,1)+'</td><td class="n">'+f(r[3])+'</td></tr>';});
+ h+='</tbody></table></div>';
+ h+='<h3>Bag size options</h3><div class="tw"><table><thead><tr><th>Bag size</th><th class="n">Bags</th><th class="n">Total lbs bought</th></tr></thead><tbody>';
+ bo.forEach(r=>{h+='<tr><td>'+r[0]+' lb</td><td class="n">'+f(r[1])+'</td><td class="n">'+f(r[2])+'</td></tr>';});
+ h+='</tbody></table></div>';
+ h+='<p class="note">Rounded up to whole bags so you are not short. Rates are typical extension-style guidance; follow your seed bag label and local advice. This is a planning estimate only.</p></div>';
+
+ lastText='Grass seed estimate ('+g[0]+', '+pjName.toLowerCase()+')\nNet area: '+fa(netU)+' '+ua+'\nRate: '+f(rate,rate%1?2:0)+' lbs per 1,000 sq ft, +'+waste+'% waste\nSeed needed: '+f(totalR,1)+' lbs ('+kg(totalR)+' kg)\nBuy: '+f(bags)+' x '+bag+'-lb bags ('+f(bought)+' lbs)'+(cost!==null?'\nEstimated cost: $'+f(cost,2):'');
+
+ requestAnimationFrame(()=>{
+  $('results').innerHTML=h;
+  $('resWrap').classList.remove('hide');
+  $('cp').textContent='Copy results';
+  if(shape==='rect'){$('t-len').textContent=f(d.l,d.l%1?1:0)+' '+u;$('t-wid').textContent=f(d.w,d.w%1?1:0)+' '+u;}
+  else if(shape==='circle'){$('t-dia').textContent='Diameter '+f(d.d,d.d%1?1:0)+' '+u;}
+  else if(shape==='tri'){$('t-bas').textContent='Base '+f(d.b,d.b%1?1:0)+' '+u;$('t-hgt').textContent='Height '+f(d.h,d.h%1?1:0)+' '+u;}
+  $('s-ex').classList.toggle('hide',!(ex>0));
+  $('t-sum').textContent=fa(netU)+' '+ua+' → '+f(totalR,1)+' lbs seed';
+ });
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();requestAnimationFrame(calc);});
+$('cp').addEventListener('click',()=>{
+ if(!lastText)return;
+ const done=()=>{$('cp').textContent='Copied!';setTimeout(()=>{$('cp').textContent='Copy results';},2000);};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,()=>fb());}else fb();
+ function fb(){const t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+});
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
