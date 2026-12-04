@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Arc Length Calculator (Radius, Chord &amp; Rise) | Toolwick</title>
+<meta name="description" content="Free arc length calculator: find arc length, radius and angle from chord and rise, radius and chord, or radius and angle, with a layout table.">
+<link rel="canonical" href="https://toolwick.com/arc-length-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Arc Length Calculator (Radius, Chord & Rise)", "url": "https://toolwick.com/arc-length-calculator/", "description": "Free arc length calculator: find arc length, radius and angle from chord and rise, radius and chord, or radius and angle, with a layout table.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Arc Length Calculator (Radius, Chord & Rise)", "item": "https://toolwick.com/arc-length-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you find arc length from chord and rise?", "acceptedAnswer": {"@type": "Answer", "text": "First find the radius with R = c² / (8h) + h / 2. Then find the half angle α = atan2(c/2, R − h), double it to get the central angle in radians, and multiply by the radius. This calculator does all three steps at once."}}, {"@type": "Question", "name": "What is the rise (sagitta) of an arc?", "acceptedAnswer": {"@type": "Answer", "text": "It is the perpendicular distance from the midpoint of the chord to the highest point of the arc. Builders call it the rise of an arch or the crown height above the springline."}}, {"@type": "Question", "name": "What if my rise is more than half my chord?", "acceptedAnswer": {"@type": "Answer", "text": "Then the curve is more than a semicircle, a major arc. The calculator handles this and reports an angle above 180°. The layout table is hidden in that case because the arc overhangs the chord ends."}}, {"@type": "Question", "name": "How do I find the radius with only chord and rise?", "acceptedAnswer": {"@type": "Answer", "text": "Use R = c² / (8h) + h / 2. For a 96 in chord with a 12 in rise, that is 102 in. The Chord & Rise tab shows this value in the results table."}}, {"@type": "Question", "name": "What is the difference between arc length and chord length?", "acceptedAnswer": {"@type": "Answer", "text": "The chord is the straight line between the two ends of the arc, while the arc length follows the curve. The arc is always longer, and the flatter the curve, the closer the two are."}}, {"@type": "Question", "name": "Can I use this result for permit or engineering approval?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a geometry aid for estimating and layout. Material bend limits, structural loads and local codes vary, so confirm critical dimensions with your inspector or a licensed engineer."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1a2e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.75rem;line-height:1.25;margin:2rem 0 1rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.dia{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:.5rem}
+.dia svg{display:block;width:100%;height:auto}
+.cap{font-size:.8rem;color:#666;margin:0 0 1.5rem}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:1.5rem}
+.tab{min-height:44px;border:1px solid #ddd;background:#f8f9fa;color:#1a1a2e;border-radius:6px;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;padding:6px 8px}
+.tab[aria-pressed=true]{background:#0077b6;border-color:#0077b6;color:#fff}
+@media(min-width:520px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.fld{margin-bottom:1.25rem}.off{display:none}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=text],select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;background:#fff;color:#1a1a2e}
+input:focus,select:focus,.tab:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.bad{border-color:#e74c3c}
+.err{color:#c0392b;font-size:.85rem;margin-top:.3rem;min-height:0}
+input[type=range]{width:100%;min-height:44px;accent-color:#0077b6}
+.chk{display:flex;align-items:center;gap:.6rem;min-height:44px;font-size:.9rem;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:#0077b6;flex:none}
+.hint{font-size:.8rem;color:#666;margin:.3rem 0 0}
+.btn{width:100%;min-height:44px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#006299}
+.btn.sm{width:auto;background:#fff;color:#0077b6;border:1px solid #0077b6;font-size:.85rem;padding:8px 16px;font-weight:500}
+.btn.sm:hover{background:#f0f8fc}
+#results{margin-top:1.5rem}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.key{text-align:center;padding:1rem 0 .5rem}
+.key small{display:block;font-size:.85rem;color:#444;font-weight:500}
+.big{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.2;word-break:break-word}
+.box{background:#f8f9fa;border-radius:8px;padding:1rem;margin:1rem 0;font-size:.95rem}
+.box p{margin:.2rem 0}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tbody tr:nth-child(odd){background:#fafafa}tbody tr:nth-child(even){background:#fff}
+.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw h3,#results h3{font-size:1rem;margin:1.5rem 0 .25rem}
+.bars{margin:1rem 0}
+.br{display:grid;grid-template-columns:3.5rem 1fr auto;gap:.6rem;align-items:center;font-size:.85rem;margin:.4rem 0}
+.bar{background:#eee;border-radius:4px;height:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:#0077b6}.bar i.g{background:#1a1a2e}
+.note{font-size:.82rem;color:#555;border-left:3px solid #0077b6;padding-left:.75rem;margin-top:1rem}
+.errbox{color:#c0392b;font-size:.9rem;margin-top:1rem}
+.ad-slot{min-height:0;margin:0}
+.content ul{padding-left:1.25rem}.content li{margin-bottom:.5rem}
+.fx{background:#f8f9fa;border-radius:6px;padding:.75rem 1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto;white-space:pre;margin:0 0 1rem}
+details{border-bottom:1px solid #e8e8e8;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;padding:.6rem 0;min-height:44px}
+details p{margin:0 0 .8rem}
+.rel{list-style:none;padding:0}.rel li{margin:0}
+.rel a{display:block;padding:10px 0;min-height:44px;border-bottom:1px solid #eee}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#666}
+footer a{color:#0077b6;text-decoration:underline;display:inline-block;padding:10px 4px}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/arc-length-calculator/">
+<meta property="og:title" content="Arc Length Calculator (Radius, Chord &amp; Rise)">
+<meta property="og:description" content="Free arc length calculator: find arc length, radius and angle from chord and rise, radius and chord, or radius and angle, with a layout table.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<h1>Arc Length Calculator (Radius, Chord &amp; Rise)</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>This arc length calculator finds the curved length of a circular arc from the measurements you actually have on site: chord and rise, radius and chord, radius and rise, or radius and angle. It also returns the radius, central angle, sector and segment area, and a layout table for marking the curve.</p>
+
+<div class="card">
+<div class="dia">
+<svg id="dia" viewBox="0 0 400 260" role="img" aria-labelledby="dt dd">
+<title id="dt">Circular arc diagram</title>
+<desc id="dd">An arc with its chord, rise, radius and central angle labelled.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<g id="dg"></g>
+</svg>
+</div>
+<p class="cap">s = arc length · c = chord · h = rise (sagitta) · R = radius · θ = central angle. Schematic drawing; it follows your shape but is not exact scale.</p>
+
+<div class="tabs" role="group" aria-label="Known measurements">
+<button type="button" class="tab" data-m="ch" aria-pressed="true">Chord &amp; Rise</button>
+<button type="button" class="tab" data-m="rc" aria-pressed="false">Radius &amp; Chord</button>
+<button type="button" class="tab" data-m="rh" aria-pressed="false">Radius &amp; Rise</button>
+<button type="button" class="tab" data-m="ra" aria-pressed="false">Radius &amp; Angle</button>
+</div>
+
+<form id="f" novalidate>
+<div class="fld"><label for="unit">Units</label>
+<select id="unit"><option value="in">Inches (in)</option><option value="ft">Feet (ft)</option><option value="mm">Millimetres (mm)</option><option value="cm">Centimetres (cm)</option><option value="m">Metres (m)</option></select></div>
+
+<div class="fld off" data-f="r"><label for="i-r">Radius (<span class="u">in</span>)</label><input id="i-r" type="text" inputmode="decimal" autocomplete="off" value="102" aria-describedby="e-r"><div class="err" id="e-r"></div></div>
+<div class="fld" data-f="c"><label for="i-c">Chord length — straight line between the arc ends (<span class="u">in</span>)</label><input id="i-c" type="text" inputmode="decimal" autocomplete="off" value="96" aria-describedby="e-c"><div class="err" id="e-c"></div></div>
+<div class="fld" data-f="h"><label for="i-h">Rise (sagitta) — chord midpoint to arc (<span class="u">in</span>)</label><input id="i-h" type="text" inputmode="decimal" autocomplete="off" value="12" aria-describedby="e-h"><div class="err" id="e-h"></div></div>
+<div class="fld off" data-f="a"><label for="i-a">Central angle (degrees, up to 360)</label><input id="i-a" type="text" inputmode="decimal" autocomplete="off" value="56.145" aria-describedby="e-a"><div class="err" id="e-a"></div></div>
+<div class="fld off" data-f="major"><label class="chk" for="major"><input type="checkbox" id="major"> Use the major (long) arc, greater than 180°</label></div>
+
+<div class="fld"><label for="waste">Waste / allowance for cut length: <b id="wv">0%</b></label>
+<input type="range" id="waste" min="0" max="25" step="1" value="0">
+<p class="hint">Decimals or fractions such as 3 1/2 are accepted. Allowance covers kerf, overlap and trimming.</p></div>
+
+<button type="submit" class="btn" id="go">Calculate arc length</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+<div id="copyRow" class="off" style="margin-top:1rem"><button type="button" class="btn sm" id="copy">Copy results</button></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/arc-length-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Arc Length Calculator (Radius, Chord &amp;amp; Rise)&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/arc-length-calculator/&quot;&gt;Arc Length Calculator (Radius, Chord &amp;amp; Rise)&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/arc-length-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<div class="content">
+<h2>How to Use This Arc Length Calculator</h2>
+<p>Pick the tab that matches the two measurements you know. For an arched opening or curved board, <strong>Chord &amp; Rise</strong> is usually easiest: measure the straight span between the arc ends, then the perpendicular height from the middle of that span to the curve. Choose your units, optionally slide the waste allowance, and press Calculate. You get the arc length, radius, central angle, areas, a rounded-up cut length and a table of layout points along the chord.</p>
+
+<h2>Why This Matters</h2>
+<p>Anything curved is longer than the straight line across it, and that gap catches people out. An arched doorway 8 ft (96 in) wide with a 12 in rise needs about 100 in of trim, not 96 in. A garden border spanning 20 ft with a 3 ft bow needs roughly 21.2 ft of edging, more than a foot extra. Order by the chord and you come up short; the same applies to curved gutters, bent conduit, kerf-cut plywood forms, arched window casings, curved retaining wall caps, flexible edging, culvert pipe and barrel-vault ceilings.</p>
+<p>Often you cannot measure the radius directly because its centre is far off in the air or underground. Chord and rise are easy to measure with a string line and a tape, and from those two numbers the radius follows. Carpenters, masons, landscapers, sheet-metal workers, sign makers and DIYers all use this to order materials, build a template, or set a trammel to draw the curve. Knowing the length before you buy saves a second trip and a wasted board.</p>
+
+<h2>How It's Calculated</h2>
+<p>The tool uses standard circular segment geometry. No building code governs this arithmetic, so there is no code edition to cite. It is pure geometry. With chord <em>c</em>, rise <em>h</em>, radius <em>R</em> and central angle <em>θ</em> (in radians):</p>
+<div class="fx">R = c² / (8h) + h / 2
+α = atan2(c/2, R − h)      (half the central angle)
+θ = 2α
+Arc length s = R × θ
+Chord c = 2R sin(θ/2)
+Rise  h = R (1 − cos(θ/2))
+Sector area  = R²θ / 2
+Segment area = R²/2 × (θ − sin θ)</div>
+<p>When you give a radius and a chord, the tool takes the short arc by default (tick the box for the long one). Using atan2 means rises larger than the radius, which are arcs bigger than a semicircle, are handled correctly. The layout table gives the height of the arc above the chord at ten equal spacings, using y = √(R² − x²) − (R − h), where x is measured from the chord's midpoint. It is shown for arcs up to a semicircle.</p>
+<p>Cut lengths are rounded <em>up</em>, never down: to the next 1/16 in for inches and feet, 1 mm for millimetres, 0.1 cm for centimetres and 0.001 m for metres. Local codes and material limits vary, and this is not engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>An arched opening is 96 in wide (chord) with a 12 in rise. Enter 96 and 12 on the Chord &amp; Rise tab, units in inches.</p>
+<ul>
+<li><strong>Radius:</strong> R = 96² / (8 × 12) + 12 / 2 = 9,216 / 96 + 6 = 96 + 6 = 102 in.</li>
+<li><strong>Half angle:</strong> sin α = 48 / 102 = 0.4706, so α ≈ 28.072° and θ ≈ 56.145° (0.9799 rad).</li>
+<li><strong>Arc length:</strong> s = 102 × 0.9799 ≈ 99.951 in, which is 3.95 in longer than the chord.</li>
+<li><strong>Rounded up:</strong> 99.951 in is just under 100 in, so the cut length shows as 100 in. With a 5% allowance the material is 104.95 in, rounded up to 105 in.</li>
+<li><strong>Areas:</strong> sector ≈ 5,097.5 in², segment ≈ 777.5 in² (the area between the chord and the arch).</li>
+<li><strong>Layout point:</strong> 24 in from the left end, x = −24 from centre, so height = √(102² − 24²) − 90 = 99.136 − 90 ≈ 9.14 in above the chord.</li>
+</ul>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure rise perpendicular to the chord</strong>, from its exact midpoint. Measuring from an off-centre spot gives a smaller number and a wrong radius.</li>
+<li><strong>Use the same units for every input.</strong> Mixing inches for the chord and feet for the rise is the most common source of wildly wrong answers.</li>
+<li><strong>Arc length is along one surface.</strong> A 2 in thick curved member is longer on the outer face: use radius + thickness for that face (outer length = (R + t) × θ).</li>
+<li><strong>Add an allowance</strong> for kerf, joints, overlap and trimming. Rounding up is safer than rounding down, because a short piece cannot be fixed.</li>
+<li><strong>Check the material's minimum bend radius.</strong> Many boards, pipes and metal profiles crack or kink if bent tighter than the manufacturer allows. Structural arches and curved load-bearing members should be checked by a qualified engineer.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How do you find arc length from chord and rise?</summary><p>First find the radius with R = c² / (8h) + h / 2. Then find the half angle α = atan2(c/2, R − h), double it to get the central angle in radians, and multiply by the radius. This calculator does all three steps at once.</p></details>
+<details><summary>What is the rise (sagitta) of an arc?</summary><p>It is the perpendicular distance from the midpoint of the chord to the highest point of the arc. Builders call it the rise of an arch or the crown height above the springline.</p></details>
+<details><summary>What if my rise is more than half my chord?</summary><p>Then the curve is more than a semicircle, a major arc. The calculator handles this and reports an angle above 180°. The layout table is hidden in that case because the arc overhangs the chord ends.</p></details>
+<details><summary>How do I find the radius with only chord and rise?</summary><p>Use R = c² / (8h) + h / 2. For a 96 in chord with a 12 in rise, that is 102 in. The Chord &amp; Rise tab shows this value in the results table.</p></details>
+<details><summary>What is the difference between arc length and chord length?</summary><p>The chord is the straight line between the two ends of the arc, while the arc length follows the curve. The arc is always longer, and the flatter the curve, the closer the two are.</p></details>
+<details><summary>Can I use this result for permit or engineering approval?</summary><p>No. It is a geometry aid for estimating and layout. Material bend limits, structural loads and local codes vary, so confirm critical dimensions with your inspector or a licensed engineer.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/right-triangle-calculator/">Right Triangle Calculator (Rise, Run &amp; Diagonal)</a></li>
+<li><a href="/wheelchair-ramp-slope-length-calculator/">Wheelchair Ramp Slope &amp; Length Calculator</a></li>
+<li><a href="/ridge-vent-length-calculator/">Ridge Vent Length Calculator</a></li>
+<li><a href="/roof-pitch-rafter-calculator/">Roof Pitch &amp; Rafter Length Calculator</a></li>
+<li><a href="/hip-roof-calculator/">Hip Roof Calculator</a></li>
+<li><a href="/hvac-installation-cost-calculator/">HVAC Installation Cost Calculator</a></li>
+</ul>
+</div>
+
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer>
+<p><a href="/about/">About</a> | <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> | <a href="/contact/">Contact</a></p>
+<p>© <span id="yr">2025</span> toolwick.com</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var MODES={ch:['c','h'],rc:['r','c'],rh:['r','h'],ra:['r','a']};
+var mode='ch',has=false,lastText='';
+$('yr').textContent=new Date().getFullYear();
+
+function parse(v){
+  v=String(v).replace(/,/g,'').trim();
+  if(!v)return NaN;
+  var m=v.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+  if(m)return +m[1]+ +m[2]/+m[3];
+  m=v.match(/^(\d+)\/(\d+)$/);
+  if(m)return +m[1]/+m[2];
+  return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v)?Number(v):NaN;
+}
+function f(n,d){
+  if(!isFinite(n))return '—';
+  if(Math.abs(n)<5e-10)n=0;
+  d=d==null?3:d;
+  if(Math.abs(n)>=1e6)d=Math.min(d,2);
+  return n.toLocaleString('en-US',{minimumFractionDigits:Math.min(2,d),maximumFractionDigits:d});
+}
+function cutLen(x,u){
+  if(u==='in'||u==='ft'){
+    var t=Math.ceil(x*(u==='ft'?12:1)*16-1e-9),ft=0,s=[];
+    if(u==='ft'){ft=Math.floor(t/192);t-=ft*192;s.push(f(ft,0)+' ft');}
+    var inch=Math.floor(t/16),n=t%16,d=16;
+    while(n&&n%2===0){n/=2;d/=2;}
+    var ip='';
+    if(inch)ip+=f(inch,0);
+    if(n)ip+=(ip?' ':'')+n+'/'+d;
+    if(ip)s.push(ip+' in');else if(u==='in')s.push('0 in');
+    return s.join(' ');
+  }
+  var st={mm:1,cm:0.1,m:0.001}[u],dec={mm:0,cm:1,m:3}[u];
+  return f(Math.ceil(x/st-1e-9)*st,dec)+' '+u;
+}
+function stepTxt(u){return {in:'1/16 in',ft:'1/16 in',mm:'1 mm',cm:'0.1 cm',m:'0.001 m'}[u]}
+
+function T(x,y,t,an){
+  return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(an||'middle')+'" font-size="13" font-weight="600" fill="#1a1a2e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">'+t+'</text>';
+}
+function draw(al,L){
+  var a=Math.max(0.5,Math.min(2.9,al)),sn=Math.sin(a),cs=Math.cos(a),PI=Math.PI;
+  var xe=a>=PI/2?1:sn,yb=Math.max(0,-cs),hh=1+yb;
+  var r=Math.min(240/(2*xe),150/hh),cx=200,y0=130-r*hh/2,cy=y0+r;
+  var yc=cy-r*cs,lx=cx-r*sn,rx=cx+r*sn,big=a>PI/2?1:0,g='';
+  g+='<circle cx="'+cx+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="none" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  g+='<path d="M'+lx.toFixed(1)+' '+yc.toFixed(1)+' A'+r.toFixed(1)+' '+r.toFixed(1)+' 0 '+big+' 1 '+rx.toFixed(1)+' '+yc.toFixed(1)+'" fill="rgba(0,119,182,.08)" stroke="#0077b6" stroke-width="3.5" stroke-linecap="round"/>';
+  g+='<line x1="'+lx.toFixed(1)+'" y1="'+yc.toFixed(1)+'" x2="'+rx.toFixed(1)+'" y2="'+yc.toFixed(1)+'" stroke="#0077b6" stroke-width="1.5"/>';
+  g+='<line x1="'+lx.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+lx.toFixed(1)+'" y2="'+yc.toFixed(1)+'" stroke="none"/>';
+  g+='<line x1="'+cx+'" y1="'+cy.toFixed(1)+'" x2="'+lx.toFixed(1)+'" y2="'+yc.toFixed(1)+'" stroke="#0077b6" stroke-width="1.2" stroke-dasharray="5 3"/>';
+  g+='<line x1="'+cx+'" y1="'+cy.toFixed(1)+'" x2="'+rx.toFixed(1)+'" y2="'+yc.toFixed(1)+'" stroke="#0077b6" stroke-width="1.2" stroke-dasharray="5 3"/>';
+  g+='<line x1="'+cx+'" y1="'+(yc-1).toFixed(1)+'" x2="'+cx+'" y2="'+(y0+1).toFixed(1)+'" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+  g+='<path d="M'+(cx-22*sn).toFixed(1)+' '+(cy-22*cs).toFixed(1)+' A22 22 0 '+big+' 1 '+(cx+22*sn).toFixed(1)+' '+(cy-22*cs).toFixed(1)+'" fill="none" stroke="#1a1a2e" stroke-width="1.2"/>';
+  g+='<circle cx="'+cx+'" cy="'+cy.toFixed(1)+'" r="3" fill="#1a1a2e"/>';
+  g+=T(cx+10,cy-28,L.t,'start');
+  g+=T(cx+10,(yc+y0)/2+4,L.h,'start');
+  g+=T(cx,yc+18,L.c);
+  g+=T((cx+lx)/2-8,(cy+yc)/2+4,L.R,'end');
+  g+=T(Math.max(cx-(r+12)*Math.sin(a/2),110),cy-(r+12)*Math.cos(a/2),L.s,'end');
+  $('dg').innerHTML=g;
+}
+var DEF={s:'s',c:'c',h:'h',R:'R',t:'θ'};
+function resetDia(){draw(1.0,DEF);$('dd').textContent='An arc with its chord, rise, radius and central angle labelled.'}
+
+function setErr(k,msg){
+  var e=$('e-'+k),i=$('i-'+k);
+  e.textContent=msg||'';
+  i.classList.toggle('bad',!!msg);
+  i.setAttribute('aria-invalid',msg?'true':'false');
+}
+function fail(){
+  $('results').innerHTML='';
+  $('copyRow').classList.add('off');
+  has=false;
+  resetDia();
+}
+
+function calc(){
+  ['r','c','h','a'].forEach(function(k){setErr(k,'')});
+  var need=MODES[mode],v={},ok=true,u=$('unit').value;
+  need.forEach(function(k){
+    var raw=$('i-'+k).value,x=parse(raw);
+    if(!String(raw).trim()){setErr(k,'Enter a value.');ok=false}
+    else if(isNaN(x)||!isFinite(x)){setErr(k,'Enter a valid number (decimals or fractions like 3 1/2).');ok=false}
+    else if(x<=0){setErr(k,'Must be greater than zero.');ok=false}
+    else if(x>1e9){setErr(k,'Value is too large (maximum 1,000,000,000).');ok=false}
+    else if(k==='a'&&x>360){setErr(k,'Angle must be 360° or less.');ok=false}
+    else v[k]=x;
+  });
+  if(ok&&mode==='rc'&&v.c>2*v.r*(1+1e-12)){setErr('c','Chord cannot be longer than the diameter (2 × radius = '+f(2*v.r)+' '+u+').');ok=false}
+  if(ok&&mode==='rh'&&v.h>2*v.r*(1+1e-12)){setErr('h','Rise cannot exceed the diameter (2 × radius = '+f(2*v.r)+' '+u+').');ok=false}
+  if(!ok){fail();return}
+
+  var R,al,PI=Math.PI;
+  if(mode==='ch'){R=v.c*v.c/(8*v.h)+v.h/2;al=Math.atan2(v.c/2,R-v.h)}
+  else if(mode==='rc'){R=v.r;al=Math.asin(Math.min(1,v.c/(2*R)));if($('major').checked)al=PI-al}
+  else if(mode==='rh'){R=v.r;al=Math.acos(Math.max(-1,Math.min(1,(R-v.h)/R)))}
+  else{R=v.r;al=v.a*PI/360}
+  var th=2*al,s=R*th;
+  var c=v.c!=null?v.c:2*R*Math.sin(al);
+  var h=v.h!=null?v.h:2*R*Math.pow(Math.sin(al/2),2);
+  var dd=th<0.02?Math.pow(th,3)/6-Math.pow(th,5)/120+Math.pow(th,7)/5040:th-Math.sin(th);
+  var sector=R*R*th/2,seg=R*R/2*dd,extra=s-c,deg=th*180/PI,w=+$('waste').value,a2=u+'²';
+
+  var rows=[
+    ['Arc length (s)',f(s)+' '+u],
+    ['Radius (R)',f(R)+' '+u],
+    ['Diameter',f(2*R)+' '+u],
+    ['Central angle (θ)',f(deg)+'°'],
+    ['Central angle (radians)',f(th,4)],
+    ['Chord length (c)',f(c)+' '+u],
+    ['Rise / sagitta (h)',f(h)+' '+u],
+    ['Arc minus chord',f(extra)+' '+u],
+    ['Sector area',f(sector,2)+' '+a2],
+    ['Segment area',f(seg,2)+' '+a2]
+  ];
+  var tb=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>'}).join('');
+
+  var cut='<p>Arc length rounded up to the next '+stepTxt(u)+': <strong>'+cutLen(s,u)+'</strong></p>';
+  var mat=s;
+  if(w>0){mat=s*(1+w/100);cut+='<p>With '+w+'% allowance (<strong>'+f(mat)+' '+u+'</strong> before rounding), order or cut: <strong>'+cutLen(mat,u)+'</strong></p>'}
+
+  var pc=Math.min(100,c/s*100);
+  var pct=c>1e-9*s?' ('+f(extra/c*100,1)+'% longer)':'';
+  var bars='<div class="bars"><div class="br"><span>Arc</span><div class="bar"><i style="width:100%"></i></div><b>'+f(s)+'</b></div><div class="br"><span>Chord</span><div class="bar"><i class="g" style="width:'+pc.toFixed(1)+'%"></i></div><b>'+f(c)+'</b></div></div><p class="hint">The arc is '+f(extra)+' '+u+' longer than the straight chord'+pct+'.</p>';
+
+  var lay='';
+  if(th<=PI+1e-9){
+    var half=c/2,k=R*Math.cos(al),lr='';
+    for(var i=0;i<=10;i++){
+      var x=-half+i*c/10,den=Math.sqrt(Math.max(0,R*R-x*x))+k,y=den>0?(half*half-x*x)/den:0;
+      if(y<0)y=0;
+      lr+='<tr><td>'+i+'</td><td class="n">'+f(i*c/10)+'</td><td class="n">'+f(y)+'</td></tr>';
+    }
+    lay='<h3>Layout points along the chord</h3><p class="hint">Ten equal spacings. Height is measured at right angles to the chord (units: '+u+').</p><div class="tw"><table><thead><tr><th>Point</th><th class="n">Distance from left end</th><th class="n">Height above chord</th></tr></thead><tbody>'+lr+'</tbody></table></div>';
+  }else{
+    lay='<p class="hint">Layout table is shown for arcs up to a semicircle (180°).</p>';
+  }
+
+  var html='<div class="fade"><div class="key"><small>Arc length</small><div class="big">'+f(s)+' '+u+'</div></div>'+
+    '<div class="box">'+cut+'</div>'+bars+
+    '<div class="tw"><table><thead><tr><th>Measurement</th><th class="n">Value</th></tr></thead><tbody>'+tb+'</tbody></table></div>'+
+    lay+
+    '<p class="note">Geometry only, based on circular segment formulas (s = R × θ). No building code sets this calculation, and local codes and material bend limits vary. Cut lengths are rounded up. This is not engineering, permit or inspection approval.</p></div>';
+
+  lastText='Arc length calculator results\n'+rows.map(function(r){return r[0]+': '+r[1]}).join('\n')+'\n'+cutLen(mat,u)+' (rounded-up cut length'+(w>0?', incl. '+w+'% allowance':'')+')';
+
+  requestAnimationFrame(function(){
+    $('results').innerHTML=html;
+    $('copyRow').classList.remove('off');
+    draw(al,{s:'s = '+f(s)+' '+u,c:'c = '+f(c)+' '+u,h:'h = '+f(h)+' '+u,R:'R = '+f(R)+' '+u,t:'θ = '+f(deg)+'°'});
+    $('dd').textContent='Arc with arc length '+f(s)+' '+u+', chord '+f(c)+', rise '+f(h)+', radius '+f(R)+' and central angle '+f(deg)+' degrees.';
+    has=true;
+  });
+}
+function run(){requestAnimationFrame(calc)}
+
+$('f').addEventListener('submit',function(e){e.preventDefault();run()});
+
+function setMode(m){
+  mode=m;
+  var need=MODES[m];
+  document.querySelectorAll('.fld[data-f]').forEach(function(el){
+    var k=el.getAttribute('data-f');
+    el.classList.toggle('off',k==='major'?m!=='rc':need.indexOf(k)<0);
+  });
+  document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m?'true':'false')});
+  ['r','c','h','a'].forEach(function(k){setErr(k,'')});
+  fail();
+}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-m'))})});
+
+$('unit').addEventListener('change',function(){
+  var u=this.value;
+  document.querySelectorAll('.u').forEach(function(e){e.textContent=u});
+  if(has)run();
+});
+$('waste').addEventListener('input',function(){
+  $('wv').textContent=this.value+'%';
+  if(has)run();
+});
+
+$('copy').addEventListener('click',function(){
+  var b=this;
+  function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy results'},2000)}
+  function fb(){
+    var t=document.createElement('textarea');
+    t.value=lastText;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    try{document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);done();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lastText).then(done,fb);else fb();
+});
+
+resetDia();
+run();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
