@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Range Hood CFM Calculator | Toolwick</title>
+<meta name="description" content="Range hood CFM calculator: find the CFM you need from cooktop width, gas BTU, kitchen size and duct run, with duct size and makeup air checks.">
+<link rel="canonical" href="https://toolwick.com/range-hood-cfm-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Range Hood CFM Calculator", "url": "https://toolwick.com/range-hood-cfm-calculator/", "description": "Range hood CFM calculator: find the CFM you need from cooktop width, gas BTU, kitchen size and duct run, with duct size and makeup air checks.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Range Hood CFM Calculator", "item": "https://toolwick.com/range-hood-cfm-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many CFM do I need for a gas range?", "acceptedAnswer": {"@type": "Answer", "text": "A common rule is 100 CFM per 10,000 BTU of total burner output. A 40,000 BTU range needs about 400 CFM, and a 60,000 BTU pro-style range needs about 600 CFM, before adding anything for duct losses or island mounting."}}, {"@type": "Question", "name": "How many CFM do I need for an electric or induction cooktop?", "acceptedAnswer": {"@type": "Answer", "text": "Use 100 CFM per foot of cooktop width. A 30-inch cooktop needs around 250 CFM and a 36-inch cooktop about 300 CFM. Electric and induction produce less heat than gas but still make grease and steam, so don't go much below these numbers."}}, {"@type": "Question", "name": "Why does an island hood need more CFM?", "acceptedAnswer": {"@type": "Answer", "text": "An island hood has no wall behind it, so room drafts and open sides let smoke escape. Planners commonly add about 50% (150 CFM per linear foot instead of 100) to compensate."}}, {"@type": "Question", "name": "When do I need makeup air for a range hood?", "acceptedAnswer": {"@type": "Answer", "text": "Under the 2021 IRC (M1503.6), makeup air is required for kitchen exhaust systems capable of more than 400 CFM. Some local codes set different limits, so check with your building department."}}, {"@type": "Question", "name": "Is a higher CFM range hood always better?", "acceptedAnswer": {"@type": "Answer", "text": "No. Past a point, higher CFM means more noise, more conditioned air pulled out of the house, and possible makeup air requirements. Pick the lowest rating that meets your calculated minimum, with some headroom for your duct run."}}, {"@type": "Question", "name": "How much does duct length reduce range hood airflow?", "acceptedAnswer": {"@type": "Answer", "text": "Every foot of duct and every elbow adds resistance, and the effect grows with smaller diameters. This calculator treats each 90° elbow as 10 ft of straight duct and adds 5% airflow per 10 ft beyond 25 ft of equivalent length, a conservative planning figure rather than a measurement."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0;padding:.9rem 0}
+nav a{font-weight:700;font-size:1.1rem;color:#0077b6;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.8rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2.2rem 0 .6rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+figure{margin:0 0 1.5rem;background:#f8f9fa;border-radius:8px;padding:.75rem}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:.85rem;color:#666;text-align:center;margin-top:.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;color:#1a1a2e;background:#fff;min-height:44px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+input.bad,select.bad{border-color:#e74c3c}
+.err{color:#c0392b;font-size:.85rem;min-height:0;margin-top:.3rem}
+.f{margin-bottom:1.25rem}
+.row{display:grid;grid-template-columns:1fr;gap:0 1rem}
+@media(min-width:640px){.row{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}}
+.hide{display:none}
+fieldset{border:0;padding:0;margin:0}
+.sub{font-size:.85rem;color:#666;margin:-.1rem 0 1rem}
+button{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;width:100%;font-family:inherit}
+button:hover{background:#006299}
+button.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;width:auto;padding:8px 16px;font-size:.9rem;margin-top:1rem}
+button.copy:hover{background:#f0f8fc}
+#results{margin-top:1.5rem}
+.fade{opacity:0;transition:opacity .3s ease}
+.fade.show{opacity:1}
+.big{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1.25rem}
+.big .lbl{font-size:.9rem;color:#444;font-weight:500}
+.big .num{font-size:2.6rem;font-weight:800;color:#0077b6;line-height:1.2}
+.big p{margin:.25rem 0 0;font-size:.95rem}
+.warn{border-left:4px solid #e67e22;background:#fff8f0;padding:.7rem 1rem;margin-bottom:1rem;font-size:.92rem;border-radius:0 6px 6px 0}
+.warn.bad2{border-color:#e74c3c;background:#fdf3f2}
+.note{font-size:.85rem;color:#555;margin-top:1rem}
+.tw{overflow-x:auto;margin-bottom:1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#fafafa}
+th.r,td.r{text-align:right;white-space:nowrap}
+.tt{font-weight:600;margin:0 0 .4rem;font-size:.95rem}
+details{border-bottom:1px solid #e0e0e0;padding:.6rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.3rem 0 .6rem}
+ul{padding-left:1.2rem}li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0}
+.rel li{margin:0}
+.rel a{display:block;padding:10px 0;min-height:44px;border-bottom:1px solid #eee}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #e0e0e0;margin-top:2.5rem;padding:1.5rem 0 2rem;font-size:.9rem;color:#555;text-align:center}
+footer a{color:#0077b6;text-decoration:underline;margin:0 .5rem;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:480px){.card{padding:1.25rem}h1{font-size:1.5rem}.big .num{font-size:2.2rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/range-hood-cfm-calculator/">
+<meta property="og:title" content="Range Hood CFM Calculator">
+<meta property="og:description" content="Range hood CFM calculator: find the CFM you need from cooktop width, gas BTU, kitchen size and duct run, with duct size and makeup air checks.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Range Hood CFM Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>Use this range hood CFM calculator to find the minimum airflow your kitchen hood should deliver, based on cooktop width, gas BTU output, kitchen volume and the length of your duct run. It also checks duct size and flags when makeup air may be needed.</p>
+
+<section class="card" aria-label="Range hood CFM calculator">
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-labelledby="svgT" xmlns="http://www.w3.org/2000/svg">
+<title id="svgT">Side view of a range hood above a cooktop with a duct run to the outdoors, labeled with cooktop width, mount height, duct size and required CFM</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<line x1="20" y1="30" x2="480" y2="30" stroke="#e0e0e0" stroke-width="2"/>
+<line x1="20" y1="270" x2="600" y2="270" stroke="#e0e0e0" stroke-width="2"/>
+<rect x="480" y="20" width="16" height="250" fill="#f0f0f0" stroke="#e0e0e0"/>
+<rect x="60" y="240" width="240" height="30" fill="#f8f9fa" stroke="#e0e0e0"/>
+<rect x="100" y="232" width="160" height="8" fill="#0077b6"/>
+<polygon points="90,130 270,130 215,95 145,95" fill="#f8f9fa" stroke="#0077b6" stroke-width="2"/>
+<text x="180" y="119" text-anchor="middle" font-size="14" fill="#1a1a2e">Hood</text>
+<path d="M170 95V50H480V70H190V95Z" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="180" cy="60" r="6" fill="none" stroke="#0077b6" stroke-width="2"/>
+<line x1="500" y1="60" x2="575" y2="60" stroke="#0077b6" stroke-width="2" marker-end="url(#ar)"/>
+<text x="540" y="45" text-anchor="middle" font-size="13" fill="#1a1a2e">Outdoors</text>
+<text x="350" y="92" text-anchor="middle" font-size="14" fill="#1a1a2e" id="svgDuct">8 in duct · 10 ft + 2 elbows</text>
+<line x1="75" y1="132" x2="75" y2="230" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="4 3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="68" y="186" text-anchor="end" font-size="13" fill="#1a1a2e" id="svgMount">30–36 in</text>
+<line x1="100" y1="292" x2="260" y2="292" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="180" y="314" text-anchor="middle" font-size="14" fill="#1a1a2e" id="svgWidth">30 in cooktop</text>
+<rect x="310" y="130" width="160" height="80" rx="8" fill="#f8f9fa" stroke="#e0e0e0"/>
+<text x="390" y="155" text-anchor="middle" font-size="13" fill="#1a1a2e">Minimum hood rating</text>
+<text x="390" y="192" text-anchor="middle" font-size="26" font-weight="700" fill="#0077b6" id="svgCfm">— CFM</text>
+</svg>
+<figcaption>Diagram updates with your numbers when you calculate.</figcaption>
+</figure>
+
+<div id="form">
+<div class="row">
+<div class="f"><label for="fuel">Cooktop type</label>
+<select id="fuel"><option value="gas">Gas</option><option value="electric">Electric / induction</option></select></div>
+<div class="f"><label for="mount">Hood mounting</label>
+<select id="mount"><option value="wall">Wall-mounted</option><option value="island">Island / peninsula</option></select></div>
+</div>
+<div class="row">
+<div class="f"><label for="width">Cooktop or range width (inches)</label>
+<input id="width" type="number" inputmode="decimal" value="30" min="12" max="72" step="any" aria-describedby="e-width"><div class="err" id="e-width"></div></div>
+<div class="f" id="btuWrap"><label for="btu">Total burner output (BTU/hr)</label>
+<input id="btu" type="number" inputmode="numeric" value="40000" min="5000" max="300000" step="any" aria-describedby="e-btu"><div class="err" id="e-btu"></div></div>
+</div>
+
+<fieldset>
+<p class="tt">Kitchen size (optional, for the air-change check)</p>
+<p class="sub">Leave all three blank to skip this check.</p>
+<div class="row row3">
+<div class="f"><label for="kl">Length (ft)</label><input id="kl" type="number" inputmode="decimal" value="12" min="4" max="60" step="any" aria-describedby="e-kl"><div class="err" id="e-kl"></div></div>
+<div class="f"><label for="kw">Width (ft)</label><input id="kw" type="number" inputmode="decimal" value="14" min="4" max="60" step="any" aria-describedby="e-kw"><div class="err" id="e-kw"></div></div>
+<div class="f"><label for="kh">Ceiling (ft)</label><input id="kh" type="number" inputmode="decimal" value="8" min="6" max="20" step="any" aria-describedby="e-kh"><div class="err" id="e-kh"></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<p class="tt">Duct run to the outdoors</p>
+<div class="f"><label for="ductLen">Straight duct length: <span id="ductLenVal">10</span> ft</label>
+<input id="ductLen" type="range" min="0" max="100" step="1" value="10"></div>
+<div class="row">
+<div class="f"><label for="elbows">Number of 90° elbows</label>
+<input id="elbows" type="number" inputmode="numeric" value="2" min="0" max="20" step="1" aria-describedby="e-elbows"><div class="err" id="e-elbows"></div></div>
+<div class="f"><label for="ductDia">Round duct diameter</label>
+<select id="ductDia"><option value="6">6 inch</option><option value="7">7 inch</option><option value="8" selected>8 inch</option><option value="10">10 inch</option><option value="12">12 inch</option></select></div>
+</div>
+</fieldset>
+<button type="button" id="calcBtn">Calculate Range Hood CFM</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</div>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</section>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/range-hood-cfm-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Range Hood CFM Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/range-hood-cfm-calculator/&quot;&gt;Range Hood CFM Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/range-hood-cfm-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<section>
+<h2>How to Use This Range Hood CFM Calculator</h2>
+<p>Pick your cooktop type and mounting style, then enter the width of the range or cooktop. For gas, add the combined BTU rating of all burners (it is on the spec sheet or the data plate). Optionally enter your kitchen's dimensions, then describe the duct: straight length, number of 90° elbows and diameter. The calculator returns a minimum CFM rating, a suggested shopping range, a method-by-method table, and a duct capacity check.</p>
+
+<h2>Why This Matters</h2>
+<p>CFM (cubic feet per minute) is how much air a hood moves. Too little and grease, steam and combustion by-products linger, coating cabinets and leaving the kitchen smelling like last night's salmon. Too much and you pay for a louder, more expensive hood, waste conditioned air, and may trigger makeup air requirements that add cost and complexity.</p>
+<p>Real kitchens show the trade-offs. A 30-inch electric range used for weeknight cooking needs roughly 250 CFM. Swap it for a 60,000 BTU gas range with a high-output searing burner and the number climbs to about 600 CFM, because every BTU burned makes heat and moisture to remove. Put that same range on an island and the hood has to fight cross-drafts, so planners add about 50%, which means roughly 900 CFM.</p>
+<p>The duct matters as much as the hood. A hood rated at 600 CFM on the showroom floor can deliver far less through 40 feet of 6-inch duct with four elbows. Homeowners, remodelers, and kitchen designers use a calculation like this one before buying, because the hood, duct size and makeup air plan should be chosen together, not one at a time.</p>
+
+<h2>How It's Calculated</h2>
+<p>The tool runs several common rules of thumb and uses the largest result, which errs toward more airflow rather than less:</p>
+<ul>
+<li><strong>Width method:</strong> 100 CFM per 12 inches of cooktop width. CFM = width ÷ 12 × 100.</li>
+<li><strong>Gas BTU method:</strong> 100 CFM per 10,000 BTU/hr. CFM = BTU ÷ 100.</li>
+<li><strong>Island factor:</strong> cooktop-based results are multiplied by 1.5 for island or peninsula hoods.</li>
+<li><strong>Kitchen air-change check:</strong> volume × 15 air changes per hour ÷ 60.</li>
+<li><strong>Duct adder:</strong> equivalent length = straight length + 10 ft per 90° elbow (a conservative figure; real values vary with duct size and elbow type). Beyond 25 ft of equivalent length, add 5% for every additional 10 ft, rounded up.</li>
+</ul>
+<p>Final minimum = largest base figure × (1 + duct adder), rounded <em>up</em> to the next 10 CFM, and never below 100 CFM. The shopping range tops out at 125% of that minimum, because oversizing adds noise and makeup air burden. Duct capacity is the cross-sectional area times 2,000 feet per minute, rounded down; above that velocity, noise and static pressure rise quickly.</p>
+<p>These are planning rules of thumb drawn from common manufacturer and HVI-style guidance. The 400 CFM makeup air flag follows the 2021 IRC (M1503.6). Local codes vary, and adopted editions differ, so confirm with your building department and the hood's installation manual. This tool is not engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>A homeowner has a 36-inch gas range rated at 60,000 BTU total, wall-mounted, in a 12 × 15 ft kitchen with 8 ft ceilings. The duct is 30 ft straight with two 90° elbows, 8 inches in diameter.</p>
+<ul>
+<li>Width method: 36 ÷ 12 × 100 = 300 CFM.</li>
+<li>BTU method: 60,000 ÷ 100 = 600 CFM. Wall mount, so no island factor.</li>
+<li>Kitchen check: 12 × 15 × 8 = 1,440 ft³ × 15 ÷ 60 = 360 CFM.</li>
+<li>Largest base: 600 CFM.</li>
+<li>Equivalent length: 30 + (2 × 10) = 50 ft. That is 25 ft over the threshold, so 3 steps (rounded up from 2.5) × 5% = 15%.</li>
+<li>Required: 600 × 1.15 = 690 CFM, already a multiple of 10.</li>
+<li>Shopping range: 690 to 862.5, rounded up to 870 CFM.</li>
+</ul>
+<p>The 8-inch duct carries about 698 CFM at 2,000 fpm, which is just enough for the minimum but not for the top of the range. Because 690 exceeds 400 CFM, makeup air should be planned. A 10-inch duct (about 1,090 CFM) would give comfortable headroom.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Don't shrink the duct.</strong> Never connect a hood to a duct smaller than its outlet collar. A 6-inch duct on a 900 CFM hood is a bottleneck, not a connection.</li>
+<li><strong>Use rigid metal duct and short, straight runs.</strong> Flexible foil duct has high friction and traps grease. Every elbow you remove is worth several feet of straight duct.</li>
+<li><strong>Compare at the right pressure.</strong> Manufacturers often quote CFM at zero static pressure. Look for the performance chart at 0.25 in. w.c. or higher and for the sone rating.</li>
+<li><strong>Plan makeup air early.</strong> Above 400 CFM many jurisdictions require it, and strong exhaust can backdraft gas water heaters or furnaces. A licensed HVAC contractor can design it.</li>
+<li><strong>Size the hood wider than the cooktop.</strong> A hood at least as wide as the cooktop, and 3 inches wider on each side for island setups, captures far more than a narrow one with a high CFM number.</li>
+<li><strong>Always vent outdoors.</strong> Recirculating hoods filter grease and some odor, but not heat or moisture, and their CFM ratings don't compare directly with ducted hoods.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How many CFM do I need for a gas range?</summary><p>A common rule is 100 CFM per 10,000 BTU of total burner output. A 40,000 BTU range needs about 400 CFM, and a 60,000 BTU pro-style range needs about 600 CFM, before adding anything for duct losses or island mounting.</p></details>
+<details><summary>How many CFM do I need for an electric or induction cooktop?</summary><p>Use 100 CFM per foot of cooktop width. A 30-inch cooktop needs around 250 CFM and a 36-inch cooktop about 300 CFM. Electric and induction produce less heat than gas but still make grease and steam, so don't go much below these numbers.</p></details>
+<details><summary>Why does an island hood need more CFM?</summary><p>An island hood has no wall behind it, so room drafts and open sides let smoke escape. Planners commonly add about 50% (150 CFM per linear foot instead of 100) to compensate.</p></details>
+<details><summary>When do I need makeup air for a range hood?</summary><p>Under the 2021 IRC (M1503.6), makeup air is required for kitchen exhaust systems capable of more than 400 CFM. Some local codes set different limits, so check with your building department.</p></details>
+<details><summary>Is a higher CFM range hood always better?</summary><p>No. Past a point, higher CFM means more noise, more conditioned air pulled out of the house, and possible makeup air requirements. Pick the lowest rating that meets your calculated minimum, with some headroom for your duct run.</p></details>
+<details><summary>How much does duct length reduce range hood airflow?</summary><p>Every foot of duct and every elbow adds resistance, and the effect grows with smaller diameters. This calculator treats each 90° elbow as 10 ft of straight duct and adds 5% airflow per 10 ft beyond 25 ft of equivalent length, a conservative planning figure rather than a measurement.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/hvac-ventilation-cfm-air-changes-calculator/">HVAC Ventilation CFM Room Air Changes Calculator</a></li>
+<li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+<li><a href="/arc-length-calculator/">Arc Length Calculator (Radius, Chord &amp; Rise)</a></li>
+<li><a href="/hip-roof-calculator/">Hip Roof Calculator</a></li>
+<li><a href="/hvac-installation-cost-calculator/">HVAC Installation Cost Calculator</a></li>
+<li><a href="/sod-calculator/">Sod Calculator</a></li>
+</ul>
+</section>
+<div class="ad-slot" id="ad-bottom"></div>
+</main>
+<footer><div class="wrap">
+<a href="/about/">About</a> | <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> | <a href="/contact/">Contact</a>
+<p>© <span id="yr">2025</span> toolwick.com</p></div></footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n,d){d=d||0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+$('yr').textContent=new Date().getFullYear();
+function err(id,m){var e=$('e-'+id),i=$(id);e.textContent=m||'';if(m){i.classList.add('bad');i.setAttribute('aria-invalid','true')}else{i.classList.remove('bad');i.removeAttribute('aria-invalid')}}
+function num(id){var s=$(id).value.trim();return s===''?NaN:Number(s)}
+function clearRes(){var r=$('results');r.innerHTML=''}
+function toggleFuel(){$('btuWrap').classList.toggle('hide',$('fuel').value!=='gas')}
+$('fuel').addEventListener('change',toggleFuel);
+$('ductLen').addEventListener('input',function(){$('ductLenVal').textContent=this.value});
+var lastText='';
+function cap(d){return Math.floor(Math.PI*Math.pow(d/24,2)*2000)}
+function calculate(){
+['width','btu','kl','kw','kh','elbows'].forEach(function(i){err(i,'')});
+var ok=true,gas=$('fuel').value==='gas',island=$('mount').value==='island';
+var w=num('width');
+if(!(w>=12&&w<=72)){err('width','Enter a cooktop width between 12 and 72 inches.');ok=false}
+var b=0;
+if(gas){b=num('btu');if(!(b>=5000&&b<=300000)){err('btu','Enter total burner output between 5,000 and 300,000 BTU/hr.');ok=false}}
+var anyK=['kl','kw','kh'].some(function(i){return $(i).value.trim()!==''});
+var kl=num('kl'),kw=num('kw'),kh=num('kh'),useVol=false;
+if(anyK){
+if(!(kl>=4&&kl<=60)){err('kl','Enter 4–60 ft, or clear all three.');ok=false}
+if(!(kw>=4&&kw<=60)){err('kw','Enter 4–60 ft, or clear all three.');ok=false}
+if(!(kh>=6&&kh<=20)){err('kh','Enter 6–20 ft, or clear all three.');ok=false}
+useVol=ok}
+var el=num('elbows');
+if(!(Number.isInteger(el)&&el>=0&&el<=20)){err('elbows','Enter a whole number from 0 to 20.');ok=false}
+if(!ok){clearRes();return}
+var len=Number($('ductLen').value),dia=Number($('ductDia').value);
+var mult=island?1.5:1;
+var widthCfm=w/12*100*mult;
+var btuCfm=gas?b/100*mult:0;
+var cook=Math.max(widthCfm,btuCfm);
+var volCfm=useVol?kl*kw*kh*15/60:0;
+var base=Math.max(cook,volCfm);
+var gov=base===volCfm&&volCfm>cook?'Kitchen air-change check':(gas&&btuCfm>=widthCfm?'Gas BTU method':'Width method');
+var eq=len+el*10;
+var steps=eq>25?Math.ceil((eq-25)/10):0;
+var adder=steps*5;
+var req=base*(1+adder/100);
+var minCfm=Math.max(100,Math.ceil(req/10-1e-9)*10);
+var upper=Math.ceil(minCfm*1.25/10-1e-9)*10;
+var selCap=cap(dia),sizes=[6,7,8,10,12],minDia=null;
+for(var i=0;i<sizes.length;i++){if(cap(sizes[i])>=minCfm){minDia=sizes[i];break}}
+var warns='';
+if(minCfm>400)warns+='<div class="warn"><strong>Makeup air likely required.</strong> Kitchen exhaust above 400 CFM triggers makeup air provisions in the 2021 IRC (M1503.6), and strong exhaust can backdraft gas appliances. Check your local code and plan makeup air with an HVAC professional.</div>';
+if(selCap<minCfm)warns+='<div class="warn bad2"><strong>Duct too small.</strong> A '+dia+'-inch duct carries about '+fmt(selCap)+' CFM at 2,000 fpm, below your '+fmt(minCfm)+' CFM minimum. '+(minDia?'Use at least a '+minDia+'-inch duct.':'This needs a duct larger than 12 inches or multiple runs; consult a professional.')+'</div>';
+else if(selCap<upper)warns+='<div class="warn">Your '+dia+'-inch duct (about '+fmt(selCap)+' CFM) handles the minimum but not the top of the shopping range. Choose a hood near the low end, or upsize the duct.</div>';
+if(eq>100)warns+='<div class="warn">Equivalent duct length of '+fmt(eq)+' ft is very long. Check your hood\u2019s maximum allowed duct length, and shorten the run if possible.</div>';
+var rows='<tr><td>Width method ('+fmt(w,1)+' in'+(island?', island ×1.5':'')+')</td><td class="r">'+fmt(widthCfm)+'</td></tr>';
+if(gas)rows+='<tr><td>Gas BTU method ('+fmt(b)+' BTU/hr'+(island?', island ×1.5':'')+')</td><td class="r">'+fmt(btuCfm)+'</td></tr>';
+rows+='<tr><td>Kitchen air-change check (15 ACH)</td><td class="r">'+(useVol?fmt(volCfm):'Skipped')+'</td></tr>';
+rows+='<tr><td><strong>Governing base: '+gov+'</strong></td><td class="r"><strong>'+fmt(base)+'</strong></td></tr>';
+rows+='<tr><td>Equivalent duct length ('+fmt(len)+' ft + '+el+' × 10 ft)</td><td class="r">'+fmt(eq)+' ft</td></tr>';
+rows+='<tr><td>Duct loss adder</td><td class="r">+'+adder+'%</td></tr>';
+rows+='<tr><td>Required airflow</td><td class="r">'+fmt(req,1)+'</td></tr>';
+rows+='<tr><td><strong>Minimum rating (rounded up)</strong></td><td class="r"><strong>'+fmt(minCfm)+'</strong></td></tr>';
+var drows='';
+sizes.forEach(function(s){var c=cap(s),st=c>=upper?'Good':(c>=minCfm?'Minimum only':'Too small');drows+='<tr><td>'+s+' in'+(s===dia?' (selected)':'')+'</td><td class="r">'+fmt(c)+'</td><td class="r">'+st+'</td></tr>'});
+var html='<div class="fade" id="fade"><div class="big"><div class="lbl">Minimum range hood rating</div><div class="num">'+fmt(minCfm)+' CFM</div><p>Suggested shopping range: <strong>'+fmt(minCfm)+'–'+fmt(upper)+' CFM</strong></p></div>'+warns+
+'<p class="tt">How the number was built (CFM)</p><div class="tw"><table><thead><tr><th>Step</th><th class="r">Value</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+'<p class="tt">Duct capacity at 2,000 fpm</p><div class="tw"><table><thead><tr><th>Round duct</th><th class="r">Max CFM</th><th class="r">Status</th></tr></thead><tbody>'+drows+'</tbody></table></div>'+
+'<button type="button" class="copy" id="copyBtn">Copy results</button>'+
+'<p class="note">Planning estimate from common rules of thumb (width, BTU and air-change methods) and the 2021 IRC makeup air threshold. Results are rounded up for safety. Local codes vary; follow the hood manufacturer\u2019s installation manual and confirm with your building department. This is not engineering, permit or inspection approval.</p></div>';
+lastText='Range hood CFM: minimum '+fmt(minCfm)+' CFM (shop '+fmt(minCfm)+'-'+fmt(upper)+' CFM). '+(gas?'Gas, '+fmt(b)+' BTU/hr. ':'Electric/induction. ')+fmt(w,1)+' in cooktop, '+(island?'island':'wall')+' mount. Duct: '+dia+' in, '+fmt(len)+' ft + '+el+' elbows (equivalent '+fmt(eq)+' ft, +'+adder+'%). Governing method: '+gov+'. Calculated at toolwick.com/range-hood-cfm-calculator/';
+requestAnimationFrame(function(){
+$('results').innerHTML=html;
+$('svgCfm').textContent=fmt(minCfm)+' CFM';
+$('svgDuct').textContent=dia+' in duct · '+fmt(len)+' ft + '+el+' elbow'+(el===1?'':'s');
+$('svgWidth').textContent=fmt(w,1).replace(/\.0$/,'')+' in cooktop';
+$('svgMount').textContent=gas?'30–36 in':'24–30 in';
+requestAnimationFrame(function(){var f=$('fade');if(f)f.classList.add('show')});
+});
+}
+$('calcBtn').addEventListener('click',function(){requestAnimationFrame(calculate)});
+$('form').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')){e.preventDefault();requestAnimationFrame(calculate)}});
+$('results').addEventListener('click',function(e){
+if(e.target.id!=='copyBtn')return;
+var btn=e.target;
+function done(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy results'},2000)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fallback)}else fallback();
+function fallback(){var t=document.createElement('textarea');t.value=lastText;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(t);done()}
+});
+toggleFuel();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
