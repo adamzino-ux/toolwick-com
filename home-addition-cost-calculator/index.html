@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Home Addition Cost Calculator | Toolwick</title>
+<meta name="description" content="Free home addition cost calculator: estimate a bedroom, bath, kitchen or second-story addition by size, finish, region and foundation.">
+<link rel="canonical" href="https://toolwick.com/home-addition-cost-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Home Addition Cost Calculator", "url": "https://toolwick.com/home-addition-cost-calculator/", "description": "Free home addition cost calculator: estimate a bedroom, bath, kitchen or second-story addition by size, finish, region and foundation.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Home Addition Cost Calculator", "item": "https://toolwick.com/home-addition-cost-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a home addition cost per square foot?", "acceptedAnswer": {"@type": "Answer", "text": "Most additions fall between about $100 and $300 per square foot, depending on type, finishes and location. Kitchens and bathrooms sit at the high end because of plumbing and cabinetry, while simple family rooms and garages cost less."}}, {"@type": "Question", "name": "Is it cheaper to build up or build out?", "acceptedAnswer": {"@type": "Answer", "text": "Building out needs a new foundation and roof, while building up avoids the foundation but often needs structural reinforcement and a temporary roof removal. Neither is always cheaper, so compare both options with this calculator and a structural engineer's input."}}, {"@type": "Question", "name": "Does the estimate include permits and design fees?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the calculator adds 10% of construction and foundation costs for design, engineering and permits. Actual fees vary by jurisdiction, and complex projects can run higher."}}, {"@type": "Question", "name": "How much contingency should I add to an addition budget?", "acceptedAnswer": {"@type": "Answer", "text": "Fifteen percent is a common minimum, and 20% or more is smart for older homes or unknown site conditions. The slider lets you test how contingency changes the total."}}, {"@type": "Question", "name": "How much more does a basement or crawlspace cost than a slab?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator treats a slab as included in the base rate, then adds $15 per square foot for a crawlspace and $60 for a full basement, scaled by region. Rock, high water tables and deep frost lines can push real costs well above those figures."}}, {"@type": "Question", "name": "Is this estimate a quote I can rely on for permits?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a planning estimate only, not a contractor bid, an engineering design or permit approval. Local codes, material prices and labor rates vary, so confirm everything with licensed professionals and your local building department."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0;padding:.9rem 0}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem}
+h1{font-size:1.8rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem}
+p{margin:0 0 1rem}
+a{color:#0077b6;text-decoration:underline}
+nav a{text-decoration:none}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{margin-bottom:1.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=number],select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;min-height:44px;background:#fff;color:#1a1a2e;font-family:inherit}
+input[type=range]{width:100%;min-height:44px;accent-color:#0077b6}
+input:focus,select:focus,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.err input,.err select{border-color:#e74c3c}
+.msg{color:#c0392b;font-size:.85rem;margin-top:.3rem;display:none}
+.err .msg{display:block}
+.hint{font-size:.85rem;color:#666;margin-top:.3rem}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+button{background:#0077b6;color:#fff;border:0;padding:12px 24px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;width:100%;font-family:inherit}
+button:hover{background:#006299}
+button.small{width:auto;background:#fff;color:#0077b6;border:1px solid #0077b6;padding:8px 16px;font-size:.85rem;font-weight:500}
+button.small:hover{background:#f0f8fc}
+#results{margin-top:1.5rem}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.key{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1.5rem}
+.key .big{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.2}
+.key .lbl{font-size:.9rem;color:#444}
+.tw{overflow-x:auto;margin-bottom:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#fafafa}
+th.n,td.n{text-align:right}
+tr.tot td{font-weight:700}
+h3{font-size:1rem;margin:0 0 .5rem}
+.note{font-size:.85rem;color:#4a3b00;background:#fff8e6;border-left:4px solid #d4a017;padding:.75rem 1rem;border-radius:4px;margin-bottom:1rem}
+.safety{margin:1.25rem 0;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e0e0e0;padding:.75rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 .5rem}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0}
+.rel li{margin:0;padding:10px 0;border-bottom:1px solid #eee}
+.rel a{display:inline-block;min-height:24px;font-weight:600}
+.rel span{display:block;font-size:.85rem;color:#555}
+footer{border-top:1px solid #e0e0e0;margin-top:2rem;padding:1.5rem 0 2rem;font-size:.9rem;color:#555}
+footer a{margin-right:1rem;display:inline-block;min-height:24px}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:0}.card{padding:1.25rem}h1{font-size:1.5rem}.key .big{font-size:2rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/home-addition-cost-calculator/">
+<meta property="og:title" content="Home Addition Cost Calculator">
+<meta property="og:description" content="Free home addition cost calculator: estimate a bedroom, bath, kitchen or second-story addition by size, finish, region and foundation.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Home Addition Cost Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>Use this home addition cost calculator to estimate what a room addition will cost based on the type of space, its footprint, finish level, your region and the foundation. You get a budget figure, a realistic range, and a line-by-line breakdown.</p>
+
+<div class="card">
+<div class="diagram">
+<svg id="dia" viewBox="0 0 400 255" role="img" aria-label="Plan view of a home addition attached to an existing house, showing length, width and area">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0077b6"/></marker></defs>
+<rect x="60" y="15" width="280" height="50" fill="#fff" stroke="#bdbdbd" stroke-width="2"/>
+<text x="200" y="45" text-anchor="middle" font-size="13" fill="#1a1a2e">Existing house</text>
+<rect id="dRect" x="90" y="65" width="220" height="120" fill="#e6f3fa" stroke="#0077b6" stroke-width="3"/>
+<line id="gL" x1="90" y1="185" x2="90" y2="203" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line id="gR" x1="310" y1="185" x2="310" y2="203" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line id="gT" x1="90" y1="65" x2="68" y2="65" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line id="gB" x1="90" y1="185" x2="68" y2="185" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line id="dimL" x1="90" y1="200" x2="310" y2="200" stroke="#0077b6" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text id="tL" x="200" y="220" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a2e">Length</text>
+<line id="dimW" x1="72" y1="65" x2="72" y2="185" stroke="#0077b6" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text id="tW" x="64" y="129" text-anchor="end" font-size="13" font-weight="600" fill="#1a1a2e">Width</text>
+<text id="tA" x="200" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#0077b6">Area</text>
+<text id="tT" x="200" y="246" text-anchor="middle" font-size="12" fill="#1a1a2e">Choose a type and size</text>
+</svg>
+</div>
+
+<div class="field" id="f-type"><label for="type">Type of addition</label>
+<select id="type">
+<option value="family">Family room / living space</option>
+<option value="bedroom">Bedroom</option>
+<option value="suite">Primary suite (bedroom + bath)</option>
+<option value="bath">Bathroom</option>
+<option value="kitchen">Kitchen</option>
+<option value="sun">Sunroom</option>
+<option value="inlaw">In-law suite</option>
+<option value="garage">Attached garage</option>
+<option value="second">Second-story addition</option>
+</select></div>
+
+<div class="row">
+<div class="field" id="f-len"><label for="len">Length along house wall (ft)</label>
+<input type="number" id="len" value="20" min="0" step="any" inputmode="decimal" aria-describedby="e-len"><div class="msg" id="e-len"></div></div>
+<div class="field" id="f-wid"><label for="wid">Width out from house (ft)</label>
+<input type="number" id="wid" value="15" min="0" step="any" inputmode="decimal" aria-describedby="e-wid"><div class="msg" id="e-wid"></div></div>
+</div>
+
+<div class="row">
+<div class="field"><label for="qual">Finish level</label>
+<select id="qual"><option value="0.8">Builder-grade</option><option value="1" selected>Mid-range</option><option value="1.35">High-end</option></select></div>
+<div class="field"><label for="reg">Regional cost level</label>
+<select id="reg"><option value="0.85">Lower-cost area</option><option value="1" selected>National average</option><option value="1.25">Higher-cost metro</option><option value="1.5">Highest-cost metro</option></select></div>
+</div>
+
+<div class="field"><label for="fnd">Foundation type</label>
+<select id="fnd"><option value="0">Slab on grade (included in base rate)</option><option value="15" selected>Crawlspace (+$15 per sq ft)</option><option value="60">Full basement (+$60 per sq ft)</option></select>
+<div class="hint" id="fh">Not used for second-story additions.</div></div>
+
+<div class="field"><label for="cont">Contingency reserve: <span id="cv">15</span>%</label>
+<input type="range" id="cont" min="10" max="30" step="1" value="15">
+<div class="ticks"><span>10%</span><span>20%</span><span>30%</span></div></div>
+
+<button id="go" type="button">Calculate Addition Cost</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<div class="safety" role="note">Planning estimate only. It is not a contractor bid, engineering design, or permit or inspection approval. Building codes (the International Residential Code as locally adopted) and costs vary by location. Verify results with your local building department and use licensed professionals for structural, electrical, plumbing and excavation work.</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/home-addition-cost-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Home Addition Cost Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/home-addition-cost-calculator/&quot;&gt;Home Addition Cost Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/home-addition-cost-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<section>
+<h2>How to Use This Home Addition Cost Calculator</h2>
+<p>Pick the type of space you are adding, then enter its length (the side along your existing wall) and width (how far it projects out). Choose a finish level, your regional cost level, and a foundation type. The calculator returns a recommended budget, a typical price range, a cost breakdown, and a side-by-side comparison of all three finish levels. The diagram above redraws to your dimensions as you type.</p>
+
+<h2>Why This Matters</h2>
+<p>A home addition is usually the largest single renovation a household takes on, and the first number people hear is often wrong. A contractor's casual "about $150 a square foot" can turn into $230 once the foundation, permits, design fees and a few surprises are included. Knowing a realistic all-in figure before you call anyone helps you decide whether to build out, build up, or move.</p>
+<p>Consider a family with a new baby that needs a 12 × 14 bedroom. At 168 square feet, a mid-range bedroom in an average-cost area on a crawlspace, with a 15% contingency, comes to roughly $38,500 all-in. A couple in a higher-cost metro adding a 400-square-foot primary suite with the same assumptions faces a very different number: about $155,000, and over $200,000 with high-end finishes. Bathrooms and kitchens cost far more per square foot than a plain family room because of plumbing, cabinetry, tile and appliances, so a small bathroom can cost as much as a bigger bedroom.</p>
+<p>Use the estimate to size a home equity loan or cash reserve, compare against listing prices if you are weighing a move, and sanity-check bids. If a bid comes in 30% below your range, ask what was left out. If it comes in far above, ask for an itemized breakdown.</p>
+
+<h2>How It's Calculated</h2>
+<p>The calculator multiplies area by a base cost per square foot for the chosen space type, then adjusts for finish level and region. Base rates are national mid-range planning averages, not quotes. Each base rate already includes a standard slab-on-grade foundation, basic site preparation and, for second stories, ordinary structural reinforcement of the existing framing. That is why the slab option adds $0: it is the baseline.</p>
+<p><strong>Area</strong> = length × width<br>
+<strong>Construction</strong> = area × base rate × finish multiplier × regional multiplier<br>
+<strong>Foundation upgrade</strong> = area × add-on × regional multiplier (slab $0, crawlspace $15, full basement $60 per sq ft; none for second stories)<br>
+<strong>Design, engineering and permits</strong> = 10% of construction + foundation upgrade<br>
+<strong>Subtotal</strong> = construction + foundation upgrade + design and permits<br>
+<strong>Budget</strong> = subtotal × (1 + contingency %), rounded <em>up</em> to the next $500</p>
+<p>The foundation add-on is not scaled by finish level, because a crawlspace or basement costs about the same whether the room above it has laminate or hardwood. It is scaled by region. Base rates by type are: family room $170, bedroom $165, primary suite $230, bathroom $300, kitchen $280, sunroom $190, in-law suite $250, garage $100 and second story $220 per square foot at mid-range and national average. Finish multipliers are 0.80 for builder-grade, 1.00 for mid-range and 1.35 for high-end. Regional multipliers run from 0.85 to 1.50.</p>
+<p>The typical range runs from 85% to 125% of the subtotal, reflecting how much real bids vary. The breakdown table splits construction into typical trade categories; these percentages are rules of thumb and vary by project.</p>
+<p>Rounding is deliberately conservative: the budget always rounds up, and contingency cannot go below 10%. This tool covers cost only. Structural, foundation depth and egress requirements follow the International Residential Code (IRC) as adopted locally, and local codes vary. The result is not a bid, engineering design or permit approval.</p>
+
+<h2>Worked Example</h2>
+<p>A homeowner plans a 20 ft × 15 ft family room with mid-range finishes, in a national-average region, on a crawlspace, with a 15% contingency.</p>
+<ul>
+<li>Area: 20 × 15 = 300 sq ft</li>
+<li>Construction: 300 × $170 × 1.00 × 1.00 = $51,000</li>
+<li>Foundation upgrade: 300 × $15 × 1.00 = $4,500</li>
+<li>Design and permits: 10% × ($51,000 + $4,500) = $5,550</li>
+<li>Subtotal: $61,050</li>
+<li>Contingency: 15% × $61,050 = $9,157.50, giving a total of $70,207.50</li>
+<li>Budget rounded up to the next $500: <strong>$70,500</strong>, or $235.00 per sq ft all-in</li>
+</ul>
+<p>The typical range before contingency is about $51,900 to $76,300. With builder-grade finishes the same room budgets at $57,500; with high-end finishes, $93,000. Switching to a full basement adds $18,000 of foundation cost before design fees and contingency.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Don't skip contingency.</strong> Opening walls, tying into old wiring and hitting poor soil are common. Plan on 15% to 20% for older homes.</li>
+<li><strong>Budget for what the addition doesn't include.</strong> Furniture, landscaping repair, upgraded electrical panels and HVAC capacity upgrades often sit outside the base price.</li>
+<li><strong>Get three itemized bids.</strong> Compare line items, not just totals, and confirm who pulls permits and pays for inspections.</li>
+<li><strong>Check bedroom code needs early.</strong> Sleeping rooms generally need an emergency escape opening (IRC R310) and smoke alarms (IRC R314). Windows and layout affect cost.</li>
+<li><strong>Going up can cost more per square foot,</strong> but it avoids a new foundation and preserves yard space. An engineer must confirm the existing structure can carry the load.</li>
+<li><strong>Don't pick a foundation on price alone.</strong> Frost depth, soil and drainage drive what is allowed locally, and a basement costs more up front but adds usable space.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How much does a home addition cost per square foot?</summary><p>Most additions fall between about $100 and $300 per square foot, depending on type, finishes and location. Kitchens and bathrooms sit at the high end because of plumbing and cabinetry, while simple family rooms and garages cost less.</p></details>
+<details><summary>Is it cheaper to build up or build out?</summary><p>Building out needs a new foundation and roof, while building up avoids the foundation but often needs structural reinforcement and a temporary roof removal. Neither is always cheaper, so compare both options with this calculator and a structural engineer's input.</p></details>
+<details><summary>Does the estimate include permits and design fees?</summary><p>Yes, the calculator adds 10% of construction and foundation costs for design, engineering and permits. Actual fees vary by jurisdiction, and complex projects can run higher.</p></details>
+<details><summary>How much contingency should I add to an addition budget?</summary><p>Fifteen percent is a common minimum, and 20% or more is smart for older homes or unknown site conditions. The slider lets you test how contingency changes the total.</p></details>
+<details><summary>How much more does a basement or crawlspace cost than a slab?</summary><p>The calculator treats a slab as included in the base rate, then adds $15 per square foot for a crawlspace and $60 for a full basement, scaled by region. Rock, high water tables and deep frost lines can push real costs well above those figures.</p></details>
+<details><summary>Is this estimate a quote I can rely on for permits?</summary><p>No. It is a planning estimate only, not a contractor bid, an engineering design or permit approval. Local codes, material prices and labor rates vary, so confirm everything with licensed professionals and your local building department.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/three-phase-power-calculator/">Three Phase Power Calculator (Amps, kW &amp; kVA)</a><span>Size power for a workshop, garage or equipment-heavy addition.</span></li>
+<li><a href="/dehumidifier-size-calculator/">Dehumidifier Size Calculator</a><span>Plan moisture control for a new basement or crawlspace.</span></li>
+<li><a href="/range-hood-cfm-calculator/">Range Hood CFM Calculator</a><span>Plan ventilation for a kitchen addition.</span></li>
+<li><a href="/grass-seed-calculator/">Grass Seed Calculator</a><span>Repair the lawn after excavation and equipment traffic.</span></li>
+<li><a href="/arc-length-calculator/">Arc Length Calculator (Radius, Chord &amp; Rise)</a><span>Lay out arched windows, doorways or curved walls.</span></li>
+<li><a href="/hip-roof-calculator/">Hip Roof Calculator</a><span>Work out roof geometry and rafter lengths for the new roofline.</span></li>
+</ul>
+</section>
+</main>
+
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer><div class="wrap">
+<p><a href="/about/">About</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> <a href="/contact/">Contact</a></p>
+<p>© <span id="yr">2025</span> toolwick.com</p>
+</div></footer>
+
+<script>
+(function(){
+var T={family:['Family room / living space',170],bedroom:['Bedroom',165],suite:['Primary suite',230],bath:['Bathroom',300],kitchen:['Kitchen',280],sun:['Sunroom',190],inlaw:['In-law suite',250],garage:['Attached garage',100],second:['Second-story addition',220]};
+var CATS=[['Site prep, framing &amp; structure',.22],['Exterior (roof, siding, windows, doors)',.25],['Electrical, plumbing &amp; HVAC',.20],['Insulation &amp; drywall',.10],['Interior finishes (floors, trim, paint)',.23]];
+var $=function(i){return document.getElementById(i)};
+var lastText='',shown=false;
+function usd(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function num(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function val(id){var s=$(id).value.trim();return s===''?NaN:Number(s)}
+function setErr(f,e,m){$(f).classList.toggle('err',!!m);$(e).textContent=m||''}
+function chk(id,f,e,name,silent){var v=val(id);var m='';
+if(isNaN(v))m='Enter the '+name+' in feet.';
+else if(v<4)m='Must be at least 4 ft.';
+else if(v>150)m='Enter 150 ft or less.';
+setErr(f,e,silent?'':m);return m?null:v}
+function diagram(L,W,type){
+var ok=isFinite(L)&&isFinite(W)&&L>0&&W>0;
+var s=ok?Math.min(220/L,120/W):0;
+var w=ok?L*s:220,h=ok?W*s:120,x=200-w/2,y=65,b=y+h,r=x+w;
+var A=function(id,o){var e=$(id);for(var k in o)e.setAttribute(k,o[k])};
+A('dRect',{x:x,width:w,height:h});
+A('gL',{x1:x,x2:x,y1:b,y2:b+18});A('gR',{x1:r,x2:r,y1:b,y2:b+18});
+A('gT',{x1:x,x2:x-22,y1:y,y2:y});A('gB',{x1:x,x2:x-22,y1:b,y2:b});
+A('dimL',{x1:x,x2:r,y1:b+15,y2:b+15});A('tL',{y:b+34});
+A('dimW',{x1:x-18,x2:x-18,y1:y,y2:b});A('tW',{x:x-24,y:y+h/2+4});
+A('tA',{y:y+h/2+5});
+$('tL').textContent=ok?num(L,L%1?1:0)+' ft':'Length';
+$('tW').textContent=ok?num(W,W%1?1:0)+' ft':'Width';
+$('tA').textContent=ok?num(L*W,L*W%1?1:0)+' sq ft':'Area';
+$('tT').textContent=T[type][0]+' · base $'+T[type][1]+'/sq ft (mid-range)';
+}
+function live(){requestAnimationFrame(function(){
+var t=$('type').value;
+var sec=t==='second';$('fnd').disabled=sec;$('fh').textContent=sec?'Not used: a second story builds on your existing foundation.':'Deeper foundations cost more; depth must meet local frost requirements.';
+$('cv').textContent=$('cont').value;
+diagram(val('len'),val('wid'),t);})}
+function est(L,W,t,q,r,f,c){
+var a=L*W,base=T[t][1];
+var con=a*base*q*r,fnd=t==='second'?0:a*f*r;
+var soft=.10*(con+fnd),sub=con+fnd+soft,cont=sub*c/100,tot=sub+cont;
+return{a:a,con:con,fnd:fnd,soft:soft,sub:sub,cont:cont,tot:tot,bud:Math.ceil(tot/500)*500};
+}
+function calc(silent){
+var L=chk('len','f-len','e-len','length',silent),W=chk('wid','f-wid','e-wid','width',silent);
+if(L===null||W===null){shown=false;requestAnimationFrame(function(){$('results').innerHTML='';});return}
+var t=$('type').value,q=+$('qual').value,r=+$('reg').value,f=+$('fnd').value,c=+$('cont').value;
+var e=est(L,W,t,q,r,f,c);
+var sc=[['Builder-grade',.8],['Mid-range',1],['High-end',1.35]].map(function(x){var z=est(L,W,t,x[1],r,f,c);return[x[0],z.bud,z.bud/z.a,x[1]===q]});
+var lo=e.sub*.85,hi=e.sub*1.25,pp=e.bud/e.a;
+var wr='<div class="tw" tabindex="0" role="region" aria-label="Scrollable table">';
+var h='<div class="fade"><div class="key"><div class="lbl">Recommended budget ('+c+'% contingency, rounded up)</div><div class="big">'+usd(e.bud)+'</div><div class="lbl">'+num(e.a,e.a%1?1:0)+' sq ft · '+usd(pp)+' per sq ft all-in</div><div class="lbl">Typical range before contingency: '+usd(lo)+' – '+usd(hi)+'</div></div>';
+h+='<h3>Cost breakdown</h3>'+wr+'<table><thead><tr><th>Item</th><th class="n">Cost</th></tr></thead><tbody>'
++'<tr><td>Construction ('+T[t][0]+')</td><td class="n">'+usd(e.con)+'</td></tr>'
++'<tr><td>Foundation upgrade</td><td class="n">'+usd(e.fnd)+'</td></tr>'
++'<tr><td>Design, engineering &amp; permits (10%)</td><td class="n">'+usd(e.soft)+'</td></tr>'
++'<tr><td>Subtotal</td><td class="n">'+usd(e.sub)+'</td></tr>'
++'<tr><td>Contingency ('+c+'%)</td><td class="n">'+usd(e.cont)+'</td></tr>'
++'<tr class="tot"><td>Estimated total</td><td class="n">'+usd(e.tot)+'</td></tr></tbody></table></div>';
+h+='<h3>Where the construction dollars go</h3>'+wr+'<table><thead><tr><th>Category</th><th class="n">Share</th><th class="n">Cost</th></tr></thead><tbody>';
+CATS.forEach(function(k){h+='<tr><td>'+k[0]+'</td><td class="n">'+Math.round(k[1]*100)+'%</td><td class="n">'+usd(e.con*k[1])+'</td></tr>'});
+h+='</tbody></table></div>';
+h+='<h3>Finish level comparison (budget with contingency)</h3>'+wr+'<table><thead><tr><th>Finish level</th><th class="n">Budget</th><th class="n">Per sq ft</th></tr></thead><tbody>';
+sc.forEach(function(s){h+='<tr'+(s[3]?' class="tot"':'')+'><td>'+s[0]+(s[3]?' (selected)':'')+'</td><td class="n">'+usd(s[1])+'</td><td class="n">'+usd(s[2])+'</td></tr>'});
+h+='</tbody></table></div>';
+h+='<div class="note">Planning estimate only. It is not a contractor bid, engineering design, or permit approval. Prices and codes (IRC as locally adopted) vary by location. The budget is rounded up to the next $500. Slab-on-grade foundation is assumed to be included in the base rate.'+(t==='second'?' A second story requires an engineer to confirm the existing foundation and framing can carry the added load.':'')+'</div>';
+h+='<button class="small" type="button" id="cp">Copy results</button></div>';
+lastText='Home addition estimate: '+T[t][0]+', '+num(L,L%1?1:0)+' x '+num(W,W%1?1:0)+' ft ('+num(e.a,e.a%1?1:0)+' sq ft)\nRecommended budget: '+usd(e.bud)+' ('+usd(pp)+'/sq ft)\nRange before contingency: '+usd(lo)+' - '+usd(hi)+'\nConstruction '+usd(e.con)+', foundation upgrade '+usd(e.fnd)+', design/permits '+usd(e.soft)+', contingency '+usd(e.cont)+'\nEstimate only, not a bid. Toolwick.com';
+shown=true;
+requestAnimationFrame(function(){
+$('results').innerHTML=h;
+diagram(L,W,t);
+$('cp').addEventListener('click',copy);
+});
+}
+function copy(){
+var b=$('cp');
+var done=function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy results'},2000)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,done)}
+else{var ta=document.createElement('textarea');ta.value=lastText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done()}
+}
+$('go').addEventListener('click',function(){requestAnimationFrame(function(){calc(false)})});
+['len','wid','type','qual','reg','fnd','cont'].forEach(function(id){
+$(id).addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();requestAnimationFrame(function(){calc(false)})}});
+var upd=function(){live();if(shown)requestAnimationFrame(function(){calc(true)})};
+$(id).addEventListener('input',upd);
+$(id).addEventListener('change',upd);
+});
+$('yr').textContent=new Date().getFullYear();
+live();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
