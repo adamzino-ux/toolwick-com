@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Three Phase Power Calculator (Amps, kW &amp; kVA) | Toolwick</title>
+<meta name="description" content="Free three phase power calculator: convert amps, kW and kVA, find kVAR and power factor, and get NEC-based breaker and wire size suggestions.">
+<link rel="canonical" href="https://toolwick.com/three-phase-power-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Three Phase Power Calculator (Amps, kW & kVA)", "url": "https://toolwick.com/three-phase-power-calculator/", "description": "Free three phase power calculator: convert amps, kW and kVA, find kVAR and power factor, and get NEC-based breaker and wire size suggestions.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Three Phase Power Calculator (Amps, kW & kVA)", "item": "https://toolwick.com/three-phase-power-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate amps from kW in three phase?", "acceptedAnswer": {"@type": "Answer", "text": "Divide kW × 1,000 by √3 × voltage × power factor. For 30 kW at 480 V and a 0.9 power factor, that is 30,000 ÷ (1.732 × 480 × 0.9) ≈ 40.1 A per phase."}}, {"@type": "Question", "name": "What is the difference between kW and kVA?", "acceptedAnswer": {"@type": "Answer", "text": "kW is real power that does useful work, while kVA is apparent power, the total the source must supply. kW equals kVA multiplied by the power factor, so a 100 kVA load at 0.8 power factor delivers 80 kW."}}, {"@type": "Question", "name": "Why is the square root of 3 used?", "acceptedAnswer": {"@type": "Answer", "text": "The three line voltages are offset by 120°, so the voltage between two lines is √3 (about 1.732) times the voltage from line to neutral. That factor carries into the power equation for balanced loads."}}, {"@type": "Question", "name": "What power factor should I use if I don't know it?", "acceptedAnswer": {"@type": "Answer", "text": "Use 1.00 for resistive heating, about 0.85 for typical induction motors, and 0.90–0.95 for mixed commercial loads with modern drives. A lower power factor gives a higher current, so choose the lower value when sizing for safety."}}, {"@type": "Question", "name": "How many amps is 10 kW at 480 V three phase?", "acceptedAnswer": {"@type": "Answer", "text": "At a power factor of 1.0 it is about 12.0 A, and at 0.9 it is about 13.4 A. The same 10 kW at 208 V would draw about 27.8 A at unity power factor."}}, {"@type": "Question", "name": "Can I use the breaker and wire suggestion for a permit?", "acceptedAnswer": {"@type": "Answer", "text": "No. The suggestion is a conservative estimate from NEC Table 310.16 and 240.6(A) and is not engineering, permit or inspection approval. Local codes vary, so have a licensed electrician or engineer verify the design."}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/three-phase-power-calculator/">
+<meta property="og:title" content="Three Phase Power Calculator (Amps, kW &amp; kVA)">
+<meta property="og:description" content="Free three phase power calculator: convert amps, kW and kVA, find kVAR and power factor, and get NEC-based breaker and wire size suggestions.">
+<meta property="og:site_name" content="Toolwick">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #eee;padding:.5rem 0}
+nav a{font-weight:700;font-size:1.15rem;color:#0077b6;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.85rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;line-height:1.3;margin:2.5rem 0 .75rem}
+p{margin:0 0 1rem}
+a{color:#0077b6;text-decoration:underline}
+.lead{color:#444;font-size:1.05rem}
+.diagram{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:8px;padding:1rem;margin:0 0 2rem}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram svg text{font-size:15px;fill:#1a1a2e}
+.diagram .cap{font-size:.85rem;color:#555;margin:.5rem 0 0;text-align:center}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:2rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.5rem}
+.tab{flex:1;min-height:44px;padding:8px 10px;background:#f8f9fa;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:.9rem;font-weight:500;color:#1a1a2e;cursor:pointer}
+.tab.on{background:#0077b6;border-color:#0077b6;color:#fff}
+.field{margin-bottom:1.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=text],select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;background:#fff;color:#1a1a2e}
+input[type=text]:focus,select:focus,input[type=range]:focus-visible,.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.copy:focus-visible,summary:focus-visible,.tw:focus-visible,a:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.bad{border-color:#e74c3c}
+.err{color:#c0392b;font-size:.85rem;margin-top:.35rem}
+.hint{color:#666;font-size:.82rem;margin-top:.35rem}
+.hidden,[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.chip{min-height:44px;padding:0 14px;background:#f8f9fa;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:.9rem;color:#1a1a2e;cursor:pointer}
+.chip:hover{background:#e8f1f8}
+input[type=range]{width:100%;min-height:44px;accent-color:#0077b6;margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn{width:100%;min-height:44px;padding:12px 24px;background:#0077b6;color:#fff;border:0;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#006299}
+.res{opacity:0;transition:opacity .3s ease;margin-top:2rem}
+.res:empty{display:none}
+.res.show{opacity:1}
+.key{text-align:center;padding:1.25rem 1rem;background:#f8f9fa;border-radius:8px;margin-bottom:1.5rem}
+.kn{font-size:2.5rem;font-weight:700;color:#0077b6;line-height:1.15;word-break:break-word}
+.kl{color:#555;font-size:.95rem}
+.sh{font-weight:600;margin:1.5rem 0 .5rem}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.6rem .75rem;border-bottom:1px solid #e5e5e5;text-align:left}
+th{background:#f0f0f0;font-weight:600}
+tr:nth-child(even) td{background:#fafafa}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{font-weight:700}
+.note{background:#f8f9fa;border-left:4px solid #0077b6;padding:.75rem 1rem;font-size:.85rem;color:#444;margin-top:1.25rem;border-radius:0 6px 6px 0}
+.copy{margin-top:1rem;min-height:44px;padding:8px 16px;background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;font:inherit;font-size:.85rem;cursor:pointer}
+.safety{margin:0 0 2rem;padding:.8rem 1rem;border-left:4px solid #b58900;background:#fff8e1;font-size:.88rem;line-height:1.5;color:#4a3b00;border-radius:0 6px 6px 0}
+.ad-slot{min-height:0;margin:0}
+.formula{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;padding:.75rem 1rem;font-family:Consolas,Menlo,monospace;font-size:.88rem;line-height:1.8;overflow-x:auto;margin:0 0 1rem;white-space:pre}
+ul{padding-left:1.25rem;margin:0 0 1rem}
+li{margin-bottom:.5rem}
+details{border-bottom:1px solid #e5e5e5;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;padding:.75rem 0;min-height:44px}
+details p{color:#333}
+.related{list-style:none;padding:0;display:grid;gap:.5rem}
+.related li{margin:0}
+.related a{display:block;padding:.75rem 1rem;background:#f8f9fa;border:1px solid #e5e5e5;border-radius:6px;min-height:44px}
+.rh{font-size:.9rem;font-weight:600;color:#444;margin:1rem 0 .5rem}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#555}
+footer a{margin-right:1rem;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:640px){
+.card{padding:1.25rem}
+.tabs{flex-direction:column}
+.row{grid-template-columns:1fr}
+h1{font-size:1.55rem}
+.kn{font-size:2.1rem}
+}
+</style>
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<h1>Three Phase Power Calculator (Amps, kW &amp; Kva)</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p class="lead">Use this three phase power calculator to convert between amps, kilowatts and kilovolt-amps for a balanced three-phase load, then get a conservative NEC-based breaker and wire size suggestion. Enter the line-to-line voltage, power factor and one known value.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 600 250" role="img" aria-labelledby="svt svd">
+<title id="svt">Three-phase circuit and power triangle</title>
+<desc id="svd">Three conductors L1, L2 and L3 run from a source to a load. A power triangle shows kW, kVAR and kVA with the phase angle.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<line x1="330" y1="20" x2="330" y2="235" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="10" y="60" width="60" height="120" rx="4" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="40" y="115" text-anchor="middle">3Φ</text>
+<text x="40" y="135" text-anchor="middle">Source</text>
+<rect x="240" y="60" width="70" height="120" rx="4" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="275" y="125" text-anchor="middle">Load</text>
+<g stroke="#0077b6" stroke-width="2.5"><line x1="70" y1="85" x2="240" y2="85"/><line x1="70" y1="120" x2="240" y2="120"/><line x1="70" y1="155" x2="240" y2="155"/></g>
+<polygon points="195,85 183,79 183,91" fill="#0077b6"/>
+<text x="76" y="79">L1</text><text x="76" y="114">L2</text><text x="76" y="149">L3</text>
+<text id="sI" x="150" y="72" text-anchor="middle">I</text>
+<line x1="215" y1="89" x2="215" y2="151" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="sV" x="165" y="208" text-anchor="middle">V (L–L)</text>
+<text x="165" y="228" text-anchor="middle" style="font-size:13px;fill:#555">dashed arrow = line-to-line voltage</text>
+<text id="stt" x="440" y="22" text-anchor="middle">Power triangle</text>
+<line x1="345" y1="205" x2="535" y2="205" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="4 4"/>
+<polygon id="tri" points="355,205 486,205 486,123" fill="rgba(0,119,182,.08)" stroke="#0077b6" stroke-width="2.5"/>
+<path id="ra" d="" fill="none" stroke="#1a1a2e" stroke-width="1.2"/>
+<text id="tkw" x="420" y="225" text-anchor="middle">kW</text>
+<text id="tkvar" x="494" y="168">kVAR</text>
+<text id="tkva" x="414" y="158" text-anchor="end">kVA</text>
+</svg>
+<p class="cap">The diagram updates with your values when you press Calculate.</p>
+</div>
+
+<div class="card">
+<div class="tabs" role="group" aria-label="What do you know?">
+<button type="button" class="tab on" data-mode="amps" aria-pressed="true">Amps → kW &amp; kVA</button>
+<button type="button" class="tab" data-mode="kw" aria-pressed="false">kW → Amps</button>
+<button type="button" class="tab" data-mode="kva" aria-pressed="false">kVA → Amps</button>
+</div>
+<form id="f" novalidate>
+<div class="field">
+<label for="i-v">Line-to-line voltage (V)</label>
+<input type="text" id="i-v" inputmode="decimal" value="480" autocomplete="off" aria-describedby="e-v">
+<div class="chips" role="group" aria-label="Common voltages">
+<button type="button" class="chip" data-v="208">208 V</button>
+<button type="button" class="chip" data-v="240">240 V</button>
+<button type="button" class="chip" data-v="380">380 V</button>
+<button type="button" class="chip" data-v="400">400 V</button>
+<button type="button" class="chip" data-v="415">415 V</button>
+<button type="button" class="chip" data-v="480">480 V</button>
+<button type="button" class="chip" data-v="600">600 V</button>
+</div>
+<div class="err" id="e-v" hidden></div>
+</div>
+
+<div class="field" id="g-amps">
+<label for="i-amps">Line current (amps)</label>
+<input type="text" id="i-amps" inputmode="decimal" placeholder="e.g. 65" autocomplete="off" aria-describedby="e-amps">
+<div class="err" id="e-amps" hidden></div>
+</div>
+<div class="field hidden" id="g-kw">
+<label for="i-kw">Real power (kW)</label>
+<input type="text" id="i-kw" inputmode="decimal" placeholder="e.g. 30" autocomplete="off" aria-describedby="e-kw">
+<div class="err" id="e-kw" hidden></div>
+</div>
+<div class="field hidden" id="g-kva">
+<label for="i-kva">Apparent power (kVA)</label>
+<input type="text" id="i-kva" inputmode="decimal" placeholder="e.g. 100" autocomplete="off" aria-describedby="e-kva">
+<div class="err" id="e-kva" hidden></div>
+</div>
+
+<div class="field">
+<label for="pf">Power factor: <span id="pfv">0.85</span></label>
+<input type="range" id="pf" min="0.5" max="1" step="0.01" value="0.85">
+<div class="ticks" aria-hidden="true"><span>0.50</span><span>0.75</span><span>1.00</span></div>
+<div class="hint">Resistive heaters ≈ 1.00, induction motors ≈ 0.80–0.90. Use the nameplate value when you have it.</div>
+</div>
+
+<div class="row">
+<div class="field">
+<label for="lt">Load type (for sizing)</label>
+<select id="lt"><option value="c">Continuous load (125%)</option><option value="n">Non-continuous load (100%)</option></select>
+</div>
+<div class="field">
+<label for="mat">Conductor material</label>
+<select id="mat"><option value="cu">Copper</option><option value="al">Aluminum</option></select>
+</div>
+</div>
+<button type="submit" class="btn" id="go">Calculate</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<p class="hint" style="margin-top:.75rem">The sizing suggestion is for general feeder and branch loads. Motor circuits follow NEC Article 430 and are not sized by this tool.</p>
+</form>
+
+<div class="res" id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/three-phase-power-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Three Phase Power Calculator (Amps, kW &amp;amp; kVA)&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/three-phase-power-calculator/&quot;&gt;Three Phase Power Calculator (Amps, kW &amp;amp; kVA)&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/three-phase-power-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<div class="safety" role="note"><strong>Estimates for planning only.</strong> Building and electrical codes vary by location and edition. Verify results with your local authority having jurisdiction, and use a licensed electrician or engineer for the actual design and installation.</div>
+
+<h2>How to Use This Three Phase Power Calculator</h2>
+<p>Choose the tab that matches what you already know: current in amps, real power in kilowatts, or apparent power in kilovolt-amps. Enter the line-to-line voltage (tap a preset such as 208, 400 or 480 V), set the power factor with the slider, and press Calculate. You get line current, kW, kVA, kVAR and phase angle, plus a conservative breaker and conductor suggestion and two comparison tables showing how voltage and power factor change the current.</p>
+<p>The two dropdowns only affect the sizing suggestion. Continuous loads (running three hours or more) are sized at 125 percent of the calculated current, while non-continuous loads use 100 percent. Motor circuits are a special case under NEC Article 430 and need their own calculation from the motor's table full-load current.</p>
+
+<h2>Why This Matters</h2>
+<p>Three-phase power runs most commercial buildings, factories, farms, pumping stations and larger workshops, and nearly every question about it comes down to converting between amps, kW and kVA. An electrician adding a 30 kW electric heater to a 480 V panel needs to know it draws about 36 A, not the roughly 62 A a single-phase formula would suggest. A facility manager comparing a 100 kVA generator at 400 V needs to know it can deliver about 144 A per phase, and that at a 0.8 power factor only 80 kW of that is usable real power. A shop owner buying a three-phase CNC mill wants to confirm the existing feeder can carry it before the machine is delivered.</p>
+<p>Utility bills, transformer ratings, UPS capacity and generator sizing all hinge on the same relationships. Voltage matters too: a 50 kVA load draws about 139 A at 208 V but only about 60 A at 480 V, which is why larger installations use higher voltages to keep conductors, breakers and losses smaller. Getting these numbers right early prevents undersized wire, nuisance trips and expensive change orders.</p>
+
+<h2>How It's Calculated</h2>
+<p>For a balanced three-phase load, the calculator uses these standard relationships, where V is the line-to-line voltage and I is the line current:</p>
+<div class="formula">kVA  = √3 × V × I ÷ 1,000
+kW   = kVA × PF
+I    = kW × 1,000 ÷ (√3 × V × PF)
+I    = kVA × 1,000 ÷ (√3 × V)
+kVAR = √(kVA² − kW²)
+φ    = arccos(PF)</div>
+<p>The square root of 3 (about 1.732) appears because the three phase voltages are 120° apart, so the voltage between any two lines is √3 times the voltage from a line to neutral. A 480Y/277 V system, for example, has 277 V line-to-neutral and 480 V line-to-line. Always enter the line-to-line value here.</p>
+<p>The sizing suggestion follows a conservative reading of the NEC (2017–2023 editions). Design current is multiplied by 125% for continuous loads (NEC 210.20(A) and 215.2(A)(1)). The result is rounded up to the next standard breaker rating in NEC 240.6(A). The conductor is then the smallest size in the 75 °C column of NEC Table 310.16 whose ampacity is at least that breaker rating. Requiring the wire to match the breaker, rather than the lower design current, is deliberately on the safe side. Small conductors are limited to the overcurrent device ratings in NEC 240.4(D): 15 A for 14 AWG copper, 20 A for 12 AWG, 30 A for 10 AWG, and 15 A and 25 A for 12 and 10 AWG aluminum.</p>
+<p>Not included: ambient temperature correction, more than three current-carrying conductors in a raceway, voltage drop on long runs, equipment terminal temperature limits, and motor circuit rules in NEC Article 430. Local codes and amendments vary.</p>
+
+<h2>Worked Example</h2>
+<p>A packaged air handler is rated at 65 A on a 480 V three-phase supply with a power factor of 0.85, and it is treated as a continuous load.</p>
+<ul>
+<li><strong>kVA:</strong> 1.732 × 480 × 65 ÷ 1,000 = 54.04 kVA</li>
+<li><strong>kW:</strong> 54.04 × 0.85 = 45.93 kW</li>
+<li><strong>kVAR:</strong> √(54.04² − 45.93²) = 28.47 kVAR, with a phase angle of arccos(0.85) = 31.8°</li>
+<li><strong>Design current:</strong> 65 × 1.25 = 81.25 A</li>
+<li><strong>Breaker:</strong> the next standard size up from 81.25 A is 90 A</li>
+<li><strong>Copper conductor:</strong> 4 AWG carries 85 A, which is below 90 A, so 3 AWG (100 A at 75 °C) is the smallest that qualifies</li>
+</ul>
+<p>Enter 480 V, 65 A and a 0.85 power factor on the first tab and the results table shows exactly these values.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Use line-to-line voltage.</strong> Entering the 277 V line-to-neutral figure instead of 480 V makes the calculated current about 73% too high when you start from kW or kVA, and understates real power by the same factor when you start from amps. The mistake in the other direction is the unsafe one: entering 480 V on a system that is really 208 V understates the current and can lead to undersized wire and breakers.</li>
+<li><strong>Do not use single-phase formulas.</strong> Dividing watts by volts overstates three-phase current by about 73%.</li>
+<li><strong>Know whether your number is kW or kVA.</strong> Generators, transformers and UPS units are rated in kVA, while motors and heaters are usually rated in kW or horsepower. At low power factor the difference is large.</li>
+<li><strong>Use nameplate full-load amps for motors, and Article 430 for protection.</strong> Motor conductors and breakers follow NEC Article 430 tables and rules (breakers can legitimately be well above 125%), so treat this tool as a first estimate only.</li>
+<li><strong>Remember voltage drop.</strong> Long runs often need a larger conductor than ampacity alone requires, and this tool does not check that.</li>
+<li><strong>Balanced loads only.</strong> If one phase carries more current than the others, size for the highest-loaded phase.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How do you calculate amps from kW in three phase?</summary><p>Divide kW × 1,000 by √3 × voltage × power factor. For 30 kW at 480 V and a 0.9 power factor, that is 30,000 ÷ (1.732 × 480 × 0.9) ≈ 40.1 A per phase.</p></details>
+<details><summary>What is the difference between kW and kVA?</summary><p>kW is real power that does useful work, while kVA is apparent power, the total the source must supply. kW equals kVA multiplied by the power factor, so a 100 kVA load at 0.8 power factor delivers 80 kW.</p></details>
+<details><summary>Why is the square root of 3 used?</summary><p>The three line voltages are offset by 120°, so the voltage between two lines is √3 (about 1.732) times the voltage from line to neutral. That factor carries into the power equation for balanced loads.</p></details>
+<details><summary>What power factor should I use if I don't know it?</summary><p>Use 1.00 for resistive heating, about 0.85 for typical induction motors, and 0.90–0.95 for mixed commercial loads with modern drives. A lower power factor gives a higher current, so choose the lower value when sizing for safety.</p></details>
+<details><summary>How many amps is 10 kW at 480 V three phase?</summary><p>At a power factor of 1.0 it is about 12.0 A, and at 0.9 it is about 13.4 A. The same 10 kW at 208 V would draw about 27.8 A at unity power factor.</p></details>
+<details><summary>Can I use the breaker and wire suggestion for a permit?</summary><p>No. The suggestion is a conservative estimate from NEC Table 310.16 and 240.6(A) and is not engineering, permit or inspection approval. Local codes vary, so have a licensed electrician or engineer verify the design.</p></details>
+
+<h2>Related Tools</h2>
+<p class="rh">Electrical</p>
+<ul class="related">
+<li><a href="/watts-to-amps-calculator/">Watts to Amps Calculator</a></li>
+</ul>
+<p class="rh">More Toolwick calculators for home and building projects</p>
+<ul class="related">
+<li><a href="/dehumidifier-size-calculator/">Dehumidifier Size Calculator</a></li>
+<li><a href="/range-hood-cfm-calculator/">Range Hood CFM Calculator</a></li>
+<li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+<li><a href="/arc-length-calculator/">Arc Length Calculator (Radius, Chord &amp; Rise)</a></li>
+<li><a href="/hip-roof-calculator/">Hip Roof Calculator</a></li>
+</ul>
+
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer>
+<div><a href="/about/">About</a><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a></div>
+<div>© <span id="yr">2025</span> toolwick.com</div>
+</footer>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var S3=Math.sqrt(3),mode='amps',lastText='';
+var BR=[15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400,450,500,600,700,800,1000,1200,1600,2000,2500,3000,4000,5000,6000];
+var CU=[['14 AWG',15],['12 AWG',20],['10 AWG',30],['8 AWG',50],['6 AWG',65],['4 AWG',85],['3 AWG',100],['2 AWG',115],['1 AWG',130],['1/0 AWG',150],['2/0 AWG',175],['3/0 AWG',200],['4/0 AWG',230],['250 kcmil',255],['300 kcmil',285],['350 kcmil',310],['400 kcmil',335],['500 kcmil',380],['600 kcmil',420],['700 kcmil',460],['750 kcmil',475],['800 kcmil',490],['900 kcmil',520],['1000 kcmil',545]];
+var AL=[['12 AWG',15],['10 AWG',25],['8 AWG',40],['6 AWG',50],['4 AWG',65],['3 AWG',75],['2 AWG',90],['1 AWG',100],['1/0 AWG',120],['2/0 AWG',135],['3/0 AWG',155],['4/0 AWG',180],['250 kcmil',205],['300 kcmil',230],['350 kcmil',250],['400 kcmil',270],['500 kcmil',310],['600 kcmil',340],['700 kcmil',375],['750 kcmil',385],['800 kcmil',395],['900 kcmil',425],['1000 kcmil',445]];
+var TW='<div class="tw" tabindex="0" role="region" aria-label="Scrollable table">';
+function fmt(n,d){if(d===undefined)d=2;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function sv(n){if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e4)return (n/1e3).toFixed(1)+'k';if(n>=100)return n.toFixed(0);if(n>=10)return n.toFixed(1);return n.toFixed(2)}
+function num(id){var s=$(id).value.trim().replace(/,/g,'');if(s==='')return NaN;var n=Number(s);return isFinite(n)?n:NaN}
+function setErr(k,msg){var el=$('i-'+k),er=$('e-'+k);if(msg){el.classList.add('bad');el.setAttribute('aria-invalid','true');er.textContent=msg;er.hidden=false}else{el.classList.remove('bad');el.removeAttribute('aria-invalid');er.textContent='';er.hidden=true}}
+function clr(){var r=$('results');r.classList.remove('show');r.innerHTML='';lastText=''}
+function tri(pf,lab,I,V){
+var L=155,ox=355,oy=205,b=L*pf,h=L*Math.sqrt(Math.max(0,1-pf*pf));
+$('tri').setAttribute('points',ox+','+oy+' '+(ox+b)+','+oy+' '+(ox+b)+','+(oy-h));
+$('ra').setAttribute('d',(h>14&&b>14)?'M'+(ox+b-10)+' '+oy+'V'+(oy-10)+'H'+(ox+b):'');
+var a=$('tkw');a.setAttribute('x',ox+b/2);a.textContent=lab.kw;
+a=$('tkvar');a.setAttribute('x',ox+b+8);a.setAttribute('y',oy-h/2+5);a.textContent=lab.kvar;
+a=$('tkva');a.setAttribute('x',ox+b/2-6);a.setAttribute('y',oy-h/2-8);a.textContent=lab.kva;
+$('stt').textContent='Power triangle (φ = '+(Math.acos(pf)*180/Math.PI).toFixed(1)+'°)';
+if(I!==null){$('sI').textContent='I = '+I;$('sV').textContent='V (L–L) = '+V}
+}
+function calc(){
+['v','amps','kw','kva'].forEach(function(k){setErr(k,'')});
+var ok=true,V=num('i-v');
+if(isNaN(V)){setErr('v','Enter the line-to-line voltage as a number, e.g. 480.');ok=false}
+else if(V<1||V>100000){setErr('v','Voltage must be between 1 and 100,000 V.');ok=false}
+var X=num('i-'+mode),nm={amps:'the line current in amps',kw:'the real power in kW',kva:'the apparent power in kVA'}[mode];
+if(isNaN(X)){setErr(mode,'Enter '+nm+' as a number, e.g. 65.');ok=false}
+else if(X<=0){setErr(mode,'Value must be greater than 0.');ok=false}
+else if(X>1e6){setErr(mode,'Value is above 1,000,000. Please check your units.');ok=false}
+if(!ok){clr();return}
+var pf=parseFloat($('pf').value),I,kW,kVA;
+if(mode==='amps'){I=X;kVA=S3*V*I/1000;kW=kVA*pf}
+else if(mode==='kw'){kW=X;kVA=kW/pf;I=kVA*1000/(S3*V)}
+else{kVA=X;kW=kVA*pf;I=kVA*1000/(S3*V)}
+var kVAR=Math.sqrt(Math.max(0,kVA*kVA-kW*kW)),phi=Math.acos(pf)*180/Math.PI;
+var f=$('lt').value==='c'?1.25:1,mat=$('mat').value,mca=I*f,brk=BR.find(function(b){return b>=mca});
+var vs=fmt(V,Number.isInteger(V)?0:1),brkTxt,wire,sizing;
+if(V>1000){sizing=false}else{
+sizing=true;brkTxt=brk?fmt(brk,0)+' A':'Above 6,000 A (engineered design)';
+if(!brk){wire='Engineered design required'}else{
+var T=mat==='cu'?CU:AL,w=T.find(function(r){return r[1]>=brk});
+wire=w?w[0]+' '+(mat==='cu'?'copper':'aluminum')+' ('+w[1]+' A at 75 °C)':'Exceeds a single conductor: parallel conductors (see NEC 310.10) are required. Consult an electrician'}}
+var key=mode==='amps'?[fmt(kW)+' kW','Real power']:[fmt(I)+' A','Line current per phase'];
+var h='<div class="key"><div class="kn">'+key[0]+'</div><div class="kl">'+key[1]+' · '+vs+' V · PF '+pf.toFixed(2)+'</div></div>';
+h+=TW+'<table><thead><tr><th>Quantity</th><th class="n">Value</th></tr></thead><tbody>'+
+'<tr><td>Line current</td><td class="n">'+fmt(I)+' A</td></tr>'+
+'<tr><td>Real power</td><td class="n">'+fmt(kW)+' kW</td></tr>'+
+'<tr><td>Apparent power</td><td class="n">'+fmt(kVA)+' kVA</td></tr>'+
+'<tr><td>Reactive power</td><td class="n">'+fmt(kVAR)+' kVAR</td></tr>'+
+'<tr><td>Power factor / phase angle</td><td class="n">'+pf.toFixed(2)+' / '+fmt(phi,1)+'°</td></tr>'+
+'<tr><td>Line-to-line voltage</td><td class="n">'+vs+' V</td></tr></tbody></table></div>';
+if(sizing){h+='<p class="sh">Conservative sizing suggestion</p>'+TW+'<table><thead><tr><th>Item</th><th class="n">Value</th></tr></thead><tbody>'+
+'<tr><td>Design current ('+(f*100)+'%)</td><td class="n">'+fmt(mca)+' A</td></tr>'+
+'<tr><td>Suggested breaker (next standard size up)</td><td class="n">'+brkTxt+'</td></tr>'+
+'<tr><td>Minimum conductor</td><td class="n">'+wire+'</td></tr></tbody></table></div>'}
+else{h+='<p class="sh">Conservative sizing suggestion</p><p>Breaker and conductor sizing is shown for systems up to 1,000 V only. Medium-voltage design needs an engineer.</p>'}
+h+='<p class="sh">Same load at other voltages</p>'+TW+'<table><thead><tr><th>Voltage</th><th class="n">Current (A)</th><th class="n">Min. breaker</th></tr></thead><tbody>';
+[208,230,240,380,400,415,460,480,600].forEach(function(v){var c=kVA*1000/(S3*v),b=BR.find(function(x){return x>=c*f});
+h+='<tr'+(v===V?' class="hl"':'')+'><td>'+v+' V</td><td class="n">'+fmt(c)+'</td><td class="n">'+(b?fmt(b,0)+' A':'—')+'</td></tr>'});
+h+='</tbody></table></div>';
+h+='<p class="sh">Same real power ('+fmt(kW)+' kW) at different power factors</p>'+TW+'<table><thead><tr><th>Power factor</th><th class="n">Current (A)</th><th class="n">kVA</th></tr></thead><tbody>';
+[0.7,0.8,0.9,0.95,1].forEach(function(p){h+='<tr><td>'+p.toFixed(2)+'</td><td class="n">'+fmt(kW*1000/(S3*V*p))+'</td><td class="n">'+fmt(kW/p)+'</td></tr>'});
+h+='</tbody></table></div>';
+h+='<div class="note"><strong>Estimates only.</strong> Sizing follows NEC Table 310.16 (75 °C column), the 125% continuous-load rule (NEC 210.20(A)/215.2(A)(1)) and NEC 240.6(A) standard ratings, always rounded up. It ignores ambient temperature, conductor bundling, voltage drop, terminal ratings and motor circuits (NEC Article 430). Local codes vary. This is not an engineering, permit or inspection approval. Have a licensed electrician verify the design.</div>';
+h+='<button type="button" class="copy" id="cp">Copy results</button>';
+lastText='Three phase power calculation (Toolwick)\nVoltage (L-L): '+vs+' V | Power factor: '+pf.toFixed(2)+'\nLine current: '+fmt(I)+' A\nReal power: '+fmt(kW)+' kW\nApparent power: '+fmt(kVA)+' kVA\nReactive power: '+fmt(kVAR)+' kVAR\nPhase angle: '+fmt(phi,1)+'°'+(sizing?'\nDesign current ('+(f*100)+'%): '+fmt(mca)+' A\nSuggested breaker: '+brkTxt+'\nMinimum conductor: '+wire:'')+'\nEstimate only; verify with a licensed electrician and local code.';
+var r=$('results');
+r.classList.remove('show');
+r.innerHTML=h;
+tri(pf,{kw:'kW '+sv(kW),kvar:'kVAR '+sv(kVAR),kva:'kVA '+sv(kVA)},sv(I)+' A',vs+' V');
+requestAnimationFrame(function(){r.classList.add('show')});
+}
+$('f').addEventListener('submit',function(e){e.preventDefault();requestAnimationFrame(calc)});
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+mode=t.getAttribute('data-mode');
+document.querySelectorAll('.tab').forEach(function(x){var on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+['amps','kw','kva'].forEach(function(k){$('g-'+k).classList.toggle('hidden',k!==mode)});
+['v','amps','kw','kva'].forEach(function(k){setErr(k,'')});
+clr();
+})});
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){$('i-v').value=c.getAttribute('data-v')})});
+$('pf').addEventListener('input',function(){$('pfv').textContent=Number($('pf').value).toFixed(2)});
+$('results').addEventListener('click',function(e){
+var b=e.target.closest('#cp');if(!b)return;
+var done=function(){b.textContent='Copied!';setTimeout(function(){var x=$('cp');if(x)x.textContent='Copy results'},2000)};
+function fb(){var t=document.createElement('textarea');t.value=lastText;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fb)}else fb();
+});
+$('yr').textContent=new Date().getFullYear();
+tri(0.85,{kw:'kW',kvar:'kVAR',kva:'kVA'},null,null);
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
