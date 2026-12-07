@@ -4,58 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Mini Split Sizing Calculator | Toolwick</title>
-<meta name="description" content="Free mini split size calculator. Enter room dimensions, insulation, climate and sun exposure to find the right BTU capacity for your ductless mini split system.">
+<meta name="description" content="Free mini split size calculator: enter room size, ceiling height, insulation, climate and sun to get the BTU load and the next standard unit size.">
 <link rel="canonical" href="https://toolwick.com/mini-split-sizing-calculator/">
 <style>
 :root{--accent:#0077b6;--dark:#1a1a2e;--gray:#f8f9fa;--border:#e0e0e0}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:var(--dark);line-height:1.6}
 .wrap{max-width:640px;margin:0 auto;padding:1.5rem}
-nav{padding:0.5rem 0 1rem}
-nav a{color:var(--accent);text-decoration:none;font-weight:600;font-size:1.1rem}
-h1{font-size:1.6rem;margin:0.5rem 0 1rem}
-h2{font-size:1.2rem;margin-top:2rem;color:var(--dark)}
-p{color:#333}
-.card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:2rem;box-shadow:0 2px 6px rgba(0,0,0,0.05);margin-bottom:2rem}
-label{display:block;font-size:0.85rem;font-weight:500;color:#444;margin-bottom:0.3rem;margin-top:1rem}
-label:first-child{margin-top:0}
-input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;min-height:44px}
-input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,119,182,0.15)}
-.row{display:flex;gap:1rem}
-.row > div{flex:1}
-.error{color:#e74c3c;font-size:0.8rem;margin-top:0.3rem;display:none}
+nav{padding:.25rem 0 1rem}
+nav a{color:var(--accent);font-weight:700;font-size:1.1rem;text-decoration:none}
+h1{font-size:1.7rem;line-height:1.25;margin:.5rem 0 1rem}
+h2{font-size:1.2rem;margin:2rem 0 .6rem}
+p,li{color:#333}
+a{color:var(--accent)}
+.card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:2rem;box-shadow:0 2px 6px rgba(0,0,0,.06);margin:1.5rem 0 2rem}
+.svgwrap{background:var(--gray);border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.svgwrap svg{display:block;width:100%;height:auto}
+.field{margin-bottom:1rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.3rem}
+input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;min-height:44px;background:#fff;color:var(--dark)}
+input:focus,select:focus{outline:2px solid #0077b6;outline-offset:1px;border-color:#0077b6}
 .invalid{border-color:#e74c3c!important}
-button.calc{margin-top:1.5rem;width:100%;background:var(--accent);color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px}
+.error{display:none;color:#c0392b;font-size:.85rem;margin-top:.3rem}
+.error.on{display:block}
+.row{display:flex;gap:1rem}
+.row>.field{flex:1;min-width:0}
+.checkrow{display:flex;align-items:center;gap:.6rem;min-height:44px;margin-bottom:.5rem}
+.checkrow input{width:22px;height:22px;min-height:0;padding:0;flex:none}
+.checkrow label{margin:0;font-size:.95rem;flex:1;padding:.6rem 0}
+button.calc{width:100%;background:var(--accent);color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;margin-top:.5rem}
 button.calc:hover{background:#006299}
-.checkrow{display:flex;align-items:center;gap:0.5rem;margin-top:1rem}
-.checkrow input{width:auto;min-height:auto}
-.checkrow label{margin:0}
-#results{opacity:0;transition:opacity 0.3s ease}
-#results.show{opacity:1}
-.bignum{font-size:2.2rem;font-weight:700;color:var(--accent);margin:0.3rem 0}
-.sub{color:#666;font-size:0.9rem}
-.note{color:#666;font-size:0.8rem;margin-top:0.6rem}
-.tablewrap{overflow-x:auto;margin-top:1rem}
-table{width:100%;border-collapse:collapse;font-size:0.9rem}
+button:focus-visible{outline:2px solid #1a1a2e;outline-offset:2px}
+#results:not(:empty){margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+#results.fa{animation:fadeA .3s ease}
+#results.fb{animation:fadeB .3s ease}
+@keyframes fadeA{from{opacity:0}to{opacity:1}}
+@keyframes fadeB{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#results.fa,#results.fb{animation:none}}
+.bignum{font-size:2.3rem;font-weight:700;color:var(--accent);line-height:1.2;margin:.2rem 0}
+.sub{color:#555;font-size:.95rem}
+.note{color:#666;font-size:.85rem;margin-top:.6rem}
+.warn{background:#fff4f2;border:1px solid #e74c3c;border-left-width:4px;color:#7a1f12;padding:.8rem 1rem;border-radius:6px;margin:1rem 0;font-size:.92rem}
+.info{background:var(--gray);border-left:4px solid var(--accent);color:#333;padding:.8rem 1rem;border-radius:6px;margin:1rem 0;font-size:.92rem}
+h3{font-size:1rem;margin:1.5rem 0 .3rem}
+.tablewrap{overflow-x:auto;margin-top:.5rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:right}
 th:first-child,td:first-child{text-align:left}
 thead th{background:#f0f0f0}
-tbody tr:nth-child(even){background:#fafafa}
-tbody tr.match{background:rgba(0,119,182,0.1);font-weight:700}
-.copybtn{background:#f0f0f0;border:1px solid #ddd;color:#444;padding:6px 12px;border-radius:6px;font-size:0.8rem;cursor:pointer;margin-top:1rem}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+tbody tr.match{background:#e3f1f9;font-weight:700}
+.copybtn{background:#f0f0f0;border:1px solid #bbb;color:#333;padding:8px 14px;border-radius:6px;font-size:.85rem;cursor:pointer;margin-top:1rem;min-height:44px}
+.safety{border-left:3px solid #b58900;background:#fff8e1;color:#4a3b00;padding:.8rem 1rem;font-size:.88rem;border-radius:4px}
+.safety p{margin:0;color:#4a3b00}
 .ad-slot{min-height:0;margin:0}
-.svgwrap{margin-bottom:1.5rem;background:var(--gray);border-radius:8px;padding:1rem}
-details{border:1px solid var(--border);border-radius:6px;padding:0.8rem 1rem;margin-bottom:0.6rem}
-summary{font-weight:600;cursor:pointer}
-.related a{display:inline-block;background:var(--gray);color:var(--accent);text-decoration:none;padding:8px 14px;border-radius:6px;margin:0.3rem 0.4rem 0.3rem 0;font-size:0.9rem}
-footer{text-align:center;color:#666;font-size:0.85rem;padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem}
-footer a{color:#666;margin:0 0.4rem}
-@media (max-width:640px){.row{flex-direction:column}}
+details{border:1px solid var(--border);border-radius:6px;padding:.4rem 1rem;margin-bottom:.6rem}
+summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details p{margin:.2rem 0 .8rem}
+.related ul{list-style:none;padding:0;margin:0}
+.related li{margin:0}
+.related a{display:block;padding:10px 0;border-bottom:1px solid var(--border);min-height:44px}
+footer{text-align:center;color:#666;font-size:.85rem;padding:2rem 0 1rem;border-top:1px solid var(--border);margin-top:2rem}
+footer a{color:#555;text-decoration:underline;margin:0 .5rem;display:inline-block;padding:10px 0}
+footer p{color:#666;margin:.5rem 0 0}
+@media (max-width:640px){.row{flex-direction:column;gap:0}.card{padding:1.25rem}h1{font-size:1.45rem}.bignum{font-size:2rem}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolwick.com/mini-split-sizing-calculator/">
 <meta property="og:title" content="Mini Split Sizing Calculator">
-<meta property="og:description" content="Free mini split size calculator. Enter room dimensions, insulation, climate and sun exposure to find the right BTU capacity for your ductless mini split system.">
+<meta property="og:description" content="Free mini split size calculator: enter room size, ceiling height, insulation, climate and sun to get the BTU load and the next standard unit size.">
 <meta property="og:site_name" content="Toolwick">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -67,238 +85,306 @@ footer a{color:#666;margin:0 0.4rem}
 </head>
 <body>
 <div class="wrap">
+<nav aria-label="Site"><a href="/">Toolwick</a></nav>
 <h1>Mini Split Sizing Calculator</h1>
-<p>Use this <strong>mini split size calculator</strong> to find the right BTU capacity for a ductless heat pump based on your room's dimensions, insulation, sun exposure, and climate. Oversized units short-cycle and waste energy; undersized units can't keep up on the hottest or coldest days.</p>
+<p>Use this <strong>mini split size calculator</strong> to estimate the BTU capacity a ductless mini split needs for a room or open space. Enter floor area, ceiling height, insulation, climate and sun exposure, plus people and kitchen heat. The result rounds <em>up</em> to the next standard unit size and warns you when a load is too big for a single indoor head.</p>
 
 <div class="card">
   <div class="svgwrap">
-    <svg viewBox="0 0 320 220" width="100%" style="max-width:100%">
-      <rect x="40" y="30" width="180" height="120" fill="none" stroke="#0077b6" stroke-width="2"/>
-      <line x1="40" y1="20" x2="220" y2="20" stroke="#e0e0e0" stroke-width="1"/>
-      <line x1="40" y1="14" x2="40" y2="26" stroke="#e0e0e0"/>
-      <line x1="220" y1="14" x2="220" y2="26" stroke="#e0e0e0"/>
-      <text id="svgLen" x="130" y="14" font-size="12" fill="#1a1a2e" text-anchor="middle">Length: 15 ft</text>
-      <line x1="230" y1="30" x2="230" y2="150" stroke="#e0e0e0" stroke-width="1"/>
-      <line x1="224" y1="30" x2="236" y2="30" stroke="#e0e0e0"/>
-      <line x1="224" y1="150" x2="236" y2="150" stroke="#e0e0e0"/>
-      <text id="svgWid" x="255" y="94" font-size="12" fill="#1a1a2e" text-anchor="middle" transform="rotate(90 255 94)">Width: 12 ft</text>
-      <rect x="60" y="55" width="16" height="70" fill="none" stroke="#e0e0e0" stroke-dasharray="3,3"/>
-      <text id="svgSun" x="130" y="170" font-size="11" fill="#1a1a2e" text-anchor="middle">Sun: Moderate</text>
-      <text id="svgCeil" x="130" y="186" font-size="11" fill="#1a1a2e" text-anchor="middle">Ceiling: 8 ft</text>
-      <text id="svgBTU" x="130" y="205" font-size="13" fill="#0077b6" text-anchor="middle" font-weight="700">180 sq ft</text>
+    <svg viewBox="0 0 340 240" role="img" aria-labelledby="svgT">
+      <title id="svgT">Room plan view showing length and width, with a side view of the ceiling height</title>
+      <rect id="svgRoom" x="48.75" y="40" width="162.5" height="130" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+      <rect id="svgHead" x="108" y="37" width="44" height="6" fill="#0077b6"/>
+      <path id="svgTop" d="M48.75 30H211.25M54.75 27L48.75 30L54.75 33M205.25 27L211.25 30L205.25 33" fill="none" stroke="#0077b6" stroke-width="1.5"/>
+      <text id="svgTopT" x="130" y="24" font-size="12" fill="#1a1a2e" text-anchor="middle">Length: 15 ft</text>
+      <path id="svgRight" d="M223.25 40V170M220.25 46L223.25 40L226.25 46M220.25 164L223.25 170L226.25 164" fill="none" stroke="#0077b6" stroke-width="1.5"/>
+      <text id="svgRightT" x="237.25" y="105" font-size="12" fill="#1a1a2e" text-anchor="middle" transform="rotate(-90 237.25 105)">Width: 12 ft</text>
+      <line x1="272" y1="170" x2="332" y2="170" stroke="#1a1a2e" stroke-width="1"/>
+      <rect id="svgCeilR" x="282" y="118" width="40" height="52" fill="rgba(0,119,182,.08)" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text id="svgCeilT" x="334" y="186" font-size="12" fill="#1a1a2e" text-anchor="end">Ceiling: 8 ft</text>
+      <text id="svgL1" x="30" y="194" font-size="12" fill="#1a1a2e">Sun: Moderate · Climate: Mild</text>
+      <text id="svgL2" x="30" y="210" font-size="12" fill="#1a1a2e">Insulation: Average</text>
+      <text id="svgL3" x="30" y="232" font-size="13" font-weight="700" fill="#0077b6">180 sq ft → 6,000 BTU</text>
     </svg>
   </div>
 
   <div class="row">
-    <div>
-      <label for="len">Room Length (ft)</label>
-      <input type="number" id="len" value="15" min="1" max="200" step="0.5" inputmode="decimal">
-      <div class="error" id="err-len">Enter a length between 1 and 200 ft.</div>
+    <div class="field">
+      <label for="len">Room length (ft)</label>
+      <input type="number" id="len" value="15" min="1" max="100" step="0.5" inputmode="decimal" aria-describedby="err-len">
+      <div class="error" id="err-len"></div>
     </div>
-    <div>
-      <label for="wid">Room Width (ft)</label>
-      <input type="number" id="wid" value="12" min="1" max="200" step="0.5" inputmode="decimal">
-      <div class="error" id="err-wid">Enter a width between 1 and 200 ft.</div>
+    <div class="field">
+      <label for="wid">Room width (ft)</label>
+      <input type="number" id="wid" value="12" min="1" max="100" step="0.5" inputmode="decimal" aria-describedby="err-wid">
+      <div class="error" id="err-wid"></div>
     </div>
   </div>
 
-  <label for="ceil">Ceiling Height (ft)</label>
-  <input type="number" id="ceil" value="8" min="6" max="20" step="0.5" inputmode="decimal">
-  <div class="error" id="err-ceil">Enter a ceiling height between 6 and 20 ft.</div>
+  <div class="field">
+    <label for="ceil">Ceiling height (ft)</label>
+    <input type="number" id="ceil" value="8" min="6" max="20" step="0.5" inputmode="decimal" aria-describedby="err-ceil">
+    <div class="error" id="err-ceil"></div>
+  </div>
 
-  <label for="insulation">Insulation Quality</label>
-  <select id="insulation">
-    <option value="1.15">Poor (older home, drafty)</option>
-    <option value="1.0" selected>Average</option>
-    <option value="0.9">Good (modern, well-sealed)</option>
-    <option value="0.85">Excellent (new build, high R-value)</option>
-  </select>
+  <div class="field">
+    <label for="insulation">Insulation quality</label>
+    <select id="insulation">
+      <option value="1.15">Poor (older home, drafty)</option>
+      <option value="1.0" selected>Average</option>
+      <option value="0.9">Good (modern, well-sealed)</option>
+      <option value="0.85">Excellent (new build, high R-value)</option>
+    </select>
+  </div>
 
-  <label for="climate">Climate Zone</label>
-  <select id="climate">
-    <option value="0.9">Cold (northern winters)</option>
-    <option value="1.0" selected>Mild / Moderate</option>
-    <option value="1.1">Hot (southern summers)</option>
-    <option value="1.2">Very Hot (desert / tropical)</option>
-  </select>
+  <div class="field">
+    <label for="climate">Climate</label>
+    <select id="climate">
+      <option value="1.0" selected>Mild / moderate</option>
+      <option value="1.1">Hot (southern summers)</option>
+      <option value="1.2">Very hot (desert / tropical)</option>
+      <option value="1.15" data-cold="1">Cold (winters often below 20°F, heating-driven)</option>
+      <option value="1.3" data-cold="1">Very cold (winters below 0°F, heating-driven)</option>
+    </select>
+  </div>
 
-  <label for="sun">Sun Exposure</label>
-  <select id="sun">
-    <option value="0.9">Shaded (few windows / north-facing)</option>
-    <option value="1.0" selected>Moderate</option>
-    <option value="1.15">Full Sun (south/west-facing, lots of glass)</option>
-  </select>
+  <div class="field">
+    <label for="sun">Sun exposure</label>
+    <select id="sun">
+      <option value="0.9">Shaded (few windows / north-facing)</option>
+      <option value="1.0" selected>Moderate</option>
+      <option value="1.15">Full sun (south/west-facing, lots of glass)</option>
+    </select>
+  </div>
 
-  <label for="occ">Number of Occupants</label>
-  <input type="number" id="occ" value="2" min="0" max="50" step="1" inputmode="numeric">
-  <div class="error" id="err-occ">Enter a number of occupants between 0 and 50.</div>
+  <div class="field">
+    <label for="occ">Number of regular occupants</label>
+    <input type="number" id="occ" value="2" min="0" max="50" step="1" inputmode="numeric" aria-describedby="err-occ">
+    <div class="error" id="err-occ"></div>
+  </div>
 
   <div class="checkrow">
     <input type="checkbox" id="kitchen">
-    <label for="kitchen">This room includes a kitchen</label>
+    <label for="kitchen">This space includes a kitchen or cooking area</label>
   </div>
 
-  <button class="calc" id="calcBtn">Calculate Mini Split Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+  <button class="calc" id="calcBtn" type="button">Calculate Mini Split Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
 
-  <div id="results"></div>
+  <div id="results" aria-live="polite" aria-atomic="true"></div>
 </div>
+
+<div class="safety" role="note"><p><strong>Planning estimate only.</strong> This uses a common rule of thumb (about 20 BTU per sq ft at an 8 ft ceiling, adjusted by multipliers), not an ACCA Manual J load calculation, and it is not engineering, permit or inspection approval. Local codes and manufacturer requirements vary. Use a licensed HVAC contractor and electrician for design, refrigerant work and wiring.</p></div>
 
 <aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
 
 <h2>How to Use This Mini Split Sizing Calculator</h2>
-<p>Enter your room's length and width, ceiling height, and select the insulation quality, climate zone, and sun exposure that best match your space. Add the number of occupants and check the kitchen box if it applies. Click "Calculate" to get a recommended BTU capacity and the closest standard mini split unit size.</p>
+<p>Enter the room's length, width and ceiling height, then pick the insulation, climate and sun exposure that best match the space. Add the number of regular occupants and tick the kitchen box if cooking happens there. Press Calculate (or hit Enter) to see the estimated BTU load, the recommended standard unit size, a load breakdown, and a table showing how much floor area each unit size covers under your conditions.</p>
 
 <h2>Why This Matters</h2>
-<p>Sizing a mini split correctly is one of the most overlooked steps in a ductless install. Contractors sometimes default to "one ton per 400-600 sq ft" without accounting for ceiling height, sun exposure, or insulation quality. A bedroom with 9-foot ceilings and west-facing windows in Phoenix needs meaningfully more capacity than the same room in Seattle with north-facing windows. Oversizing wastes money upfront and causes short-cycling, which leads to poor humidity control and a clammy feeling even when the temperature reads "comfortable." Undersizing means the compressor runs constantly on the hottest afternoons and still can't hit setpoint. This calculator is useful for homeowners adding a mini split to a sunroom, garage conversion, home office, or bonus room, and for anyone comparing quotes from HVAC installers who gave wildly different BTU recommendations for the same space.</p>
+<p>A mini split that is too small runs flat out on the hottest or coldest days and still misses the setpoint. One that is far too large satisfies the thermostat quickly and then cycles, which can leave a room clammy in humid weather. Inverter-driven units soften this by turning down, but only so far: a 24,000 BTU head in a 150 sq ft room is a poor match. The mistake is common because quotes are often based on square footage alone. Take a 300 sq ft west-facing sunroom in Arizona with 10-foot ceilings. At 20 BTU per sq ft it looks like a 6,000 BTU job, but the ceiling height (×1.25), hot climate (×1.2) and full sun (×1.15) lift the load to 10,350 BTU, which means a 12,000 BTU unit. The same footprint as a shaded, well-insulated basement room works out to about 4,860 BTU. This tool helps homeowners comparing contractor quotes, and anyone converting a garage, attic, addition, sunroom or home office.</p>
 
 <h2>How It's Calculated</h2>
-<p>The calculator starts from the standard rule-of-thumb baseline of <strong>20 BTU per square foot</strong> for an 8-foot ceiling in a moderate climate, then applies multipliers:</p>
-<p><strong>BTU = Area × 20 × Ceiling Factor × Insulation Factor × Climate Factor × Sun Factor + Occupant Load + Kitchen Load</strong></p>
-<p>Where Area = Length × Width, Ceiling Factor = Ceiling Height ÷ 8 (so a 6 ft ceiling reduces the requirement and a 10 ft ceiling increases it proportionally), occupant load adds 600 BTU for each person beyond the first two, and kitchen load adds a flat 4,000 BTU for cooking heat and appliance load. The result is then matched to the nearest standard mini split unit size that meets or exceeds the requirement. Most major manufacturers (Mitsubishi, Fujitsu, Daikin, LG) begin their indoor head lineup at 9,000 BTU, so that is used as the smallest available size here rather than the older, less common 6,000 BTU units.</p>
+<p>The calculator starts with the widely quoted rule of thumb of 20 BTU per square foot at an 8-foot ceiling, then applies adjustments. It is a rough estimate, not an ACCA Manual J (the industry-standard load method), and local codes and permit rules vary.</p>
+<p><strong>Load (BTU) = Area × 20 × (Ceiling ÷ 8) × Insulation × Climate × Sun + Occupant load + Kitchen load</strong></p>
+<ul>
+<li><strong>Insulation:</strong> poor 1.15, average 1.0, good 0.9, excellent 0.85.</li>
+<li><strong>Climate:</strong> mild 1.0, hot 1.1, very hot 1.2, cold 1.15, very cold 1.3. Cold climates <em>raise</em> the load because heating demand drives the size.</li>
+<li><strong>Sun:</strong> shaded 0.9, moderate 1.0, full sun 1.15.</li>
+<li><strong>Occupants:</strong> 600 BTU for each person beyond the first two.</li>
+<li><strong>Kitchen:</strong> a flat 4,000 BTU.</li>
+</ul>
+<p>The total is rounded up to a whole BTU, then up to the next standard size: 6,000, 9,000, 12,000, 15,000, 18,000, 24,000, 30,000, 36,000 or 48,000 BTU (exact lineups vary by brand). Rounding always goes up, never down. If the load is above 48,000 BTU, no single head is recommended and the tool suggests splitting the load across several units. The "Max room area" column is (unit BTU − occupant load − kitchen load) ÷ (20 × ceiling factor × insulation × climate × sun), rounded down.</p>
+<p>The cold-climate factors are an approximation. They do not model heat loss or the way a heat pump's output falls as outdoor temperature drops. Circuit and breaker sizing and refrigerant line sets follow the manufacturer's installation manual and NEC Article 440, and belong to a licensed professional.</p>
 
 <h2>Worked Example</h2>
-<p>A 15 ft × 12 ft bedroom (180 sq ft) with an 8 ft ceiling, average insulation, mild climate, moderate sun, and 2 occupants:</p>
-<p>Area = 180 sq ft. Base BTU = 180 × 20 = 3,600. Ceiling factor = 8/8 = 1.0. Insulation = 1.0. Climate = 1.0. Sun = 1.0. Occupant load = 0 (only 2 people). No kitchen.</p>
-<p>Adjusted BTU = 3,600 × 1.0 × 1.0 × 1.0 × 1.0 = 3,600 BTU. Since the smallest standard mini split sold today is 9,000 BTU, that becomes the recommended unit — this matches real-world guidance that small bedrooms typically only need the smallest available head unit, with capacity to spare.</p>
+<p><strong>Example 1 (the default inputs):</strong> a 15 ft × 12 ft bedroom with an 8 ft ceiling, average insulation, mild climate, moderate sun and 2 occupants. Area = 180 sq ft. Base load = 180 × 20 = 3,600 BTU. All multipliers are 1.0, there is no occupant or kitchen load, so the load is 3,600 BTU. The smallest standard size, 6,000 BTU, is the recommendation. It is about 67% above the load, which is normal for small rooms. Choose an inverter model so it can modulate down.</p>
+<p><strong>Example 2:</strong> a 24 ft × 18 ft open living and kitchen area in a cold climate, with a 9 ft ceiling, average insulation, moderate sun, 4 occupants and a kitchen.</p>
+<ol>
+<li>Area = 24 × 18 = 432 sq ft; base load = 432 × 20 = 8,640 BTU.</li>
+<li>Ceiling factor = 9 ÷ 8 = 1.125, giving 9,720 BTU.</li>
+<li>Climate factor 1.15 (insulation and sun at 1.0) gives 11,178 BTU.</li>
+<li>Occupants: (4 − 2) × 600 = 1,200 BTU. Kitchen: 4,000 BTU.</li>
+<li>Total load = 11,178 + 1,200 + 4,000 = <strong>16,378 BTU</strong>.</li>
+</ol>
+<p>The next standard size up is <strong>18,000 BTU (1.5 tons)</strong>. In the size table, 15,000 BTU shows "Too small" (it covers 378 sq ft under these conditions) and 18,000 BTU covers up to 494 sq ft. The tool also shows a cold-climate note about checking heating output at low outdoor temperatures.</p>
 
 <h2>Tips &amp; Common Mistakes</h2>
 <ul>
-<li><strong>Don't just use square footage.</strong> Two identically sized rooms can need very different capacity depending on sun exposure and insulation.</li>
-<li><strong>Account for vaulted or high ceilings.</strong> A 10-foot ceiling adds 25% more air volume to condition compared to an 8-foot ceiling.</li>
-<li><strong>Multi-zone systems split capacity across heads</strong> — size each room individually, then add the totals when sizing the outdoor condenser.</li>
-<li><strong>Slightly oversizing is worse than you think.</strong> An oversized unit cycles on and off rapidly, which hurts dehumidification and long-term efficiency.</li>
-<li><strong>Get a Manual J load calculation for whole-house installs.</strong> This tool gives a solid room-by-room estimate, but a full Manual J is recommended for permits and larger multi-zone systems.</li>
+<li><strong>Don't size by square footage alone.</strong> Ceiling height, sun, insulation and climate can swing the load by 50% or more for the same floor area.</li>
+<li><strong>Don't round down to save money, and don't jump up two sizes "just in case."</strong> Take the next standard size above the load, and pick a variable-speed inverter model.</li>
+<li><strong>In cold climates, check heating capacity at your design temperature.</strong> Nameplate BTU is rated at mild outdoor temperatures. Look for the manufacturer's output at 5°F or lower, and consider a cold-climate (hyper-heat) model.</li>
+<li><strong>Treat open floor plans as one space.</strong> A bedroom with a door that stays closed is its own zone. Rooms connected by wide openings share air and load.</li>
+<li><strong>Get a Manual J for whole-house systems, permits and multi-zone setups.</strong> Add each zone's load, then check the outdoor unit's combined rating with the installer.</li>
 </ul>
 
 <h2>Frequently Asked Questions</h2>
-<details><summary>What size mini split do I need for a 12x12 room?</summary><p>A 12×12 room is 144 sq ft. At the standard 20 BTU per sq ft baseline, that's roughly 2,880 BTU before adjustments — the smallest standard unit most manufacturers sell, 9,000 BTU, comfortably covers it unless the room has poor insulation or heavy sun exposure.</p></details>
-<details><summary>How many square feet does a 12,000 BTU mini split cover?</summary><p>A 12,000 BTU unit generally covers 500–600 sq ft under average conditions, but that drops with high ceilings, poor insulation, or intense sun exposure, and increases in well-insulated, shaded rooms.</p></details>
-<details><summary>Is it bad to oversize a mini split?</summary><p>Yes. An oversized unit reaches temperature quickly and shuts off, which prevents it from properly removing humidity from the air, leaving the room feeling cool but clammy. It also causes more wear from frequent cycling.</p></details>
-<details><summary>Does ceiling height affect mini split sizing?</summary><p>Yes. Standard BTU-per-square-foot rules assume an 8-foot ceiling. This calculator scales capacity proportionally with ceiling height, so taller ceilings raise the requirement and shorter ceilings lower it.</p></details>
-<details><summary>Do I need extra capacity for a kitchen?</summary><p>Yes. Cooking appliances and general kitchen heat add meaningful load, so this calculator adds a flat 4,000 BTU when the kitchen checkbox is selected.</p></details>
-<details><summary>Can I use one mini split for multiple rooms?</summary><p>Yes, multi-zone systems connect one outdoor condenser to several indoor heads. Size each room separately with this calculator, then choose a condenser rated for the combined total BTU of all connected zones.</p></details>
+<details><summary>What size mini split do I need for a 12x12 room?</summary><p>A 12×12 room is 144 sq ft, or 2,880 BTU at the baseline 20 BTU per sq ft. Even with poor insulation (×1.15), a very hot climate (×1.2) and full sun (×1.15), the load is only about 4,571 BTU, so the smallest standard head, 6,000 BTU, covers it.</p></details>
+<details><summary>How many square feet does a 12,000 BTU mini split cover?</summary><p>Under baseline conditions (8 ft ceiling, average insulation, mild climate) it covers about 600 sq ft. In a cold climate with poor insulation, the same unit covers only about 450 sq ft, and tall ceilings or kitchens reduce that further.</p></details>
+<details><summary>Is it bad to oversize a mini split?</summary><p>Moderate oversizing is usually fine with an inverter unit, which can run at reduced capacity. Large oversizing causes frequent cycling, poorer humidity removal and more wear. Pick the next standard size above your load rather than adding extra margin.</p></details>
+<details><summary>Does this calculator work for heating in cold climates?</summary><p>It raises the load for cold climates (×1.15 or ×1.3), but it does not model outdoor-temperature derating. A heat pump's output drops as it gets colder, so check the manufacturer's heating capacity at your local design temperature before buying.</p></details>
+<details><summary>What if my load is above 48,000 BTU?</summary><p>No single indoor head is recommended. The tool suggests splitting the load across several units or a multi-zone system. Get a Manual J load calculation first, because a space that large usually has separate zones and needs proper design.</p></details>
+<details><summary>Can one outdoor unit serve multiple rooms?</summary><p>Yes, multi-zone systems connect one outdoor condenser to several indoor heads. Size each room separately with this calculator, then have the installer confirm the condenser's rating and the allowed combination of heads.</p></details>
 
-<h2>Related Tools</h2>
-<div class="related">
-<a href="/fence-post-spacing-concrete-calculator/">Fence Post Spacing & Concrete Calculator</a>
-<a href="/deck-railing-baluster-spacing-calculator/">Deck Railing & Baluster Spacing Calculator</a>
-<a href="/deck-footing-frost-depth-calculator/">Deck Footing Size & Frost Depth Calculator</a>
-<a href="/roof-attic-ventilation-calculator/">Roof Attic Ventilation Calculator</a>
-<a href="/asphalt-shingle-calculator/">Asphalt Shingle Calculator</a>
-<a href="/hvac-ventilation-cfm-air-changes-calculator/">HVAC Ventilation CFM Room Air Changes Calculator</a>
-</div>
+<section class="related" aria-labelledby="rel-h">
+<h2 id="rel-h">Related Tools</h2>
+<ul>
+<li><a href="/split-rail-fence-calculator/">Split Rail Fence Calculator</a></li>
+<li><a href="/pipe-strip-width-calculator/">Pipe Strip Width Calculator (Coil Width for Pipe Forming)</a></li>
+<li><a href="/hidden-deck-fastener-calculator/">Hidden Deck Fastener Calculator</a></li>
+<li><a href="/home-addition-cost-calculator/">Home Addition Cost Calculator</a></li>
+<li><a href="/three-phase-power-calculator/">Three Phase Power Calculator (Amps, kW &amp; kVA)</a></li>
+<li><a href="/dehumidifier-size-calculator/">Dehumidifier Size Calculator</a></li>
+</ul>
+</section>
 
 <p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/mini-split-sizing-calculator/">Toolwick</a></p>
 </div>
 
 <script>
-function fmt(n){return Math.round(n).toLocaleString('en-US');}
+(function(){
+const $=id=>document.getElementById(id);
+const SIZES=[6000,9000,12000,15000,18000,24000,30000,36000,48000];
+const MAX=SIZES[SIZES.length-1], MAXAREA=3000;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const fmt1=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+const short=t=>t.split('(')[0].trim();
+let lastText='', flip=false;
 
-function validate(){
-  let ok=true;
-  const len=parseFloat(document.getElementById('len').value);
-  const wid=parseFloat(document.getElementById('wid').value);
-  const ceil=parseFloat(document.getElementById('ceil').value);
-  const occ=parseFloat(document.getElementById('occ').value);
-
-  const lenEl=document.getElementById('len'), widEl=document.getElementById('wid'), ceilEl=document.getElementById('ceil'), occEl=document.getElementById('occ');
-  document.getElementById('err-len').style.display='none';
-  document.getElementById('err-wid').style.display='none';
-  document.getElementById('err-ceil').style.display='none';
-  document.getElementById('err-occ').style.display='none';
-  lenEl.classList.remove('invalid'); widEl.classList.remove('invalid'); ceilEl.classList.remove('invalid'); occEl.classList.remove('invalid');
-
-  if(isNaN(len)||len<=0||len>200){document.getElementById('err-len').style.display='block';lenEl.classList.add('invalid');ok=false;}
-  if(isNaN(wid)||wid<=0||wid>200){document.getElementById('err-wid').style.display='block';widEl.classList.add('invalid');ok=false;}
-  if(isNaN(ceil)||ceil<6||ceil>20){document.getElementById('err-ceil').style.display='block';ceilEl.classList.add('invalid');ok=false;}
-  if(isNaN(occ)||occ<0||occ>50){document.getElementById('err-occ').style.display='block';occEl.classList.add('invalid');ok=false;}
-  return ok;
+function setErr(id,msg){
+  const el=$(id), er=$('err-'+id);
+  if(msg){er.textContent=msg;er.classList.add('on');el.classList.add('invalid');el.setAttribute('aria-invalid','true');}
+  else{er.textContent='';er.classList.remove('on');el.classList.remove('invalid');el.removeAttribute('aria-invalid');}
 }
 
-const STANDARD_SIZES=[9000,12000,15000,18000,24000,30000,36000,42000,48000];
+function drawSvg(len,wid,ceil,sunT,climT,insT,area,recT){
+  const s=Math.min(200/len,130/wid), w=len*s, h=wid*s;
+  const x0=30+(200-w)/2, y0=40+(130-h)/2, x1=x0+w, y1=y0+h;
+  const r=v=>Math.round(v*100)/100;
+  $('svgRoom').setAttribute('x',r(x0));$('svgRoom').setAttribute('y',r(y0));
+  $('svgRoom').setAttribute('width',r(w));$('svgRoom').setAttribute('height',r(h));
+  $('svgHead').setAttribute('x',r(x0+w/2-22));$('svgHead').setAttribute('y',r(y0-3));
+  const ty=r(y0-10), rx=r(x1+12);
+  $('svgTop').setAttribute('d',`M${r(x0)} ${ty}H${r(x1)}M${r(x0+6)} ${ty-3}L${r(x0)} ${ty}L${r(x0+6)} ${ty+3}M${r(x1-6)} ${ty-3}L${r(x1)} ${ty}L${r(x1-6)} ${ty+3}`);
+  $('svgTopT').setAttribute('x',r(x0+w/2));$('svgTopT').setAttribute('y',r(y0-16));
+  $('svgTopT').textContent='Length: '+fmt1(len)+' ft';
+  $('svgRight').setAttribute('d',`M${rx} ${r(y0)}V${r(y1)}M${rx-3} ${r(y0+6)}L${rx} ${r(y0)}L${rx+3} ${r(y0+6)}M${rx-3} ${r(y1-6)}L${rx} ${r(y1)}L${rx+3} ${r(y1-6)}`);
+  const tx=r(x1+26), cy=r(y0+h/2);
+  $('svgRightT').setAttribute('x',tx);$('svgRightT').setAttribute('y',cy);
+  $('svgRightT').setAttribute('transform',`rotate(-90 ${tx} ${cy})`);
+  $('svgRightT').textContent='Width: '+fmt1(wid)+' ft';
+  const ch=Math.min(ceil*6.5,130);
+  $('svgCeilR').setAttribute('y',r(170-ch));$('svgCeilR').setAttribute('height',r(ch));
+  $('svgCeilT').textContent='Ceiling: '+fmt1(ceil)+' ft';
+  $('svgL1').textContent='Sun: '+sunT+' · Climate: '+climT;
+  $('svgL2').textContent='Insulation: '+insT;
+  $('svgL3').textContent=fmt(area)+' sq ft → '+recT;
+}
 
 function calc(){
-  if(!validate())return;
+  const len=parseFloat($('len').value), wid=parseFloat($('wid').value);
+  const ceil=parseFloat($('ceil').value), occ=parseFloat($('occ').value);
+  const res=$('results');
+  let ok=true;
+  ['len','wid','ceil','occ'].forEach(i=>setErr(i,null));
+  const bad=(id,m)=>{setErr(id,m);ok=false;};
+  if(!(len>=1&&len<=100))bad('len','Enter a length between 1 and 100 ft.');
+  if(!(wid>=1&&wid<=100))bad('wid','Enter a width between 1 and 100 ft.');
+  if(!(ceil>=6&&ceil<=20))bad('ceil','Enter a ceiling height between 6 and 20 ft.');
+  if(!(occ>=0&&occ<=50&&Number.isInteger(occ)))bad('occ','Enter a whole number of occupants from 0 to 50.');
+  if(ok&&len*wid>MAXAREA)bad('wid','That space is '+fmt(len*wid)+' sq ft. This tool covers up to '+fmt(MAXAREA)+' sq ft per space. Size large buildings zone by zone or get a Manual J load calculation.');
+  if(!ok){res.classList.remove('fa','fb');res.innerHTML='';lastText='';return;}
 
-  const len=parseFloat(document.getElementById('len').value);
-  const wid=parseFloat(document.getElementById('wid').value);
-  const ceil=parseFloat(document.getElementById('ceil').value);
-  const insulation=parseFloat(document.getElementById('insulation').value);
-  const climate=parseFloat(document.getElementById('climate').value);
-  const sun=parseFloat(document.getElementById('sun').value);
-  const occ=Math.max(0,parseInt(document.getElementById('occ').value)||0);
-  const kitchen=document.getElementById('kitchen').checked;
+  const insEl=$('insulation'), clEl=$('climate'), sunEl=$('sun');
+  const ins=parseFloat(insEl.value), clim=parseFloat(clEl.value), sun=parseFloat(sunEl.value);
+  const cold=clEl.selectedOptions[0].dataset.cold==='1';
+  const kitchen=$('kitchen').checked;
+  const insT=short(insEl.selectedOptions[0].text), climT=short(clEl.selectedOptions[0].text), sunT=short(sunEl.selectedOptions[0].text);
 
-  const sunLabel=document.getElementById('sun').selectedOptions[0].text;
-
-  const area=len*wid;
-  const ceilFactor=ceil/8;
-  const occLoad=Math.max(0,occ-2)*600;
-  const kitchenLoad=kitchen?4000:0;
-
-  const effectiveBtuPerSqft=20*ceilFactor*insulation*climate*sun;
-  const baseBTU=area*20;
-  const adjustedBTU=area*effectiveBtuPerSqft + occLoad + kitchenLoad;
-
-  let recommended=STANDARD_SIZES[STANDARD_SIZES.length-1];
-  for(const size of STANDARD_SIZES){
-    if(size>=adjustedBTU){recommended=size;break;}
-  }
+  const area=len*wid, ceilF=ceil/8, mult=ceilF*ins*clim*sun, eff=20*mult;
+  const occLoad=Math.max(0,occ-2)*600, kitLoad=kitchen?4000:0, fixed=occLoad+kitLoad;
+  const envLoad=area*eff;
+  const load=Math.ceil(+(envLoad+fixed).toFixed(6));
+  const rec=SIZES.find(s=>s>=load);
 
   let rows='';
-  STANDARD_SIZES.forEach(size=>{
-    const isMatch=size===recommended;
-    const baselineCoverage=Math.round(size/20);
-    const adjustedCoverage=Math.round(size/effectiveBtuPerSqft);
-    rows+=`<tr class="${isMatch?'match':''}"><td>${fmt(size)} BTU</td><td>${fmt(baselineCoverage)} sq ft</td><td>${fmt(adjustedCoverage)} sq ft</td><td>${isMatch?'✓':''}</td></tr>`;
+  SIZES.forEach(s=>{
+    const m=Math.floor(+((s-fixed)/eff).toFixed(6));
+    const cov=m>0?fmt(m)+' sq ft':'None';
+    const st=s<load?'Too small':(s===rec?'✓ Recommended':'Larger than needed');
+    rows+=`<tr class="${s===rec?'match':''}"><td>${fmt(s)}</td><td>${cov}</td><td>${st}</td></tr>`;
   });
 
-  const resultHTML=`
-    <div class="sub">Calculated BTU Requirement</div>
-    <div class="bignum">${fmt(adjustedBTU)} BTU</div>
-    <div class="sub">Recommended mini split unit: <strong>${fmt(recommended)} BTU</strong> (${(recommended/12000).toFixed(2)} tons)</div>
-    <div class="tablewrap">
-    <table>
-      <thead><tr><th>Standard Size</th><th>Baseline Coverage</th><th>Coverage for Your Room</th><th>Match</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-    </div>
-    <div class="note">Baseline Coverage uses the generic manufacturer rule of 20 BTU/sq ft at an 8 ft ceiling. Coverage for Your Room recalculates that same unit's typical square footage using the insulation, climate, sun exposure, and ceiling height you entered above — it will shrink or grow depending on your settings.</div>
-    <button class="copybtn" id="copyBtn">Copy Result</button>
-  `;
+  let top, notes='', recT, copyRec;
+  if(rec){
+    top=`<div class="sub">Recommended unit: <strong>${fmt(rec)} BTU</strong> (${(rec/12000).toFixed(2).replace(/\.?0+$/,'')} ton)</div>`;
+    recT=fmt(rec)+' BTU'; copyRec=fmt(rec)+' BTU';
+    if(rec/load>1.3){
+      const pct=Math.round((rec/load-1)*100);
+      notes+=`<div class="info"><strong>Note:</strong> the nearest standard size (${fmt(rec)} BTU) is about ${pct}% larger than your calculated load of ${fmt(load)} BTU.${load<SIZES[0]?' Your load is below the smallest standard size.':''} That is normal for small loads. Choose a variable-speed inverter model that can modulate down, and don't go up another size.</div>`;
+    }
+  }else{
+    const n=Math.ceil(load/36000), per=load/n, perRec=SIZES.find(s=>s>=per);
+    top=`<div class="sub">Recommended unit: <strong>no single unit</strong></div>`;
+    notes+=`<div class="warn"><strong>Warning: the load exceeds the largest single head (${fmt(MAX)} BTU).</strong> Consider about ${n} units of ${fmt(perRec)} BTU each, or a multi-zone system, and get a Manual J load calculation before buying.</div>`;
+    recT=n+' units / Manual J'; copyRec=`No single unit (load exceeds ${fmt(MAX)} BTU); about ${n} × ${fmt(perRec)} BTU`;
+  }
+  if(cold){
+    notes+=`<div class="info"><strong>Cold-climate note:</strong> this tool raises the load for cold winters, but a heat pump's output falls as outdoor temperature drops. Check the manufacturer's heating capacity at your local design temperature (often listed at 5°F or lower) and consider a cold-climate (hyper-heat) model. Nameplate BTU alone is not enough.</div>`;
+  }
 
-  requestAnimationFrame(()=>{
-    const resEl=document.getElementById('results');
-    resEl.innerHTML=resultHTML;
-    resEl.classList.remove('show');
-    void resEl.offsetWidth;
-    resEl.classList.add('show');
+  const html=`
+    <div class="sub">Calculated load (rounded up)</div>
+    <div class="bignum">${fmt(load)} BTU</div>
+    ${top}
+    ${notes}
+    <h3>Load breakdown</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Item</th><th>Value</th></tr></thead>
+      <tbody>
+      <tr><td>Room area</td><td>${fmt(area)} sq ft</td></tr>
+      <tr><td>Base load (area × 20)</td><td>${fmt(area*20)} BTU</td></tr>
+      <tr><td>Ceiling × insulation × climate × sun</td><td>× ${mult.toFixed(3)}</td></tr>
+      <tr><td>Adjusted room load</td><td>${fmt(envLoad)} BTU</td></tr>
+      <tr><td>Occupant load</td><td>${fmt(occLoad)} BTU</td></tr>
+      <tr><td>Kitchen load</td><td>${fmt(kitLoad)} BTU</td></tr>
+      <tr><td><strong>Total load</strong></td><td><strong>${fmt(load)} BTU</strong></td></tr>
+      </tbody></table></div>
+    <h3>Standard unit sizes</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Unit size (BTU)</th><th>Max room area*</th><th>Fit</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <div class="note">*Largest floor area the unit covers with your ceiling, insulation, climate and sun settings, after subtracting occupant and kitchen load. Rounded down. Sizes always round up to the next standard unit. Planning estimate only; confirm with a Manual J and a licensed contractor.</div>
+    <button class="copybtn" id="copyBtn" type="button">Copy result</button>`;
 
-    document.getElementById('svgLen').textContent=`Length: ${len} ft`;
-    document.getElementById('svgWid').textContent=`Width: ${wid} ft`;
-    document.getElementById('svgCeil').textContent=`Ceiling: ${ceil} ft`;
-    document.getElementById('svgSun').textContent=`Sun: ${sunLabel.split('(')[0].trim()}`;
-    document.getElementById('svgBTU').textContent=`${fmt(area)} sq ft → ${fmt(recommended)} BTU`;
+  lastText=`Mini Split Sizing Result (planning estimate)\nRoom: ${fmt1(len)} ft x ${fmt1(wid)} ft (${fmt(area)} sq ft), ${fmt1(ceil)} ft ceiling\nInsulation: ${insT}; Climate: ${climT}; Sun: ${sunT}; Occupants: ${occ}; Kitchen: ${kitchen?'yes':'no'}\nCalculated load: ${fmt(load)} BTU\nRecommended: ${copyRec}`;
 
-    document.getElementById('copyBtn').addEventListener('click',()=>{
-      const text=`Mini Split Sizing Result\nRoom: ${len}ft x ${wid}ft, ${ceil}ft ceiling\nCalculated BTU: ${fmt(adjustedBTU)}\nRecommended unit: ${fmt(recommended)} BTU`;
-      navigator.clipboard.writeText(text).then(()=>{
-        const btn=document.getElementById('copyBtn');
-        const old=btn.textContent;
-        btn.textContent='Copied!';
-        setTimeout(()=>{btn.textContent=old;},2000);
-      });
-    });
+  flip=!flip;
+  res.classList.remove('fa','fb');
+  res.innerHTML=html;
+  res.classList.add(flip?'fa':'fb');
+  drawSvg(len,wid,ceil,sunT,climT,insT,area,recT);
+}
+
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+  return new Promise((ok,no)=>{
+    try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const r=document.execCommand('copy');document.body.removeChild(ta);r?ok():no();}catch(e){no(e);}
   });
 }
 
-document.getElementById('calcBtn').addEventListener('click',()=>{requestAnimationFrame(calc);});
-document.querySelectorAll('input,select').forEach(el=>{
-  el.addEventListener('keydown',e=>{
-    if(e.key==='Enter'){e.preventDefault();requestAnimationFrame(calc);}
-  });
+$('results').addEventListener('click',e=>{
+  const b=e.target.closest('#copyBtn');
+  if(!b||!lastText)return;
+  copyText(lastText).then(()=>{b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy result';},2000);}).catch(()=>{b.textContent='Copy failed';setTimeout(()=>{b.textContent='Copy result';},2000);});
 });
-calc();
+
+$('calcBtn').addEventListener('click',()=>{requestAnimationFrame(calc);});
+document.querySelectorAll('input,select').forEach(el=>{
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();requestAnimationFrame(calc);}});
+});
+$('yr').textContent=new Date().getFullYear();
+requestAnimationFrame(calc);
+})();
 </script>
 <script id="a11y-js">(function(){function run(){
 var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
