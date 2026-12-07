@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipe Strip Width Calculator (Coil Width for Pipe Forming)</title>
+<meta name="description" content="Free strip width calculation for pipe: enter OD, wall thickness and K-factor to get the coil width for ERW pipe forming, plus mass per metre.">
+<link rel="canonical" href="https://toolwick.com/pipe-strip-width-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Pipe Strip Width Calculator (Coil Width for Pipe Forming)", "url": "https://toolwick.com/pipe-strip-width-calculator/", "description": "Free strip width calculation for pipe: enter OD, wall thickness and K-factor to get the coil width for ERW pipe forming, plus mass per metre.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Pipe Strip Width Calculator (Coil Width for Pipe Forming)", "item": "https://toolwick.com/pipe-strip-width-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate strip width for a pipe?", "acceptedAnswer": {"@type": "Answer", "text": "Find the neutral diameter, which is OD − 2t(1 − K), multiply by π, then add a weld or trim allowance. With K = 0.5 this reduces to π × (OD − t) + allowance. Always confirm with a trial run."}}, {"@type": "Question", "name": "What K-factor should I use for pipe forming?", "acceptedAnswer": {"@type": "Answer", "text": "0.50 is the standard starting point because it places the neutral line at mid-wall. Heavier walls or tight bend radii may call for 0.35 to 0.45. Your mill's historical data is the best source."}}, {"@type": "Question", "name": "Should I use OD, ID or mean diameter?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator works from the outside diameter because that is how pipe is specified. The mean (mid-wall) diameter is OD − t, which equals the neutral diameter when K = 0.5."}}, {"@type": "Question", "name": "How much weld allowance is typical?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the mill, the welding method and the edge conditioning. Many setups use between 0 and about 2 mm in total. Ask your tooling supplier or check past production runs instead of guessing."}}, {"@type": "Question", "name": "Why does the tool round the order width up?", "acceptedAnswer": {"@type": "Answer", "text": "Steel that is slightly wide can be trimmed or absorbed in the weld squeeze, while a strip that is too narrow cannot form a full circle. Rounding up is the safer side, but you should still verify the exact width with your mill."}}, {"@type": "Question", "name": "Does this work for square or rectangular tube?", "acceptedAnswer": {"@type": "Answer", "text": "No. Square and rectangular sections have different corner radii and bend allowances, so the circular neutral-axis formula does not apply. This tool is for round pipe and tube only."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0;padding:.75rem 0}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.7rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2.5rem 0 .75rem}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:1fr;gap:0 1rem}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:1.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;min-height:44px;background:#fff;color:#1a1a2e;font-family:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.err{border-color:#e74c3c}
+.msg{color:#c0392b;font-size:.85rem;margin-top:.3rem;min-height:0}
+.hint{color:#666;font-size:.8rem;margin-top:.3rem}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+button{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;width:100%;min-height:44px;font-family:inherit}
+button:hover{background:#006299}
+#copyBtn{background:#fff;color:#0077b6;border:1px solid #0077b6;width:auto;font-size:.9rem;padding:8px 16px;margin-top:1rem}
+#copyBtn:hover{background:#f0f8fc}
+#results{margin-top:1.5rem;opacity:0;transition:opacity .3s ease}
+#results.show{opacity:1}
+.big{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1rem}
+.big .lbl{display:block;font-size:.85rem;color:#444}
+.big .num{display:block;font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.2;word-break:break-word}
+.warn{background:#fff8e6;border-left:4px solid #b36b00;padding:.75rem 1rem;font-size:.9rem;margin:0 0 1rem;border-radius:0 6px 6px 0}
+.tw{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#fafafa}
+th.n,td.n{text-align:right}
+tr.me td{font-weight:700;color:#0077b6}
+.note{font-size:.85rem;color:#666}
+pre{background:#f8f9fa;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.9rem}
+details{border-bottom:1px solid #e0e0e0;padding:.75rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 .5rem}
+li{margin-bottom:.5rem}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #e0e0e0;margin-top:3rem;padding:1.5rem 0 2rem;font-size:.9rem;color:#666}
+footer a{margin-right:1rem;display:inline-block;min-height:44px;line-height:44px}
+.rel{list-style:none;padding:0}
+.rel a{display:block;padding:10px 0;min-height:44px}
+@media(max-width:480px){.card{padding:1.25rem}.big .num{font-size:2rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/pipe-strip-width-calculator/">
+<meta property="og:title" content="Pipe Strip Width Calculator (Coil Width for Pipe Forming)">
+<meta property="og:description" content="Free strip width calculation for pipe: enter OD, wall thickness and K-factor to get the coil width for ERW pipe forming, plus mass per metre.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Pipe Strip Width Calculator (Coil Width for Pipe Forming)</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>Need a fast strip width calculation for pipe? Enter the finished outside diameter, wall thickness and K-factor to get the flat strip (coil or slit) width needed to roll and weld that pipe, plus the neutral diameter and strip mass per length.</p>
+
+<div class="card">
+<div class="diagram">
+<svg viewBox="0 0 520 330" role="img" aria-label="Diagram showing pipe outside diameter, wall thickness, neutral diameter and the unrolled strip width">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<circle cx="130" cy="105" r="80" fill="#e6f2f9" stroke="#0077b6" stroke-width="2.5"/>
+<circle cx="130" cy="105" r="62" fill="#fff" stroke="#0077b6" stroke-width="2.5"/>
+<circle cx="130" cy="105" r="71" fill="none" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="50" y1="105" x2="50" y2="205" stroke="#e0e0e0" stroke-width="1.5"/>
+<line x1="210" y1="105" x2="210" y2="205" stroke="#e0e0e0" stroke-width="1.5"/>
+<line x1="52" y1="198" x2="208" y2="198" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="130" y="222" text-anchor="middle" font-size="16" fill="#1a1a2e" id="svOD">OD</text>
+<line x1="192" y1="105" x2="210" y2="105" stroke="#1a1a2e" stroke-width="3"/>
+<text x="216" y="100" font-size="16" font-style="italic" fill="#1a1a2e">t</text>
+<text x="250" y="50" font-size="16" fill="#1a1a2e" id="svT">t = wall thickness</text>
+<text x="250" y="82" font-size="16" fill="#1a1a2e" id="svDn">Neutral Ø (dashed)</text>
+<text x="250" y="114" font-size="16" fill="#1a1a2e" id="svK">K = neutral axis</text>
+<text x="250" y="146" font-size="16" fill="#1a1a2e" id="svA">a = weld allowance</text>
+<text x="250" y="178" font-size="16" fill="#1a1a2e" id="svC">Circumference = π × Ø</text>
+<text x="40" y="252" font-size="15" fill="#1a1a2e">Unrolled strip (cross-section)</text>
+<rect x="40" y="260" width="440" height="10" fill="#e6f2f9" stroke="#0077b6" stroke-width="2"/>
+<line x1="40" y1="270" x2="40" y2="298" stroke="#e0e0e0" stroke-width="1.5"/>
+<line x1="480" y1="270" x2="480" y2="298" stroke="#e0e0e0" stroke-width="1.5"/>
+<line x1="42" y1="290" x2="478" y2="290" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="260" y="318" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a2e" id="svW">W = π × neutral Ø + a</text>
+</svg>
+</div>
+
+<form id="f" novalidate>
+<div class="field">
+<label for="unit">Units</label>
+<select id="unit"><option value="mm">Millimetres (mm)</option><option value="in">Inches (in)</option></select>
+</div>
+<div class="grid">
+<div class="field">
+<label for="od">Outside diameter, OD (<span class="u">mm</span>)</label>
+<input id="od" type="number" inputmode="decimal" step="any" value="60.3" aria-describedby="odErr">
+<div class="msg" id="odErr"></div>
+</div>
+<div class="field">
+<label for="t">Wall thickness, t (<span class="u">mm</span>)</label>
+<input id="t" type="number" inputmode="decimal" step="any" value="3" aria-describedby="tErr">
+<div class="msg" id="tErr"></div>
+</div>
+</div>
+<div class="field">
+<label for="k">K-factor (neutral axis position): <strong id="kv">0.50</strong></label>
+<input id="k" type="range" min="0.30" max="0.50" step="0.01" value="0.50">
+<div class="ticks"><span>0.30</span><span>0.40</span><span>0.50</span></div>
+<div class="hint">0.50 = neutral line at mid-wall. Heavier walls and tight bends often use lower values; confirm with your mill.</div>
+</div>
+<div class="field">
+<label for="al">Weld squeeze / edge allowance, a (<span class="u">mm</span>, total)</label>
+<input id="al" type="number" inputmode="decimal" step="any" value="1.5" aria-describedby="alErr">
+<div class="msg" id="alErr"></div>
+<div class="hint">Extra width added to cover weld upset and trimming. Enter 0 if your K-factor already includes it.</div>
+</div>
+<button type="submit">Calculate Strip Width</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/pipe-strip-width-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Pipe Strip Width Calculator (Coil Width for Pipe Forming)&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/pipe-strip-width-calculator/&quot;&gt;Pipe Strip Width Calculator (Coil Width for Pipe Forming)&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/pipe-strip-width-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<h2>How to Use This Pipe Strip Width Calculator</h2>
+<p>Pick your units, then enter the finished pipe outside diameter (OD) and wall thickness (t). Set the K-factor with the slider and add any weld squeeze allowance your mill uses. Press Calculate or hit Enter. You get the flat strip width to feed the mill, the neutral diameter, the inside diameter, an order width rounded up to the next practical increment, strip mass per length, and a table showing how the K-factor changes the answer.</p>
+
+<h2>Why This Matters</h2>
+<p>Strip width is the first number a tube or pipe mill needs. Order a coil that is 1 mm too narrow and the formed pipe comes out undersized, the weld edges will not meet, and the whole coil may be scrap. Order too wide and you pay for steel you trim off, and the extra material can overlap at the weld and distort the seam. On a 60.3 mm OD pipe, an error of just 0.5 mm in width changes the finished diameter by about 0.16 mm, which can push the pipe outside typical OD tolerances.</p>
+<p>This calculation is used by mill setup technicians choosing slitting widths, purchasing staff ordering coils, fabricators making rolled-and-welded pipe in small shops, and estimators who need steel weight per metre before quoting. It also helps when you are weighing a standard coil width you already hold against a new pipe size. If the calculated width is close to a stocked slit width, you may save a lead time of weeks. A quick check on paper also catches typing mistakes, such as entering a 6 mm wall instead of 0.6 mm, before they become expensive.</p>
+
+<h2>How It's Calculated</h2>
+<p>When a flat strip is bent into a tube, the inside surface compresses and the outside surface stretches. Somewhere between them lies the neutral axis, which keeps its original length. The strip width equals the circumference of that neutral layer, plus any allowance:</p>
+<pre>Neutral Ø (Dn) = OD − 2 × t × (1 − K)
+Strip width (W) = π × Dn + a
+Inside Ø (ID) = OD − 2t
+Strip mass (kg/m) = W × t × 7.85 ÷ 1,000   (W and t in mm)</pre>
+<p>K is the neutral axis position measured from the inside surface as a fraction of the wall. At K = 0.50 the formula becomes the familiar W = π × (OD − t) + a. The suggested order width rounds the result up to the next 0.5 mm (or 1/32 in), because a strip that is slightly wide can be trimmed or absorbed by the weld, while a narrow strip cannot be fixed. Steel density is taken as 7,850 kg/m³.</p>
+<p>This is a common mid-wall rule of thumb for tube-mill setup, not a code formula. Product standards such as ASTM A53, API 5L or EN 10219 set OD, wall and weight tolerances your finished pipe must meet, and local requirements vary. Treat the output as a planning estimate and confirm it with a trial run. It is not engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>Suppose you want a 60.3 mm OD pipe with a 3.0 mm wall, K = 0.50 and a 1.5 mm weld allowance.</p>
+<ol>
+<li>Neutral diameter: 60.3 − 2 × 3.0 × (1 − 0.50) = 57.30 mm.</li>
+<li>Neutral circumference: π × 57.30 = 180.01 mm.</li>
+<li>Add the allowance: 180.01 + 1.50 = <strong>181.51 mm</strong> strip width.</li>
+<li>Suggested order width, rounded up to the next 0.5 mm: 182.00 mm.</li>
+<li>Strip mass: 181.51 × 3.0 × 7.85 ÷ 1,000 ≈ 4.27 kg/m.</li>
+</ol>
+<p>The inside diameter is 54.30 mm and the D/t ratio is 20.1, comfortably in the normal forming range. Dropping K to 0.45 shortens the width to about 180.57 mm, which shows why agreeing a K-factor with your mill matters.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Do not mix units.</strong> Change the unit selector first; the tool converts the values already in the fields, but check them afterwards.</li>
+<li><strong>Do not use the OD alone.</strong> W = π × OD overstates the width by roughly π × t. On a 3 mm wall that is about 9.4 mm of wasted steel.</li>
+<li><strong>Use the actual coil thickness.</strong> Include the real gauge and its tolerance, not the nominal catalogue value, especially on thin walls.</li>
+<li><strong>Do not stack allowances.</strong> If your mill's K-factor already covers weld squeeze, set the allowance to 0 or the pipe will be oversized.</li>
+<li><strong>Run a trial.</strong> Form a short test piece with the first coil and adjust the width before committing a full order. Heavy walls (D/t below about 10) and very thin walls (D/t above about 100) are the most sensitive.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How do you calculate strip width for a pipe?</summary><p>Find the neutral diameter, which is OD − 2t(1 − K), multiply by π, then add a weld or trim allowance. With K = 0.5 this reduces to π × (OD − t) + allowance. Always confirm with a trial run.</p></details>
+<details><summary>What K-factor should I use for pipe forming?</summary><p>0.50 is the standard starting point because it places the neutral line at mid-wall. Heavier walls or tight bend radii may call for 0.35 to 0.45. Your mill's historical data is the best source.</p></details>
+<details><summary>Should I use OD, ID or mean diameter?</summary><p>The calculator works from the outside diameter because that is how pipe is specified. The mean (mid-wall) diameter is OD − t, which equals the neutral diameter when K = 0.5.</p></details>
+<details><summary>How much weld allowance is typical?</summary><p>It depends on the mill, the welding method and the edge conditioning. Many setups use between 0 and about 2 mm in total. Ask your tooling supplier or check past production runs instead of guessing.</p></details>
+<details><summary>Why does the tool round the order width up?</summary><p>Steel that is slightly wide can be trimmed or absorbed in the weld squeeze, while a strip that is too narrow cannot form a full circle. Rounding up is the safer side, but you should still verify the exact width with your mill.</p></details>
+<details><summary>Does this work for square or rectangular tube?</summary><p>No. Square and rectangular sections have different corner radii and bend allowances, so the circular neutral-axis formula does not apply. This tool is for round pipe and tube only.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/gas-pipe-sizing-calculator/">Gas Pipe Sizing Calculator</a></li>
+<li><a href="/culvert-pipe-size-calculator/">Culvert Pipe Size Calculator</a></li>
+<li><a href="/boiler-btu-output-pipe-size-calculator/">Boiler BTU Output &amp; Pipe Size Calculator</a></li>
+<li><a href="/pipe-sizing-flow-rate-calculator/">Pipe Sizing &amp; Flow Rate Calculator</a></li>
+<li><a href="/hidden-deck-fastener-calculator/">Hidden Deck Fastener Calculator</a></li>
+<li><a href="/home-addition-cost-calculator/">Home Addition Cost Calculator</a></li>
+</ul>
+</main>
+
+<nav class="cluster-nav" aria-label="More Plumbing &amp; HVAC Calculators" style="max-width:640px;margin:2rem auto;padding:0 1.5rem"><h2 style="font-size:1.1rem;margin-bottom:.5rem">More Plumbing &amp; HVAC Calculators</h2><ul style="padding-left:1.1rem;line-height:1.9"><li><a href="/boiler-btu-output-pipe-size-calculator/">Boiler BTU Output &amp; Pipe Size Calculator</a></li><li><a href="/culvert-pipe-size-calculator/">Culvert Pipe Size Calculator</a></li><li><a href="/gas-pipe-sizing-calculator/">Gas Pipe Sizing Calculator</a></li><li><a href="/pipe-sizing-flow-rate-calculator/">Pipe Sizing &amp; Flow Rate Calculator</a></li><li><a href="/btu-heating-cooling-load-calculator/">BTU Heating &amp; Cooling Load Calculator</a></li><li><a href="/furnace-sizing-calculator/">Furnace Sizing Calculator</a></li><li><a href="/hvac-duct-size-calculator/">HVAC Duct Size Calculator</a></li><li><a href="/hvac-installation-cost-calculator/">HVAC Installation Cost Calculator</a></li><li><a href="/hvac-plumbing-calculators/"><strong>All Plumbing &amp; HVAC calculators →</strong></a></li></ul></nav>
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer>
+<div class="wrap">
+<a href="/about/">About</a><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a>
+<p>© <span id="yr">2025</span> toolwick.com</p>
+</div>
+</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var unit='mm',shown=false,lastText='';
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function val(id){var s=$(id).value.trim();return s===''?NaN:Number(s)}
+function setErr(id,m){var e=$(id);e.classList.toggle('err',!!m);e.setAttribute('aria-invalid',m?'true':'false');$(id+'Err').textContent=m||''}
+function resetDiagram(){$('svOD').textContent='OD';$('svT').textContent='t = wall thickness';$('svDn').textContent='Neutral Ø (dashed)';$('svK').textContent='K = neutral axis';$('svA').textContent='a = weld allowance';$('svC').textContent='Circumference = π × Ø';$('svW').textContent='W = π × neutral Ø + a'}
+function calc(){
+var u=unit,f=u==='mm'?1:25.4,d=u==='mm'?2:3;
+var od=val('od'),t=val('t'),al=val('al'),k=parseFloat($('k').value),bad=false;
+var res=$('results');
+setErr('od',''); setErr('t',''); setErr('al','');
+if(!isFinite(od)||od<=0){setErr('od','Enter an outside diameter greater than 0.');bad=true}
+else if(od*f>5000){setErr('od','OD looks too large. Maximum supported is 5,000 mm (about 197 in).');bad=true}
+if(!isFinite(t)||t<=0){setErr('t','Enter a wall thickness greater than 0.');bad=true}
+else if(isFinite(od)&&od>0&&t>=od/2){setErr('t','Wall must be less than half the OD ('+fmt(od/2,d)+' '+u+').');bad=true}
+if(!isFinite(al)||al<0){setErr('al','Enter 0 or a positive allowance.');bad=true}
+else if(isFinite(od)&&od>0&&al>od){setErr('al','Allowance is unrealistically large compared with the OD.');bad=true}
+if(bad||!isFinite(k)){res.classList.remove('show');res.innerHTML='';shown=false;resetDiagram();return}
+var ODm=od*f,tm=t*f,am=al*f;
+var dn=ODm-2*tm*(1-k),W=Math.PI*dn+am,idm=ODm-2*tm;
+var Wd=W/f,step=u==='mm'?0.5:1/32,Wr=Math.ceil(Wd/step-1e-9)*step;
+var sm=W*tm*7.85e-3,pm=Math.PI/4*(ODm*ODm-idm*idm)*7.85e-3;
+var mu=u==='mm'?'kg/m':'lb/ft',mf=u==='mm'?1:0.671969;
+var dt=ODm/tm,dnd=dn/f,idd=idm/f,circ=Math.PI*dnd;
+var w='';
+if(dt<10)w+='<div class="warn">Low D/t ratio ('+fmt(dt,1)+'): this is a heavy wall for the diameter. Forming is harder and a lower K-factor may apply. Run a trial before ordering.</div>';
+if(dt>100)w+='<div class="warn">High D/t ratio ('+fmt(dt,1)+'): very thin wall. Edge waves and buckling risk are higher; confirm width with a trial.</div>';
+var ks=[0.5,0.45,0.4,0.35,0.3];
+if(!ks.some(function(x){return Math.abs(x-k)<1e-9}))ks.push(k);
+ks.sort(function(a,b){return b-a});
+var rows=ks.map(function(x){var n=ODm-2*tm*(1-x),w2=(Math.PI*n+am)/f,df=w2-Wd,me=Math.abs(x-k)<1e-9;
+return '<tr'+(me?' class="me"':'')+'><td>'+x.toFixed(2)+(me?' (yours)':'')+'</td><td class="n">'+fmt(n/f,d)+'</td><td class="n">'+fmt(w2,d)+'</td><td class="n">'+(Math.abs(df)<1e-9?'—':(df>0?'+':'−')+fmt(Math.abs(df),d))+'</td></tr>'}).join('');
+lastText='Pipe strip width calculation\nOD: '+fmt(od,d)+' '+u+' | Wall: '+fmt(t,d)+' '+u+' | K: '+k.toFixed(2)+' | Allowance: '+fmt(al,d)+' '+u+'\nNeutral diameter: '+fmt(dnd,d)+' '+u+'\nStrip width: '+fmt(Wd,d)+' '+u+'\nSuggested order width: '+fmt(Wr,d)+' '+u+'\nStrip mass: '+fmt(sm*mf,3)+' '+mu+'\n(Planning estimate only; verify with a mill trial.)';
+var h='<div class="big"><span class="lbl">Strip width (calculated)</span><span class="num">'+fmt(Wd,d)+' '+u+'</span></div>'+
+'<p>Suggested order width (rounded up to next '+(u==='mm'?'0.5 mm':'1/32 in')+'): <strong>'+fmt(Wr,d)+' '+u+'</strong></p>'+w+
+'<div class="tw"><table><thead><tr><th>Measure</th><th class="n">Value</th></tr></thead><tbody>'+
+'<tr><td>Neutral diameter</td><td class="n">'+fmt(dnd,d)+' '+u+'</td></tr>'+
+'<tr><td>Neutral circumference (π × Dn)</td><td class="n">'+fmt(circ,d)+' '+u+'</td></tr>'+
+'<tr><td>Weld / edge allowance</td><td class="n">'+fmt(al,d)+' '+u+'</td></tr>'+
+'<tr><td>Inside diameter</td><td class="n">'+fmt(idd,d)+' '+u+'</td></tr>'+
+'<tr><td>OD ÷ wall (D/t)</td><td class="n">'+fmt(dt,1)+'</td></tr>'+
+'<tr><td>Strip mass</td><td class="n">'+fmt(sm*mf,3)+' '+mu+'</td></tr>'+
+'<tr><td>Finished pipe mass (steel)</td><td class="n">'+fmt(pm*mf,3)+' '+mu+'</td></tr>'+
+'</tbody></table></div>'+
+'<p><strong>Formula used:</strong> W = π × (OD − 2t(1 − K)) + a = π × '+fmt(dnd,d)+' + '+fmt(al,d)+' = '+fmt(Wd,d)+' '+u+'</p>'+
+'<h3 style="font-size:1.05rem;margin:1.5rem 0 .5rem">Effect of K-factor on strip width</h3>'+
+'<div class="tw"><table><thead><tr><th>K</th><th class="n">Neutral Ø ('+u+')</th><th class="n">Width ('+u+')</th><th class="n">vs. yours</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+'<button type="button" id="copyBtn">Copy results</button>'+
+'<p class="note" style="margin-top:1rem">Planning estimate using a mid-wall neutral-axis rule of thumb with steel at 7,850 kg/m³. It is not engineering approval; product standards and local codes vary. Confirm with a mill trial.</p>';
+res.innerHTML=h;
+requestAnimationFrame(function(){res.classList.add('show')});
+shown=true;
+$('svOD').textContent='OD = '+fmt(od,d)+' '+u;
+$('svT').textContent='t = '+fmt(t,d)+' '+u;
+$('svDn').textContent='Neutral Ø = '+fmt(dnd,d)+' '+u;
+$('svK').textContent='K = '+k.toFixed(2);
+$('svA').textContent='a = '+fmt(al,d)+' '+u;
+$('svC').textContent='π × Ø = '+fmt(circ,d)+' '+u;
+$('svW').textContent='W = '+fmt(Wd,d)+' '+u;
+}
+$('f').addEventListener('submit',function(e){e.preventDefault();requestAnimationFrame(calc)});
+$('k').addEventListener('input',function(){$('kv').textContent=parseFloat(this.value).toFixed(2);if(shown)requestAnimationFrame(calc)});
+$('unit').addEventListener('change',function(){
+var nu=this.value;if(nu===unit)return;
+var m=nu==='in'?1/25.4:25.4;
+['od','t','al'].forEach(function(id){var v=val(id);if(isFinite(v)){$(id).value=+(v*m).toFixed(nu==='in'?4:3)}});
+unit=nu;
+Array.prototype.forEach.call(document.querySelectorAll('.u'),function(s){s.textContent=nu});
+requestAnimationFrame(function(){if(shown){calc()}else{resetDiagram()}});
+});
+$('results').addEventListener('click',function(e){
+if(e.target.id!=='copyBtn')return;
+var b=e.target;
+function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy results'},2000)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,done)}
+else{var ta=document.createElement('textarea');ta.value=lastText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done()}
+});
+$('yr').textContent=new Date().getFullYear();
+requestAnimationFrame(calc);
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
