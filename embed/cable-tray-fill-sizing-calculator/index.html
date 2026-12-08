@@ -4,92 +4,102 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Cable Tray Fill &amp; Sizing Calculator | Toolwick</title>
-<meta name="description" content="Free cable tray fill calculator for ladder, solid-bottom, and single-conductor trays. Estimate area/diameter fill limits and find the right tray size fast.">
+<meta name="description" content="Free cable tray fill calculator: check NEC 392.22 fill limits for ladder and solid-bottom trays, then find the smallest standard tray width.">
 <link rel="canonical" href="https://toolwick.com/cable-tray-fill-sizing-calculator/">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:#1a1a2e;font-size:16px;line-height:1.6}
-a{color:#0077b6;text-decoration:none}
-a:hover{text-decoration:underline}
-nav{border-bottom:1px solid #e0e0e0;padding:12px 1.5rem;display:flex;align-items:center}
-nav a{font-weight:700;font-size:1.05rem;color:#1a1a2e}
+a{color:#0077b6;text-decoration:underline}
+nav.top{border-bottom:3px solid #0077b6;padding:6px 1.5rem}
+nav.top a{font-weight:700;font-size:1.1rem;color:#0077b6;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
 .container{max-width:640px;margin:0 auto;padding:1.5rem}
-h1{font-size:1.6rem;font-weight:800;margin-bottom:.4rem;color:#1a1a2e}
-.subtitle{color:#555;font-size:.95rem;margin-bottom:1.5rem}
+h1{font-size:1.7rem;font-weight:800;margin-bottom:.6rem;line-height:1.25}
+.subtitle{color:#444;font-size:1rem;margin-bottom:2rem}
 .card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:2rem}
-.diagram-wrap{margin-bottom:1.5rem;text-align:center}
-.diagram-wrap svg{max-width:100%;height:auto}
-label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:4px;margin-top:1rem}
-label:first-of-type{margin-top:0}
-input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;color:#1a1a2e;background:#fff;transition:box-shadow .2s,border-color .2s;min-height:44px}
-input:focus,select:focus{outline:none;border-color:#0077b6;box-shadow:0 0 0 3px rgba(0,119,182,.15)}
+.diagram-wrap{margin-bottom:1.5rem;background:#f8f9fa;border-radius:8px;padding:.5rem}
+.diagram-wrap svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin:1rem 0 4px}
+input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;color:#1a1a2e;background:#fff;min-height:44px}
+input:focus,select:focus{outline:2px solid #0077b6;outline-offset:1px;border-color:#0077b6}
+button:focus-visible,a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
 input.error,select.error{border-color:#e74c3c}
-.error-msg{color:#e74c3c;font-size:.8rem;margin-top:4px;display:none}
+.error-msg{color:#c0392b;font-size:.82rem;margin-top:4px;display:none}
 .error-msg.show{display:block}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.btn{display:block;width:100%;background:#0077b6;color:#fff;border:none;padding:13px 24px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:1.5rem;min-height:44px;transition:background .2s}
+.btn{display:block;width:100%;background:#0077b6;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:1.5rem;min-height:44px}
 .btn:hover{background:#006299}
-.btn-sm{display:inline-block;background:#f0f0f0;color:#444;border:none;padding:6px 14px;border-radius:5px;font-size:.8rem;font-weight:500;cursor:pointer;min-height:36px;transition:background .2s;margin-left:8px}
-.btn-sm:hover{background:#ddd}
-.results{display:none;animation:fadeIn .3s ease}
-.results.show{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.result-hero{background:#f0f8ff;border:1px solid #b3d9ef;border-radius:8px;padding:1.2rem 1.5rem;margin-bottom:1.2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
-.result-big{font-size:2.4rem;font-weight:800;color:#0077b6}
-.result-label{font-size:.9rem;color:#555;margin-top:2px}
-.fill-bar-wrap{background:#e0e0e0;border-radius:20px;height:18px;overflow:hidden;margin:.8rem 0}
-.fill-bar{height:100%;border-radius:20px;transition:width .5s ease}
-.fill-ok{background:#27ae60}
-.fill-warn{background:#f39c12}
-.fill-over{background:#e74c3c}
-.status-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.82rem;font-weight:700}
-.badge-ok{background:#d4efdf;color:#1e8449}
-.badge-warn{background:#fdebd0;color:#d68910}
-.badge-over{background:#fadbd8;color:#c0392b}
+.btn-sm{background:#f0f0f0;color:#333;border:1px solid #ddd;padding:6px 14px;border-radius:6px;font-size:.82rem;font-weight:500;cursor:pointer;min-height:44px}
+.btn-sm:hover{background:#e4e4e4}
+.fieldset-title{font-weight:700;font-size:1.02rem;margin:2rem 0 .3rem}
+.fieldset-title:first-of-type{margin-top:1rem}
+.hint{font-size:.82rem;color:#666;margin-top:.4rem}
+.info{background:#f8f9fa;border-radius:6px;padding:.7rem 1rem;font-size:.85rem;color:#444;margin-top:.6rem}
+.cable-entry{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;padding:1rem;margin-top:.8rem}
+.cable-entry label{margin-top:0}
+.cable-entry .row2+.row2,.cable-entry .custom{margin-top:1rem}
+.row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.row-title{font-size:.8rem;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.04em}
+.rm{border:1px solid #ddd;border-radius:6px;color:#c0392b;font-size:1rem;cursor:pointer;width:44px;height:44px;background:#fff}
+.add-btn{background:#f0f8ff;border:1px dashed #0077b6;color:#005a8c;border-radius:6px;padding:10px;width:100%;font-size:.95rem;font-weight:600;cursor:pointer;margin-top:.8rem;min-height:44px}
+.add-btn:hover{background:#e0f0fb}
+.disclaimer{background:#fff8e1;border-left:4px solid #f39c12;color:#5c4200;padding:.8rem 1rem;border-radius:0 6px 6px 0;font-size:.85rem;margin-bottom:1.5rem}
+.results .fadein{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.results .fadein{animation:none}}
+.res-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.res-title{font-weight:700;font-size:1.1rem}
+.hero{background:#f0f8ff;border:1px solid #b3d9ef;border-radius:8px;padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.big{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.1}
+.big-label{font-size:.9rem;color:#444}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.85rem;font-weight:700}
+.b-ok{background:#d4efdf;color:#1a5c33}
+.b-warn{background:#fdebd0;color:#7d4e00}
+.b-over{background:#fadbd8;color:#922b21}
+.bar-wrap{background:#e0e0e0;border-radius:20px;height:16px;overflow:hidden;margin:1rem 0}
+.bar{height:100%;border-radius:20px}
+.f-ok{background:#27ae60}.f-warn{background:#f39c12}.f-over{background:#e74c3c}
+.sizing{background:#f8f9fa;border-radius:6px;padding:1rem;margin-bottom:1rem;font-size:.95rem}
+.sizing strong{color:#0077b6;font-size:1.15rem}
+.tbl-title{font-weight:700;font-size:.95rem;margin:1.5rem 0 .5rem}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
-th{background:#f0f0f0;text-align:left;padding:8px 10px;font-weight:600;font-size:.82rem;color:#444;border-bottom:2px solid #ddd}
-td{padding:7px 10px;border-bottom:1px solid #eee}
-tr:nth-child(even) td{background:#fafafa}
-.num{text-align:right;font-variant-numeric:tabular-nums}
-.section{margin-bottom:2rem}
-.section h2{font-size:1.15rem;font-weight:700;margin-bottom:.8rem;color:#1a1a2e;padding-bottom:.4rem;border-bottom:2px solid #f0f0f0}
-.content-section h2{font-size:1.1rem;font-weight:700;margin:1.5rem 0 .5rem;color:#1a1a2e}
-.content-section p{color:#333;font-size:.95rem;margin-bottom:.7rem}
-.content-section ul{color:#333;font-size:.95rem;padding-left:1.2rem;margin-bottom:.7rem}
-.content-section ul li{margin-bottom:.3rem}
+th{background:#f0f0f0;text-align:left;padding:9px 10px;font-weight:600;font-size:.82rem;color:#333;border-bottom:1px solid #ddd}
+td{padding:9px 10px;border-bottom:1px solid #eee}
+tbody tr:nth-child(odd) td{background:#fafafa}
+tbody tr:nth-child(even) td{background:#fff}
+tbody tr.cur td{background:#e8f4fb;font-weight:600}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{padding:.8rem 1rem;border-radius:0 6px 6px 0;margin-top:1rem;font-size:.88rem;border-left:4px solid #0077b6;background:#eaf2fa;color:#0a3d5c}
+.note.bad{background:#fadbd8;border-color:#e74c3c;color:#7b241c}
+.note.warn{background:#fef9e7;border-color:#f39c12;color:#5c4200}
+.content h2{font-size:1.2rem;font-weight:700;margin:2rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid #f0f0f0}
+.content p{color:#2a2a3e;font-size:.97rem;margin-bottom:.8rem}
+.content ul{color:#2a2a3e;font-size:.97rem;padding-left:1.3rem;margin-bottom:.8rem}
+.content li{margin-bottom:.4rem}
+.formula{background:#f8f9fa;border-left:3px solid #0077b6;padding:.6rem 1rem;font-size:.92rem;margin-bottom:.7rem;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
 details{border:1px solid #e0e0e0;border-radius:6px;margin-bottom:.6rem;background:#fafafa}
-details summary{padding:.8rem 1rem;font-weight:600;font-size:.92rem;cursor:pointer;color:#1a1a2e}
+summary{padding:.8rem 1rem;font-weight:600;font-size:.95rem;cursor:pointer;min-height:44px}
 details[open] summary{border-bottom:1px solid #e0e0e0}
-details p{padding:.8rem 1rem;font-size:.9rem;color:#333}
-.related-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.related-link{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;padding:.7rem 1rem;font-size:.88rem;color:#0077b6;font-weight:500;transition:background .2s}
-.related-link:hover{background:#e8f4fb;text-decoration:none}
-footer{background:#f8f9fa;border-top:1px solid #e0e0e0;padding:1.2rem 1.5rem;text-align:center;font-size:.82rem;color:#666;margin-top:2rem}
-footer a{color:#555;margin:0 .5rem}
-footer a:hover{color:#0077b6}
+details p{padding:.8rem 1rem;margin:0!important}
+.related{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.related a{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;padding:.7rem 1rem;font-size:.9rem;font-weight:500;min-height:44px;display:flex;align-items:center}
 .ad-slot{min-height:0;margin:0}
-.cable-entry{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;padding:1rem;margin-bottom:.8rem;position:relative}
-.cable-entry .remove-btn{position:absolute;top:.6rem;right:.7rem;background:none;border:none;color:#e74c3c;font-size:1.1rem;cursor:pointer;line-height:1;padding:0;min-height:0}
-.cable-entry .remove-btn:hover{color:#c0392b}
-.add-cable-btn{background:#f0f8ff;border:1px dashed #0077b6;color:#0077b6;border-radius:6px;padding:10px;width:100%;font-size:.9rem;cursor:pointer;margin-top:.5rem;min-height:44px;transition:background .2s}
-.add-cable-btn:hover{background:#e0f0fb}
-.tray-select-info{background:#f8f9fa;border-radius:6px;padding:.8rem 1rem;font-size:.85rem;color:#555;margin-top:.5rem}
-.note-box{padding:.8rem 1rem;border-radius:0 6px 6px 0;margin-top:1rem;font-size:.89rem}
-.disclaimer-box{background:#fff8e1;border-left:4px solid #f39c12;color:#6d4c00;padding:.8rem 1rem;border-radius:0 6px 6px 0;font-size:.85rem;margin-bottom:1.5rem}
+footer{background:#f8f9fa;border-top:1px solid #e0e0e0;padding:1.2rem 1.5rem;text-align:center;font-size:.85rem;color:#666;margin-top:2rem}
+footer a{color:#444;margin:0 .6rem;display:inline-block;min-height:44px;line-height:44px;text-decoration:underline}
 @media(max-width:640px){
-  .row2{grid-template-columns:1fr}
-  .related-grid{grid-template-columns:1fr}
-  .result-big{font-size:1.9rem}
-  h1{font-size:1.3rem}
-  .card{padding:1.2rem}
-  table{font-size:.82rem}
-  .result-hero{flex-direction:column;align-items:flex-start}
+.row2,.related{grid-template-columns:1fr}
+.card{padding:1.2rem}
+h1{font-size:1.4rem}
+.big{font-size:2rem}
+.hero{flex-direction:column;align-items:flex-start}
+.btn-sm{width:100%}
 }
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolwick.com/cable-tray-fill-sizing-calculator/">
 <meta property="og:title" content="Cable Tray Fill &amp; Sizing Calculator">
-<meta property="og:description" content="Free cable tray fill calculator for ladder, solid-bottom, and single-conductor trays. Estimate area/diameter fill limits and find the right tray size fast.">
+<meta property="og:description" content="Free cable tray fill calculator: check NEC 392.22 fill limits for ladder and solid-bottom trays, then find the smallest standard tray width.">
 <meta property="og:site_name" content="Toolwick">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -100,642 +110,404 @@ footer a:hover{color:#0077b6}
 <base target="_blank">
 </head>
 <body>
-
+<nav class="top" aria-label="Site"><a href="/">Toolwick</a></nav>
 <div class="container">
-  <h1>Cable Tray Fill & Sizing Calculator</h1>
-  <p class="subtitle">Use this cable tray fill calculator to estimate fill utilization and find a workable tray size for ladder, solid-bottom, and single-conductor cable trays.</p>
+<h1>Cable Tray Fill &amp; Sizing Calculator</h1>
+<p class="subtitle">This cable tray fill calculator checks your cable mix against the allowable fill areas in NEC Article 392 (Section 392.22, 2017/2020 numbering) for ladder, ventilated trough and solid-bottom trays, then shows the smallest standard tray width that passes.</p>
 
-  <div class="card">
-    <div class="disclaimer-box">
-      <strong>Engineering estimate, not a code citation tool.</strong> This calculator blends an area-based method (for multiconductor cables smaller than 4/0 AWG) with a sum-of-diameters method (for cables 4/0 AWG and larger, and all single-conductor cables). It approximates NEC Article 392 concepts but does not reproduce the exact bracketed values in the current NEC Table 392.22(A). Always verify against your locally adopted NEC edition, manufacturer cable spec sheets, and your AHJ or engineer of record before finalizing a design.
-    </div>
+<div class="card">
+<div class="disclaimer"><strong>Planning estimate only — not engineering, permit or inspection approval.</strong> Follows NEC 392.22(A) and 392.22(B)(1) (2017/2020 numbering) for cables rated 2,000 V or less in 6–36 in wide trays. Wire mesh, ventilated channel, over-2,000 V and trays wider than 36 in are not covered. Local amendments and adopted code editions vary; confirm with your AHJ or engineer of record. Built-in cable diameters are approximate values for typical 600 V copper tray cable, chosen toward the larger end of common datasheet ranges. Actual diameters vary by manufacturer, so use the Custom option with datasheet data for real designs.</div>
 
-    <!-- SVG Diagram -->
-    <div class="diagram-wrap">
-      <svg id="trayDiagram" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="max-width:540px;">
-        <rect x="40" y="80" width="480" height="80" fill="none" stroke="#0077b6" stroke-width="2.5" rx="2"/>
-        <rect x="40" y="80" width="12" height="80" fill="#e8f4fb" stroke="#0077b6" stroke-width="1.5"/>
-        <rect x="508" y="80" width="12" height="80" fill="#e8f4fb" stroke="#0077b6" stroke-width="1.5"/>
-        <rect x="40" y="148" width="480" height="12" fill="#e8f4fb" stroke="#0077b6" stroke-width="1.5"/>
-        <rect id="fillRect" x="52" y="110" width="456" height="38" fill="rgba(0,119,182,0.18)" stroke="#0077b6" stroke-width="1" stroke-dasharray="4,3" rx="2"/>
-        <line x1="40" y1="172" x2="520" y2="172" stroke="#e0e0e0" stroke-width="1"/>
-        <line x1="40" y1="168" x2="40" y2="176" stroke="#555" stroke-width="1.5"/>
-        <line x1="520" y1="168" x2="520" y2="176" stroke="#555" stroke-width="1.5"/>
-        <text id="widthLabel" x="280" y="186" text-anchor="middle" font-size="12" fill="#1a1a2e" font-family="sans-serif">Width: 24 in</text>
-        <line x1="22" y1="80" x2="22" y2="160" stroke="#e0e0e0" stroke-width="1"/>
-        <line x1="18" y1="80" x2="26" y2="80" stroke="#555" stroke-width="1.5"/>
-        <line x1="18" y1="160" x2="26" y2="160" stroke="#555" stroke-width="1.5"/>
-        <text id="depthLabel" x="14" y="124" text-anchor="middle" font-size="12" fill="#1a1a2e" font-family="sans-serif" transform="rotate(-90,14,124)">Depth: 4 in</text>
-        <text id="fillPctLabel" x="280" y="133" text-anchor="middle" font-size="12" fill="#0077b6" font-weight="bold" font-family="sans-serif">Cable Fill Area</text>
-        <text id="trayTypeLabel" x="280" y="68" text-anchor="middle" font-size="12" fill="#555" font-family="sans-serif">Ladder Tray — 24 in × 4 in</text>
-        <g id="rungs">
-          <line x1="120" y1="148" x2="120" y2="160" stroke="#0077b6" stroke-width="2"/>
-          <line x1="200" y1="148" x2="200" y2="160" stroke="#0077b6" stroke-width="2"/>
-          <line x1="280" y1="148" x2="280" y2="160" stroke="#0077b6" stroke-width="2"/>
-          <line x1="360" y1="148" x2="360" y2="160" stroke="#0077b6" stroke-width="2"/>
-          <line x1="440" y1="148" x2="440" y2="160" stroke="#0077b6" stroke-width="2"/>
-        </g>
-      </svg>
-    </div>
+<div class="diagram-wrap">
+<svg id="trayDiagram" viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagTitle">
+<title id="diagTitle">Cable tray cross-section showing inside width, depth and cable fill level</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a2e"/></marker></defs>
+<text id="dT" x="280" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a2e" font-family="sans-serif">Ladder / ventilated trough tray — cross-section</text>
+<rect id="dFill" x="102.5" y="157.5" width="355" height="0" fill="rgba(0,119,182,.22)" stroke="#0077b6" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M100 50 V160 H460 V50" fill="none" stroke="#0077b6" stroke-width="5" stroke-linejoin="round"/>
+<line x1="100" y1="160" x2="100" y2="198" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line x1="460" y1="160" x2="460" y2="198" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line x1="100" y1="190" x2="460" y2="190" stroke="#1a1a2e" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text id="dW" x="280" y="214" text-anchor="middle" font-size="13" fill="#1a1a2e" font-family="sans-serif">Inside width: 24 in</text>
+<line x1="66" y1="50" x2="100" y2="50" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line x1="66" y1="160" x2="100" y2="160" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line x1="74" y1="50" x2="74" y2="160" stroke="#1a1a2e" stroke-width="1.3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text id="dD" x="56" y="105" text-anchor="middle" font-size="13" fill="#1a1a2e" font-family="sans-serif" transform="rotate(-90 56 105)">Depth: 4 in</text>
+<text id="dU" x="280" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e" font-family="sans-serif">Press Calculate</text>
+<text id="dH" x="280" y="114" text-anchor="middle" font-size="12" fill="#1a1a2e" font-family="sans-serif"></text>
+</svg>
+</div>
 
-    <!-- Tray Configuration -->
-    <div class="section">
-      <div class="section"><span style="font-weight:700;font-size:1rem;">Tray Configuration</span></div>
-      <label for="trayType">Tray Type</label>
-      <select id="trayType">
-        <option value="ladder">Ladder Tray</option>
-        <option value="ventilated">Ventilated Trough</option>
-        <option value="solid">Solid Bottom Tray</option>
-        <option value="channel">Channel (Narrow, &lt;4 in)</option>
-      </select>
-      <div class="tray-select-info" id="trayTypeInfo"></div>
+<div class="fieldset-title">Tray configuration</div>
+<label for="trayType">Tray type</label>
+<select id="trayType">
+<option value="ladder">Ladder or ventilated trough</option>
+<option value="solid">Solid bottom</option>
+</select>
+<div class="error-msg" id="e-trayType"></div>
+<div class="info" id="trayInfo"></div>
 
-      <div class="row2">
-        <div>
-          <label for="trayWidth">Tray Inside Width (inches)</label>
-          <input type="number" id="trayWidth" value="24" min="2" max="48" step="1" placeholder="e.g. 24">
-          <div class="error-msg" id="trayWidthErr">Enter a valid width (2–48 in).</div>
-        </div>
-        <div>
-          <label for="trayDepth">Tray Side Rail Depth (inches)</label>
-          <input type="number" id="trayDepth" value="4" min="1" max="12" step="0.5" placeholder="e.g. 4">
-          <div class="error-msg" id="trayDepthErr">Enter a valid depth (1–12 in).</div>
-        </div>
-      </div>
+<div class="row2">
+<div>
+<label for="trayWidth">Inside width (standard sizes)</label>
+<select id="trayWidth">
+<option value="6">6 in</option><option value="9">9 in</option><option value="12">12 in</option><option value="18">18 in</option><option value="24" selected>24 in</option><option value="30">30 in</option><option value="36">36 in</option>
+</select>
+</div>
+<div>
+<label for="trayDepth">Usable inside depth (in)</label>
+<input type="number" id="trayDepth" value="4" min="1" max="12" step="0.5" inputmode="decimal">
+<div class="error-msg" id="e-trayDepth"></div>
+</div>
+</div>
 
-      <label for="necRule">Fill Method</label>
-      <select id="necRule">
-        <option value="multi">Multiconductor cables — area (&lt;4/0 AWG) + diameter (≥4/0 AWG) combined</option>
-        <option value="single">Single-conductor cables — sum of diameters vs. width</option>
-        <option value="solidguideline">Solid-bottom tray — conservative 40% guideline</option>
-        <option value="custom">Custom area-fill limit (%)</option>
-      </select>
+<label for="cableGroup">Cable group in this tray</label>
+<select id="cableGroup">
+<option value="multi">Multiconductor cables (power, lighting, control, signal)</option>
+<option value="single">Single-conductor cables (1/0 AWG and larger)</option>
+</select>
+<p class="hint">Single- and multiconductor cables in one tray need a fixed barrier and are evaluated separately — run each group on its own.</p>
 
-      <div id="customFillWrap" style="display:none;margin-top:.5rem;">
-        <label for="customFill">Custom Max Area-Fill for cables &lt;4/0 AWG (%)</label>
-        <input type="number" id="customFill" value="40" min="1" max="100" step="1" placeholder="40">
-      </div>
-    </div>
+<div class="fieldset-title">Cables in tray</div>
+<p class="hint">Diameters are approximate values toward the larger end of typical datasheet ranges. Choose “Custom” to enter the outer diameter from your cable datasheet.</p>
+<div id="cableList"></div>
+<div class="error-msg" id="e-cableList"></div>
+<button type="button" class="add-btn" id="addBtn">+ Add another cable</button>
 
-    <!-- Cable Entries -->
-    <div class="section">
-      <div style="font-weight:700;font-size:1rem;margin-bottom:.4rem;">Cables in Tray</div>
-      <p style="font-size:.82rem;color:#666;margin-bottom:.8rem;">OD/area values are representative figures for common 2-conductor MC cable and THHN/THWN-2 building wire. Actual outer diameters vary by manufacturer — verify against the cable's spec sheet for compliance-grade calculations.</p>
-      <div id="cableList"></div>
-      <button class="add-cable-btn" onclick="addCable()">+ Add Another Cable</button>
-    </div>
+<button type="button" class="btn" id="calcBtn">Calculate Fill &amp; Size Tray</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</div>
 
-    <button class="btn" id="calcBtn">Calculate Fill</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
-  </div>
+<div class="results" id="results" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Results -->
-  <div class="results card" id="results">
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;">
-      <span style="font-weight:700;font-size:1.05rem;">Results</span>
-      <button class="btn-sm" id="copyBtn" onclick="copyResults()">Copy Results</button>
-    </div>
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
 
-    <div class="result-hero" id="heroBox">
-      <div>
-        <div class="result-big" id="fillPct">—</div>
-        <div class="result-label" id="fillPctLabelText">Combined Fill Utilization</div>
-      </div>
-      <div style="text-align:right">
-        <div id="statusBadge"></div>
-        <div style="font-size:.85rem;color:#555;margin-top:.4rem;" id="maxFillNote"></div>
-      </div>
-    </div>
+<div class="content">
+<h2>How to Use This Cable Tray Fill &amp; Sizing Calculator</h2>
+<p>Pick the tray type, inside width and usable depth, then choose whether the tray holds multiconductor cables or single-conductor cables. Add one row per cable size with its quantity. Press Calculate to get the governing fill utilization against the NEC table limit, a status badge, a cable breakdown, and a width comparison table for every standard size from 6 to 36 in.</p>
+<p>The result also names the smallest standard width that passes and the smallest width that leaves roughly 20% spare capacity. The diagram above updates with your dimensions and shows the average cable height inside the tray.</p>
 
-    <div class="fill-bar-wrap">
-      <div class="fill-bar" id="fillBar" style="width:0%"></div>
-    </div>
+<h2>Why This Matters</h2>
+<p>An overfilled cable tray traps heat, forces cables to be stacked, and makes later additions a re-pull nightmare. Underfilled, you pay for steel, supports and labor you never use. The code limits are also lower than most people assume. A 24 in wide, 4 in deep ladder tray has a 96 in² cross-section, and many people apply a flat 50% rule to get 48 in². Table 392.22(A) actually allows only 28.0 in² of small multiconductor cable in a 24 in ladder tray, and that figure does not grow with depth. A flat-percentage shortcut can overfill the tray by about 70%.</p>
+<p>Engineers use fill checks when laying out feeder and branch routes in plants and data centers. Electricians use them before adding circuits to an existing run. Estimators use them to pick between a 24 in and a 30 in tray, which can change a project's steel cost by thousands of dollars on a long run. Large cables matter most: eight 3-conductor 4/0 AWG cables take about 20 in of a 24 in tray's width before a single small cable is added. Fill is only one gate: ampacity adjustment under NEC 392.80, separation of voltage classes, support spans and load rating all still apply.</p>
 
-    <div id="resultTable"></div>
-  </div>
+<h2>How It's Calculated</h2>
+<p>The calculator follows NEC Article 392 (2017/2020 numbering). Cables rated 2,000 V or less are split by type and size. Sa is the sum of cross-sectional areas (in²) and Sd is the sum of outer diameters (in) of the cables the rule treats by diameter.</p>
+<p><strong>Multiconductor, ladder or ventilated trough:</strong></p>
+<div class="formula">All &lt;4/0 AWG: Sa ≤ Column 1 (7.0 in² at 6 in … 28.0 at 24 … 42.0 at 36)<br>4/0 AWG+ mixed in: Sa(&lt;4/0) ≤ Column 1 − 1.2 × Sd<br>All 4/0 AWG+: Sd ≤ tray width, single layer</div>
+<p><strong>Multiconductor, solid bottom:</strong> Column 3 (4.5 in² at 6 in … 18.0 at 24 … 27.0 at 36), minus 1.1 × Sd when 4/0 AWG and larger cables are mixed in. If every cable is 4/0 AWG or larger in a solid-bottom tray, the tool does not claim a literal code value. It applies a deliberately conservative screening check instead (1.1 × Sd against Column 3, and Sd against the tray width) and labels the result as a screening value. Confirm the governing provision in your adopted NEC edition.</p>
+<p><strong>Control and signal cables only:</strong> total area ≤ 50% (ladder) or 40% (solid bottom) of width × usable depth, with depth capped at 6 in. When control cables share a tray with power cables, they are counted in Sa.</p>
+<p><strong>Single conductors, ladder or ventilated trough (1/0 AWG and larger):</strong></p>
+<div class="formula">Any 1/0–4/0 AWG present: Sd(all) ≤ tray width<br>All 1,000 kcmil+: Sd ≤ tray width<br>All 250–&lt;1,000 kcmil: Sa ≤ Table 392.22(B)(1) Col. 1 (26.0 in² at 24 in)<br>Mix of the two: Sa(250–&lt;1,000) ≤ Col. 1 − 1.1 × Sd(1,000+)</div>
+<p>Utilization is demand divided by the limit, rounded up to 0.1%, and 100% is the ceiling. A physical check also compares the largest cable diameter and the average cable height (total area ÷ width) with the depth you entered. Allowable areas are rounded down and demands rounded up, so rounding never favors the tray.</p>
 
-  <aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<h2>Worked Example</h2>
+<p>A 24 in wide, 4 in deep ladder tray carries 8 runs of 3-conductor 4/0 AWG power cable (OD 2.55 in) and 20 runs of 3-conductor #10 AWG power cable (OD 0.75 in). These are the default rows in the tool.</p>
+<ul>
+<li>Sd for the 4/0 cables: 8 × 2.55 = 20.40 in (fits within 24 in as a single layer)</li>
+<li>Sa for the #10 cables: 20 × π/4 × 0.75² = 20 × 0.4418 = 8.84 in²</li>
+<li>Table 392.22(A) Column 1 for 24 in: 28.0 in²</li>
+<li>Deduction: 1.2 × 20.40 = 24.48 in², so the allowable area for the #10 cables is only 28.0 − 24.48 = 3.52 in²</li>
+<li>Utilization: (8.84 + 24.48) ÷ 28.0 = 119.0%, which exceeds the limit</li>
+</ul>
+<p>The 24 in tray fails. An 18 in tray is far worse at 158.7%. A 30 in tray (Column 1 = 35.0 in²) comes to 95.2%, so 30 in is the smallest standard width that passes, with under 5% margin. A 36 in tray (42.0 in²) drops to 79.4%, so 36 in is the smallest width leaving at least 20% spare. The average cable height is about 49.69 in² ÷ 24 in ≈ 2.07 in, which fits the 4 in depth, so fill area rather than depth is the constraint here.</p>
 
-  <!-- Content Section -->
-  <div class="content-section">
-    <h2>How to Use This Cable Tray Fill Calculator</h2>
-    <p>Select your tray type and enter the inside width and depth (side rail height). Choose a fill method — the combined multiconductor method, the single-conductor sum-of-diameters method, the solid-bottom guideline, or a custom percentage. Then add each cable by selecting its size and entering the quantity for that run.</p>
-    <p>Click <strong>Calculate Fill</strong> to see the combined fill utilization and whether your tray has room to spare. The diagram above updates automatically to show your tray dimensions and an approximate fill level inside the cross-section.</p>
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Don't use a flat 50% rule.</strong> NEC limits are fixed areas per width. They do not scale with depth, and the table assumes no more than 6 in of usable depth.</li>
+<li><strong>Don't put small single conductors in tray.</strong> Single conductors in tray are generally 1/0 AWG or larger, with limited exceptions such as equipment grounding conductors.</li>
+<li><strong>Keep large cables in one layer.</strong> Cables 4/0 AWG and larger must sit side by side with nothing stacked on top.</li>
+<li><strong>Use datasheet diameters.</strong> The built-in sizes are approximations and real jackets vary by manufacturer and insulation type. A jacket that is 0.1 in fatter than assumed can flip a close result, so use the Custom option for real cable data.</li>
+<li><strong>Plan spare capacity.</strong> Designing to about 80% fill leaves room for future circuits, and the sizing table shows that width.</li>
+<li><strong>Check ampacity separately.</strong> Passing fill does not mean full ampacity. See NEC 392.80 and the adjustment factors it references.</li>
+</ul>
 
-    <h2>Why This Matters</h2>
-    <p>Cable tray fill is one of the most overlooked compliance issues in commercial and industrial electrical installations. Overfilling a tray traps heat, which degrades insulation, reduces conductor ampacity, and can lead to nuisance trips or worse. Underfilling wastes costly tray and support structure.</p>
-    <p>NEC Article 392 governs cable tray sizing, and the rules split by cable size. Multiconductor cables smaller than 4/0 AWG generally use an area-based fill limit (commonly summarized as roughly 50% of the tray's cross-section for ladder and ventilated trough trays, per the bracketed values in NEC Table 392.22(A)). Multiconductor cables 4/0 AWG and larger — along with all single-conductor cables — instead use a sum-of-diameters check against the tray's inside width, since large cables effectively pack into a single layer. Mixing these two methods up, or applying a flat percentage to every cable size, is a common and costly design mistake.</p>
-    <p>This tool is useful for industrial facilities, data centers, commercial buildings, process plants, and any installation where multiple cable runs share a common support path. Engineers use it during early design to rough in tray sizes; electricians use it in the field when adding circuits to an existing tray run.</p>
+<h2>Frequently Asked Questions</h2>
+<details><summary>What is the NEC fill limit for a ladder cable tray?</summary><p>It is a fixed area by tray width, not a percentage. For multiconductor cables smaller than 4/0 AWG, Table 392.22(A) allows 7.0 in² in a 6 in tray, 14.0 in² in 12 in, 28.0 in² in 24 in and 42.0 in² in 36 in. Cables 4/0 AWG and larger use a single-layer sum-of-diameters limit, and mixing both reduces the area by 1.2 × Sd.</p></details>
+<details><summary>How much less can I fill a solid-bottom tray?</summary><p>Solid-bottom trays have lower limits because heat escapes less easily. Table 392.22(A) Column 3 gives 18.0 in² for a 24 in tray versus 28.0 in² for ladder, and control/signal-only fill drops from 50% to 40% of the cross-section. This tool applies those solid-bottom values.</p></details>
+<details><summary>How are single-conductor cables evaluated?</summary><p>It depends on size. Any 1/0–4/0 AWG conductor, or an all-1,000 kcmil-and-larger tray, uses a sum-of-diameters check against tray width. Cables from 250 up to 1,000 kcmil use a sum-of-areas limit (26.0 in² in a 24 in tray), reduced by 1.1 × Sd when 1,000 kcmil and larger cables are mixed in.</p></details>
+<details><summary>Can I mix power and control cables in the same tray?</summary><p>Multiconductor power and control cables can generally share a tray, and this tool counts control cables in the area total. Voltage classes may still require a fixed barrier, and single- and multiconductor cables need separate evaluation. Check your adopted NEC edition and ask your AHJ.</p></details>
+<details><summary>What tray size should I start with?</summary><p>Start with the “smallest width that passes” result, then move to the 20%-spare width if the run may grow. Standard widths here are 6, 9, 12, 18, 24, 30 and 36 in. If nothing up to 36 in passes, split the cables across more trays.</p></details>
+<details><summary>Does tray fill affect cable ampacity?</summary><p>Yes, indirectly. Dense bundles run hotter, and NEC 392.80 can require ampacity adjustment for multiple current-carrying conductors in tray. Passing the fill check does not mean full ampacity, so size conductors separately.</p></details>
 
-    <h2>How It's Calculated</h2>
-    <p>This calculator sorts your selected cables into three groups: multiconductor cables <strong>smaller than 4/0 AWG</strong> (area method), multiconductor cables <strong>4/0 AWG and larger</strong> (diameter method), and <strong>single-conductor</strong> cables (diameter method). It then computes two utilization fractions and adds them together:</p>
-    <p><strong>Large-cable fraction = (Σ outer diameters of 4/0 AWG+ and single-conductor cables) ÷ tray width</strong></p>
-    <p><strong>Small-cable fraction = (Σ cross-sectional areas of cables &lt;4/0 AWG) ÷ (tray width × tray depth × max fill %)</strong></p>
-    <p>Combined utilization = (large-cable fraction + small-cable fraction) × 100%. A result at or below 100% means both categories fit within their respective allowances; above 100% means the tray is overfilled. This fractional-utilization approach is an engineering approximation of the NEC's combined-fill principle for mixed cable sizes — it is not a literal transcription of the exact combination formula in the current code text, so treat it as a planning estimate rather than a final compliance determination.</p>
-    <p>If you select the pure single-conductor method, the tool instead sums every selected cable's outer diameter and compares that total directly to the tray's inside width, matching the intent of NEC 392.22(B).</p>
-
-    <h2>Worked Example</h2>
-    <p>You have a 24-inch wide, 4-inch deep ladder tray (cross-section = 24 × 4 = 96 in²) using the combined multiconductor method, which caps the small-cable portion at 50% area fill.</p>
-    <p>Cable run: 15 runs of 500 kcmil, 2-conductor MC cable (OD 1.93 in, a "≥4/0 AWG" cable) and 20 runs of #6 AWG, 2-conductor MC cable (area 0.454 in² each, a "&lt;4/0 AWG" cable).</p>
-    <ul>
-      <li>Large-cable diameter sum: 15 × 1.93 = 28.95 in</li>
-      <li>Small-cable area sum: 20 × 0.454 = 9.08 in²</li>
-      <li>Large-cable fraction: 28.95 ÷ 24 = 120.6%</li>
-      <li>Small-cable fraction: 9.08 ÷ (96 × 0.50) = 18.9%</li>
-      <li>Combined utilization: 120.6% + 18.9% = 139.5%</li>
-    </ul>
-    <p>This tray is significantly overfilled — in fact, the 500 kcmil cables alone need more width than the 24-inch tray provides, since fifteen ~2-inch-diameter cables can't lay side by side in 24 inches. Solving for the minimum width that brings combined utilization to 100% gives: 28.95 + 9.08 ÷ (4 × 0.50) = 33.5 inches, which rounds up to the next standard NEMA VE 1 width — a 36-inch wide tray. Enter these same values into the calculator above to see this exact result.</p>
-
-    <h2>Tips & Common Mistakes</h2>
-    <ul>
-      <li><strong>Know the 4/0 AWG threshold.</strong> Multiconductor cables 4/0 AWG and larger switch from an area-based rule to a sum-of-diameters rule — treating a large cable with the area method understates how much width it actually needs.</li>
-      <li><strong>Measure actual OD, not conductor size.</strong> Cable outer diameters vary significantly by manufacturer and jacket type. Always verify the spec sheet OD for your specific cable model.</li>
-      <li><strong>Don't apply area-fill rules to single conductors.</strong> Single-conductor fill is a sum-of-diameters check against tray width, not a percentage of cross-sectional area.</li>
-      <li><strong>Account for future capacity.</strong> Most engineers plan for 20–30% spare capacity so future circuit additions don't require re-pulling or upsizing the tray.</li>
-      <li><strong>Derating applies on top of fill.</strong> A compliant fill percentage doesn't automatically mean full ampacity — check NEC 310.15(B)(3)(a)-style derate factors for bundled or grouped cables.</li>
-    </ul>
-
-    <h2>Frequently Asked Questions</h2>
-    <details>
-      <summary>What is the NEC fill limit for a ladder cable tray?</summary>
-      <p>NEC 392.22(A) splits multiconductor cable fill by size: cables smaller than 4/0 AWG use an area-based limit (commonly summarized as roughly 50% of the tray cross-section for ladder and ventilated trough trays), while cables 4/0 AWG and larger use a sum-of-diameters check against the tray width instead. This tool applies both parts together as an engineering approximation, not the literal bracket values from the current code table.</p>
-    </details>
-    <details>
-      <summary>Is solid-bottom cable tray fill the same as ladder tray fill?</summary>
-      <p>Not in most engineering practice. Solid-bottom trays dissipate heat more slowly than ladder tray, so many designers apply a stricter fill guideline, often around 40%, even though this isn't always written as its own lettered subsection in every NEC edition. Always confirm the applicable limit with your local AHJ or engineer of record.</p>
-    </details>
-    <details>
-      <summary>Can I mix power and control cables in the same tray?</summary>
-      <p>Often yes, but the NEC requires segregation or a solid fixed barrier between certain circuit types and voltage classes in cable trays, and the exact section number has shifted across code cycles. Check the separation requirements in your currently adopted NEC edition and confirm with your local AHJ before combining circuit types in one tray.</p>
-    </details>
-    <details>
-      <summary>What tray size should I start with?</summary>
-      <p>A common starting point for medium commercial installations is a 12–24 inch wide, 4-inch deep ladder tray using standard NEMA VE 1 widths. For heavy industrial runs with large power feeders, 30–36 inch wide trays are common. Size up to keep combined fill utilization below about 80% for future flexibility.</p>
-    </details>
-    <details>
-      <summary>Does cable tray fill affect ampacity?</summary>
-      <p>Yes. When cables are grouped in a tray without maintained spacing, ampacity derate factors such as those in NEC 310.15(B)(3)(a) can apply. More cables packed into a smaller space generate more heat, which can require each cable to carry less current than its isolated, free-air rating.</p>
-    </details>
-    <details>
-      <summary>How is single-conductor cable tray fill different from multiconductor fill?</summary>
-      <p>Single-conductor cable fill under NEC 392.22(B) sums the outer diameters of every single-conductor cable and compares that total directly to the tray's inside width, effectively limiting cables to roughly one layer. Multiconductor fill instead blends an area-based method for smaller cables with a diameter-based method for cables 4/0 AWG and larger.</p>
-    </details>
-  </div>
-
-  <div class="section">
-    <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:2px solid #f0f0f0;">Related Tools</h2>
-    <div class="related-grid">
-      <a class="related-link" href="/conduit-fill-calculator/">Conduit Fill Calculator</a>
-      <a class="related-link" href="/water-softener-sizing-calculator/">Water Softener Sizing Calculator</a>
-      <a class="related-link" href="/furnace-sizing-calculator/">Furnace Sizing Calculator</a>
-      <a class="related-link" href="/mini-split-sizing-calculator/">Mini Split Sizing Calculator</a>
-      <a class="related-link" href="/fence-post-spacing-concrete-calculator/">Fence Post Spacing & Concrete Calculator</a>
-      <a class="related-link" href="/deck-railing-baluster-spacing-calculator/">Deck Railing & Baluster Spacing Calculator</a>
-    </div>
-  </div>
-
-  </div>
+<h2>Related Tools</h2>
+<p>For enclosed raceways instead of open trays, start with the Conduit Fill Calculator. The other tools cover fencing, decking and project budgeting.</p>
+<div class="related">
+<a href="/conduit-fill-calculator/">Conduit Fill Calculator</a>
+<a href="/home-addition-cost-calculator/">Home Addition Cost Calculator</a>
+<a href="/pipe-strip-width-calculator/">Pipe Strip Width Calculator (Coil Width for Pipe Forming)</a>
+<a href="/wire-fence-calculator/">Wire Fence Calculator</a>
+<a href="/board-on-board-fence-calculator/">Board on Board Fence Calculator</a>
+<a href="/hidden-deck-fastener-calculator/">Hidden Deck Fastener Calculator</a>
+</div>
+</div>
+</div>
 
 <p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/cable-tray-fill-sizing-calculator/">Toolwick</a></p>
 
 <script>
-// Cable data: cat = 'small' (area method, <4/0 AWG), 'large' (diameter method, >=4/0 AWG MC), 'single' (diameter method, any size), 'custom'
-const CABLE_DATA = [
-  {label:"#14 AWG (2c MC)",   od:0.46,  area:0.166, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"#12 AWG (2c MC)",   od:0.51,  area:0.204, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"#10 AWG (2c MC)",   od:0.57,  area:0.255, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"#8 AWG (2c MC)",    od:0.67,  area:0.352, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"#6 AWG (2c MC)",    od:0.76,  area:0.454, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"#4 AWG (2c MC)",    od:0.88,  area:0.608, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"#2 AWG (2c MC)",    od:1.02,  area:0.817, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"#1 AWG (2c MC)",    od:1.10,  area:0.950, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"1/0 AWG (2c MC)",   od:1.17,  area:1.075, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"2/0 AWG (2c MC)",   od:1.25,  area:1.227, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"3/0 AWG (2c MC)",   od:1.34,  area:1.410, cat:'small', group:'Multiconductor MC — smaller than 4/0 AWG (area method)'},
-  {label:"4/0 AWG (2c MC)",   od:1.43,  area:1.606, cat:'large', group:'Multiconductor MC — 4/0 AWG and larger (diameter method)'},
-  {label:"250 kcmil (2c MC)", od:1.55,  area:1.886, cat:'large', group:'Multiconductor MC — 4/0 AWG and larger (diameter method)'},
-  {label:"350 kcmil (2c MC)", od:1.72,  area:2.324, cat:'large', group:'Multiconductor MC — 4/0 AWG and larger (diameter method)'},
-  {label:"500 kcmil (2c MC)", od:1.93,  area:2.924, cat:'large', group:'Multiconductor MC — 4/0 AWG and larger (diameter method)'},
-  {label:"#14 AWG THHN/THWN-2 (1c)",  od:0.22, area:0.038, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"#12 AWG THHN/THWN-2 (1c)",  od:0.24, area:0.045, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"#10 AWG THHN/THWN-2 (1c)",  od:0.27, area:0.057, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"#8 AWG THHN/THWN-2 (1c)",   od:0.32, area:0.080, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"#6 AWG THHN/THWN-2 (1c)",   od:0.39, area:0.119, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"#4 AWG THHN/THWN-2 (1c)",   od:0.46, area:0.166, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"#2 AWG THHN/THWN-2 (1c)",   od:0.54, area:0.229, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"1/0 AWG THHN/THWN-2 (1c)",  od:0.64, area:0.322, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"2/0 AWG THHN/THWN-2 (1c)",  od:0.71, area:0.396, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"3/0 AWG THHN/THWN-2 (1c)",  od:0.79, area:0.491, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"4/0 AWG THHN/THWN-2 (1c)",  od:0.88, area:0.608, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"250 kcmil THHN/THWN-2 (1c)",od:0.97, area:0.740, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"350 kcmil THHN/THWN-2 (1c)",od:1.12, area:0.985, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"500 kcmil THHN/THWN-2 (1c)",od:1.30, area:1.327, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"750 kcmil THHN/THWN-2 (1c)",od:1.54, area:1.863, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"1000 kcmil THHN/THWN-2 (1c)",od:1.73,area:2.352, cat:'single', group:'Single-Conductor THHN/THWN-2* (diameter method)'},
-  {label:"#18 AWG (4c ctrl)", od:0.40,  area:0.126, cat:'small', group:'Control Cable (area method)'},
-  {label:"#16 AWG (4c ctrl)", od:0.43,  area:0.145, cat:'small', group:'Control Cable (area method)'},
-  {label:"#14 AWG (4c ctrl)", od:0.48,  area:0.181, cat:'small', group:'Control Cable (area method)'},
-  {label:"#12 AWG (4c ctrl)", od:0.55,  area:0.238, cat:'small', group:'Control Cable (area method)'},
-  {label:"Custom (enter OD & category)", od:null, area:null, cat:'custom', group:'Custom'}
-];
-
-let cableCount = 0;
-const STD_WIDTHS = [6,9,12,18,24,30,36,42,48];
-
-const trayTypeInfoText = {
-  ladder: "Ladder tray: cables smaller than 4/0 AWG typically use an area-based fill limit (roughly 50% of cross-section); cables 4/0 AWG and larger use a sum-of-diameters check against tray width instead.",
-  ventilated: "Ventilated trough: generally follows the same fill approach as ladder tray — area method below 4/0 AWG, diameter method at or above it.",
-  solid: "Solid bottom tray: heat dissipates more slowly than in ladder tray, so many engineers apply a stricter ~40% area-fill guideline for cables smaller than 4/0 AWG. This is common practice, not always a distinct lettered NEC subsection — select \"Solid-bottom tray\" below and verify with your AHJ.",
-  channel: "Channel tray (under 4 in wide): typically limited to roughly a single layer of cable. Verify manufacturer and code guidance for narrow trays before relying on area-based methods."
+(function(){
+var $=function(i){return document.getElementById(i)};
+var WIDTHS=[6,9,12,18,24,30,36];
+var COL_ML={6:7,9:10.5,12:14,18:21,24:28,30:35,36:42};
+var COL_SB={6:4.5,9:6.8,12:9,18:13.5,24:18,30:22.5,36:27};
+var COL_SC={6:6.5,9:9.5,12:13,18:19.5,24:26,30:32.5,36:39};
+var CLS={mS:'Multi <4/0 AWG',mL:'Multi ≥4/0 AWG',ctl:'Control/signal',s1:'Single 1/0–4/0',s2:'Single 250–<1000 kcmil',s3:'Single ≥1000 kcmil'};
+var OPTG={mS:'Power/lighting — smaller than 4/0 AWG',mL:'Power/lighting — 4/0 AWG and larger',ctl:'Control / signal cable',s1:'Single conductor — 1/0 to 4/0 AWG',s2:'Single conductor — 250 to under 1000 kcmil',s3:'Single conductor — 1000 kcmil and larger'};
+var CABLES={
+multi:[
+{c:'mS',l:'3/C #14 AWG',od:.60},{c:'mS',l:'3/C #12 AWG',od:.65},{c:'mS',l:'3/C #10 AWG',od:.75},{c:'mS',l:'3/C #8 AWG',od:.95},{c:'mS',l:'3/C #6 AWG',od:1.10},{c:'mS',l:'3/C #4 AWG',od:1.25},{c:'mS',l:'3/C #2 AWG',od:1.50},{c:'mS',l:'3/C #1 AWG',od:1.70},{c:'mS',l:'3/C 1/0 AWG',od:1.95},{c:'mS',l:'3/C 2/0 AWG',od:2.10},{c:'mS',l:'3/C 3/0 AWG',od:2.30},
+{c:'mL',l:'3/C 4/0 AWG',od:2.55},{c:'mL',l:'3/C 250 kcmil',od:2.80},{c:'mL',l:'3/C 350 kcmil',od:3.15},{c:'mL',l:'3/C 500 kcmil',od:3.50},
+{c:'ctl',l:'4/C #18 AWG control',od:.40},{c:'ctl',l:'4/C #16 AWG control',od:.45},{c:'ctl',l:'4/C #14 AWG control',od:.55},{c:'ctl',l:'4/C #12 AWG control',od:.62},{c:'ctl',l:'7/C #14 AWG control',od:.70},{c:'ctl',l:'7/C #12 AWG control',od:.80}],
+single:[
+{c:'s1',l:'1/0 AWG THHN/THWN-2',od:.49},{c:'s1',l:'2/0 AWG THHN/THWN-2',od:.54},{c:'s1',l:'3/0 AWG THHN/THWN-2',od:.59},{c:'s1',l:'4/0 AWG THHN/THWN-2',od:.65},
+{c:'s2',l:'250 kcmil THHN/THWN-2',od:.72},{c:'s2',l:'350 kcmil THHN/THWN-2',od:.82},{c:'s2',l:'500 kcmil THHN/THWN-2',od:.95},{c:'s2',l:'750 kcmil THHN/THWN-2',od:1.16},
+{c:'s3',l:'1000 kcmil THHN/THWN-2',od:1.31}]
 };
+var CUSTCLS={multi:['mS','mL','ctl'],single:['s1','s2','s3']};
+var INFO={
+ladder:'Ladder / ventilated trough: multiconductor limits come from NEC Table 392.22(A) Columns 1–2; single-conductor limits from Table 392.22(B)(1).',
+solid:'Solid bottom: lower multiconductor limits apply (Table 392.22(A) Columns 3–4; 40% for control/signal only). Single-conductor fill in solid-bottom tray is not covered by this tool.'};
+var rid=0,lastText='';
+var list=$('cableList');
 
-document.getElementById('trayType').addEventListener('change', function(){
-  document.getElementById('trayTypeInfo').textContent = trayTypeInfoText[this.value] || '';
-  updateDiagram();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function f(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function U(n,d){var p=Math.pow(10,d);return f(Math.ceil(n*p-1e-9)/p,d)}
+function L(n,d){var p=Math.pow(10,d);return f(Math.max(0,Math.floor(n*p+1e-9)/p),d)}
+function group(){return $('cableGroup').value}
+
+function optsHTML(g){
+var h='',cur='',a=CABLES[g];
+for(var i=0;i<a.length;i++){
+if(a[i].c!==cur){if(cur)h+='</optgroup>';h+='<optgroup label="'+OPTG[a[i].c]+'">';cur=a[i].c}
+h+='<option value="'+i+'">'+esc(a[i].l)+' (OD '+a[i].od.toFixed(2)+' in)</option>';
+}
+return h+'</optgroup><option value="custom">Custom cable (enter OD)…</option>';
+}
+function clsOpts(g){return CUSTCLS[g].map(function(c){return '<option value="'+c+'">'+esc(CLS[c])+'</option>'}).join('')}
+
+function addRow(idx,qty){
+var id=++rid,g=group(),d=document.createElement('div');
+d.className='cable-entry';d.setAttribute('data-id',id);
+d.innerHTML='<div class="row-head"><span class="row-title">Cable row</span><button type="button" class="rm" data-rm="'+id+'" aria-label="Remove this cable row">✕</button></div>'+
+'<div class="row2"><div><label for="ct-'+id+'">Cable type / size</label><select id="ct-'+id+'" class="ct">'+optsHTML(g)+'</select></div>'+
+'<div><label for="cq-'+id+'">Quantity</label><input type="number" id="cq-'+id+'" value="'+qty+'" min="1" max="999" step="1" inputmode="numeric"><div class="error-msg" id="e-cq-'+id+'"></div></div></div>'+
+'<div class="custom row2" id="cu-'+id+'" hidden><div><label for="co-'+id+'">Custom outer diameter (in)</label><input type="number" id="co-'+id+'" value="1.00" min="0.1" max="6" step="0.01" inputmode="decimal"><div class="error-msg" id="e-co-'+id+'"></div></div>'+
+'<div><label for="cc-'+id+'">Cable class</label><select id="cc-'+id+'">'+clsOpts(g)+'</select></div></div>';
+list.appendChild(d);
+$('ct-'+id).value=String(idx);
+}
+function defaults(){
+list.innerHTML='';
+if(group()==='multi'){addRow(11,8);addRow(2,20)}else{addRow(6,12)}
+}
+list.addEventListener('click',function(e){
+var b=e.target.closest('[data-rm]');
+if(b){var r=b.closest('.cable-entry');if(r)r.remove()}
+});
+list.addEventListener('change',function(e){
+if(e.target.classList.contains('ct')){
+var id=e.target.id.slice(3);$('cu-'+id).hidden=(e.target.value!=='custom');
+}
+});
+$('addBtn').addEventListener('click',function(){addRow(0,1)});
+$('cableGroup').addEventListener('change',function(){defaults();hideResults()});
+
+function dims(){
+var d=parseFloat($('trayDepth').value);
+$('dW').textContent='Inside width: '+$('trayWidth').value+' in';
+$('dD').textContent='Depth: '+(d>0?d:'—')+' in';
+$('dT').textContent=($('trayType').value==='solid'?'Solid-bottom tray':'Ladder / ventilated trough tray')+' — cross-section';
+}
+$('trayType').addEventListener('change',function(){$('trayInfo').textContent=INFO[this.value];dims()});
+$('trayWidth').addEventListener('change',dims);
+$('trayDepth').addEventListener('input',dims);
+
+function drawFill(frac,txt,sub,state){
+var r=$('dFill'),h=Math.max(0,Math.min(1,frac))*105;
+r.setAttribute('y',157.5-h);r.setAttribute('height',h);
+r.setAttribute('fill',state==='over'?'rgba(231,76,60,.28)':state==='near'?'rgba(243,156,18,.28)':'rgba(0,119,182,.22)');
+$('dU').textContent=txt;$('dH').textContent=sub;
+}
+function hideResults(){$('results').innerHTML='';drawFill(0,'Press Calculate','','')}
+
+var firstBad=null;
+function err(id,msg){
+var el=$(id);el.classList.add('error');el.setAttribute('aria-invalid','true');
+var m=$('e-'+id);m.textContent=msg;m.classList.add('show');
+if(!firstBad)firstBad=el;
+}
+function clearErr(){
+firstBad=null;
+var a=document.querySelectorAll('.error-msg.show'),i;
+for(i=0;i<a.length;i++){a[i].classList.remove('show');a[i].textContent=''}
+a=document.querySelectorAll('.error');
+for(i=0;i<a.length;i++){a[i].classList.remove('error');a[i].removeAttribute('aria-invalid')}
+}
+
+function calculate(){
+clearErr();
+var ok=true,type=$('trayType').value,g=group(),W=parseInt($('trayWidth').value,10),solid=type==='solid';
+var depth=parseFloat($('trayDepth').value);
+if(!(depth>=1&&depth<=12)){err('trayDepth','Enter a usable inside depth between 1 and 12 inches.');ok=false}
+if(g==='single'&&solid){err('trayType','Single-conductor cables in solid-bottom tray are not covered by this tool. Use ladder / ventilated trough or consult an engineer.');ok=false}
+var rows=list.querySelectorAll('.cable-entry'),cables=[];
+if(!rows.length){var m=$('e-cableList');m.textContent='Add at least one cable row.';m.classList.add('show');ok=false}
+for(var i=0;i<rows.length;i++){
+var id=rows[i].getAttribute('data-id'),sel=$('ct-'+id).value,qv=$('cq-'+id).value.trim(),q=parseInt(qv,10);
+if(!/^\d+$/.test(qv)||q<1||q>999){err('cq-'+id,'Enter a whole number from 1 to 999.');ok=false;continue}
+var od,cls,lab;
+if(sel==='custom'){
+od=parseFloat($('co-'+id).value);
+if(!(od>=0.1&&od<=6)){err('co-'+id,'Enter an outer diameter from 0.1 to 6 in.');ok=false;continue}
+cls=$('cc-'+id).value;lab='Custom (OD '+od.toFixed(2)+' in)';
+}else{var c=CABLES[g][parseInt(sel,10)];od=c.od;cls=c.c;lab=c.l}
+cables.push({l:lab,c:cls,od:od,a:Math.PI/4*od*od,q:q});
+}
+if(!ok){hideResults();if(firstBad)firstBad.focus();return}
+
+var A={SaS:0,SdL:0,SdAll:0,totA:0,maxOD:0,n:0,allCtl:true,has1:false,hasL:false,hasCtl:false,hasPow:false};
+cables.forEach(function(c){
+var ta=c.a*c.q,td=c.od*c.q;
+if(g==='multi'){
+if(c.c==='mL'){A.SdL+=td;A.hasL=true}else A.SaS+=ta;
+if(c.c!=='ctl'){A.allCtl=false;A.hasPow=true}else A.hasCtl=true;
+}else{
+A.SdAll+=td;
+if(c.c==='s1')A.has1=true;
+else if(c.c==='s3'){A.SdL+=td;A.hasL=true}
+else A.SaS+=ta;
+}
+A.totA+=ta;A.n+=c.q;if(c.od>A.maxOD)A.maxOD=c.od;
+});
+var D=Math.min(depth,6);
+
+function ev(w){
+var u,lim=null,col=null,k=0,rule;
+if(g==='multi'){
+if(A.allCtl){lim=(solid?.4:.5)*w*D;u=A.SaS/lim;rule='ctl'}
+else{
+k=solid?1.1:1.2;col=solid?COL_SB[w]:COL_ML[w];
+if(A.SaS===0&&A.SdL>0){
+if(solid){u=Math.max(k*A.SdL/col,A.SdL/w);rule='cons'}
+else{u=A.SdL/w;rule='dia'}
+}else{u=(A.SaS+k*A.SdL)/col;rule='mix';if(A.SdL>0)u=Math.max(u,A.SdL/w)}
+}
+}else{
+if(A.has1){u=A.SdAll/w;rule='dia1'}
+else{
+k=1.1;col=COL_SC[w];
+if(A.SaS===0){u=A.SdL/w;rule='dia'}
+else{u=(A.SaS+k*A.SdL)/col;rule='mix';if(A.SdL>0)u=Math.max(u,A.SdL/w)}
+}
+}
+var avgH=A.totA/w,uH=Math.max(avgH,A.maxOD)/depth;
+return {W:w,u:u,uH:uH,avgH:avgH,col:col,k:k,rule:rule,lim:lim,pass:u<=1+1e-9&&uH<=1+1e-9};
+}
+
+var R=ev(W),evs=WIDTHS.map(ev),minW=null,spareW=null;
+evs.forEach(function(e){
+if(e.pass&&minW===null)minW=e.W;
+if(e.pass&&e.u<=0.8&&spareW===null)spareW=e.W;
+});
+var pct=R.u*100,cons=R.rule==='cons';
+var state=!R.pass?'over':(R.u>0.9?'near':'ok');
+var badgeCls=state==='over'?'b-over':state==='near'?'b-warn':'b-ok';
+var badgeTxt=state==='over'?'✕ Exceeds limit':state==='near'?'⚠ Near limit (over 90%)':(cons?'✓ Within screening limit':'✓ Within table limit');
+var barCls=state==='over'?'f-over':state==='near'?'f-warn':'f-ok';
+var treatLabel={ctl:'Control/signal area limit',mix:'Governing utilization (table limit)',dia:'Sum of diameters vs. width',dia1:'Sum of diameters vs. width',cons:'Conservative screening utilization (not a literal NEC value)'}[R.rule];
+
+function tr(a,b){return '<tr><td>'+a+'</td><td class="num">'+b+'</td></tr>'}
+var det='';
+if(R.rule==='ctl'){
+det+=tr((solid?'40%':'50%')+' × '+W+' in × '+D+' in (depth capped at 6 in)',L(R.lim,2)+' in² allowed');
+det+=tr('Total cable area',U(A.SaS,2)+' in²');
+}else if(R.rule==='mix'||cons){
+if(cons)det+=tr('Check type','Conservative screening');
+det+=tr(g==='multi'?(solid?'Table 392.22(A) Column 3 value':'Table 392.22(A) Column 1 value'):'Table 392.22(B)(1) Column 1 value',L(R.col,2)+' in²');
+det+=tr('Σ area of area-method cables',U(A.SaS,2)+' in²');
+if(A.SdL>0){
+det+=tr('Σ diameters of '+(g==='multi'?'4/0 AWG+ cables (Sd)':'1000 kcmil+ cables (Sd)'),U(A.SdL,2)+' in');
+det+=tr('Deduction ('+R.k+' × Sd)',U(R.k*A.SdL,2)+' in²');
+det+=tr('Allowable area for the other cables',L(R.col-R.k*A.SdL,2)+' in²');
+det+=tr('Sd vs. tray width ('+W+' in)',U(A.SdL,2)+' in');
+}
+}else{
+var sd=R.rule==='dia1'?A.SdAll:A.SdL;
+det+=tr(R.rule==='dia1'?'Σ diameters of all single conductors':'Σ cable diameters (single layer)',U(sd,2)+' in');
+det+=tr('Tray inside width',W+' in');
+det+=tr('Spare width',(W>=sd?L(W-sd,2):'−'+U(sd-W,2))+' in');
+}
+det+=tr('Average cable height (total area ÷ width)',U(R.avgH,2)+' in');
+det+=tr('Largest cable OD',U(A.maxOD,2)+' in');
+det+=tr('Usable depth entered',f(depth,1)+' in');
+
+var rowsH=cables.map(function(c){
+return '<tr><td>'+esc(c.l)+'</td><td>'+esc(CLS[c.c])+'</td><td class="num">'+c.od.toFixed(2)+'</td><td class="num">'+f(c.q,0)+'</td><td class="num">'+U(c.od*c.q,2)+'</td><td class="num">'+U(c.a*c.q,2)+'</td></tr>';
+}).join('');
+
+var cmp=evs.map(function(e){
+var lt=e.rule==='ctl'?L(e.lim,2)+' in²':(e.rule==='mix'?L(e.col,2)+' in²':(e.rule==='cons'?L(e.col,2)+' in² (screening)':e.W+' in (width)'));
+return '<tr'+(e.W===W?' class="cur"':'')+'><td>'+e.W+' in'+(e.W===W?' (selected)':'')+'</td><td class="num">'+lt+'</td><td class="num">'+U(e.u*100,1)+'%</td><td>'+(e.pass?'Pass':'Fail')+'</td></tr>';
+}).join('');
+
+var sizing;
+if(minW===null){sizing='<strong>No standard width up to 36 in passes.</strong> Split the cables across additional trays or consult an engineer — Table 392.22 values stop at 36 in.';}
+else{sizing='Smallest standard width that passes at '+f(depth,1)+' in depth: <strong>'+minW+' in</strong>.<br>'+(spareW!==null?'With at least 20% spare capacity: <strong>'+spareW+' in</strong>.':'No standard width up to 36 in leaves 20% spare capacity.');}
+
+var notes='';
+if(!R.pass){
+if(R.u>1)notes+='<div class="note bad"><strong>Exceeds the '+(cons?'screening':'table')+' limit</strong> at '+W+' in ('+U(pct,1)+'% of allowed). Use a wider tray, fewer cables, or an additional tray.</div>';
+if(R.uH>1)notes+='<div class="note bad"><strong>Cables do not physically fit</strong> within the '+f(depth,1)+' in depth (largest OD '+U(A.maxOD,2)+' in; average height '+U(R.avgH,2)+' in). Use a deeper tray or a wider one.</div>';
+}
+if(cons)notes+='<div class="note warn"><strong>Screening value, not a code value.</strong> For a solid-bottom tray holding only 4/0 AWG and larger multiconductor cables, this tool applies a deliberately conservative check (1.1 × Sd against the Column 3 area, plus Sd against the tray width). The “limit” and utilization shown are not a literal NEC table value. Confirm the governing provision in your adopted NEC edition.</div>';
+if(depth>6)notes+='<div class="note warn">Depth above 6 in: the code tables assume no more than 6 in of fill depth, so the control/signal area limit uses 6 in. Table values for power cables do not increase with depth.</div>';
+if(A.hasL)notes+='<div class="note">Cables counted by diameter (4/0 AWG+ multiconductor, or 1000 kcmil+ / 1/0–4/0 single conductor) must be installed in a single layer with nothing stacked on top.</div>';
+if(g==='multi'&&A.hasCtl&&A.hasPow)notes+='<div class="note">Control and signal cables are counted with the power cables in the area total because the tray holds a mixture.</div>';
+notes+='<div class="note warn">Fill is one check only. Ampacity adjustment (NEC 392.80), voltage-class separation, support spans and load ratings still apply. Built-in cable diameters are approximate; verify against datasheets. Planning estimate — not engineering, permit or inspection approval.</div>';
+
+var h='<div class="card fadein"><div class="res-head"><div class="res-title">Results</div><button type="button" class="btn-sm" id="copyBtn">Copy results</button></div>'+
+'<div class="hero"><div><div class="big">'+U(pct,1)+'%</div><div class="big-label">'+treatLabel+'</div></div><div><span class="badge '+badgeCls+'">'+badgeTxt+'</span><div class="big-label" style="margin-top:.4rem">'+W+' in × '+f(depth,1)+' in '+(solid?'solid-bottom':'ladder / trough')+' tray</div></div></div>'+
+'<div class="bar-wrap"><div class="bar '+barCls+'" style="width:'+Math.min(100,pct)+'%"></div></div>'+
+'<div class="sizing">'+sizing+'</div>'+
+'<div class="tbl-title">Cable breakdown</div><div class="scroll" tabindex="0" role="region" aria-label="Cable breakdown table"><table><thead><tr><th>Cable</th><th>Class</th><th class="num">OD (in)</th><th class="num">Qty</th><th class="num">Σ OD (in)</th><th class="num">Σ Area (in²)</th></tr></thead><tbody>'+rowsH+'</tbody></table></div>'+
+'<div class="tbl-title">Code check detail</div><div class="scroll" tabindex="0" role="region" aria-label="Code check detail table"><table><tbody>'+det+'</tbody></table></div>'+
+'<div class="tbl-title">Standard width comparison (same depth and cables)</div><div class="scroll" tabindex="0" role="region" aria-label="Standard width comparison table"><table><thead><tr><th>Width</th><th class="num">Table limit</th><th class="num">Utilization</th><th>Status</th></tr></thead><tbody>'+cmp+'</tbody></table></div>'+
+notes+'</div>';
+
+lastText='Cable Tray Fill & Sizing Results (NEC 392.22, 2017/2020 numbering — planning estimate)\n'+
+'Tray: '+W+' in wide x '+f(depth,1)+' in deep, '+(solid?'solid bottom':'ladder / ventilated trough')+'\n'+
+'Group: '+(g==='multi'?'multiconductor':'single-conductor')+', '+A.n+' cables\n'+
+'Utilization: '+U(pct,1)+'% — '+badgeTxt.replace(/^[^A-Za-z]+/,'')+(cons?' (conservative screening value, not a literal NEC limit)':'')+'\n'+
+(minW!==null?'Smallest passing standard width: '+minW+' in\n':'No standard width up to 36 in passes\n')+
+(spareW!==null?'Width with >=20% spare: '+spareW+' in\n':'')+
+cables.map(function(c){return '  '+c.l+' x '+c.q+' ('+CLS[c.c]+')'}).join('\n');
+
+requestAnimationFrame(function(){
+$('results').innerHTML=h;
+drawFill(R.avgH/depth,'Utilization: '+U(pct,1)+'%','Avg. cable height ≈ '+U(R.avgH,2)+' in',state);
+$('results').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+}
+
+$('results').addEventListener('click',function(e){
+if(e.target.id!=='copyBtn')return;
+var b=e.target;
+function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy results'},2000)}
+function fallback(){var t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fallback)}else fallback();
 });
 
-document.getElementById('necRule').addEventListener('change', function(){
-  document.getElementById('customFillWrap').style.display = (this.value === 'custom') ? 'block' : 'none';
+$('calcBtn').addEventListener('click',function(){requestAnimationFrame(calculate)});
+/* Enter runs Calculate from text/number inputs only; selects keep native keyboard behavior */
+document.addEventListener('keydown',function(e){
+if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();requestAnimationFrame(calculate)}
 });
 
-function cableOptionsHTML(selectedIdx) {
-  let html = '';
-  let currentGroup = null;
-  CABLE_DATA.forEach((c, i) => {
-    if (c.group !== currentGroup) {
-      if (currentGroup !== null) html += '</optgroup>';
-      html += `<optgroup label="${c.group}">`;
-      currentGroup = c.group;
-    }
-    html += `<option value="${i}"${i === selectedIdx ? ' selected' : ''}>${c.label}</option>`;
-  });
-  html += '</optgroup>';
-  return html;
-}
-
-function addCable(cableIdx, qty) {
-  cableIdx = cableIdx !== undefined ? cableIdx : 0;
-  qty = qty !== undefined ? qty : 1;
-  const id = cableCount++;
-  const div = document.createElement('div');
-  div.className = 'cable-entry';
-  div.id = `cable-${id}`;
-  div.innerHTML = `
-    <button class="remove-btn" onclick="removeCable('cable-${id}')" title="Remove cable">✕</button>
-    <div class="row2">
-      <div>
-        <label>Cable Type / Size</label>
-        <select id="ctype-${id}" onchange="toggleCustomOD(${id})">
-          ${cableOptionsHTML(cableIdx)}
-        </select>
-      </div>
-      <div>
-        <label>Quantity</label>
-        <input type="number" id="cqty-${id}" value="${qty}" min="1" max="500" step="1" placeholder="1">
-      </div>
-    </div>
-    <div id="customOD-${id}" style="display:none;margin-top:.5rem;">
-      <div class="row2">
-        <div>
-          <label>Custom Cable OD (inches)</label>
-          <input type="number" id="cod-${id}" value="0.50" min="0.1" max="8" step="0.01" placeholder="0.50">
-        </div>
-        <div>
-          <label>Cable Category</label>
-          <select id="ccat-${id}">
-            <option value="small">Multiconductor &lt;4/0 AWG (area method)</option>
-            <option value="large">Multiconductor ≥4/0 AWG (diameter method)</option>
-            <option value="single">Single-Conductor (diameter method)</option>
-          </select>
-        </div>
-      </div>
-    </div>
-  `;
-  document.getElementById('cableList').appendChild(div);
-  toggleCustomOD(id);
-}
-
-function toggleCustomOD(id) {
-  const sel = document.getElementById(`ctype-${id}`);
-  const customWrap = document.getElementById(`customOD-${id}`);
-  if (!sel || !customWrap) return;
-  const isCustom = CABLE_DATA[parseInt(sel.value)].cat === 'custom';
-  customWrap.style.display = isCustom ? 'block' : 'none';
-}
-
-function removeCable(id) {
-  const el = document.getElementById(id);
-  if (el) el.remove();
-}
-
-function fmt(n, d=2) {
-  if (isNaN(n)) return '—';
-  return n.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
-}
-
-function clearErrors() {
-  ['trayWidth','trayDepth'].forEach(id => {
-    document.getElementById(id).classList.remove('error');
-    document.getElementById(id + 'Err').classList.remove('show');
-  });
-}
-
-function showError(id) {
-  document.getElementById(id).classList.add('error');
-  document.getElementById(id + 'Err').classList.add('show');
-}
-
-function nearestStandardWidth(w) {
-  return STD_WIDTHS.find(s => s >= w) || STD_WIDTHS[STD_WIDTHS.length-1];
-}
-
-function trayTypeInfoShort(t) {
-  return {ladder:'Ladder',ventilated:'Ventilated',solid:'Solid Bottom',channel:'Channel'}[t] || t;
-}
-
-function calculate() {
-  clearErrors();
-  let valid = true;
-
-  const width = parseFloat(document.getElementById('trayWidth').value);
-  const depth = parseFloat(document.getElementById('trayDepth').value);
-
-  if (isNaN(width) || width < 2 || width > 48) { showError('trayWidth'); valid = false; }
-  if (isNaN(depth) || depth < 1 || depth > 12) { showError('trayDepth'); valid = false; }
-
-  if (!valid) return;
-
-  const trayType = document.getElementById('trayType').value;
-  const necRule = document.getElementById('necRule').value;
-  const trayArea = width * depth;
-
-  const entries = document.querySelectorAll('.cable-entry');
-  if (entries.length === 0) {
-    alert('Please add at least one cable.');
-    return;
-  }
-
-  let cables = [];
-  let sumDiaLarge = 0, sumAreaSmall = 0, sumDiaAll = 0;
-  let hasSingleCat = false, hasSmallLargeCat = false;
-  let totalCableCount = 0;
-
-  entries.forEach(entry => {
-    const id = entry.id.replace('cable-', '');
-    const selEl = document.getElementById(`ctype-${id}`);
-    const qtyEl = document.getElementById(`cqty-${id}`);
-    if (!selEl || !qtyEl) return;
-
-    const idx = parseInt(selEl.value);
-    const qty = parseInt(qtyEl.value) || 1;
-    const cData = CABLE_DATA[idx];
-
-    let od, area, label, cat;
-    if (cData.cat === 'custom') {
-      const customOD = parseFloat(document.getElementById(`cod-${id}`)?.value) || 0.5;
-      cat = document.getElementById(`ccat-${id}`)?.value || 'small';
-      od = customOD;
-      area = Math.PI * Math.pow(od / 2, 2);
-      label = `Custom (OD ${od}", ${cat === 'large' ? '≥4/0 AWG' : cat === 'single' ? 'single-conductor' : '<4/0 AWG'})`;
-    } else {
-      od = cData.od;
-      area = cData.area;
-      label = cData.label;
-      cat = cData.cat;
-    }
-
-    const totalArea = area * qty;
-    const totalOD = od * qty;
-    totalCableCount += qty;
-    sumDiaAll += totalOD;
-
-    if (cat === 'large' || cat === 'single') { sumDiaLarge += totalOD; }
-    if (cat === 'single') hasSingleCat = true;
-    if (cat === 'small') { sumAreaSmall += totalArea; hasSmallLargeCat = true; }
-    if (cat === 'large') hasSmallLargeCat = true;
-
-    cables.push({ label, od, area, qty, totalArea, totalOD, cat });
-  });
-
-  const isDiameterMode = (necRule === 'single');
-  let maxFillPct = 50;
-  if (necRule === 'multi') maxFillPct = 50;
-  else if (necRule === 'solidguideline') maxFillPct = 40;
-  else if (necRule === 'custom') {
-    const v = parseFloat(document.getElementById('customFill').value);
-    maxFillPct = isNaN(v) ? 40 : Math.min(100, Math.max(1, v));
-  }
-
-  let metricValue, metricLabel, maxNote, largeFraction = 0, smallFraction = 0, recWidth = null;
-
-  if (isDiameterMode) {
-    metricValue = (sumDiaAll / width) * 100;
-    metricLabel = 'Sum-of-Diameters Utilization';
-    maxNote = `Sum of cable diameters vs. tray width (${width}")`;
-    if (metricValue > 100) recWidth = nearestStandardWidth(sumDiaAll);
-  } else {
-    largeFraction = width > 0 ? (sumDiaLarge / width) : 0;
-    const smallAreaLimit = trayArea * (maxFillPct / 100);
-    smallFraction = smallAreaLimit > 0 ? (sumAreaSmall / smallAreaLimit) : 0;
-    metricValue = (largeFraction + smallFraction) * 100;
-    metricLabel = 'Combined Fill Utilization';
-    maxNote = `Diameter check (≥4/0 AWG) + ${maxFillPct}% area check (<4/0 AWG), combined`;
-    if (metricValue > 100) {
-      const needed = sumDiaLarge + (sumAreaSmall / (depth * (maxFillPct / 100)));
-      recWidth = nearestStandardWidth(needed);
-    }
-  }
-
-  const compliant = metricValue <= 100;
-  const nearLimit = compliant && metricValue > 85;
-
-  let statusClass, statusText, barClass;
-  if (!compliant) { statusClass = 'badge-over'; statusText = '⚠ OVERFILLED'; barClass = 'fill-over'; }
-  else if (nearLimit) { statusClass = 'badge-warn'; statusText = '⚠ Near Limit'; barClass = 'fill-warn'; }
-  else { statusClass = 'badge-ok'; statusText = '✓ Within Estimate'; barClass = 'fill-ok'; }
-
-  // Build cable rows
-  let rows = '';
-  cables.forEach(c => {
-    const catLabel = c.cat === 'large' ? 'Diameter (≥4/0)' : c.cat === 'single' ? 'Diameter (1c)' : 'Area (<4/0)';
-    rows += `<tr>
-      <td>${c.label}</td>
-      <td>${catLabel}</td>
-      <td class="num">${c.od.toFixed(3)}</td>
-      <td class="num">${c.qty.toLocaleString()}</td>
-      <td class="num">${fmt(c.totalOD, 3)}</td>
-      <td class="num">${fmt(c.totalArea, 3)}</td>
-    </tr>`;
-  });
-
-  const necRuleText = document.getElementById('necRule').options[document.getElementById('necRule').selectedIndex].text;
-
-  let mismatchNote = '';
-  if (!isDiameterMode && hasSingleCat) {
-    mismatchNote = `<div class="note-box" style="background:#eaf2fa;border-left:4px solid #0077b6;color:#0a4b6e;">
-      <strong>Heads up:</strong> you've included single-conductor cable(s) while using a multiconductor fill method. Single-conductor cables are usually evaluated with the pure sum-of-diameters method — consider switching the Fill Method dropdown above.
-    </div>`;
-  } else if (isDiameterMode && hasSmallLargeCat) {
-    mismatchNote = `<div class="note-box" style="background:#eaf2fa;border-left:4px solid #0077b6;color:#0a4b6e;">
-      <strong>Note:</strong> multiconductor cables are included in this sum-of-diameters calculation. Confirm this matches how you intend to evaluate this tray — multiconductor cables smaller than 4/0 AWG are usually evaluated by area instead.
-    </div>`;
-  }
-
-  const summaryHTML = `
-    <div style="overflow-x:auto;margin-top:1rem;">
-      <table>
-        <thead>
-          <tr>
-            <th>Cable</th>
-            <th>Method</th>
-            <th class="num">OD (in)</th>
-            <th class="num">Qty</th>
-            <th class="num">Σ OD (in)</th>
-            <th class="num">Σ Area (in²)</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-        <tfoot>
-          <tr style="font-weight:700;background:#f0f0f0;">
-            <td colspan="2">TOTAL (${totalCableCount} cables)</td>
-            <td class="num">—</td>
-            <td class="num">${totalCableCount.toLocaleString()}</td>
-            <td class="num">${fmt(sumDiaAll, 3)}</td>
-            <td class="num">${fmt(sumAreaSmall + (isDiameterMode?0:0), 3)}</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-    <div style="overflow-x:auto;margin-top:1rem;">
-      <table>
-        <thead><tr><th colspan="2">Tray Summary — ${necRuleText}</th></tr></thead>
-        <tbody>
-          <tr><td>Tray Width × Depth</td><td class="num">${width}" × ${depth}"</td></tr>
-          <tr><td>Tray Cross-Section Area</td><td class="num">${fmt(trayArea, 2)} in²</td></tr>
-          ${isDiameterMode ? `
-          <tr><td>Sum of Cable Diameters</td><td class="num">${fmt(sumDiaAll, 3)} in</td></tr>
-          <tr><td>Tray Width (limit)</td><td class="num">${fmt(width, 3)} in</td></tr>
-          <tr><td>Spare Width</td><td class="num">${fmt(width - sumDiaAll,3)} in</td></tr>
-          ` : `
-          <tr><td>Large-Cable Diameter Sum (≥4/0 AWG)</td><td class="num">${fmt(sumDiaLarge, 3)} in</td></tr>
-          <tr><td>Large-Cable Fraction (÷ width)</td><td class="num">${fmt(largeFraction*100, 1)}%</td></tr>
-          <tr><td>Small-Cable Area Sum (&lt;4/0 AWG)</td><td class="num">${fmt(sumAreaSmall, 3)} in²</td></tr>
-          <tr><td>Small-Cable Fraction (÷ ${maxFillPct}% of area)</td><td class="num">${fmt(smallFraction*100, 1)}%</td></tr>
-          `}
-          <tr><td>${metricLabel}</td><td class="num"><strong>${fmt(metricValue, 1)}%</strong></td></tr>
-          ${recWidth ? `<tr style="background:#fff3cd;"><td><strong>Suggested Minimum Width</strong> (same depth, NEMA VE 1 size)</td><td class="num"><strong>${recWidth}"</strong></td></tr>` : ''}
-        </tbody>
-      </table>
-    </div>
-    ${!compliant ? `<div class="note-box" style="background:#fadbd8;border-left:4px solid #e74c3c;color:#922b21;">
-      <strong>Tray appears overfilled.</strong> Combined utilization is ${fmt(metricValue,1)}%, above the 100% estimate threshold.
-      ${recWidth ? ` Consider a <strong>${recWidth}-inch wide tray</strong> at the same ${depth}-inch depth, or reduce cable count. Re-verify against your NEC edition before finalizing.` : ''}
-    </div>` : ''}
-    ${compliant && nearLimit ? `<div class="note-box" style="background:#fef9e7;border-left:4px solid #f39c12;color:#7d6608;">
-      <strong>Nearing the estimate limit.</strong> You're at ${fmt(metricValue,1)}% of the 100% combined threshold. Consider leaving spare capacity for future additions.
-    </div>` : ''}
-    ${mismatchNote}
-  `;
-
-  window._copyText = `Cable Tray Fill Results\n`
-    + `Tray: ${width}" wide × ${depth}" deep (${trayTypeInfoShort(trayType)})\n`
-    + `Fill Method: ${necRuleText}\n`
-    + (isDiameterMode
-        ? `Sum of Diameters: ${fmt(sumDiaAll,3)} in / Width: ${width} in\n`
-        : `Large-cable diameter sum: ${fmt(sumDiaLarge,3)} in | Small-cable area sum: ${fmt(sumAreaSmall,3)} in²\n`)
-    + `${metricLabel}: ${fmt(metricValue,1)}% (Estimate threshold: 100%)\n`
-    + `Status: ${statusText}\n`
-    + (recWidth ? `Suggested Minimum Width: ${recWidth} in\n` : '')
-    + cables.map(c=>`  ${c.label} × ${c.qty} = ΣOD ${fmt(c.totalOD,3)} in / ΣArea ${fmt(c.totalArea,3)} in²`).join('\n');
-
-  requestAnimationFrame(() => {
-    document.getElementById('fillPct').textContent = fmt(metricValue, 1) + '%';
-    document.getElementById('fillPctLabelText').textContent = metricLabel;
-    document.getElementById('statusBadge').innerHTML = `<span class="status-badge ${statusClass}">${statusText}</span>`;
-    document.getElementById('maxFillNote').textContent = maxNote;
-
-    const bar = document.getElementById('fillBar');
-    bar.style.width = Math.min(100, metricValue) + '%';
-    bar.className = 'fill-bar ' + barClass;
-
-    document.getElementById('resultTable').innerHTML = summaryHTML;
-
-    const resEl = document.getElementById('results');
-    resEl.classList.add('show');
-    resEl.scrollIntoView({behavior:'smooth', block:'nearest'});
-
-    updateDiagramFill(width, depth, metricValue, trayType);
-  });
-}
-
-function updateDiagram() {
-  const width = parseFloat(document.getElementById('trayWidth').value) || 24;
-  const depth = parseFloat(document.getElementById('trayDepth').value) || 4;
-  const trayType = document.getElementById('trayType').value;
-  document.getElementById('widthLabel').textContent = `Width: ${width} in`;
-  document.getElementById('depthLabel').textContent = `Depth: ${depth} in`;
-  document.getElementById('trayTypeLabel').textContent = `${trayTypeInfoShort(trayType)} Tray — ${width} in × ${depth} in`;
-
-  const rungs = document.getElementById('rungs');
-  rungs.style.display = (trayType === 'ladder' || trayType === 'ventilated') ? '' : 'none';
-}
-
-function updateDiagramFill(width, depth, metricValue, trayType) {
-  document.getElementById('widthLabel').textContent = `Width: ${width} in`;
-  document.getElementById('depthLabel').textContent = `Depth: ${depth} in`;
-  document.getElementById('trayTypeLabel').textContent = `${trayTypeInfoShort(trayType)} — ${width}" × ${depth}"`;
-
-  const fillFrac = Math.min(1, metricValue / 100);
-  const trayH = 68;
-  const fillH = Math.max(4, fillFrac * trayH);
-  const fillY = 148 - fillH;
-
-  const fillRect = document.getElementById('fillRect');
-  fillRect.setAttribute('y', fillY);
-  fillRect.setAttribute('height', fillH);
-
-  const color = metricValue > 100 ? 'rgba(231,76,60,0.25)' : metricValue > 85 ? 'rgba(243,156,18,0.2)' : 'rgba(0,119,182,0.18)';
-  fillRect.setAttribute('fill', color);
-
-  document.getElementById('fillPctLabel').textContent = `Fill: ${fmt(metricValue,1)}%`;
-}
-
-function copyResults() {
-  if (!window._copyText) return;
-  navigator.clipboard.writeText(window._copyText).then(() => {
-    const btn = document.getElementById('copyBtn');
-    btn.textContent = 'Copied!';
-    setTimeout(() => { btn.textContent = 'Copy Results'; }, 2000);
-  }).catch(() => {
-    const ta = document.createElement('textarea');
-    ta.value = window._copyText;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    const btn = document.getElementById('copyBtn');
-    btn.textContent = 'Copied!';
-    setTimeout(() => { btn.textContent = 'Copy Results'; }, 2000);
-  });
-}
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) {
-    requestAnimationFrame(() => { calculate(); });
-  }
-});
-
-document.getElementById('calcBtn').addEventListener('click', () => {
-  requestAnimationFrame(() => { calculate(); });
-});
-
-document.getElementById('trayWidth').addEventListener('input', updateDiagram);
-document.getElementById('trayDepth').addEventListener('input', updateDiagram);
-
-// Initialize
-addCable(0, 6);  // #14 AWG 2c MC x6
-addCable(4, 3);  // #6 AWG 2c MC x3
-document.getElementById('trayTypeInfo').textContent = trayTypeInfoText[document.getElementById('trayType').value];
-updateDiagram();
+$('trayInfo').textContent=INFO.ladder;
+defaults();
+dims();
+})();
 </script>
 <script id="a11y-js">(function(){function run(){
 var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
