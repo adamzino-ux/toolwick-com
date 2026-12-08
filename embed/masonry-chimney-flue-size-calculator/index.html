@@ -4,90 +4,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Masonry Chimney Flue Size Calculator | Toolwick</title>
-<meta name="description" content="Free chimney flue size calculator for masonry fireplaces, wood stoves &amp; furnaces. Get the required flue area from opening size or BTU output instantly.">
+<meta name="description" content="Free chimney flue size calculator for masonry fireplaces, wood stoves and furnaces. Find the minimum net flue area and liner size using IRC ratios.">
 <link rel="canonical" href="https://toolwick.com/masonry-chimney-flue-size-calculator/">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:#1a1a2e;font-size:16px;line-height:1.6}
-a{color:#0077b6;text-decoration:none}
-a:hover{text-decoration:underline}
-nav{border-bottom:1px solid #e0e0e0;padding:0.75rem 1.5rem}
-nav .nav-inner{max-width:640px;margin:0 auto;display:flex;align-items:center}
-nav .site-name{font-weight:700;font-size:1.1rem;color:#1a1a2e}
+a{color:#0077b6;text-decoration:underline}
+a:hover{color:#006299}
+nav{border-bottom:1px solid #e0e0e0;padding:.75rem 1.5rem}
+.nav-inner{max-width:640px;margin:0 auto}
+.site-name{font-weight:700;font-size:1.1rem;color:#1a1a2e;text-decoration:none}
 main{max-width:640px;margin:0 auto;padding:1.5rem}
-h1{font-size:1.6rem;font-weight:700;margin-bottom:0.4rem;line-height:1.3}
-.subtitle{color:#555;font-size:0.95rem;margin-bottom:1.5rem}
-.tool-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:2rem}
-.diagram-wrap{margin-bottom:1.5rem;background:#f8f9fa;border-radius:6px;padding:1rem;text-align:center}
-.diagram-wrap svg{max-width:100%;height:auto}
+h1{font-size:1.7rem;font-weight:700;margin-bottom:.5rem;line-height:1.3}
+.subtitle{color:#444;font-size:1rem;margin-bottom:2rem}
+.tool-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:2rem}
+.diagram-wrap{margin-bottom:1.5rem;background:#f8f9fa;border-radius:6px;padding:.75rem}
+.diagram-wrap svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
+svg text{font-family:inherit}
 .form-group{margin-bottom:1.25rem}
-label{display:block;font-size:0.85rem;font-weight:500;color:#444;margin-bottom:0.4rem}
-input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;color:#1a1a2e;background:#fff;transition:box-shadow 0.2s,border-color 0.2s;min-height:44px}
-input:focus,select:focus{outline:none;border-color:#0077b6;box-shadow:0 0 0 3px rgba(0,119,182,0.15)}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.4rem}
+input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;color:#1a1a2e;background:#fff;min-height:44px;font-family:inherit}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
 input.error,select.error{border-color:#e74c3c}
-.error-msg{color:#e74c3c;font-size:0.8rem;margin-top:0.3rem;display:none}
+.error-msg{color:#c0392b;font-size:.82rem;margin-top:.3rem;display:none}
 .error-msg.show{display:block}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.hint{font-size:0.78rem;color:#666;margin-top:0.25rem}
-.info-note{font-size:0.8rem;color:#666;background:#f8f9fa;border-radius:6px;padding:0.6rem 0.8rem;margin-bottom:1rem}
-.btn{background:#0077b6;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;transition:background 0.2s;min-height:44px;width:100%}
+.hint{font-size:.8rem;color:#666;margin-top:.3rem}
+.info-note{font-size:.85rem;color:#555;background:#f8f9fa;border-radius:6px;padding:.7rem .9rem;margin-bottom:1.25rem}
+.sub-head{font-size:.85rem;color:#555;margin-bottom:.75rem}
+.btn{background:#0077b6;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;width:100%;font-family:inherit}
 .btn:hover{background:#006299}
 .btn-secondary{background:#f0f0f0;color:#1a1a2e;border:1px solid #ddd}
 .btn-secondary:hover{background:#e0e0e0}
-.btn-row{display:flex;gap:0.75rem;margin-top:0.5rem}
+.btn-row{display:flex;gap:.75rem;margin-top:.5rem}
 .btn-row .btn{flex:1}
-.results{opacity:0;transition:opacity 0.3s ease;margin-top:1.5rem}
+.results{opacity:0;transition:opacity .3s ease;margin-top:2rem}
+.results:empty{margin:0}
 .results.show{opacity:1}
-.result-hero{text-align:center;background:#f0f7ff;border-radius:8px;padding:1.5rem;margin-bottom:1.25rem}
-.result-hero .label{font-size:0.85rem;color:#555;font-weight:500;text-transform:uppercase;letter-spacing:0.05em}
-.result-hero .big-num{font-size:2.8rem;font-weight:800;color:#0077b6;line-height:1.1;margin:0.25rem 0}
-.result-hero .unit{font-size:1rem;color:#555}
-.result-hero .sub{font-size:0.9rem;color:#666;margin-top:0.5rem}
-.result-copy-row{display:flex;justify-content:flex-end;margin-bottom:0.5rem}
-.copy-btn{background:none;border:1px solid #ddd;border-radius:4px;padding:4px 12px;font-size:0.78rem;cursor:pointer;color:#555;transition:all 0.2s}
-.copy-btn:hover{background:#f0f0f0}
-table{width:100%;border-collapse:collapse;font-size:0.9rem}
-th{background:#f0f0f0;padding:8px 10px;text-align:left;font-weight:600;font-size:0.82rem;color:#555;text-transform:uppercase;letter-spacing:0.04em}
-td{padding:8px 10px;border-bottom:1px solid #f0f0f0}
-tr:nth-child(even) td{background:#fafafa}
+.result-hero{text-align:center;background:#f0f7ff;border-radius:8px;padding:1.5rem 1rem;margin-bottom:1.5rem}
+.result-hero .label{font-size:.85rem;color:#444;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.result-hero .big-num{font-size:2.8rem;font-weight:800;color:#0077b6;line-height:1.15;margin:.25rem 0}
+.result-hero .big-num span{font-size:1.1rem;font-weight:600;color:#444}
+.result-hero .sub{font-size:.9rem;color:#444;margin-top:.4rem}
+.copy-row{display:flex;justify-content:flex-end;margin-bottom:.5rem}
+.copy-btn,.more-btn{background:#fff;border:1px solid #ccc;border-radius:4px;padding:6px 12px;font-size:.8rem;cursor:pointer;color:#444;min-height:32px;font-family:inherit}
+.copy-btn:hover,.more-btn:hover{background:#f0f0f0}
+.more-btn{margin-top:.6rem;min-height:44px;padding:8px 16px}
+.tbl-wrap{overflow-x:auto;margin-bottom:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{background:#f0f0f0;padding:9px 10px;text-align:left;font-weight:600;font-size:.8rem;color:#444;border-bottom:1px solid #ddd}
+td{padding:9px 10px;border-bottom:1px solid #eee}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-.status-pass{color:#27ae60;font-weight:600}
-.status-warn{color:#e67e22;font-weight:600}
-.status-fail{color:#e74c3c;font-weight:600}
+th.num{text-align:right}
+.s-pass{color:#1e7e34;font-weight:600}
+.s-warn{color:#a15c00;font-weight:600}
+.collapsed .extra{display:none}
+.results h3{font-size:1rem;margin:0 0 .6rem}
+.alert{background:#fff8e1;border:1px solid #ffe082;border-radius:6px;padding:.8rem 1rem .8rem 2rem;font-size:.88rem;color:#4a3b00;margin-bottom:1rem}
+.alert li{margin-bottom:.35rem}
+.note{font-size:.82rem;color:#666}
+.safety{border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00;padding:.8rem 1rem;margin-bottom:2rem}
 .section{margin-bottom:2rem}
-.section h2{font-size:1.15rem;font-weight:700;margin-bottom:0.75rem;color:#1a1a2e}
-.section h3{font-size:0.95rem;font-weight:700;margin:1rem 0 0.5rem}
-.section p{color:#444;margin-bottom:0.75rem;font-size:0.95rem}
-.section ul{padding-left:1.25rem;color:#444;font-size:0.95rem}
-.section ul li{margin-bottom:0.4rem}
-details{border:1px solid #e0e0e0;border-radius:6px;margin-bottom:0.6rem}
-details summary{padding:0.75rem 1rem;cursor:pointer;font-weight:600;font-size:0.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
-details summary::after{content:"+";font-size:1.1rem;color:#0077b6}
-details[open] summary::after{content:"−"}
-details .faq-body{padding:0 1rem 0.75rem;color:#444;font-size:0.9rem;line-height:1.6}
-.related-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
-.related-link{display:block;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;padding:0.65rem 0.85rem;font-size:0.85rem;color:#0077b6;transition:background 0.2s}
-.related-link:hover{background:#e8f4fb;text-decoration:none}
+.section h2{font-size:1.25rem;font-weight:700;margin-bottom:.75rem}
+.section p{color:#333;margin-bottom:.8rem;font-size:.97rem}
+.section ul{padding-left:1.25rem;color:#333;font-size:.97rem}
+.section li{margin-bottom:.5rem}
+.formula{background:#f8f9fa;border-left:3px solid #0077b6;padding:.6rem .9rem;margin-bottom:.8rem;font-size:.93rem;color:#1a1a2e}
+details{border:1px solid #e0e0e0;border-radius:6px;margin-bottom:.6rem}
+summary{padding:.8rem 1rem;cursor:pointer;font-weight:600;font-size:.95rem;min-height:44px}
+.faq-body{padding:0 1rem .9rem;color:#333;font-size:.92rem}
+.related-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.related-link{display:flex;align-items:center;min-height:44px;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;padding:.6rem .85rem;font-size:.88rem}
 .ad-slot{min-height:0;margin:0}
-footer{border-top:1px solid #e0e0e0;padding:1.25rem 1.5rem;text-align:center;font-size:0.82rem;color:#666}
-footer a{color:#666;margin:0 0.5rem}
-footer a:hover{color:#0077b6}
-.alert{background:#fff8e1;border:1px solid #ffe082;border-radius:6px;padding:0.75rem 1rem;font-size:0.88rem;color:#795548;margin-top:0.75rem}
-.disclaimer{background:#fdecea;border:1px solid #f5c6cb;border-radius:6px;padding:0.7rem 0.9rem;font-size:0.82rem;color:#7a2c2c;margin-top:0.5rem;display:none}
-.tbl-wrap{overflow-x:auto}
+footer{border-top:1px solid #e0e0e0;padding:1.5rem;text-align:center;font-size:.85rem;color:#666}
+footer a{color:#0077b6;margin:0 .5rem;text-decoration:underline;display:inline-block;padding:.5rem 0}
 @media(max-width:640px){
-  .row2{grid-template-columns:1fr}
-  .result-hero .big-num{font-size:2.2rem}
-  .related-grid{grid-template-columns:1fr}
-  main{padding:1rem}
-  .tool-card{padding:1.25rem}
-  h1{font-size:1.3rem}
+.row2{grid-template-columns:1fr;gap:0}
+.btn-row{flex-direction:column}
+.related-grid{grid-template-columns:1fr}
+main{padding:1rem}
+.tool-card{padding:1.25rem}
+h1{font-size:1.4rem}
+.result-hero .big-num{font-size:2.3rem}
 }
+@media(prefers-reduced-motion:reduce){.results{transition:none}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolwick.com/masonry-chimney-flue-size-calculator/">
 <meta property="og:title" content="Masonry Chimney Flue Size Calculator">
-<meta property="og:description" content="Free chimney flue size calculator for masonry fireplaces, wood stoves &amp; furnaces. Get the required flue area from opening size or BTU output instantly.">
+<meta property="og:description" content="Free chimney flue size calculator for masonry fireplaces, wood stoves and furnaces. Find the minimum net flue area and liner size using IRC ratios.">
 <meta property="og:site_name" content="Toolwick">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -98,475 +106,380 @@ footer a:hover{color:#0077b6}
 <base target="_blank">
 </head>
 <body>
-
-<nav>
-  <div class="nav-inner">
-    <a href="/" class="site-name">⚒ toolwick.com</a>
-  </div>
-</nav>
+<nav><div class="nav-inner"><a href="/" class="site-name">Toolwick</a></div></nav>
 
 <main>
-  <h1>Masonry Chimney Flue Size Calculator</h1>
-  <p class="subtitle">This chimney flue size calculator determines the correct flue liner dimensions for a masonry fireplace, wood stove, or furnace based on firebox opening size, appliance heat output, and chimney height.</p>
+<h1>Masonry Chimney Flue Size Calculator</h1>
+<p class="subtitle">This chimney flue size calculator finds the minimum net flue area and a matching liner size for a masonry fireplace (from its opening size and flue shape) or for a wood stove or furnace (from its flue collar size).</p>
 
-  <div class="tool-card">
-    <!-- SVG Diagram -->
-    <div class="diagram-wrap">
-      <svg id="chimney-svg" viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%">
-        <rect x="170" y="20" width="160" height="240" fill="#f8f9fa" stroke="#0077b6" stroke-width="2"/>
-        <rect id="svg-flue-rect" x="205" y="30" width="90" height="210" fill="#e8f4fb" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="4,3"/>
-        <rect x="155" y="260" width="190" height="50" fill="#fff" stroke="#0077b6" stroke-width="2"/>
-        <text id="svg-opening-title" x="250" y="291" text-anchor="middle" font-size="12" fill="#1a1a2e" font-weight="600">Firebox Opening</text>
-        <line x1="145" y1="20" x2="145" y2="260" stroke="#e0e0e0" stroke-width="1"/>
-        <line x1="140" y1="20" x2="150" y2="20" stroke="#0077b6" stroke-width="1.5"/>
-        <line x1="140" y1="260" x2="150" y2="260" stroke="#0077b6" stroke-width="1.5"/>
-        <line x1="145" y1="20" x2="145" y2="260" stroke="#0077b6" stroke-width="1.5"/>
-        <text id="svg-height-label" x="138" y="148" text-anchor="middle" font-size="11" fill="#0077b6" font-weight="600" transform="rotate(-90,138,148)">Height</text>
-        <line x1="205" y1="15" x2="295" y2="15" stroke="#0077b6" stroke-width="1.5"/>
-        <line x1="205" y1="10" x2="205" y2="20" stroke="#0077b6" stroke-width="1.5"/>
-        <line x1="295" y1="10" x2="295" y2="20" stroke="#0077b6" stroke-width="1.5"/>
-        <text id="svg-flue-w-label" x="250" y="10" text-anchor="middle" font-size="11" fill="#0077b6" font-weight="600">Flue W</text>
-        <line x1="155" y1="318" x2="345" y2="318" stroke="#0077b6" stroke-width="1.5"/>
-        <line x1="155" y1="313" x2="155" y2="323" stroke="#0077b6" stroke-width="1.5"/>
-        <line x1="345" y1="313" x2="345" y2="323" stroke="#0077b6" stroke-width="1.5"/>
-        <text id="svg-open-w-label" x="250" y="315" text-anchor="middle" dy="0" font-size="10" fill="#0077b6" font-weight="500">Opening Width</text>
-        <text id="svg-flue-area-label" x="250" y="138" text-anchor="middle" font-size="11" fill="#0077b6" font-weight="700">Flue Area</text>
-        <text id="svg-flue-area-val" x="250" y="155" text-anchor="middle" font-size="11" fill="#1a1a2e">—</text>
-        <text x="345" y="148" text-anchor="start" font-size="10" fill="#888" font-style="italic">Liner</text>
-      </svg>
-    </div>
+<div class="tool-card">
+<div class="diagram-wrap">
+<svg id="diagram" viewBox="0 0 480 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svgT svgD">
+<title id="svgT">Chimney flue sizing diagram</title>
+<desc id="svgD">Left: the fireplace opening width and height, or the appliance flue collar. Right: the required flue cross-section and its area.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<text id="svg-lt" x="114" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a2e">Fireplace front</text>
+<text x="370" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a2e">Flue cross-section</text>
+<g id="svg-fp">
+<rect x="24" y="45" width="180" height="180" fill="#f8f9fa" stroke="#e0e0e0" stroke-width="2"/>
+<rect x="64" y="75" width="100" height="130" fill="#fff" stroke="#0077b6" stroke-width="2.5"/>
+<line x1="64" y1="205" x2="64" y2="250" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="164" y1="205" x2="164" y2="250" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="64" y1="245" x2="164" y2="245" stroke="#0077b6" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text id="svg-w" x="114" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a2e">Width</text>
+<line x1="48" y1="75" x2="48" y2="205" stroke="#0077b6" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text id="svg-h" x="38" y="140" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a2e" transform="rotate(-90 38 140)">Height</text>
+<text x="114" y="135" text-anchor="middle" font-size="12" fill="#1a1a2e">Opening area</text>
+<text id="svg-oa" x="114" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#0077b6">—</text>
+</g>
+<g id="svg-col" style="display:none">
+<rect x="44" y="100" width="140" height="125" fill="#f8f9fa" stroke="#e0e0e0" stroke-width="2"/>
+<rect x="94" y="60" width="40" height="40" fill="#fff" stroke="#0077b6" stroke-width="2.5"/>
+<line x1="94" y1="52" x2="134" y2="52" stroke="#0077b6" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text id="svg-cd" x="114" y="44" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a2e">Collar Ø</text>
+<text x="114" y="165" text-anchor="middle" font-size="13" fill="#1a1a2e">Appliance</text>
+<text x="114" y="185" text-anchor="middle" font-size="12" fill="#1a1a2e">Collar area</text>
+<text id="svg-ca" x="114" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#0077b6">—</text>
+</g>
+<line x1="214" y1="130" x2="262" y2="130" stroke="#0077b6" stroke-width="2" marker-end="url(#arr)"/>
+<text id="svg-ratio" x="238" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">÷ 12</text>
+<text id="svg-ratio2" x="238" y="152" text-anchor="middle" font-size="11" fill="#1a1a2e"></text>
+<circle id="f-round" cx="370" cy="130" r="50" fill="#e8f4fb" stroke="#0077b6" stroke-width="2.5"/>
+<rect id="f-square" x="320" y="80" width="100" height="100" fill="#e8f4fb" stroke="#0077b6" stroke-width="2.5" style="display:none"/>
+<rect id="f-rect" x="310" y="100" width="120" height="60" fill="#e8f4fb" stroke="#0077b6" stroke-width="2.5" style="display:none"/>
+<text x="370" y="126" text-anchor="middle" font-size="12" fill="#1a1a2e">Min. net area</text>
+<text id="svg-fa" x="370" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#0077b6">—</text>
+<text id="svg-fd" x="370" y="205" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1a2e"></text>
+<text id="svg-fl" x="370" y="228" text-anchor="middle" font-size="13" fill="#1a1a2e"></text>
+<text id="svg-fm" x="370" y="258" text-anchor="middle" font-size="12" fill="#555">Area = opening ÷ ratio</text>
+</svg>
+</div>
 
-    <div class="form-group">
-      <label for="applianceType">Appliance Type</label>
-      <select id="applianceType">
-        <option value="fireplace">Traditional Masonry Fireplace</option>
-        <option value="stove">Wood / Pellet Stove</option>
-        <option value="furnace">Furnace / Boiler (gas or oil)</option>
-      </select>
-    </div>
+<form id="calcForm" novalidate>
+<div class="form-group">
+<label for="app">Appliance Type</label>
+<select id="app">
+<option value="fireplace">Masonry fireplace (open firebox)</option>
+<option value="stove">Wood or pellet stove / insert</option>
+<option value="furnace">Gas or oil furnace / boiler</option>
+</select>
+</div>
+<p class="info-note" id="method-note"></p>
 
-    <p class="info-note" id="method-note">Sizing method: <strong>Area Fraction Rule</strong> — based on firebox opening dimensions (NFPA 211).</p>
+<div id="grp-open">
+<p class="sub-head">Fireplace front opening (the open face of the firebox)</p>
+<div class="row2">
+<div class="form-group">
+<label for="ow">Opening Width (in)</label>
+<input type="number" id="ow" inputmode="decimal" step="any" placeholder="e.g. 36">
+<div class="error-msg" id="err-ow"></div>
+</div>
+<div class="form-group">
+<label for="oh">Opening Height (in)</label>
+<input type="number" id="oh" inputmode="decimal" step="any" placeholder="e.g. 29">
+<div class="error-msg" id="err-oh"></div>
+</div>
+</div>
+</div>
 
-    <!-- Opening inputs -->
-    <div id="group-opening">
-      <p style="font-size:0.82rem;color:#666;margin-bottom:0.75rem;font-style:italic">Firebox Opening Dimensions (the visible front opening)</p>
-      <div class="row2">
-        <div class="form-group">
-          <label for="openWidth">Opening Width (in)</label>
-          <input type="number" id="openWidth" placeholder="e.g. 36" min="1" max="120" step="0.25">
-          <div class="error-msg" id="err-openWidth">Enter a valid width (1–120 in).</div>
-        </div>
-        <div class="form-group">
-          <label for="openHeight">Opening Height (in)</label>
-          <input type="number" id="openHeight" placeholder="e.g. 29" min="1" max="60" step="0.25">
-          <div class="error-msg" id="err-openHeight">Enter a valid height (1–60 in).</div>
-        </div>
-      </div>
-    </div>
+<div id="grp-col" hidden>
+<div class="form-group">
+<label for="col">Appliance Flue Collar Diameter (in)</label>
+<input type="number" id="col" inputmode="decimal" step="any" placeholder="e.g. 6">
+<div class="hint">Find it on the nameplate or in the manual (stoves are commonly 6 or 8 in). For an oval or rectangular collar, enter the equivalent diameter 2 × √(area ÷ π).</div>
+<div class="error-msg" id="err-col"></div>
+</div>
+<p class="info-note" id="furn-note" hidden>Gas and oil appliances are sized from the NFPA 54 / IFGC venting tables using input BTU/h, chimney height and connector layout. This tool only shows the absolute lower bound (liner no smaller than the collar), never a final size.</p>
+</div>
 
-    <!-- BTU input -->
-    <div id="group-btuh" style="display:none">
-      <div class="form-group">
-        <label for="btuh">Appliance Heat Output (BTU/h)</label>
-        <input type="number" id="btuh" placeholder="e.g. 60000" min="1000" max="5000000" step="1000">
-        <div class="hint" id="btuh-hint">Common stoves: 30,000–80,000 BTU/h.</div>
-        <div class="error-msg" id="err-btuh">Enter a valid BTU/h (1,000–5,000,000).</div>
-      </div>
-      <div class="disclaimer" id="furnace-disclaimer">⚠ Gas and oil appliances are typically sized using manufacturer venting tables (NFPA 54 / IFGC), which may differ from this general BTU/h estimate. Always confirm with the appliance manufacturer or a licensed HVAC professional before finalizing a masonry flue for a furnace or boiler.</div>
-    </div>
+<div class="row2">
+<div class="form-group">
+<label for="height">Chimney Height (ft)</label>
+<input type="number" id="height" inputmode="decimal" step="any" placeholder="e.g. 18">
+<div class="hint">Firebox or appliance to flue top. Used for draft warnings only.</div>
+<div class="error-msg" id="err-height"></div>
+</div>
+<div class="form-group">
+<label for="shape">Flue Liner Shape</label>
+<select id="shape">
+<option value="round">Round (ratio 1/12)</option>
+<option value="square">Square / near-square, aspect under 2:1 (1/10)</option>
+<option value="rect">Elongated rectangle, aspect 2:1 or more (1/8)</option>
+</select>
+</div>
+</div>
 
-    <div class="row2">
-      <div class="form-group">
-        <label for="chimneyHeight">Chimney Height (ft)</label>
-        <input type="number" id="chimneyHeight" placeholder="e.g. 15" min="5" max="200" step="0.5">
-        <div class="hint">Measured from firebox floor to top of flue.</div>
-        <div class="error-msg" id="err-chimneyHeight">Enter height between 5 and 200 ft.</div>
-      </div>
-      <div class="form-group">
-        <label for="flueShape">Preferred Flue Shape</label>
-        <select id="flueShape">
-          <option value="round">Round</option>
-          <option value="square">Square</option>
-          <option value="rectangular">Rectangular</option>
-        </select>
-      </div>
-    </div>
+<div class="btn-row">
+<button type="submit" class="btn" id="calcBtn">Calculate Flue Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<button type="button" class="btn btn-secondary" id="resetBtn">Reset</button>
+</div>
+</form>
 
-    <div class="btn-row">
-      <button class="btn" id="calcBtn">Calculate Flue Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
-      <button class="btn btn-secondary" id="resetBtn">Reset</button>
-    </div>
+<div class="results" id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
 
-    <!-- Results -->
-    <div class="results" id="results">
-      <div class="result-copy-row">
-        <button class="copy-btn" id="copyBtn">Copy Results</button>
-      </div>
-      <div class="result-hero" id="hero-area">
-        <div class="label">Minimum Flue Area Required</div>
-        <div class="big-num" id="hero-num">—</div>
-        <div class="unit">in²</div>
-        <div class="sub" id="hero-sub"></div>
-      </div>
-      <div class="tbl-wrap">
-        <table id="results-table">
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th class="num">Value</th>
-            </tr>
-          </thead>
-          <tbody id="results-tbody"></tbody>
-        </table>
-      </div>
-      <div id="liner-options"></div>
-      <div class="alert" id="alerts" style="display:none"></div>
-    </div>
-  </div>
+<div class="safety" role="note">Planning estimate only. Fireplace ratios follow the International Residential Code flue-sizing method (R1003.14 in recent editions; numbering and adopted edition vary), and appliance sizing follows the common collar-matching practice. Local codes and manufacturer instructions vary and always take precedence. This is not engineering, permit or inspection approval. Have a licensed mason or a CSIA-certified chimney professional verify the design.</div>
 
-  <aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
 
-  <!-- Content sections -->
-  <div class="section">
-    <h2>How to Use This Chimney Flue Size Calculator</h2>
-    <p>Select your appliance type first — a traditional masonry fireplace uses firebox opening dimensions, while a wood stove or furnace uses its rated BTU/h heat output. Enter your chimney height in feet and choose a preferred flue liner shape, then click <strong>Calculate Flue Size</strong> to see the minimum required flue cross-sectional area.</p>
-    <p>The results include the applied sizing rule, the minimum flue area in square inches, equivalent round and square dimensions, and a table of standard masonry flue liner sizes that satisfy the requirement.</p>
-  </div>
+<div class="section">
+<h2>How to Use This Masonry Chimney Flue Size Calculator</h2>
+<p>Pick your appliance. For a masonry fireplace, enter the width and height of the front opening in inches, the chimney height, and the liner shape you plan to use. For a wood stove or furnace, enter the flue collar diameter from the nameplate instead.</p>
+<p>The results show the minimum net flue area in square inches, equivalent round, square and rectangular dimensions, a list of standard liner sizes that satisfy the requirement, and a comparison of the area required for each flue shape.</p>
+</div>
 
-  <div class="section">
-    <h2>Why This Matters</h2>
-    <p>Getting the flue size right is one of the most critical parts of building or renovating a masonry chimney. An undersized flue creates dangerous backdrafting — smoke and carbon monoxide spilling into your living space instead of exhausting outside. An oversized flue, conversely, allows gases to cool too quickly, causing creosote buildup at an accelerated rate, which is the leading cause of chimney fires.</p>
-    <p>For a 36" × 29" fireplace opening (1,044 in²) on a chimney shorter than 15 ft, you need at least 130.5 in² of flue area (1,044 ÷ 8) — roughly a 14" round liner or a 12"×12" to 13"×13" square tile. If that same chimney were 15 ft or taller, the requirement drops to 104.4 in² (1,044 ÷ 10), allowing a smaller 12" round liner or a 10"×12" tile. Many homeowners assume "bigger is better," but a flue that's oversized for a wood stove causes exactly the same creosote problem as one that's too small for a fireplace. NFPA 211 and the IRC specify the 1/10 rule for chimneys 15 ft and taller and the 1/8 rule for shorter chimneys — this calculator applies the correct rule automatically based on the height you enter.</p>
-  </div>
+<div class="section">
+<h2>Why This Matters</h2>
+<p>A flue that is too small cannot carry combustion gases out as fast as the fire produces them. Smoke spills into the room, and with enclosed appliances carbon monoxide can follow. A flue that is too large is a different kind of trouble. Gases cool before they reach the top, creosote condenses on the walls, and creosote buildup is a leading cause of chimney fires.</p>
+<p>Take a fireplace with a 36 in × 29 in opening, which is 1,044 in². With a round liner it needs at least 87.0 in², with a square-ish liner 104.4 in², and with an elongated rectangular liner 130.5 in². The same firebox can need a 12 in round liner or something much bigger, depending on the shape you choose.</p>
+<p>Stoves are the opposite problem. Many older homes have a 12 in × 12 in tile flue with roughly 90–100 in² of net area. A stove with a 6 in collar (28.3 in²) needs far less than that, so the flue is more than three times too big and should be relined with a 6 in stainless liner. Homeowners, masons, stove installers and inspectors all run into these numbers.</p>
+</div>
 
-  <div class="section">
-    <h2>How It's Calculated</h2>
-    <p><strong>Area Fraction Method (Fireplaces):</strong></p>
-    <p>The most widely used approach follows NFPA 211 guidelines:</p>
-    <ul>
-      <li><strong>Chimney ≥ 15 ft:</strong> Flue Area ≥ Opening Area ÷ 10</li>
-      <li><strong>Chimney &lt; 15 ft:</strong> Flue Area ≥ Opening Area ÷ 8</li>
-    </ul>
-    <p>Opening Area = Width × Height (both in inches), giving area in in².</p>
-    <p><strong>BTU/h Method (Stoves &amp; Furnaces):</strong><br>
-    A commonly cited rule of thumb for connected solid-fuel appliances is roughly 1 in² of flue area per 1,000–1,500 BTU/h of heat output, adjusted for chimney height. Taller chimneys draft better and can use the more generous ratio (1 in² per 1,500 BTU/h); shorter chimneys use the conservative ratio (1 in² per 1,000 BTU/h). Gas and oil furnaces should also be checked against manufacturer venting tables.</p>
-    <p><strong>Round Liner Diameter:</strong> d = 2 × √(Area ÷ π)</p>
-    <p><strong>Square Liner Side:</strong> s = √(Area)</p>
-  </div>
+<div class="section">
+<h2>How It's Calculated</h2>
+<p><strong>Fireplaces.</strong> The opening area is width × height. The required net flue area is a fraction of it, and the fraction depends on the flue shape, following the IRC fireplace flue-sizing method:</p>
+<div class="formula">Opening area = W × H<br>Round flue: area ≥ opening ÷ 12<br>Square or near-square flue (aspect under 2:1): area ≥ opening ÷ 10<br>Elongated rectangular flue (aspect 2:1 or more): area ≥ opening ÷ 8</div>
+<p>Round liners get the smallest ratio because gases flow through them with the least friction and no stagnant corners. Some older references quote a height-based 1/10 versus 1/8 split. The IRC ratios depend on flue shape and aspect ratio, not height, so this calculator does not apply a height split. NFPA 211 contains comparable fireplace requirements, so check which edition your jurisdiction has adopted. Chimney height is used only to raise draft warnings.</p>
+<p><strong>Stoves and furnaces.</strong> The flue should be at least as large as the appliance flue collar, so the minimum equals the collar area, A = π × (d ÷ 2)². A commonly cited guide, and the limit in many manufacturer instructions, is that the flue should not exceed about three times the collar area. Gas and oil appliances are governed by the NFPA 54 / IFGC venting tables, so the collar match is only a lower bound.</p>
+<p><strong>Rounding and liner areas.</strong> Required areas are rounded up to the next 0.1 in², and the smallest listed liner that meets the requirement is the one reported. Round liners use their inside diameter, A = π × D² ÷ 4. Rectangular tile sizes are nominal outside dimensions, so net area is estimated conservatively as (W − 2t) × (H − 2t), with t = 1.25 in of wall (1.5 in when the short side is 20 in or more). Always confirm the net area published by the liner manufacturer.</p>
+<div class="formula">Equivalent round diameter: d = 2 × √(A ÷ π)<br>Equivalent square side: s = √A</div>
+</div>
 
-  <div class="section">
-    <h2>Worked Example</h2>
-    <p>Let's size the flue for a traditional masonry fireplace with a 36" wide × 29" tall opening and a chimney that stands 12 ft tall, measured from the firebox floor to the top of the flue.</p>
-    <p><strong>Step 1 — Opening area:</strong><br>36 in × 29 in = 1,044 in²</p>
-    <p><strong>Step 2 — Apply the height-based fraction:</strong><br>Because the chimney is under 15 ft, the 1/8 rule applies (not 1/10):<br>1,044 in² ÷ 8 = 130.5 in² minimum flue area</p>
-    <p><strong>Step 3 — Match to a standard liner:</strong><br>A 14" diameter round liner provides 153.9 in² (about 18% larger than required) — a good fit. A 12"×12" square tile (144 in²) also satisfies the requirement with only about 10% excess area, making it a tighter, more efficient match if a square flue is preferred.</p>
-    <p><strong>Step 4 — Compare to a taller chimney:</strong><br>If this same fireplace instead had a 16 ft chimney, the 1/10 rule would apply: 1,044 ÷ 10 = 104.4 in² minimum — allowing a smaller 12" round liner (113.1 in²) or a 10"×12" tile (120 in²).</p>
-  </div>
+<div class="section">
+<h2>Worked Example</h2>
+<p>A fireplace has a 36 in wide × 29 in tall opening, a chimney 18 ft tall, and a planned round liner.</p>
+<p><strong>Step 1, opening area:</strong> 36 × 29 = 1,044 in².</p>
+<p><strong>Step 2, apply the shape ratio:</strong> round is 1/12, so 1,044 ÷ 12 = 87.0 in² minimum net flue area. The equivalent round diameter is 2 × √(87.0 ÷ π) ≈ 10.6 in.</p>
+<p><strong>Step 3, pick a liner:</strong> a 10 in round liner has 78.5 in², which is too small. A 12 in round liner has 113.1 in², 30% above the minimum, so it is the smallest standard round liner that works.</p>
+<p><strong>Step 4, compare shapes:</strong> a square-ish liner needs 1,044 ÷ 10 = 104.4 in². A 12 × 12 in tile (about 90.3 in² net) falls short, while a 12 × 16 in tile (about 128.3 in² net) works. An elongated rectangle needs 1,044 ÷ 8 = 130.5 in². Choosing round saves 17.4 in² of required area versus square and 43.5 in² versus elongated.</p>
+<p><strong>Step 5, height check:</strong> at 18 ft the chimney is above the 15 ft draft warning threshold, so no short-chimney warning appears.</p>
+</div>
 
-  <div class="section">
-    <h2>Tips &amp; Common Mistakes</h2>
-    <ul>
-      <li><strong>Measure the opening, not the firebox depth.</strong> The flue size is based on the visible front opening (width × height), not the interior volume or depth of the firebox.</li>
-      <li><strong>Short chimneys need bigger flues.</strong> Chimneys under 15 ft have less natural draft, so the 1/8 rule applies instead of the more lenient 1/10 rule — don't undersize a short chimney.</li>
-      <li><strong>Round liners outperform square ones.</strong> At equal area, a round liner provides better airflow because there are no corners where turbulence and creosote accumulate. Use round when possible.</li>
-      <li><strong>Account for offset flues.</strong> Every 45° offset reduces effective draft by roughly 5–10%. If your flue has significant bends, upsize one standard increment.</li>
-      <li><strong>Gas and oil appliances need manufacturer sizing tables.</strong> The BTU/h ratio used here is a general estimate rooted in solid-fuel appliance practice — always verify furnace and boiler venting against NFPA 54 / IFGC tables or the equipment manual.</li>
-    </ul>
-  </div>
+<div class="section">
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure the front opening, not the firebox depth.</strong> Only the width × height of the open face counts for the fireplace ratio.</li>
+<li><strong>Compare net inside area, not nominal size.</strong> A "12 × 12" tile has well under 144 in² of clear opening once the walls are subtracted.</li>
+<li><strong>Don't oversize stove flues.</strong> If an existing flue is more than about three times the collar area, reline it with a liner that matches the collar rather than connecting straight into the big flue.</li>
+<li><strong>Give each appliance its own flue.</strong> Sharing a flue between a fireplace and a stove or furnace is generally not allowed and invites backdrafting.</li>
+<li><strong>Mind the chimney height.</strong> The top should be at least 3 ft above the roof penetration and 2 ft above anything within 10 ft horizontally. Chimneys under about 15 ft often draft poorly, so check the appliance manual or consider the next liner size up for fireplaces.</li>
+<li><strong>Don't size gas or oil appliances by area alone.</strong> Use the NFPA 54 / IFGC tables or the manufacturer's venting instructions.</li>
+</ul>
+</div>
 
-  <div class="section">
-    <h2>Frequently Asked Questions</h2>
-    <details>
-      <summary>What is the standard flue size rule for masonry fireplaces?</summary>
-      <div class="faq-body">The most widely adopted standard is 1/10 of the firebox opening area for chimneys 15 feet or taller, and 1/8 of the opening area for chimneys shorter than 15 feet. These ratios come from NFPA 211 and are reflected in the International Residential Code (IRC). So a 36" × 29" opening (1,044 in²) needs at least 130.5 in² of flue area (1,044 ÷ 8) if the chimney is under 15 ft, or 104.4 in² (1,044 ÷ 10) if the chimney is 15 ft or taller.</div>
-    </details>
-    <details>
-      <summary>Can I use the same flue for two fireplaces or appliances?</summary>
-      <div class="faq-body">In most cases, no. NFPA 211 and most building codes require each appliance to have its own dedicated flue. Combining two appliances in one flue can cause dangerous backdrafting and carbon monoxide buildup. There are limited exceptions for some gas appliances — consult your local code and a certified chimney professional.</div>
-    </details>
-    <details>
-      <summary>Does flue shape affect draft performance?</summary>
-      <div class="faq-body">Yes, significantly. Round flues have superior aerodynamics because airflow is uniform around the perimeter with no stagnant corners. At the same nominal area, a round liner typically provides better draft than a square liner of equivalent dimensions. Rectangular liners are the least efficient shape but are common in older masonry chimneys built before round liners became standard.</div>
-    </details>
-    <details>
-      <summary>What if my flue is oversized for my stove or insert?</summary>
-      <div class="faq-body">An oversized flue causes gases to cool before reaching the top, condensing as creosote — a brown, tar-like substance that is highly flammable and a leading cause of chimney fires. If you're installing a stove into an existing large chimney, you must reline with a properly sized liner (usually flexible stainless steel) to match the appliance's collar size. Never operate an appliance in an oversized flue without relining.</div>
-    </details>
-    <details>
-      <summary>How is a furnace or boiler flue sized differently from a fireplace flue?</summary>
-      <div class="faq-body">Furnaces and boilers are usually sized from rated BTU/h input rather than an opening area, since there's no firebox opening. This calculator applies a general 1,000–1,500 BTU/h per square inch estimate, but gas and oil appliances should ultimately be verified against the manufacturer's venting tables or NFPA 54 / IFGC requirements, since flue gas temperature and appliance category affect proper sizing.</div>
-    </details>
-    <details>
-      <summary>Why does chimney height change the required flue size?</summary>
-      <div class="faq-body">Taller chimneys generate stronger natural draft because of the greater column of warm, rising air, which allows a proportionally smaller flue to move the same volume of combustion gases safely. Shorter chimneys have weaker draft, so codes require a larger flue area relative to the opening or heat output to compensate.</div>
-    </details>
-  </div>
+<div class="section">
+<h2>Frequently Asked Questions</h2>
+<details><summary>What size flue do I need for a masonry fireplace?</summary><div class="faq-body">Multiply the opening width by the height, then divide by 12 for a round flue, 10 for a square or near-square flue, or 8 for a rectangular flue with an aspect ratio of 2:1 or more. For a 36 × 29 in opening that is 87.0, 104.4 or 130.5 in² respectively. Confirm the result against the code edition your building department enforces.</div></details>
+<details><summary>Does chimney height change the required flue size?</summary><div class="faq-body">The IRC flue-sizing ratios depend on the shape of the flue, not on the chimney height. Height still affects draft: short chimneys under about 15 ft pull weakly, so this calculator flags them and suggests checking manufacturer minimums or going up a liner size.</div></details>
+<details><summary>Why does flue shape change the required area?</summary><div class="faq-body">Gases flow more smoothly in a round liner because there are no corners to cause turbulence and stagnant air. That is why a round flue is allowed a smaller ratio (1/12) than a square (1/10) or elongated rectangular (1/8) flue serving the same opening.</div></details>
+<details><summary>How big can the flue be for a wood stove?</summary><div class="faq-body">It should be at least as large as the stove's flue collar, and commonly no more than about three times the collar area. A 6 in collar (28.3 in²) works well with a 6 in liner and tolerates up to roughly 85 in². Anything larger should be relined to prevent creosote buildup.</div></details>
+<details><summary>Can two appliances share one flue?</summary><div class="faq-body">Generally no. Solid-fuel appliances and fireplaces need their own dedicated flue, and shared flues risk backdrafting and carbon monoxide spillage. Limited exceptions exist for some gas appliances, so check your local code with a qualified professional.</div></details>
+<details><summary>Can I use this for a gas furnace or boiler?</summary><div class="faq-body">Only as a lower-bound check. Gas and oil appliance vents are sized from NFPA 54 / IFGC tables, which use input BTU/h, vent height, lateral length and appliance category. A masonry flue serving them often needs a correctly sized metal liner.</div></details>
+</div>
 
-  <div class="section">
-    <h2>Related Tools</h2>
-    <div class="related-grid">
-      <a href="/masonry-wall-bond-pattern-generator/" class="related-link">Masonry Wall Bond Pattern Generator</a>
-      <a href="/furnace-sizing-calculator/" class="related-link">Furnace Sizing Calculator</a>
-      <a href="/mini-split-sizing-calculator/" class="related-link">Mini Split Sizing Calculator</a>
-      <a href="/fence-post-spacing-concrete-calculator/" class="related-link">Fence Post Spacing &amp; Concrete Calculator</a>
-      <a href="/deck-railing-baluster-spacing-calculator/" class="related-link">Deck Railing &amp; Baluster Spacing Calculator</a>
-      <a href="/deck-footing-frost-depth-calculator/" class="related-link">Deck Footing Size &amp; Frost Depth Calculator</a>
-    </div>
-  </div>
+<div class="section">
+<h2>Related Tools</h2>
+<div class="related-grid">
+<a href="/masonry-wall-bond-pattern-generator/" class="related-link">Masonry Wall Bond Pattern Generator</a>
+<a href="/wire-fence-calculator/" class="related-link">Wire Fence Calculator</a>
+<a href="/board-on-board-fence-calculator/" class="related-link">Board on Board Fence Calculator</a>
+<a href="/pipe-strip-width-calculator/" class="related-link">Pipe Strip Width Calculator (Coil Width for Pipe Forming)</a>
+<a href="/hidden-deck-fastener-calculator/" class="related-link">Hidden Deck Fastener Calculator</a>
+<a href="/home-addition-cost-calculator/" class="related-link">Home Addition Cost Calculator</a>
+</div>
+</div>
 
-  </main>
+</main>
 
 <p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/masonry-chimney-flue-size-calculator/">Toolwick</a></p>
 
 <script>
-document.getElementById('yr').textContent = new Date().getFullYear();
+(function(){
+var $=function(id){return document.getElementById(id)};
+$('yr').textContent=new Date().getFullYear();
+var ROUND=[6,8,10,12,15,18,20,22,24];
+var TILE=[[8,8],[8,12],[8,18],[12,12],[12,16],[12,18],[12,24],[16,16],[16,20],[20,20],[20,24],[24,24]];
+var RATIO={round:12,square:10,rect:8};
+var SHAPE_LBL={round:'Round',square:'Square / near-square (under 2:1)',rect:'Elongated rectangle (2:1 or more)'};
+var APP_LBL={fireplace:'Masonry fireplace',stove:'Wood / pellet stove',furnace:'Gas / oil furnace or boiler'};
+var resultsEl=$('results'),lastText='';
 
-const ROUND_SIZES = [6,7,8,10,12,14,15,16,18,20];
-const TILE_SIZES = [
-  [8,8],[8,12],[8,13],[10,10],[10,12],[10,13],[12,12],[12,16],[13,13],[13,17],[16,16],[16,20],[20,20]
-];
+function fmt(n,d){return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fin(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})}
+function cl(x,d){var m=Math.pow(10,d);return Math.ceil(x*m-1e-9)/m}
+function num(id){var v=$(id).value.trim();return v===''?NaN:Number(v)}
+function tileNet(w,h){var t=Math.min(w,h)>=20?1.5:1.25;return (w-2*t)*(h-2*t)}
 
-function numFmt(n, dec=1) {
-  if (n === null || n === undefined || isNaN(n)) return '—';
-  return Number(n).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
-}
-function intFmt(n) {
-  return Number(n).toLocaleString('en-US', {maximumFractionDigits: 0});
-}
-
-const applianceSel = document.getElementById('applianceType');
-const groupOpening = document.getElementById('group-opening');
-const groupBtuh = document.getElementById('group-btuh');
-const methodNote = document.getElementById('method-note');
-const btuhHint = document.getElementById('btuh-hint');
-const furnaceDisclaimer = document.getElementById('furnace-disclaimer');
-
-function getMethod(app) {
-  return app === 'fireplace' ? 'area-fraction' : 'btuh';
-}
-
-function syncUI() {
-  const app = applianceSel.value;
-  const method = getMethod(app);
-  if (method === 'area-fraction') {
-    groupOpening.style.display = 'block';
-    groupBtuh.style.display = 'none';
-    methodNote.innerHTML = 'Sizing method: <strong>Area Fraction Rule</strong> — based on firebox opening dimensions (NFPA 211).';
-  } else {
-    groupOpening.style.display = 'none';
-    groupBtuh.style.display = 'block';
-    methodNote.innerHTML = 'Sizing method: <strong>BTU/h Rule</strong> — based on appliance heat output.';
-    if (app === 'stove') {
-      btuhHint.textContent = 'Typical wood/pellet stoves: 30,000–80,000 BTU/h (check the appliance nameplate).';
-      furnaceDisclaimer.style.display = 'none';
-    } else {
-      btuhHint.textContent = 'Typical residential furnaces/boilers: 80,000–200,000 BTU/h (check the appliance nameplate).';
-      furnaceDisclaimer.style.display = 'block';
-    }
-  }
-}
-applianceSel.addEventListener('change', syncUI);
-
-function clearErrors() {
-  document.querySelectorAll('.error-msg').forEach(e => e.classList.remove('show'));
-  document.querySelectorAll('input, select').forEach(e => e.classList.remove('error'));
+function liners(shape){
+var out=[];
+if(shape==='round'){ROUND.forEach(function(d){out.push({k:'Round',dim:d+' in inside Ø',a:Math.PI*d*d/4})});}
+else{TILE.forEach(function(t){
+var ar=Math.max(t[0],t[1])/Math.min(t[0],t[1]);
+var cls=ar>=2?'rect':'square';
+if(cls!==shape)return;
+out.push({k:'Rect. tile',dim:t[0]+' × '+t[1]+' in nominal',a:tileNet(t[0],t[1])});
+});}
+return out.sort(function(a,b){return a.a-b.a});
 }
 
-function showError(fieldId, msgId) {
-  const f = document.getElementById(fieldId);
-  const m = document.getElementById(msgId);
-  if (f) f.classList.add('error');
-  if (m) m.classList.add('show');
+function clearErr(){
+document.querySelectorAll('.error-msg').forEach(function(e){e.classList.remove('show');e.textContent=''});
+document.querySelectorAll('input,select').forEach(function(e){e.classList.remove('error');e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')});
+}
+function setErr(id,msg){
+var f=$(id),m=$('err-'+id);
+f.classList.add('error');f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby','err-'+id);
+m.textContent=msg;m.classList.add('show');
 }
 
-function getRoundArea(d) { return Math.PI * (d/2) * (d/2); }
-function getTileArea(w, h) { return w * h; }
-
-function calculate() {
-  clearErrors();
-  const app = applianceSel.value;
-  const method = getMethod(app);
-  const shape = document.getElementById('flueShape').value;
-  const heightFt = parseFloat(document.getElementById('chimneyHeight').value);
-
-  let valid = true;
-  if (isNaN(heightFt) || heightFt < 5 || heightFt > 200) {
-    showError('chimneyHeight', 'err-chimneyHeight'); valid = false;
-  }
-
-  if (method === 'area-fraction') {
-    const ow = parseFloat(document.getElementById('openWidth').value);
-    const oh = parseFloat(document.getElementById('openHeight').value);
-    if (isNaN(ow) || ow < 1 || ow > 120) { showError('openWidth','err-openWidth'); valid = false; }
-    if (isNaN(oh) || oh < 1 || oh > 60) { showError('openHeight','err-openHeight'); valid = false; }
-    if (!valid) return;
-    const openArea = ow * oh;
-    const fraction = heightFt >= 15 ? 10 : 8;
-    const minFlueArea = openArea / fraction;
-    showResults({ app, method, openArea, fraction, minFlueArea, heightFt, shape, ow, oh });
-  } else {
-    const btuhVal = parseFloat(document.getElementById('btuh').value);
-    if (isNaN(btuhVal) || btuhVal < 1000 || btuhVal > 5000000) { showError('btuh','err-btuh'); valid = false; }
-    if (!valid) return;
-    const btuRatio = heightFt >= 15 ? 1500 : 1000;
-    const minFlueArea = btuhVal / btuRatio;
-    showResults({ app, method, btuhVal, btuRatio, minFlueArea, heightFt, shape });
-  }
+function svgShape(){
+var s=$('shape').value;
+$('f-round').style.display=s==='round'?'':'none';
+$('f-square').style.display=s==='square'?'':'none';
+$('f-rect').style.display=s==='rect'?'':'none';
+}
+function svgDefaults(){
+var fp=$('app').value==='fireplace';
+$('svg-w').textContent='Width';$('svg-h').textContent='Height';$('svg-oa').textContent='—';
+$('svg-cd').textContent='Collar Ø';$('svg-ca').textContent='—';$('svg-fa').textContent='—';
+$('svg-fd').textContent='';$('svg-fl').textContent='';
+$('svg-ratio').textContent=fp?'÷ '+RATIO[$('shape').value]:'≥';
+$('svg-ratio2').textContent=fp?'':'collar';
+$('svg-fm').textContent=fp?'Area = opening ÷ ratio':'Area ≥ collar area';
+}
+function sync(){
+var a=$('app').value,fp=a==='fireplace';
+$('grp-open').hidden=!fp;$('grp-col').hidden=fp;$('furn-note').hidden=a!=='furnace';
+$('svg-fp').style.display=fp?'':'none';$('svg-col').style.display=fp?'none':'';
+$('svg-lt').textContent=fp?'Fireplace front':(a==='stove'?'Stove / insert':'Furnace / boiler');
+$('method-note').innerHTML=fp?'Sizing method: <strong>opening-area ratio</strong> (IRC fireplace flue sizing; the ratio depends on flue shape).':'Sizing method: <strong>appliance flue collar</strong>. The flue must be at least as large as the collar, and is generally kept to about 3× its area or less.';
+svgShape();svgDefaults();
 }
 
-function showResults(d) {
-  requestAnimationFrame(() => {
-    const {app, method, openArea, fraction, minFlueArea, heightFt, shape, ow, oh, btuhVal, btuRatio} = d;
+function row(a,b,bold){return '<tr><td>'+(bold?'<strong>'+a+'</strong>':a)+'</td><td class="num">'+(bold?'<strong>'+b+'</strong>':b)+'</td></tr>'}
 
-    const applianceLabel = app === 'fireplace' ? 'Masonry Fireplace' : (app === 'stove' ? 'Wood/Pellet Stove' : 'Furnace/Boiler');
+function run(){
+var app=$('app').value,shape=$('shape').value,fp=app==='fireplace';
+clearErr();
+var checks=[['height',5,150,'Enter a chimney height between 5 and 150 ft.']];
+if(fp){checks.push(['ow',10,120,'Enter an opening width between 10 and 120 in.'],['oh',10,60,'Enter an opening height between 10 and 60 in.']);}
+else checks.push(['col',3,24,'Enter a collar diameter between 3 and 24 in.']);
+var bad=false,v={};
+checks.forEach(function(c){
+var x=num(c[0]);
+if(!isFinite(x)||x<c[1]||x>c[2]){setErr(c[0],c[3]);bad=true;}else v[c[0]]=x;
+});
+if(bad){resultsEl.classList.remove('show');resultsEl.innerHTML='';lastText='';svgDefaults();return;}
 
-    document.getElementById('hero-num').textContent = numFmt(minFlueArea, 1);
+var h=v.height,req,ratio,openArea,colArea,maxA;
+if(fp){openArea=v.ow*v.oh;ratio=RATIO[shape];req=openArea/ratio;}
+else{colArea=Math.PI*v.col*v.col/4;req=colArea;maxA=3*colArea;}
+var reqD=cl(req,1);
+var list=liners(shape).filter(function(l){return l.a>=req-1e-9});
+var eqR=cl(2*Math.sqrt(req/Math.PI),1),eqS=cl(Math.sqrt(req),1);
+var s2=Math.sqrt(req/2),eqRect=cl(s2,1)+' × '+cl(2*s2,1);
+var best=list.length?list[0]:null;
 
-    let subTxt = '';
-    if (method === 'area-fraction') {
-      subTxt = `${applianceLabel}: ${numFmt(ow,1)}" × ${numFmt(oh,1)}" opening = ${numFmt(openArea,1)} in² ÷ ${fraction} (${heightFt >= 15 ? '≥15 ft rule' : '<15 ft rule'})`;
-    } else {
-      subTxt = `${applianceLabel}: ${intFmt(btuhVal)} BTU/h ÷ ${intFmt(btuRatio)} BTU/h per in² (${heightFt >= 15 ? '≥15 ft' : '<15 ft'})`;
-    }
-    document.getElementById('hero-sub').textContent = subTxt;
-
-    let rows = `<tr><td>Appliance Type</td><td class="num">${applianceLabel}</td></tr>`;
-    if (method === 'area-fraction') {
-      rows += `<tr><td>Opening Width</td><td class="num">${numFmt(ow,1)} in</td></tr>`;
-      rows += `<tr><td>Opening Height</td><td class="num">${numFmt(oh,1)} in</td></tr>`;
-      rows += `<tr><td>Opening Area</td><td class="num">${numFmt(openArea,1)} in²</td></tr>`;
-      rows += `<tr><td>Area Fraction Applied</td><td class="num">1/${fraction}</td></tr>`;
-    } else {
-      rows += `<tr><td>Appliance Output</td><td class="num">${intFmt(btuhVal)} BTU/h</td></tr>`;
-      rows += `<tr><td>BTU/in² Ratio Used</td><td class="num">${intFmt(btuRatio)} BTU/h per in²</td></tr>`;
-    }
-    rows += `<tr><td>Chimney Height</td><td class="num">${numFmt(heightFt,1)} ft</td></tr>`;
-    rows += `<tr><td><strong>Min. Flue Area Required</strong></td><td class="num"><strong>${numFmt(minFlueArea,1)} in²</strong></td></tr>`;
-
-    const eqRound = 2 * Math.sqrt(minFlueArea / Math.PI);
-    const eqSquare = Math.sqrt(minFlueArea);
-    rows += `<tr><td>Equivalent Round Diameter</td><td class="num">${numFmt(eqRound,2)} in</td></tr>`;
-    rows += `<tr><td>Equivalent Square Side</td><td class="num">${numFmt(eqSquare,2)} in</td></tr>`;
-
-    document.getElementById('results-tbody').innerHTML = rows;
-
-    let linerHTML = '<h3>Standard Liner Sizes That Meet Requirements</h3>';
-    linerHTML += '<div class="tbl-wrap"><table><thead><tr><th>Shape</th><th>Dimensions</th><th class="num">Area (in²)</th><th class="num">Excess</th><th>Status</th></tr></thead><tbody>';
-
-    let linerRows = [];
-
-    if (shape === 'round' || shape === 'rectangular') {
-      ROUND_SIZES.forEach(dia => {
-        const a = getRoundArea(dia);
-        if (a >= minFlueArea * 0.95) {
-          const excess = ((a - minFlueArea) / minFlueArea * 100);
-          const status = a < minFlueArea ? 'fail' : (excess > 50 ? 'warn' : 'pass');
-          const statusLabel = a < minFlueArea ? 'Undersized' : (excess > 50 ? 'Oversized' : 'Good');
-          linerRows.push({shape:'Round', dim: `${dia}" Ø`, area: a, excess, status, statusLabel, sortKey: a});
-        }
-      });
-    }
-    if (shape === 'square' || shape === 'rectangular') {
-      TILE_SIZES.forEach(([w, h]) => {
-        const a = getTileArea(w, h);
-        if (a >= minFlueArea * 0.95) {
-          const excess = ((a - minFlueArea) / minFlueArea * 100);
-          const status = a < minFlueArea ? 'fail' : (excess > 50 ? 'warn' : 'pass');
-          const statusLabel = a < minFlueArea ? 'Undersized' : (excess > 50 ? 'Oversized' : 'Good');
-          const lbl = w === h ? `${w}" × ${h}" (Square)` : `${w}" × ${h}" (Rect)`;
-          linerRows.push({shape: w===h ? 'Square Tile':'Rect Tile', dim: lbl, area: a, excess, status, statusLabel, sortKey: a});
-        }
-      });
-    }
-    if (shape === 'round') {
-      linerRows = linerRows.filter(r => r.shape === 'Round');
-    }
-
-    linerRows.sort((a,b) => a.sortKey - b.sortKey);
-    const visible = linerRows.slice(0, 12);
-    visible.forEach(r => {
-      linerHTML += `<tr>
-        <td>${r.shape}</td>
-        <td>${r.dim}</td>
-        <td class="num">${numFmt(r.area,1)}</td>
-        <td class="num">${r.excess >= 0 ? '+' : ''}${numFmt(r.excess,0)}%</td>
-        <td class="status-${r.status}">${r.statusLabel}</td>
-      </tr>`;
-    });
-    if (linerRows.length === 0) {
-      linerHTML += `<tr><td colspan="5" style="text-align:center;color:#666;padding:1rem">No standard liner sizes found — check inputs or choose a different shape.</td></tr>`;
-    }
-    linerHTML += '</tbody></table></div>';
-    document.getElementById('liner-options').innerHTML = linerHTML;
-
-    const alertEl = document.getElementById('alerts');
-    let alertMsg = '';
-    if (heightFt < 10) alertMsg += '⚠ Chimney height under 10 ft may require additional engineering review — natural draft will be very limited. ';
-    if (method === 'area-fraction' && minFlueArea > 200) alertMsg += '⚠ Very large flue area required. Consider splitting into two fireplaces with separate flues. ';
-    if (app === 'furnace') alertMsg += '⚠ Verify this BTU/h-based estimate against manufacturer venting tables before construction. ';
-    if (alertMsg) { alertEl.textContent = alertMsg; alertEl.style.display = 'block'; }
-    else alertEl.style.display = 'none';
-
-    if (method === 'area-fraction') {
-      document.getElementById('svg-opening-title').textContent = 'Firebox Opening';
-      document.getElementById('svg-open-w-label').textContent = `${numFmt(ow,0)}" × ${numFmt(oh,0)}" opening`;
-    } else {
-      document.getElementById('svg-opening-title').textContent = 'Appliance Flue Collar';
-      document.getElementById('svg-open-w-label').textContent = `${intFmt(btuhVal)} BTU/h`;
-    }
-    document.getElementById('svg-height-label').textContent = `${numFmt(heightFt,0)} ft`;
-    document.getElementById('svg-flue-area-val').textContent = `${numFmt(minFlueArea,1)} in²`;
-    document.getElementById('svg-flue-w-label').textContent = `${numFmt(eqRound,1)}" ∅`;
-
-    document.getElementById('results').classList.add('show');
-  });
+function status(l){
+if(fp)return (l.a-req)/req>0.5?['warn','Larger than needed']:['pass','Meets minimum'];
+if(l.a>maxA+1e-9)return ['warn',app==='stove'?'Over 3× collar':'Likely oversized'];
+return ['pass','Good fit'];
 }
 
-document.getElementById('copyBtn').addEventListener('click', function() {
-  const heroNum = document.getElementById('hero-num').textContent;
-  const heroSub = document.getElementById('hero-sub').textContent;
-  const rows = document.querySelectorAll('#results-tbody tr');
-  let text = `Chimney Flue Size Calculator — toolwick.com\n`;
-  text += `Minimum Flue Area: ${heroNum} in²\n${heroSub}\n\n`;
-  rows.forEach(r => {
-    const cells = r.querySelectorAll('td');
-    if (cells.length >= 2) text += `${cells[0].textContent.trim()}: ${cells[1].textContent.trim()}\n`;
-  });
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.getElementById('copyBtn');
-    btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = 'Copy Results', 2000);
-  });
+var html='<div class="copy-row"><button type="button" class="copy-btn" id="copyBtn">Copy results</button></div>';
+var heroLbl=fp?'Minimum net flue area':(app==='stove'?'Minimum flue area (= collar area)':'Absolute lower bound, not a final size');
+var heroSub=fp?fin(v.ow)+' × '+fin(v.oh)+' in opening = '+fmt(openArea,1)+' in² ÷ '+ratio+' ('+SHAPE_LBL[shape]+')':'Collar Ø '+fin(v.col)+' in = '+fmt(colArea,1)+' in². Upper guide about '+fmt(maxA,1)+' in² (3× collar).';
+var bestTxt=best?'Smallest standard '+(best.k==='Round'?'round':'tile')+' liner: '+best.dim+' ('+fmt(best.a,1)+' in² net)':'No standard liner in the list is large enough.';
+html+='<div class="result-hero"><div class="label">'+heroLbl+'</div><div class="big-num">'+fmt(reqD,1)+' <span>in²</span></div><div class="sub">'+heroSub+'</div><div class="sub"><strong>'+bestTxt+'</strong></div></div>';
+
+var rows=row('Appliance',APP_LBL[app]);
+if(fp){
+rows+=row('Opening width',fin(v.ow)+' in')+row('Opening height',fin(v.oh)+' in')+row('Opening area',fmt(openArea,1)+' in²')+row('Flue shape',SHAPE_LBL[shape])+row('Area ratio','1/'+ratio);
+}else{
+rows+=row('Collar diameter',fin(v.col)+' in')+row('Collar area',fmt(colArea,1)+' in²')+row('Upper guide (3× collar)',fmt(maxA,1)+' in²')+row('Flue shape',SHAPE_LBL[shape]);
+}
+rows+=row('Chimney height',fin(h)+' ft')+row('Minimum net flue area',fmt(reqD,1)+' in²',true)+row('Equivalent round diameter',fmt(eqR,1)+' in')+row('Equivalent square side',fmt(eqS,1)+' in')+row('Equivalent 2:1 rectangle',eqRect+' in');
+html+='<h3>Result details</h3><div class="tbl-wrap" tabindex="0" role="region" aria-label="Result details table"><table><thead><tr><th>Parameter</th><th class="num">Value</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+
+var LIM=6,collapsed=list.length>LIM;
+html+='<h3>Standard liners that meet the minimum</h3><div class="tbl-wrap'+(collapsed?' collapsed':'')+'" id="linerWrap" tabindex="0" role="region" aria-label="Standard liner sizes table"><table><thead><tr><th>Type</th><th>Size</th><th class="num">Net area (in²)</th><th class="num">vs. minimum</th><th>Status</th></tr></thead><tbody>';
+if(!list.length)html+='<tr><td colspan="5">No standard liner is large enough for this requirement. A custom or engineered design is needed.</td></tr>';
+list.forEach(function(l,i){
+var st=status(l),ex=(l.a-req)/req*100;
+html+='<tr'+(i>=LIM?' class="extra"':'')+'><td>'+l.k+'</td><td>'+l.dim+'</td><td class="num">'+fmt(l.a,1)+'</td><td class="num">+'+fmt(ex,0)+'%</td><td class="s-'+st[0]+'">'+st[1]+'</td></tr>';
+});
+html+='</tbody></table>';
+if(collapsed)html+='<button type="button" class="more-btn" id="moreBtn" aria-expanded="false">Show all ('+list.length+')</button>';
+html+='</div>';
+html+='<p class="note" style="margin:-1rem 0 1.5rem">Net areas of rectangular tiles are conservative estimates from nominal size. Confirm against the liner manufacturer\'s published net area.</p>';
+
+if(fp){
+html+='<h3>Required area by flue shape</h3><div class="tbl-wrap" tabindex="0" role="region" aria-label="Area by flue shape table"><table><thead><tr><th>Flue shape</th><th class="num">Ratio</th><th class="num">Min. net area (in²)</th></tr></thead><tbody>';
+['round','square','rect'].forEach(function(k){
+var a=cl(openArea/RATIO[k],1),sel=k===shape;
+html+='<tr><td>'+(sel?'<strong>'+SHAPE_LBL[k]+' (selected)</strong>':SHAPE_LBL[k])+'</td><td class="num">1/'+RATIO[k]+'</td><td class="num">'+(sel?'<strong>'+fmt(a,1)+'</strong>':fmt(a,1))+'</td></tr>';
+});
+html+='</tbody></table></div>';
+}
+
+var al=[];
+if(h<10)al.push('Chimney under 10 ft: natural draft will be very weak. Get a professional design review before building or installing.');
+else if(h<15)al.push('Chimney under 15 ft: draft is weaker. Check the appliance manual for minimum chimney height, and for a fireplace consider the next liner size up.');
+al.push('Chimney termination: at least 3 ft above the roof penetration and 2 ft above anything within 10 ft horizontally.');
+if(fp&&!list.length)al.push('The required area exceeds the largest standard liner. This fireplace is too large for a single standard flue.');
+if(!fp&&list.length&&list.every(function(l){return l.a>maxA+1e-9}))al.push('Every standard liner in this shape is more than 3× the collar area. Try another shape or a flexible liner made to the collar size.');
+if(app==='stove')al.push('If your existing flue is much larger than the stove collar, reline it to match the collar rather than connecting into the oversized flue.');
+if(app==='furnace')al.push('Gas and oil appliances must be vented per the NFPA 54 / IFGC tables or the manufacturer. A masonry flue often needs a correctly sized metal liner, and this result is not a final size.');
+al.push('Planning estimate only, not engineering, permit or inspection approval. Local codes vary, so have the design verified by a licensed mason or certified chimney professional.');
+html+='<ul class="alert">'+al.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+
+var t=['Masonry Chimney Flue Size Calculator (toolwick.com)','Appliance: '+APP_LBL[app]];
+if(fp)t.push('Opening: '+fin(v.ow)+' x '+fin(v.oh)+' in = '+fmt(openArea,1)+' in2; ratio 1/'+ratio+' ('+SHAPE_LBL[shape]+')');
+else t.push('Collar diameter: '+fin(v.col)+' in = '+fmt(colArea,1)+' in2 (3x guide: '+fmt(maxA,1)+' in2)');
+t.push('Chimney height: '+fin(h)+' ft','Minimum net flue area: '+fmt(reqD,1)+' in2','Equivalent round: '+fmt(eqR,1)+' in; square: '+fmt(eqS,1)+' in');
+t.push(bestTxt,'Estimate only; verify with local code and a licensed professional.');
+lastText=t.join('\n');
+
+resultsEl.classList.remove('show');
+resultsEl.innerHTML=html;
+
+$('svg-oa').textContent=fp?fmt(openArea,1)+' in²':'—';
+if(fp){$('svg-w').textContent=fin(v.ow)+' in';$('svg-h').textContent=fin(v.oh)+' in';}
+else{$('svg-cd').textContent='Collar Ø '+fin(v.col)+' in';$('svg-ca').textContent=fmt(colArea,1)+' in²';}
+$('svg-ratio').textContent=fp?'÷ '+ratio:'≥';
+$('svg-ratio2').textContent=fp?'':'collar';
+$('svg-fa').textContent=fmt(reqD,1)+' in²';
+$('svg-fd').textContent=shape==='round'?'Ø '+fmt(eqR,1)+' in equiv.':(shape==='square'?fmt(eqS,1)+' × '+fmt(eqS,1)+' in equiv.':eqRect+' in equiv.');
+$('svg-fl').textContent=best?'Liner: '+best.dim.replace(' inside Ø',' round').replace(' nominal',''):'No standard liner';
+$('svg-fm').textContent=fp?'Area = '+fmt(openArea,0)+' ÷ '+ratio:'Area ≥ collar area';
+svgShape();
+
+requestAnimationFrame(function(){resultsEl.classList.add('show')});
+}
+
+$('calcForm').addEventListener('submit',function(e){e.preventDefault();requestAnimationFrame(run)});
+$('app').addEventListener('change',function(){clearErr();resultsEl.classList.remove('show');resultsEl.innerHTML='';lastText='';sync()});
+$('shape').addEventListener('change',function(){svgShape();if(!resultsEl.innerHTML)svgDefaults()});
+$('resetBtn').addEventListener('click',function(){
+document.querySelectorAll('#calcForm input').forEach(function(i){i.value=''});
+$('app').value='fireplace';$('shape').value='round';
+clearErr();resultsEl.classList.remove('show');resultsEl.innerHTML='';lastText='';sync();
 });
 
-document.getElementById('resetBtn').addEventListener('click', function() {
-  document.querySelectorAll('input').forEach(i => i.value = '');
-  document.getElementById('applianceType').value = 'fireplace';
-  document.getElementById('flueShape').value = 'round';
-  clearErrors();
-  document.getElementById('results').classList.remove('show');
-  document.getElementById('svg-opening-title').textContent = 'Firebox Opening';
-  document.getElementById('svg-open-w-label').textContent = 'Opening Width';
-  document.getElementById('svg-height-label').textContent = 'Height';
-  document.getElementById('svg-flue-area-val').textContent = '—';
-  document.getElementById('svg-flue-w-label').textContent = 'Flue W';
-  syncUI();
+resultsEl.addEventListener('click',function(e){
+var t=e.target;
+if(t.id==='copyBtn'){
+var done=function(){t.textContent='Copied!';setTimeout(function(){t.textContent='Copy results'},2000)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){});}
+else{var ta=document.createElement('textarea');ta.value=lastText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(ta);}
+}else if(t.id==='moreBtn'){
+var w=$('linerWrap'),c=w.classList.toggle('collapsed');
+t.textContent=c?'Show all':'Show fewer';
+t.setAttribute('aria-expanded',c?'false':'true');
+}
 });
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') {
-    const active = document.activeElement;
-    if (active && (active.tagName === 'INPUT' || active.tagName === 'SELECT')) {
-      requestAnimationFrame(() => calculate());
-    }
-  }
-});
-
-document.getElementById('calcBtn').addEventListener('click', function() {
-  requestAnimationFrame(() => calculate());
-});
-
-syncUI();
+sync();
+})();
 </script>
 <script id="a11y-js">(function(){function run(){
 var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
