@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Backsplash Tile Calculator | Toolwick</title>
+<meta name="description" content="Free backsplash tile calculator: enter wall size, tile size and grout joint to get tiles, boxes, waste allowance and grout needed in seconds.">
+<link rel="canonical" href="https://toolwick.com/backsplash-tile-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+nav{border-bottom:1px solid #eee}
+.nav-in{max-width:640px;margin:0 auto;padding:.4rem 1.5rem}
+nav a{display:inline-block;padding:.6rem 0;font-weight:700;font-size:1.15rem;color:#0077b6;text-decoration:none}
+.wrap{max-width:640px;margin:0 auto;padding:1.5rem}
+h1{font-size:1.9rem;line-height:1.2;margin:.5rem 0 1rem}
+h2{font-size:1.4rem;line-height:1.3;margin:2.5rem 0 .75rem}
+h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+fieldset{border:0;padding:0;margin:0 0 1.5rem;min-width:0}
+legend{font-weight:700;color:#0077b6;padding:0;margin-bottom:.75rem;font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr;gap:1rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:1rem;background:#fff;color:#1a1a2e}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.bad{border-color:#e74c3c}
+.msg{color:#c0392b;font-size:.85rem;margin:.3rem 0 0}
+.msg:empty{display:none}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+.hint{font-size:.8rem;color:#666;margin:.3rem 0 0}
+.btn{display:block;width:100%;min-height:48px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer}
+.btn:hover{background:#006299}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:8px 16px;min-height:44px;font:inherit;font-size:.9rem;cursor:pointer;margin-top:1rem}
+.copy:hover{background:#f0f8fc}
+.dia{margin:0 0 1.5rem}
+.dia svg{width:100%;height:auto;display:block;background:#fff}
+.dia text{font-size:14px;fill:#1a1a2e}
+.dia figcaption{font-size:.8rem;color:#666;text-align:center}
+#results{margin-top:1.5rem}
+.res-inner{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.res-inner{animation:none}}
+.big{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center}
+.num{display:block;font-size:3rem;font-weight:800;color:#0077b6;line-height:1.1}
+.lab{font-size:1rem;color:#444;font-weight:500}
+.sub{text-align:center;margin:.75rem 0 1rem;font-size:.95rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-bottom:1.25rem}
+.kpi{background:#f8f9fa;border-radius:8px;padding:.85rem;text-align:center}
+.kpi b{display:block;font-size:1.25rem;color:#1a1a2e}
+.kpi span{font-size:.8rem;color:#555}
+.tw{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:.6rem .75rem;border-bottom:1px solid #ddd}
+td{padding:.6rem .75rem;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#fafafa}
+th:last-child,td:last-child,th.r,td.r{text-align:right}
+tr.hl td{font-weight:700;color:#0077b6}
+.warn{background:#fff8e1;border:1px solid #f0d27a;border-radius:6px;padding:.7rem .9rem;font-size:.9rem;margin-bottom:1rem}
+.note{font-size:.85rem;color:#666}
+.errsum{color:#c0392b;font-weight:500;margin:0}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e8e8e8}
+summary{cursor:pointer;font-weight:600;padding:.8rem 0;min-height:44px}
+details p{margin:0 0 1rem}
+.formula{background:#f8f9fa;border-left:3px solid #0077b6;padding:.75rem 1rem;font-size:.92rem;margin:0 0 1rem}
+.content ul{padding-left:1.2rem}
+.content li{margin-bottom:.6rem}
+.rel{list-style:none;padding:0}
+.rel li{margin:0}
+.rel a{display:inline-block;padding:.6rem 0;min-height:44px}
+footer{border-top:1px solid #eee;margin-top:2rem;padding:1.5rem 0;font-size:.9rem;color:#555}
+footer a{color:#0077b6;text-decoration:underline;display:inline-block;padding:.5rem .25rem}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr;gap:1rem 1.25rem}.btn{width:100%}}
+@media(max-width:640px){.card{padding:1.25rem}h1{font-size:1.6rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/backsplash-tile-calculator/">
+<meta property="og:title" content="Backsplash Tile Calculator">
+<meta property="og:description" content="Free backsplash tile calculator: enter wall size, tile size and grout joint to get tiles, boxes, waste allowance and grout needed in seconds.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<nav><div class="nav-in"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Backsplash Tile Calculator</h1>
+<p>Use this free backsplash tile calculator to find out how many tiles, boxes and how much grout you need for your kitchen or bathroom backsplash. Enter your wall size, any openings, the tile size and joint width, and it rounds every quantity up so you do not run short.</p>
+
+<div class="card">
+<figure class="dia">
+<svg id="dia" viewBox="0 0 420 224" role="img" aria-label="Backsplash wall diagram showing length, height and tile size">
+<title>Backsplash wall diagram</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker>
+<pattern id="tp" x="60" y="34" width="40" height="20" patternUnits="userSpaceOnUse"><rect id="pr" width="40" height="20" fill="#fff" stroke="#c8c8c8" stroke-width="1"/></pattern>
+</defs>
+<rect x="60" y="34" width="330" height="130" fill="url(#tp)" stroke="#0077b6" stroke-width="2"/>
+<g id="d-open"><rect x="160" y="66" width="120" height="62" fill="#fff" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text id="d-o1" x="220" y="94" text-anchor="middle">1 opening</text><text id="d-o2" x="220" y="113" text-anchor="middle">30 × 24 in</text></g>
+<text id="d-tile" x="60" y="22">Tile 6 × 3 in · joint 0.0625 in</text>
+<g stroke="#e0e0e0" stroke-dasharray="4 3" stroke-width="1.5"><line x1="60" y1="166" x2="60" y2="196"/><line x1="390" y1="166" x2="390" y2="196"/><line x1="28" y1="34" x2="58" y2="34"/><line x1="28" y1="164" x2="58" y2="164"/></g>
+<line x1="60" y1="188" x2="390" y2="188" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="36" y1="34" x2="36" y2="164" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="d-len" x="225" y="212" text-anchor="middle">Length 120 in</text>
+<text id="d-hgt" x="16" y="99" text-anchor="middle" transform="rotate(-90 16 99)">Height 18 in</text>
+</svg>
+<figcaption>Illustrative diagram. Labels update when you calculate.</figcaption>
+</figure>
+
+<form id="f" novalidate>
+<fieldset><legend>Wall</legend><div class="grid">
+<div><label for="unit">Unit system</label><select id="unit"><option value="imp">Imperial (inches)</option><option value="met">Metric (cm / mm)</option></select></div>
+<div><label for="len">Backsplash length (<span class="uw">in</span>)</label><input id="len" type="number" inputmode="decimal" step="any" min="0" value="120" aria-describedby="e-len"><p class="msg" id="e-len"></p></div>
+<div><label for="hgt">Backsplash height (<span class="uw">in</span>)</label><input id="hgt" type="number" inputmode="decimal" step="any" min="0" value="18" aria-describedby="e-hgt"><p class="msg" id="e-hgt"></p></div>
+<div><label for="len2">Second wall length, optional (<span class="uw">in</span>)</label><input id="len2" type="number" inputmode="decimal" step="any" min="0" aria-describedby="e-len2"><p class="msg" id="e-len2"></p></div>
+</div></fieldset>
+
+<fieldset><legend>Openings you will not tile</legend><div class="grid">
+<div><label for="oq">Number of openings</label><input id="oq" type="number" inputmode="numeric" step="1" min="0" value="0" aria-describedby="e-oq"><p class="msg" id="e-oq"></p></div>
+<div><label for="ow">Opening width (<span class="uw">in</span>)</label><input id="ow" type="number" inputmode="decimal" step="any" min="0" value="30" aria-describedby="e-ow"><p class="msg" id="e-ow"></p></div>
+<div><label for="oh">Opening height (<span class="uw">in</span>)</label><input id="oh" type="number" inputmode="decimal" step="any" min="0" value="24" aria-describedby="e-oh"><p class="msg" id="e-oh"></p></div>
+</div><p class="hint">Windows, vent hoods or open shelves. Outlets are usually not deducted.</p></fieldset>
+
+<fieldset><legend>Tile</legend><div class="grid">
+<div><label for="tw">Tile width (<span class="ut">in</span>)</label><input id="tw" type="number" inputmode="decimal" step="any" min="0" value="6" aria-describedby="e-tw"><p class="msg" id="e-tw"></p></div>
+<div><label for="th">Tile height (<span class="ut">in</span>)</label><input id="th" type="number" inputmode="decimal" step="any" min="0" value="3" aria-describedby="e-th"><p class="msg" id="e-th"></p></div>
+<div><label for="gr">Grout joint width (<span class="ut">in</span>)</label><input id="gr" type="number" inputmode="decimal" step="any" min="0" value="0.0625" aria-describedby="e-gr"><p class="msg" id="e-gr"></p></div>
+<div><label for="tk">Tile thickness (<span class="ut">in</span>)</label><input id="tk" type="number" inputmode="decimal" step="any" min="0" value="0.3125" aria-describedby="e-tk"><p class="msg" id="e-tk"></p></div>
+</div><p class="hint">1/16 in = 0.0625, 1/8 in = 0.125, 5/16 in = 0.3125.</p></fieldset>
+
+<fieldset><legend>Layout and ordering</legend><div class="grid">
+<div><label for="pat">Layout pattern</label><select id="pat"><option value="straight">Straight / stacked (10% waste)</option><option value="bond" selected>Running bond / offset (12% waste)</option><option value="diag">Diagonal (15% waste)</option><option value="herring">Herringbone (20% waste)</option></select></div>
+<div><label for="waste">Waste allowance: <output id="wo">12%</output></label><input id="waste" type="range" min="5" max="25" step="1" value="12"><div class="ticks"><span>5%</span><span>15%</span><span>25%</span></div></div>
+<div><label for="tpb">Tiles per box, optional</label><input id="tpb" type="number" inputmode="numeric" step="1" min="0" aria-describedby="e-tpb"><p class="msg" id="e-tpb"></p></div>
+<div><label for="price">Price per box, optional (your currency)</label><input id="price" type="number" inputmode="decimal" step="any" min="0" aria-describedby="e-price"><p class="msg" id="e-price"></p></div>
+</div></fieldset>
+<button class="btn" type="submit" id="go">Calculate tiles needed</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+<div id="copyWrap" hidden><button type="button" class="copy" id="copyBtn">Copy results</button></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<section class="content">
+<h2>How to Use This Backsplash Tile Calculator</h2>
+<p>Choose imperial or metric, then enter the backsplash length and height. Add a second wall length if your kitchen is L-shaped, and list any windows or other openings you will leave bare. Enter the tile size, grout joint width and tile thickness, pick a layout pattern to set a typical waste allowance, and press Calculate to see tiles to order, boxes, net area and grout powder.</p>
+
+<h2>Why This Matters</h2>
+<p>A kitchen backsplash looks small on paper, but ordering the wrong quantity is one of the most common and most frustrating tiling mistakes. A typical run is 10 to 15 feet long and 18 inches high, which is only 15 to 22 square feet. At that size a 10% miscount is two or three square feet, enough to leave a corner unfinished. Tile is made in dye lots, and a second order placed months later may not match in shade or size, especially with handmade, glazed or natural stone products.</p>
+<p>Homeowners planning a weekend DIY project, contractors writing a quote and designers specifying a mosaic all need a number they can trust before checkout. Layout matters as much as area: a herringbone pattern can waste 20% of the material, while a straight stack of large tiles may waste closer to 8%. Prices run from about $3 per square foot for plain ceramic subway tile to $30 or more for glass or handmade zellige, so ordering one box too few or too many has real cost. This calculator deliberately rounds up, because leftover tile is cheap insurance and a shortage is expensive.</p>
+
+<h2>How It's Calculated</h2>
+<div class="formula">
+<strong>Net area</strong> = (length + second wall length) × height − (openings × width × height)<br>
+<strong>Tile footprint</strong> = (tile width + joint) × (tile height + joint)<br>
+<strong>Tiles by area</strong> = net area ÷ tile footprint<br>
+<strong>Tiles by layout grid</strong> = rows × columns, where rows = ⌈(height + joint) ÷ (tile height + joint)⌉ and columns are found the same way per wall<br>
+<strong>Tiles to order</strong> = ⌈larger of the two counts × (1 + waste %)⌉<br>
+<strong>Boxes</strong> = ⌈tiles to order ÷ tiles per box⌉
+</div>
+<p>Counting by area alone can undercount, because every partial tile at the end of a row or the top of the wall still consumes a whole tile. The grid count captures that, so the calculator uses whichever of the two is larger. Whole tiles that fit inside openings are subtracted from the grid count, rounded down to stay on the safe side.</p>
+<p>Grout is estimated from joint volume: (tile footprint − tile width × tile height) × thickness for each tile, multiplied by about 1.8 kg per litre for cement grout powder, plus a 25% allowance for waste and uneven joints, rounded up. Waste percentages (10% straight, 12% running bond, 15% diagonal, 20% herringbone) are common industry rules of thumb, not code requirements. Real products vary, so check the manufacturer's coverage and local conditions. This tool is an estimating aid only and is not engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>A 120 in long by 18 in high backsplash with no openings, 6 × 3 in subway tile, a 1/16 in joint, 5/16 in thickness and a running bond layout (12% waste), which matches the default values above:</p>
+<div class="tw"><table>
+<tr><th>Step</th><th>Result</th></tr>
+<tr><td>Wall area: 120 × 18</td><td>2,160 sq in = 15.00 sq ft</td></tr>
+<tr><td>Tile footprint: 6.0625 × 3.0625</td><td>18.57 sq in</td></tr>
+<tr><td>Tiles by area: 2,160 ÷ 18.57</td><td>116.3</td></tr>
+<tr><td>Grid: 6 rows × 20 columns</td><td>120 tiles</td></tr>
+<tr><td>Base count (larger value)</td><td>120</td></tr>
+<tr><td>With 12% waste: 120 × 1.12 = 134.4</td><td>135 tiles</td></tr>
+<tr><td>Boxes of 44 tiles: 135 ÷ 44 = 3.07</td><td>4 boxes (176 tiles, 41 spare)</td></tr>
+<tr><td>Grout powder (with 25% allowance)</td><td>about 1.7 lb, 1 bag</td></tr>
+</table></div>
+<p>Note how the box count rounds from 3.07 up to 4. Three boxes would hold only 132 tiles, three short of the 135 needed, so rounding up is the right call here.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure the finished area, not the cabinets.</strong> Measure from countertop to the underside of wall cabinets or to the ceiling or hood, and measure each wall separately.</li>
+<li><strong>Buy everything from the same dye lot.</strong> Order all boxes at once and check the lot number on each box. Keep a spare box for future repairs.</li>
+<li><strong>Plan for outlets and switches.</strong> Tile adds thickness, so electrical boxes may end up recessed. NEC 314.20 requires boxes in walls to be set flush with, or only slightly behind, the finished surface, so box extenders may be needed. Turn off power and use a licensed electrician where required. Local codes vary.</li>
+<li><strong>Do not shave the waste factor on tricky layouts.</strong> Diagonal, herringbone and large-format tiles produce many cut pieces. Stay at or above the suggested percentage, especially if you are a first-time installer.</li>
+<li><strong>Check clearances near a range.</strong> Manufacturers specify minimum distances between a cooktop and combustible or tiled surfaces. Follow the appliance instructions and local rules before you finalize the tile area.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How many tiles do I need for a backsplash?</summary><p>Multiply the backsplash length by its height to get the area, divide by the area of one tile plus its joint, then add 10% to 20% for cuts and breakage. The calculator does this for you and also checks a row-and-column grid so partial tiles at the edges are counted.</p></details>
+<details><summary>How much extra tile should I buy for a backsplash?</summary><p>Plan on 10% extra for straight layouts, about 12% for running bond, 15% for diagonal and up to 20% for herringbone. Add more if the tile is fragile, handmade or has an uneven size. Keeping a few spare tiles also helps with future repairs.</p></details>
+<details><summary>How high should a kitchen backsplash be?</summary><p>The standard height is 4 inches above the countertop, but a full-height backsplash that runs up to the wall cabinets, typically 18 inches, is very common. Many people also run tile to the ceiling behind a range or hood. Enter whichever height you have chosen.</p></details>
+<details><summary>Should I subtract windows and outlets?</summary><p>Subtract windows, open shelves and large gaps, since you will not tile them. Do not subtract outlets and switches, because cutting around them still uses most of a tile. If an opening is small, leaving it in your total is the safer choice.</p></details>
+<details><summary>How much grout do I need for a backsplash?</summary><p>Grout depends on joint width, tile size and thickness. Small tiles with wide joints use far more grout than large tiles with narrow joints. The calculator estimates the joint volume and adds a 25% allowance, then shows the amount in pounds or kilograms.</p></details>
+<details><summary>Does this calculator include thinset or mortar?</summary><p>No. It covers tiles, boxes and grout only. Thinset coverage depends on trowel notch size and tile back, so use the coverage rate printed on the bag and the net area shown in the results.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/tile-installation-cost-calculator/">Tile Installation Cost Calculator</a></li>
+<li><a href="/shower-wall-tile-calculator/">Shower Wall Tile Calculator</a></li>
+<li><a href="/bathroom-tile-layout-planner/">Bathroom Tile Layout Planner</a></li>
+<li><a href="/tile-flooring-calculator/">Tile &amp; Flooring Coverage Calculator</a></li>
+<li><a href="/aluminum-fence-calculator/">Aluminum Fence Calculator</a></li>
+<li><a href="/wire-fence-calculator/">Wire Fence Calculator</a></li>
+</ul>
+</section>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/backsplash-tile-calculator/">Toolwick</a></p>
+</main>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const WASTE={straight:10,bond:12,diag:15,herring:20};
+const PN={straight:'straight (stacked)',bond:'running bond (offset)',diag:'diagonal',herring:'herringbone'};
+const WALL=['len','hgt','len2','ow','oh'],TILE=['tw','th','gr','tk'];
+const ORDER=['len','hgt','len2','oq','ow','oh','tw','th','gr','tk','tpb','price'];
+const fmt=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d||0});
+const fx=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let prev='imp',lastText='';
+try{$('yr').textContent=new Date().getFullYear();}catch(e){}
+
+function setUnits(){
+  const imp=$('unit').value==='imp';
+  document.querySelectorAll('.uw').forEach(e=>e.textContent=imp?'in':'cm');
+  document.querySelectorAll('.ut').forEach(e=>e.textContent=imp?'in':'mm');
+}
+function conv(id,f,d){
+  const e=$(id);if(e.value.trim()==='')return;
+  const v=Number(e.value);if(!isFinite(v))return;
+  const p=Math.pow(10,d);e.value=Math.round(v*f*p)/p;
+}
+$('unit').addEventListener('change',()=>{
+  const u=$('unit').value;if(u===prev)return;
+  const m=u==='met';
+  WALL.forEach(id=>conv(id,m?2.54:1/2.54,2));
+  TILE.forEach(id=>conv(id,m?25.4:1/25.4,m?2:4));
+  prev=u;setUnits();calc(false);
+});
+$('pat').addEventListener('change',()=>{
+  $('waste').value=WASTE[$('pat').value];$('wo').textContent=$('waste').value+'%';calc(false);
+});
+$('waste').addEventListener('input',()=>{$('wo').textContent=$('waste').value+'%';calc(false);});
+$('f').addEventListener('submit',e=>{e.preventDefault();calc(true);});
+
+function clearErr(){
+  ORDER.forEach(id=>{const i=$(id);i.classList.remove('bad');i.setAttribute('aria-invalid','false');$('e-'+id).textContent='';});
+}
+function areaStr(mm2){return fx(mm2/92903.04,2)+' sq ft ('+fx(mm2/1e6,2)+' m²)';}
+
+function calc(focus){
+  const imp=$('unit').value==='imp',wf=imp?25.4:10,tf=imp?25.4:1,wu=imp?'in':'cm',tu=imp?'in':'mm';
+  const g=id=>{const s=$(id).value.trim();return s===''?NaN:Number(s);};
+  const o=id=>{const v=g(id);return isNaN(v)?0:v;};
+  const L=g('len'),H=g('hgt'),L2=o('len2'),ow=o('ow'),oh=o('oh'),oq=o('oq'),tw=g('tw'),th=g('th'),gr=g('gr'),tk=g('tk'),tpb=o('tpb'),pr=o('price');
+  const w=Number($('waste').value),pat=$('pat').value;
+  const E={},MAX=100000;
+  if(!(L>0))E.len='Enter a wall length greater than 0.';else if(L*wf>MAX)E.len='That length looks too large. Check your unit system.';
+  if(!(H>0))E.hgt='Enter a height greater than 0.';else if(H*wf>MAX)E.hgt='That height looks too large. Check your unit system.';
+  if(L2<0)E.len2='Enter 0 or a positive length, or leave blank.';else if(L2*wf>MAX)E.len2='That length looks too large.';
+  if(oq<0||!Number.isInteger(oq))E.oq='Enter a whole number, 0 or more.';else if(oq>500)E.oq='Please enter 500 or fewer openings.';
+  else if(oq>0){if(!(ow>0))E.ow='Enter the opening width.';if(!(oh>0))E.oh='Enter the opening height.';}
+  if(!(tw>0))E.tw='Enter a tile width greater than 0.';else if(tw*tf<5||tw*tf>3000)E.tw='Tile width looks unrealistic. Check your units.';
+  if(!(th>0))E.th='Enter a tile height greater than 0.';else if(th*tf<5||th*tf>3000)E.th='Tile height looks unrealistic. Check your units.';
+  if(isNaN(gr)||gr<0)E.gr='Enter a joint width of 0 or more.';
+  else if(!E.tw&&!E.th&&gr*tf>=Math.min(tw,th)*tf/2)E.gr='Joint is too wide for this tile size.';
+  if(!(tk>0))E.tk='Enter a tile thickness greater than 0.';else if(tk*tf>60)E.tk='Thickness looks too large. Check your units.';
+  if(tpb<0||!Number.isInteger(tpb))E.tpb='Enter a whole number of tiles per box.';
+  if(pr<0)E.price='Enter 0 or more.';
+  else if(pr>0&&tpb===0&&!E.tpb)E.tpb='Enter tiles per box to price your order.';
+  let net=0,gross=0,open=0,Lm=L*wf,Hm=H*wf,L2m=L2*wf;
+  if(!Object.keys(E).length){
+    gross=(Lm+L2m)*Hm;open=oq*ow*wf*oh*wf;net=gross-open;
+    if(net<=0)E.ow='Openings cover the whole wall area. Reduce their size or number.';
+  }
+  if(Object.keys(E).length){
+    requestAnimationFrame(()=>{
+      clearErr();
+      for(const id in E){const i=$(id);i.classList.add('bad');i.setAttribute('aria-invalid','true');$('e-'+id).textContent=E[id];}
+      $('results').innerHTML='<p class="errsum">Please fix the highlighted fields to see your result.</p>';
+      $('copyWrap').hidden=true;lastText='';
+      if(focus){const f=ORDER.find(id=>E[id]);if(f)$(f).focus();}
+    });
+    return;
+  }
+  const twm=tw*tf,thm=th*tf,gm=gr*tf,tkm=tk*tf;
+  const pw=twm+gm,ph=thm+gm,pitch=pw*ph;
+  const areaTiles=net/pitch;
+  const rows=Math.ceil((Hm+gm)/ph-1e-9);
+  let cols=Math.ceil((Lm+gm)/pw-1e-9);if(L2m>0)cols+=Math.ceil((L2m+gm)/pw-1e-9);
+  const gridNet=Math.max(rows*cols-Math.floor(open/pitch),0);
+  const base=Math.max(areaTiles,gridNet);
+  const calcT=x=>Math.ceil(base*(1+x/100)-1e-9);
+  const total=calcT(w);
+  let boxes=0,bought=0,spare=0,cost=null;
+  if(tpb>0){boxes=Math.ceil(total/tpb);bought=boxes*tpb;spare=bought-total;if(pr>0)cost=boxes*pr;}
+  const groutKg=gm>0?(areaTiles*(pitch-twm*thm)*tkm/1e6)*1.8*1.25:0;
+  const groutLb=groutKg*2.20462;
+  let groutStr,bagStr;
+  if(gm===0){groutStr='None';bagStr='No grout joint';}
+  else if(imp){const lb=Math.ceil(groutLb*10-1e-9)/10;groutStr=fx(lb,1)+' lb';bagStr=Math.max(1,Math.ceil(lb/10-1e-9))+' × 10 lb bag';}
+  else{const kg=Math.ceil(groutKg*100-1e-9)/100;groutStr=fx(kg,2)+' kg';bagStr=Math.max(1,Math.ceil(kg/5-1e-9))+' × 5 kg bag';}
+  const netStr=imp?fx(net/92903.04,1)+' sq ft':fx(net/1e6,2)+' m²';
+  const sizeStr=fmt(tw,4)+' × '+fmt(th,4)+' '+tu;
+  const patStr=PN[pat];
+
+  const ws=[5,10,15,20,25];if(ws.indexOf(w)<0){ws.push(w);ws.sort((a,b)=>a-b);}
+  const wrows=ws.map(x=>{const t=calcT(x);return '<tr'+(x===w?' class="hl"':'')+'><td>'+x+'%'+(x===w?' (selected)':'')+'</td><td class="r">'+fmt(t)+'</td>'+(tpb>0?'<td class="r">'+fmt(Math.ceil(t/tpb))+'</td>':'')+'</tr>';}).join('');
+
+  const tr=[
+    ['Wall area (gross)',areaStr(gross)],
+    ['Openings deducted',areaStr(open)],
+    ['Net tiling area',areaStr(net)],
+    ['Tile size',sizeStr],
+    ['Joint / thickness',fmt(gr,4)+' / '+fmt(tk,4)+' '+tu],
+    ['Tiles by area',fx(areaTiles,1)],
+    ['Tiles by layout grid ('+rows+' rows, '+cols+' columns)',fmt(gridNet)],
+    ['Base count used',fmt(Math.ceil(base-1e-9))],
+    ['Waste allowance',w+'%'],
+    ['Total tiles to order',fmt(total)]
+  ];
+  if(tpb>0){tr.push(['Boxes ('+fmt(tpb)+' tiles each)',fmt(boxes)],['Tiles purchased / spare',fmt(bought)+' / '+fmt(spare)]);if(cost!==null)tr.push(['Estimated tile cost',fx(cost,2)]);}
+  tr.push(['Grout powder (incl. 25% allowance)',groutStr+' ('+bagStr+')']);
+  const trows=tr.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+
+  const warn=thm>Hm?'<div class="warn">Your tile is taller than the backsplash, so every tile will need cutting. Consider a higher waste allowance.</div>':'';
+  const html='<div class="res-inner"><div class="big"><span class="num">'+fmt(total)+'</span><span class="lab">tiles to order</span></div>'+
+    '<p class="sub">Includes '+w+'% waste for a '+patStr+' layout.'+(tpb>0?' That is '+fmt(boxes)+' box'+(boxes===1?'':'es')+' of '+fmt(tpb)+' ('+fmt(bought)+' tiles, '+fmt(spare)+' spare).':'')+'</p>'+warn+
+    '<div class="kpis"><div class="kpi"><b>'+netStr+'</b><span>Net tiling area</span></div><div class="kpi"><b>'+(tpb>0?fmt(boxes)+' box'+(boxes===1?'':'es'):'—')+'</b><span>'+(tpb>0?'Boxes of '+fmt(tpb):'Enter tiles per box')+'</span></div><div class="kpi"><b>'+groutStr+'</b><span>'+bagStr+'</span></div></div>'+
+    '<h3>Breakdown</h3><div class="tw"><table><tr><th>Item</th><th>Value</th></tr>'+trows+'</table></div>'+
+    '<h3>Waste comparison</h3><div class="tw"><table><tr><th>Waste</th><th>Tiles</th>'+(tpb>0?'<th>Boxes</th>':'')+'</tr>'+wrows+'</table></div>'+
+    '<p class="note">Estimate only. Quantities are rounded up and based on common rules of thumb. This is not engineering, permit or inspection approval; confirm with your installer and local codes.</p></div>';
+
+  lastText=['Backsplash tile estimate (toolwick.com)','Wall: '+fmt(L,2)+(L2>0?' + '+fmt(L2,2):'')+' × '+fmt(H,2)+' '+wu,'Net area: '+areaStr(net),'Tile: '+sizeStr+', joint '+fmt(gr,4)+' '+tu,'Layout: '+patStr+', '+w+'% waste','Tiles to order: '+fmt(total),tpb>0?'Boxes: '+fmt(boxes)+' x '+fmt(tpb)+' tiles':'','Grout powder: '+groutStr].filter(Boolean).join('\n');
+
+  requestAnimationFrame(()=>{
+    clearErr();
+    $('results').innerHTML=html;
+    $('copyWrap').hidden=false;
+    // diagram
+    const tl=Lm+L2m;
+    const pwd=clamp(330*twm/tl,10,110),phd=clamp(130*thm/Hm,7,70);
+    const pt=$('tp');pt.setAttribute('width',pwd);pt.setAttribute('height',phd);
+    $('pr').setAttribute('width',pwd);$('pr').setAttribute('height',phd);
+    const lt='Length '+fmt(L,2)+(L2>0?' + '+fmt(L2,2):'')+' '+wu;
+    $('d-len').textContent=lt;
+    $('d-hgt').textContent='Height '+fmt(H,2)+' '+wu;
+    $('d-tile').textContent='Tile '+fmt(tw,3)+' × '+fmt(th,3)+' '+tu+' · joint '+fmt(gr,3)+' '+tu;
+    $('d-open').style.display=oq>0?'':'none';
+    $('d-o1').textContent=fmt(oq)+' opening'+(oq===1?'':'s');
+    $('d-o2').textContent=fmt(ow,2)+' × '+fmt(oh,2)+' '+wu;
+    $('dia').setAttribute('aria-label','Backsplash wall diagram: '+lt+', height '+fmt(H,2)+' '+wu+', tile '+sizeStr);
+  });
+}
+function fallbackCopy(t){
+  const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(a);
+}
+$('copyBtn').addEventListener('click',()=>{
+  if(!lastText)return;
+  const done=()=>{const b=$('copyBtn');b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy results';},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,()=>{fallbackCopy(lastText);done();});}
+  else{fallbackCopy(lastText);done();}
+});
+setUnits();calc(false);
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
