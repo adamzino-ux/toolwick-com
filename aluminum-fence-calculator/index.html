@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Aluminum Fence Calculator | Toolwick</title>
+<meta name="description" content="Free aluminum fence calculator: estimate panels, posts, gates, concrete bags, hardware and cost from your fence length, height and layout.">
+<link rel="canonical" href="https://toolwick.com/aluminum-fence-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Aluminum Fence Calculator", "url": "https://toolwick.com/aluminum-fence-calculator/", "description": "Free aluminum fence calculator: estimate panels, posts, gates, concrete bags, hardware and cost from your fence length, height and layout.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Aluminum Fence Calculator", "item": "https://toolwick.com/aluminum-fence-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Optional: edit unit prices ($)", "acceptedAnswer": {"@type": "Answer", "text": "Panel price Line post price End / corner / gate post price Single gate price (with hardware) Double gate price (with hardware) 60 lb concrete bag price"}}, {"@type": "Question", "name": "How many aluminum fence panels do I need for 100 feet?", "acceptedAnswer": {"@type": "Answer", "text": "With 6 ft panels on a straight 100 ft run and no gates, you need ⌈100 ÷ 6⌉ = 17 panels and 18 posts. Gates, corners and partial sections change this, so enter your full layout in the calculator."}}, {"@type": "Question", "name": "How far apart should aluminum fence posts be?", "acceptedAnswer": {"@type": "Answer", "text": "Most aluminum panels are made for 6 ft on-center spacing, and some systems offer 8 ft. Check your manufacturer's spec, since wider spacing can reduce post count but may affect strength and warranty."}}, {"@type": "Question", "name": "How deep should aluminum fence posts be set?", "acceptedAnswer": {"@type": "Answer", "text": "A common rule of thumb is 24 in for 4 ft fences, 30 in for 5 ft and 36 in for 6 ft, and never above your frost line. This calculator rounds up to the next 6 in and adds 6 in for end, corner and gate posts. Always confirm with local code and the manufacturer."}}, {"@type": "Question", "name": "How many bags of concrete per aluminum fence post?", "acceptedAnswer": {"@type": "Answer", "text": "A 10 in hole 24 in deep takes about 1.1 ft³, or roughly 2.5 bags of 60 lb mix. A 12 in hole 30 in deep takes about 2 ft³, or 4.4 bags. The calculator totals the whole job and adds your spare allowance."}}, {"@type": "Question", "name": "Can I cut aluminum fence panels to fit?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not without voiding the finish and the warranty, because the pickets are welded or riveted between rails. This is why the calculator rounds panel counts up, and why you should plan post positions so the last section is a full panel where possible."}}, {"@type": "Question", "name": "Is aluminum fence cheaper than wrought iron or steel?", "acceptedAnswer": {"@type": "Answer", "text": "Prices vary by region, style and gauge, but aluminum is often priced similarly to or below steel and iron. It also won't rust, which lowers long-term upkeep. Enter your own quotes in the price fields to compare."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1a2e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.9rem;line-height:1.2;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.intro{color:#444}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:1.5rem 0 2rem}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+#diag text{font-size:14px;fill:#1a1a2e}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.field{margin-bottom:1.1rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:1rem;background:#fff;color:#1a1a2e}
+input:focus,select:focus,summary:focus-visible,button:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+input.bad{border-color:#e74c3c}
+.err{color:#c0392b;font-size:.85rem;margin-top:.3rem}
+.err:empty{display:none}
+details.opt{background:#f8f9fa;border-radius:8px;padding:0 1rem;margin-bottom:1.25rem}
+details.opt summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:#0077b6;cursor:pointer}
+details.opt .row{padding-top:.5rem}
+.btn{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-weight:600;min-height:44px;width:100%;cursor:pointer}
+.btn:hover{background:#006299}
+.results{opacity:0;transition:opacity .3s ease}
+.results.show{opacity:1}
+.res-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-top:2rem}
+.big{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.1}
+.sub{color:#444;font-size:.95rem;margin-top:.25rem}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:6px 14px;min-height:44px;font:inherit;font-size:.85rem;cursor:pointer;flex-shrink:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin:1.5rem 0}
+.stat{background:#f8f9fa;border-radius:8px;padding:.9rem;text-align:center}
+.stat b{display:block;font-size:1.4rem;color:#0077b6}
+.stat span{font-size:.8rem;color:#555}
+.results h3{font-size:1.05rem;margin:1.75rem 0 .5rem}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#fafafa}
+th.n,td.n{text-align:right}
+tr.cur td{font-weight:700}
+.note{background:#f8f9fa;border-left:4px solid #0077b6;padding:.9rem 1rem;font-size:.88rem;color:#444;margin-top:1.5rem;border-radius:0 6px 6px 0}
+.note.warn{border-left-color:#c0392b}
+.ad-slot{min-height:0;margin:0}
+.content p,.content li{color:#333}
+.content ul{padding-left:1.25rem}
+.content li{margin-bottom:.5rem}
+code,.formula{background:#f8f9fa;padding:.75rem 1rem;border-radius:6px;display:block;font-family:Consolas,Menlo,monospace;font-size:.88rem;margin:0 0 1rem;overflow-x:auto;color:#1a1a2e}
+details.faq{border-bottom:1px solid #e0e0e0}
+details.faq summary{min-height:44px;padding:.6rem 0;cursor:pointer;font-weight:600}
+details.faq p{margin:0 0 1rem}
+.rel{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.rel a{display:block;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;padding:12px 14px;min-height:44px}
+footer{border-top:1px solid #eee;margin-top:2rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#555}
+footer a{margin-right:1rem;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.rel{grid-template-columns:1fr}.card{padding:1.25rem}h1{font-size:1.6rem}.big{font-size:2rem}}
+@media(min-width:641px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/aluminum-fence-calculator/">
+<meta property="og:title" content="Aluminum Fence Calculator">
+<meta property="og:description" content="Free aluminum fence calculator: estimate panels, posts, gates, concrete bags, hardware and cost from your fence length, height and layout.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<h1>Aluminum Fence Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p class="intro">Use this aluminum fence calculator to estimate how many panels, posts, gates, concrete bags and hardware pieces your project needs, plus a rough material cost. Enter your fence length, height and layout, and compare 6 ft and 8 ft panel options.</p>
+
+<div class="card" id="tool">
+<div class="diagram">
+<svg id="diag" viewBox="0 0 480 260" role="img" aria-labelledby="dt dd" xmlns="http://www.w3.org/2000/svg">
+<title id="dt">Aluminum fence elevation diagram</title>
+<desc id="dd">Two posts set in concrete footings with an aluminum panel between them, showing fence height, post spacing, footing depth and post length.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0077b6"/></marker></defs>
+<rect x="20" y="170" width="405" height="62" fill="#fff"/>
+<g stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="4 3"><line x1="60" y1="50" x2="140" y2="50"/><line x1="145" y1="22" x2="145" y2="44"/><line x1="365" y1="22" x2="365" y2="44"/><line x1="70" y1="230" x2="115" y2="230"/><line x1="370" y1="44" x2="448" y2="44"/><line x1="395" y1="230" x2="448" y2="230"/></g>
+<rect x="115" y="170" width="60" height="60" fill="#fff" stroke="#0077b6" stroke-dasharray="5 3"/>
+<rect x="335" y="170" width="60" height="60" fill="#fff" stroke="#0077b6" stroke-dasharray="5 3"/>
+<rect x="140" y="44" width="10" height="186" fill="#0077b6"/>
+<rect x="360" y="44" width="10" height="186" fill="#0077b6"/>
+<g stroke="#0077b6" stroke-width="4"><line x1="150" y1="62" x2="360" y2="62"/><line x1="150" y1="110" x2="360" y2="110"/><line x1="150" y1="158" x2="360" y2="158"/></g>
+<path d="M160 50V170M174 50V170M188 50V170M202 50V170M216 50V170M230 50V170M244 50V170M258 50V170M272 50V170M286 50V170M300 50V170M314 50V170M328 50V170M342 50V170" stroke="#0077b6" stroke-width="2" fill="none"/>
+<line x1="20" y1="170" x2="425" y2="170" stroke="#1a1a2e" stroke-width="2"/>
+<g stroke="#0077b6" stroke-width="1.5"><line x1="75" y1="50" x2="75" y2="170" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="75" y1="172" x2="75" y2="230" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="147" y1="28" x2="363" y2="28" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="440" y1="46" x2="440" y2="228" marker-start="url(#ar)" marker-end="url(#ar)"/></g>
+<text x="67" y="108" text-anchor="end" id="dH">4 ft</text><text x="67" y="124" text-anchor="end">height</text>
+<text x="67" y="198" text-anchor="end" id="dD">24 in</text><text x="67" y="214" text-anchor="end">deep</text>
+<text x="255" y="18" text-anchor="middle" id="dS">6 ft on center</text>
+<text x="145" y="250" text-anchor="middle" id="dW">10 in dia. hole</text>
+<text transform="translate(462,137) rotate(90)" text-anchor="middle" id="dP">post 6 ft long</text>
+</svg>
+</div>
+
+<div class="row">
+<div class="field"><label for="len">Total fence length (ft)</label><input id="len" type="number" inputmode="decimal" step="any" min="1" value="150" aria-describedby="e-len"><div class="err" id="e-len"></div></div>
+<div class="field"><label for="h">Fence height above ground</label><select id="h"><option value="3">3 ft (36 in)</option><option value="4" selected>4 ft (48 in)</option><option value="5">5 ft (60 in)</option><option value="6">6 ft (72 in)</option></select></div>
+</div>
+<div class="row">
+<div class="field"><label for="sp">Panel width (post spacing, on center)</label><select id="sp"><option value="6" selected>6 ft panels</option><option value="8">8 ft panels</option></select></div>
+<div class="field"><label for="layout">Layout</label><select id="layout"><option value="open" selected>Open run (two ends)</option><option value="closed">Closed loop (full enclosure)</option></select></div>
+</div>
+<div class="row">
+<div class="field"><label for="corners">Number of corners</label><input id="corners" type="number" inputmode="numeric" step="1" min="0" value="2" aria-describedby="e-corners"><div class="err" id="e-corners"></div></div>
+<div class="field"><label for="frost">Local frost depth (in, 0 if none)</label><input id="frost" type="number" inputmode="decimal" step="any" min="0" value="12" aria-describedby="e-frost"><div class="err" id="e-frost"></div></div>
+</div>
+<div class="row">
+<div class="field"><label for="sg">Single gates</label><input id="sg" type="number" inputmode="numeric" step="1" min="0" value="1" aria-describedby="e-sg"><div class="err" id="e-sg"></div></div>
+<div class="field"><label for="sw">Single gate width (ft)</label><input id="sw" type="number" inputmode="decimal" step="any" min="2.5" value="4" aria-describedby="e-sw"><div class="err" id="e-sw"></div></div>
+</div>
+<div class="row">
+<div class="field"><label for="dg">Double (drive) gates</label><input id="dg" type="number" inputmode="numeric" step="1" min="0" value="0" aria-describedby="e-dg"><div class="err" id="e-dg"></div></div>
+<div class="field"><label for="dw">Double gate width (ft)</label><input id="dw" type="number" inputmode="decimal" step="any" min="6" value="10" aria-describedby="e-dw"><div class="err" id="e-dw"></div></div>
+</div>
+<div class="field"><label for="spare">Spare allowance for concrete and hardware: <span id="spv">5%</span></label><input id="spare" type="range" min="0" max="20" step="1" value="5"></div>
+
+<details class="opt" id="priceBox"><summary>Optional: edit unit prices ($)</summary>
+<div class="row">
+<div class="field"><label for="pp">Panel price</label><input id="pp" type="number" inputmode="decimal" step="any" min="0" value="95" aria-describedby="e-pp"><div class="err" id="e-pp"></div></div>
+<div class="field"><label for="lp">Line post price</label><input id="lp" type="number" inputmode="decimal" step="any" min="0" value="35" aria-describedby="e-lp"><div class="err" id="e-lp"></div></div>
+<div class="field"><label for="hp">End / corner / gate post price</label><input id="hp" type="number" inputmode="decimal" step="any" min="0" value="55" aria-describedby="e-hp"><div class="err" id="e-hp"></div></div>
+<div class="field"><label for="sgp">Single gate price (with hardware)</label><input id="sgp" type="number" inputmode="decimal" step="any" min="0" value="180" aria-describedby="e-sgp"><div class="err" id="e-sgp"></div></div>
+<div class="field"><label for="dgp">Double gate price (with hardware)</label><input id="dgp" type="number" inputmode="decimal" step="any" min="0" value="350" aria-describedby="e-dgp"><div class="err" id="e-dgp"></div></div>
+<div class="field"><label for="bp">60 lb concrete bag price</label><input id="bp" type="number" inputmode="decimal" step="any" min="0" value="6.5" aria-describedby="e-bp"><div class="err" id="e-bp"></div></div>
+</div></details>
+
+<button class="btn" id="calcBtn" type="button">Calculate Aluminum Fence Materials</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<div class="results" id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/aluminum-fence-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Aluminum Fence Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/aluminum-fence-calculator/&quot;&gt;Aluminum Fence Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/aluminum-fence-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<div class="content">
+<h2>How to Use This Aluminum Fence Calculator</h2>
+<p>Enter the total length of the fence line, including any gate openings, then choose the fence height, panel width and layout. Add the number of corners and gates, and your local frost depth so footings are sized correctly. Press Calculate to see panels, posts, gates, concrete bags, brackets, screws and an estimated cost, along with a side-by-side comparison of 6 ft and 8 ft panels. The diagram above updates with your post length, footing depth and spacing.</p>
+
+<h2>Why This Matters</h2>
+<p>Aluminum fencing is a popular choice for pool enclosures, front yards, commercial sites and anywhere you want a clean look without the rust, rot or repainting that come with steel and wood. It is sold as pre-assembled panels, usually 6 ft wide, and the panels bolt to posts at fixed spacing. That makes it easy to order, but it also means mistakes are expensive: you can't trim a panel the way you trim a wood board, and a post count that is off by two or three leaves you waiting on another delivery.</p>
+<p>Picture a homeowner fencing a 150 ft backyard with one walk gate. If they divide 150 by 6 and order 25 panels, they will come up short. The gate takes 4 ft out of the panel run, each corner usually leaves a partial section, and every opening needs a post on both sides. Concrete is the other surprise. A 4 ft fence with 29 posts can need about 87 bags of 60 lb mix, and that is a lot to haul home on the first trip. Contractors use this kind of takeoff to bid jobs, and homeowners use it to compare quotes. A quick, conservative count lets you check that a quote isn't padded and that your own order isn't light.</p>
+
+<h2>How It's Calculated</h2>
+<p>The calculator works in five steps, and rounds up at each one so the result is never short.</p>
+<code>panel run = fence length − (single gates × width) − (double gates × width)<br>runs = corners + 1 (open) or corners (closed, minimum 1)<br>panels = ⌈ panel run ÷ runs ÷ panel width ⌉ × runs<br>posts = panels + gates + 1 (open) or panels + gates (closed)<br>heavy posts = 2 per gate + 2 end posts (open only) + corners</code>
+<p>Heavy posts are the end, corner and gate posts, which carry more load. Every other post is a line post. If the heavy-post count would exceed the geometric total, the calculator counts them all anyway, so the post total can only go up, never down. Splitting the panel run evenly between corners is an approximation, so real layouts can differ by a panel.</p>
+<p>Post depth follows a common rule of thumb: at least 24 in for fences up to 4 ft, 30 in up to 5 ft and 36 in above that. It is never shallower than your local frost depth, and the result is rounded up to the next 6 in. End, corner and gate posts get 6 in more depth and a 12 in hole, while line posts use a 10 in hole. Concrete volume is the cylinder formula, volume = π × (diameter ÷ 2)² × depth, plus your spare allowance. It ignores the space the post itself takes up, which adds a little extra margin. One 60 lb bag is taken to yield about 0.45 cubic feet. Local codes vary, so treat this as a planning estimate and not as engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>Take the default inputs: a 150 ft open run, 4 ft high, 6 ft panels, 2 corners, one 4 ft single gate, 12 in frost depth and a 5% spare allowance.</p>
+<ul>
+<li><strong>Panel run:</strong> 150 − 4 = 146 ft. With 2 corners there are 3 runs, so each is about 48.7 ft, which needs ⌈48.7 ÷ 6⌉ = 9 panels. Total panels: 9 × 3 = 27.</li>
+<li><strong>Posts:</strong> 27 panels + 1 gate + 1 = 29 posts. Heavy posts: 2 gate + 2 end + 2 corner = 6. Line posts: 23.</li>
+<li><strong>Depth:</strong> a 4 ft fence needs 24 in, which already exceeds the 12 in frost depth, so line posts go 24 in deep (6 ft long) and heavy posts 30 in deep (6.5 ft long).</li>
+<li><strong>Concrete:</strong> 23 line holes × 1.09 ft³ plus 6 heavy holes × 1.96 ft³ is about 36.9 ft³. Add 5% for 38.7 ft³, divided by 0.45 gives 87 bags.</li>
+<li><strong>Hardware:</strong> 27 panels × 2 rails × 2 ends = 108 brackets, plus 5% = 114, with 228 screws.</li>
+<li><strong>Cost with default prices:</strong> about $4,445.50 in materials.</li>
+</ul>
+<p>Switching to 8 ft panels in the same layout drops the count to 21 panels, 23 posts and 71 bags, which is a useful comparison before you order.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure the line, not the yard.</strong> Walk the actual fence line with a tape or wheel, and include gate openings in the total length, since the calculator subtracts them for you.</li>
+<li><strong>Don't forget the frost line.</strong> If your ground freezes 36 in deep, posts set at 24 in can heave. Ask your local building department for the frost depth and enter it.</li>
+<li><strong>Check the gate posts.</strong> Gates swing and sag under their own weight, so heavy posts with deeper, wider footings are worth the extra concrete. Always follow the gate manufacturer's post requirements.</li>
+<li><strong>Plan for slopes.</strong> Standard panels rack to follow gentle slopes. On steeper grades you may need stepped sections and extra posts, so use the sloped fence calculator below.</li>
+<li><strong>Verify rules before you dig.</strong> Call 811 for utility locates, check permit and setback rules, and confirm pool-barrier requirements if the fence encloses a pool. Many codes call for at least 48 in of height.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details class="faq"><summary>How many aluminum fence panels do I need for 100 feet?</summary><p>With 6 ft panels on a straight 100 ft run and no gates, you need ⌈100 ÷ 6⌉ = 17 panels and 18 posts. Gates, corners and partial sections change this, so enter your full layout in the calculator.</p></details>
+<details class="faq"><summary>How far apart should aluminum fence posts be?</summary><p>Most aluminum panels are made for 6 ft on-center spacing, and some systems offer 8 ft. Check your manufacturer's spec, since wider spacing can reduce post count but may affect strength and warranty.</p></details>
+<details class="faq"><summary>How deep should aluminum fence posts be set?</summary><p>A common rule of thumb is 24 in for 4 ft fences, 30 in for 5 ft and 36 in for 6 ft, and never above your frost line. This calculator rounds up to the next 6 in and adds 6 in for end, corner and gate posts. Always confirm with local code and the manufacturer.</p></details>
+<details class="faq"><summary>How many bags of concrete per aluminum fence post?</summary><p>A 10 in hole 24 in deep takes about 1.1 ft³, or roughly 2.5 bags of 60 lb mix. A 12 in hole 30 in deep takes about 2 ft³, or 4.4 bags. The calculator totals the whole job and adds your spare allowance.</p></details>
+<details class="faq"><summary>Can I cut aluminum fence panels to fit?</summary><p>Usually not without voiding the finish and the warranty, because the pickets are welded or riveted between rails. This is why the calculator rounds panel counts up, and why you should plan post positions so the last section is a full panel where possible.</p></details>
+<details class="faq"><summary>Is aluminum fence cheaper than wrought iron or steel?</summary><p>Prices vary by region, style and gauge, but aluminum is often priced similarly to or below steel and iron. It also won't rust, which lowers long-term upkeep. Enter your own quotes in the price fields to compare.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/wire-fence-calculator/">Wire Fence Calculator</a></li>
+<li><a href="/board-on-board-fence-calculator/">Board on Board Fence Calculator</a></li>
+<li><a href="/horizontal-slat-fence-calculator/">Horizontal Slat Fence Calculator</a></li>
+<li><a href="/fence-stain-calculator/">Fence Stain Calculator</a></li>
+<li><a href="/split-rail-fence-calculator/">Split Rail Fence Calculator</a></li>
+<li><a href="/sloped-fence-calculator/">Sloped Fence Calculator</a></li>
+</ul>
+</div>
+
+<nav class="cluster-nav" aria-label="More Roofing &amp; Exterior Calculators" style="max-width:640px;margin:2rem auto;padding:0 1.5rem"><h2 style="font-size:1.1rem;margin-bottom:.5rem">More Roofing &amp; Exterior Calculators</h2><ul style="padding-left:1.1rem;line-height:1.9"><li><a href="/chain-link-fence-calculator/">Chain Link Fence Calculator</a></li><li><a href="/fence-gate-calculator/">Fence Gate Calculator</a></li><li><a href="/fence-installation-cost-calculator/">Fence Installation Cost Calculator</a></li><li><a href="/fence-material-calculator/">Fence Material Calculator</a></li><li><a href="/fence-picket-calculator/">Fence Picket Calculator</a></li><li><a href="/fence-stain-calculator/">Fence Stain Calculator</a></li><li><a href="/horizontal-slat-fence-calculator/">Horizontal Slat Fence Calculator</a></li><li><a href="/sloped-fence-calculator/">Sloped Fence Calculator</a></li><li><a href="/roofing-calculators/"><strong>All Roofing &amp; Exterior calculators →</strong></a></li></ul></nav>
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer>
+<a href="/about/">About</a><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a>
+<div>© <span id="yr">2025</span> toolwick.com</div>
+</footer>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n,d){d=d||0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var fd=function(n){return fmt(n,n%1?1:0)};
+var money=function(n){return '$'+fmt(n,2)};
+var F=[['len',1,100000,0,'Fence length'],['corners',0,500,1,'Corners'],['frost',0,96,0,'Frost depth'],['sg',0,50,1,'Single gates'],['sw',2.5,6,0,'Single gate width'],['dg',0,50,1,'Double gates'],['dw',6,20,0,'Double gate width'],['pp',0,100000,0,'Panel price'],['lp',0,100000,0,'Line post price'],['hp',0,100000,0,'Heavy post price'],['sgp',0,100000,0,'Single gate price'],['dgp',0,100000,0,'Double gate price'],['bp',0,100000,0,'Bag price']];
+$('yr').textContent=new Date().getFullYear();
+$('spare').addEventListener('input',function(){$('spv').textContent=this.value+'%'});
+
+function read(){
+  var ok=true,p={},first=null;
+  F.forEach(function(f){
+    var id=f[0],el=$(id),v=parseFloat(el.value),msg='';
+    if(!isFinite(v))msg=f[4]+': enter a number.';
+    else if(v<f[1]||v>f[2])msg=f[4]+' must be from '+fd(f[1])+' to '+fmt(f[2])+'.';
+    else if(f[3]&&v%1)msg=f[4]+' must be a whole number.';
+    $('e-'+id).textContent=msg;
+    el.classList.toggle('bad',!!msg);
+    el.setAttribute('aria-invalid',msg?'true':'false');
+    if(msg){ok=false;if(!first)first=el;if(el.closest('details'))el.closest('details').open=true}
+    p[id]=v;
+  });
+  p.h=parseFloat($('h').value);p.sp=parseFloat($('sp').value);p.open=$('layout').value==='open';p.spare=parseFloat($('spare').value)/100;
+  if(ok){
+    var gw=p.sg*p.sw+p.dg*p.dw;
+    if(gw>=p.len){
+      ok=false;first=$('len');
+      $('e-len').textContent='Gate openings total '+fd(gw)+' ft, so fence length must be greater than that.';
+      $('len').classList.add('bad');$('len').setAttribute('aria-invalid','true');
+    }
+  }
+  if(!ok){if(first)first.focus();return null}
+  return p;
+}
+
+function calc(p,sp){
+  var gates=p.sg+p.dg,gw=p.sg*p.sw+p.dg*p.dw,run=p.len-gw;
+  var runs=p.open?p.corners+1:Math.max(p.corners,1);
+  var panels=Math.max(1,Math.ceil(run/runs/sp-1e-9))*runs;
+  var base=panels+gates+(p.open?1:0);
+  var heavy=gates*2+(p.open?2:0)+p.corners;
+  var line=Math.max(0,base-heavy),posts=line+heavy;
+  var minD=p.h<=4?24:(p.h<=5?30:36);
+  var D=Math.ceil(Math.max(minD,p.frost)/6)*6,DH=D+6;
+  var vol=(line*Math.PI*25*D+heavy*Math.PI*36*DH)/1728;
+  var volS=vol*(1+p.spare);
+  var bags=Math.ceil(volS/0.45-1e-9);
+  var rails=p.h>=5?3:2;
+  var brackets=Math.ceil(panels*rails*2*(1+p.spare)-1e-9);
+  var cost=panels*p.pp+line*p.lp+heavy*p.hp+p.sg*p.sgp+p.dg*p.dgp+bags*p.bp;
+  return {gates:gates,gw:gw,run:run,runs:runs,panels:panels,posts:posts,line:line,heavy:heavy,D:D,DH:DH,vol:volS,bags:bags,rails:rails,brackets:brackets,screws:brackets*2,cost:cost,lenL:p.h*12+D,lenH:p.h*12+DH,sp:sp};
+}
+
+var lastText='';
+function tr(a,b,c){return '<tr><td>'+a+'</td><td class="n">'+b+'</td><td>'+c+'</td></tr>'}
+
+function run(){
+  var out=$('results'),p=read();
+  if(!p){out.classList.remove('show');out.innerHTML='';return}
+  var r=calc(p,p.sp),alt=[calc(p,6),calc(p,8)];
+  var mat='';
+  mat+=tr('Fence panels ('+p.h+' ft high × '+p.sp+' ft)',fmt(r.panels),'Rounded up per run ('+r.runs+(r.runs>1?' runs':' run')+')');
+  mat+=tr('Line posts, '+fd(r.lenL/12)+' ft long',fmt(r.line),'Set '+r.D+' in deep');
+  mat+=tr('End / corner / gate posts, '+fd(r.lenH/12)+' ft long',fmt(r.heavy),'Set '+r.DH+' in deep');
+  mat+=tr('Post caps',fmt(r.posts),'One per post');
+  if(p.sg)mat+=tr('Single gates ('+fd(p.sw)+' ft)',fmt(p.sg),'Hinges and latch included');
+  if(p.dg)mat+=tr('Double gates ('+fd(p.dw)+' ft)',fmt(p.dg),'Add a drop rod per pair');
+  if(r.gates){mat+=tr('Gate hinges',fmt(2*(p.sg+2*p.dg)),'2 per gate leaf');mat+=tr('Gate latches',fmt(r.gates),'1 per opening')}
+  mat+=tr('Rail brackets',fmt(r.brackets),r.rails+' rails × 2 ends per panel + spare');
+  mat+=tr('Self-tapping screws',fmt(r.screws),'2 per bracket');
+  mat+=tr('Concrete, 60 lb bags',fmt(r.bags),fmt(r.vol,1)+' ft³ incl. '+Math.round(p.spare*100)+'% spare');
+  var cr=[['Panels',r.panels,p.pp],['Line posts',r.line,p.lp],['End / corner / gate posts',r.heavy,p.hp]];
+  if(p.sg)cr.push(['Single gates',p.sg,p.sgp]);
+  if(p.dg)cr.push(['Double gates',p.dg,p.dgp]);
+  cr.push(['Concrete bags',r.bags,p.bp]);
+  var cost='';
+  cr.forEach(function(c){cost+='<tr><td>'+c[0]+'</td><td class="n">'+fmt(c[1])+'</td><td class="n">'+money(c[2])+'</td><td class="n">'+money(c[1]*c[2])+'</td></tr>'});
+  cost+='<tr class="cur"><td>Total</td><td></td><td></td><td class="n">'+money(r.cost)+'</td></tr>';
+  var cmp='';
+  alt.forEach(function(a){cmp+='<tr'+(a.sp===p.sp?' class="cur"':'')+'><td>'+a.sp+' ft panels'+(a.sp===p.sp?' (selected)':'')+'</td><td class="n">'+fmt(a.panels)+'</td><td class="n">'+fmt(a.posts)+'</td><td class="n">'+fmt(a.bags)+'</td></tr>'});
+  var desc=fmt(p.len,p.len%1?1:0)+' ft, '+p.h+' ft high, '+p.sp+' ft panels, '+(p.open?'open run':'closed loop')+', '+p.corners+' corners';
+  lastText='Aluminum fence estimate (toolwick.com)\n'+desc+'\nPanels: '+r.panels+'\nPosts: '+r.posts+' ('+r.line+' line + '+r.heavy+' end/corner/gate)\nPost length: '+fd(r.lenL/12)+' ft line, '+fd(r.lenH/12)+' ft heavy\nConcrete: '+r.bags+' x 60 lb bags\nBrackets: '+r.brackets+', screws: '+r.screws+'\nGates: '+p.sg+' single, '+p.dg+' double\nEstimated materials: '+money(r.cost)+'\nPlanning estimate only; local codes vary.';
+  var html='<div class="res-head"><div><div class="big">'+fmt(r.panels)+' panels</div><div class="sub">'+fmt(r.posts)+' posts · '+fmt(r.bags)+' bags of concrete</div></div><button class="copy" id="copyBtn" type="button">Copy</button></div>'
+  +'<div class="stats"><div class="stat"><b>'+fmt(r.panels)+'</b><span>Panels</span></div><div class="stat"><b>'+fmt(r.posts)+'</b><span>Posts</span></div><div class="stat"><b>'+fmt(r.bags)+'</b><span>Concrete bags</span></div><div class="stat"><b>'+money(r.cost)+'</b><span>Est. materials</span></div></div>'
+  +'<p class="sub">'+desc+'. Panel run after gates: '+fd(Math.round(r.run*10)/10)+' ft.</p>'
+  +'<h3>Materials list</h3><div class="tw"><table><thead><tr><th>Item</th><th class="n">Qty</th><th>Notes</th></tr></thead><tbody>'+mat+'</tbody></table></div>'
+  +'<h3>Post and footing sizes</h3><div class="tw"><table><thead><tr><th>Type</th><th class="n">Qty</th><th class="n">Post (ft)</th><th class="n">Hole dia. (in)</th><th class="n">Depth (in)</th></tr></thead><tbody><tr><td>Line posts</td><td class="n">'+fmt(r.line)+'</td><td class="n">'+fd(r.lenL/12)+'</td><td class="n">10</td><td class="n">'+r.D+'</td></tr><tr><td>End / corner / gate</td><td class="n">'+fmt(r.heavy)+'</td><td class="n">'+fd(r.lenH/12)+'</td><td class="n">12</td><td class="n">'+r.DH+'</td></tr></tbody></table></div>'
+  +'<h3>Estimated material cost</h3><div class="tw"><table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Unit</th><th class="n">Total</th></tr></thead><tbody>'+cost+'</tbody></table></div>'
+  +'<h3>Compare panel widths</h3><div class="tw"><table><thead><tr><th>Option</th><th class="n">Panels</th><th class="n">Posts</th><th class="n">Bags</th></tr></thead><tbody>'+cmp+'</tbody></table></div>'
+  +(p.h<4?'<div class="note warn"><strong>Height check:</strong> a 3 ft (36 in) fence is below the 48 in minimum commonly required for pool barriers (IRC Appendix AG and many local codes). Confirm your requirements before ordering.</div>':'')
+  +'<div class="note"><strong>Safety and code:</strong> Post depth uses a common rule of thumb (24 in up to 4 ft high, 30 in up to 5 ft, 36 in above, never shallower than your frost depth, rounded up to the next 6 in, plus 6 in for end, corner and gate posts). Counts are rounded up and the run is split evenly between corners. Local codes vary, and this estimate is not engineering, permit or inspection approval. Follow the manufacturer\'s installation instructions and call 811 before digging.</div>';
+  out.innerHTML=html;
+  $('dH').textContent=p.h+' ft';
+  $('dD').textContent=r.D+' in';
+  $('dS').textContent=p.sp+' ft on center';
+  $('dW').textContent='10 in dia. hole';
+  $('dP').textContent='post '+fd(r.lenL/12)+' ft long';
+  requestAnimationFrame(function(){out.classList.add('show')});
+}
+
+$('calcBtn').addEventListener('click',function(){requestAnimationFrame(run)});
+$('tool').addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.matches('input,select')){e.preventDefault();requestAnimationFrame(run)}
+});
+$('results').addEventListener('click',function(e){
+  var b=e.target.closest('#copyBtn');if(!b)return;
+  var done=function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy'},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){fallback(done)})}
+  else fallback(done);
+});
+function fallback(done){
+  var t=document.createElement('textarea');t.value=lastText;t.style.position='fixed';t.style.opacity='0';
+  document.body.appendChild(t);t.select();
+  try{document.execCommand('copy');done()}catch(x){}
+  document.body.removeChild(t);
+}
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
