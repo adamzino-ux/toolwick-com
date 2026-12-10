@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Quarter Round Calculator | Toolwick</title>
+<meta name="description" content="Free quarter round calculator: enter room sizes, door openings and waste to get the linear feet and number of 8, 12 or 16 ft pieces to buy.">
+<link rel="canonical" href="https://toolwick.com/quarter-round-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.15rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;margin:2.5rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+.lead{color:#444;font-size:1.05rem}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:2rem}
+.diagram svg{width:100%;height:auto;display:block}
+.cap{font-size:.9rem;color:#555;margin:.5rem 0 0;text-align:center}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=number],select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;min-height:44px;background:#fff;color:#1a1a2e;font-family:inherit}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{width:100%;min-height:44px;accent-color:#0077b6}
+.invalid{border-color:#e74c3c!important}
+.err{color:#c0392b;font-size:.85rem;min-height:0;margin-top:.3rem}
+.field{margin-bottom:1.25rem}
+.room{background:#f8f9fa;border-radius:8px;padding:1rem;margin-bottom:1rem}
+.room-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font-family:inherit;font-size:1rem;cursor:pointer}
+.btn{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;min-height:44px;width:100%;font-weight:600}
+.btn:hover{background:#006299}
+.btn2{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:12px 24px;min-height:44px;width:100%;font-weight:600;margin-bottom:1.5rem}
+.btn2:hover{background:#f0f8fc}
+.btn2:disabled{opacity:.5;cursor:default}
+.link-btn{background:none;border:0;color:#0077b6;text-decoration:underline;min-height:44px;padding:0 .5rem}
+.chk{display:flex;align-items:center;gap:.6rem;min-height:44px;margin-bottom:1rem;font-size:.95rem;color:#1a1a2e;font-weight:400}
+.chk input{width:22px;height:22px;accent-color:#0077b6;margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+.rv{font-weight:700;color:#0077b6}
+.results{opacity:0;transition:opacity .3s ease;margin-top:2rem}
+.results.show{opacity:1}
+.big{font-size:3rem;font-weight:800;color:#0077b6;line-height:1.1}
+.bigl{font-size:1.1rem;font-weight:600}
+.sub{color:#444;margin:.25rem 0 1.25rem}
+.tw{overflow-x:auto;margin-bottom:1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #eee}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.hl td{font-weight:700}
+.lim tr.x{display:none}
+.rh{font-size:1.05rem;margin:1.5rem 0 .5rem}
+.copy{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px 14px;min-height:44px;font-size:.9rem;color:#1a1a2e}
+.copy:hover{background:#f4f4f4}
+.note{font-size:.88rem;color:#666;margin-top:1rem}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e0e0e0;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;padding:.6rem 0;min-height:44px}
+details p{color:#333}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+.content a,footer a{color:#0077b6;text-decoration:underline}
+.formula{background:#f8f9fa;border-left:4px solid #0077b6;padding:.75rem 1rem;border-radius:4px;font-family:Consolas,monospace;font-size:.9rem;margin:0 0 1rem;overflow-x:auto}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#555}
+footer a{margin-right:1rem;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:640px){.grid3,.grid2{grid-template-columns:1fr}.card{padding:1.25rem}.big{font-size:2.5rem}h1{font-size:1.6rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/quarter-round-calculator/">
+<meta property="og:title" content="Quarter Round Calculator">
+<meta property="og:description" content="Free quarter round calculator: enter room sizes, door openings and waste to get the linear feet and number of 8, 12 or 16 ft pieces to buy.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<h1>Quarter Round Calculator</h1>
+<p class="lead">Use this quarter round calculator to find out how many linear feet of quarter round trim you need and how many 8, 12 or 16 ft pieces to buy. Enter your room sizes, door openings and waste allowance, and it rounds up so you don't come up short.</p>
+
+<div class="card" id="tool">
+<div class="diagram">
+<svg id="dg" viewBox="0 0 400 250" role="img" aria-label="Room plan showing quarter round trim along the walls"></svg>
+<p class="cap" id="cap">Enter your measurements and press Calculate to update the diagram.</p>
+</div>
+
+<div class="grid2">
+<div class="field"><label for="unit">Measurement unit</label>
+<select id="unit"><option value="ft">Feet (ft)</option><option value="m">Meters (m)</option></select></div>
+<div class="field"><label for="plen">Piece length you'll buy</label>
+<select id="plen"><option value="8">8 ft (2.44 m)</option><option value="12" selected>12 ft (3.66 m)</option><option value="16">16 ft (4.88 m)</option></select></div>
+</div>
+
+<div id="rooms"></div>
+<button type="button" class="btn2" id="addRoom">+ Add another room</button>
+
+<div class="grid2">
+<div class="field"><label for="ow">Width of each door opening (<span class="u">ft</span>)</label>
+<input type="number" id="ow" inputmode="decimal" min="0" step="any" value="3" aria-describedby="err-ow"><div class="err" id="err-ow"></div></div>
+<div class="field"><label for="extra">Extra trim length (<span class="u">ft</span>, optional)</label>
+<input type="number" id="extra" inputmode="decimal" min="0" step="any" placeholder="0" aria-describedby="err-extra"><div class="err" id="err-extra"></div></div>
+</div>
+<label class="chk" for="deduct"><input type="checkbox" id="deduct" checked> Deduct door openings from the total</label>
+
+<div class="field"><label for="waste">Waste allowance: <span class="rv" id="wv">10%</span></label>
+<input type="range" id="waste" min="0" max="30" step="1" value="10">
+<div class="ticks"><span>0%</span><span>15%</span><span>30%</span></div></div>
+
+<div class="field"><label for="price">Price per piece ($, optional)</label>
+<input type="number" id="price" inputmode="decimal" min="0" step="any" placeholder="e.g. 9.50" aria-describedby="err-price"><div class="err" id="err-price"></div></div>
+
+<button type="button" class="btn" id="calc">Calculate quarter round</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+
+<div class="results" id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<div class="content">
+<h2>How to Use This Quarter Round Calculator</h2>
+<p>Enter the length and width of each room, plus how many doorways or other openings interrupt the trim. Add more rooms with the button, set the width of a typical door opening, pick a waste allowance and choose the piece length you plan to buy. Press Calculate to get the net linear footage, the total to buy including waste, the number of pieces, leftover length, inside corner count and an optional cost. For L-shaped rooms, split the room into two rectangles or enter the extra wall length in the "Extra trim length" box.</p>
+
+<h2>Why This Matters</h2>
+<p>Quarter round is the small, convex trim that sits where your baseboard meets the floor. It hides the expansion gap left around floating laminate, vinyl plank and engineered wood, and it covers the uneven edge where baseboard doesn't sit tight to the floor. Because it runs along every wall, the footage adds up faster than most people expect. A 15 × 12 ft bedroom has 54 feet of wall, and a whole first floor can easily top 300 feet.</p>
+<p>Ordering wrong costs real time. Run short and you make a second trip, and the new pieces may come from a different batch with a slightly different color or finish. Overbuy by a lot and you carry back unfinished lengths that may not be returnable once they're cut or painted. Flooring installers, DIYers finishing a basement and landlords turning over apartments all use a quick takeoff to price the job and buy the right amount in one go.</p>
+<p>Piece length matters too. A room with 12 ft walls wastes less with 12 ft sticks than with 8 ft sticks, which leave short offcuts. The comparison table in the results shows how many pieces and how much leftover you get with each common length, so you can pick the cheapest practical option.</p>
+
+<h2>How It's Calculated</h2>
+<p>For each rectangular room the tool adds up the four walls, subtracts the door openings, then adds your extra length and a waste allowance. Everything is converted to feet internally, and the final piece count is always rounded up to the next whole piece.</p>
+<div class="formula">Room perimeter = 2 × (length + width)<br>Net trim = Σ (perimeter − openings × opening width) + extra length<br>Length to buy = Net trim × (1 + waste %)<br>Pieces = ROUNDUP(Length to buy ÷ piece length)</div>
+<p>Inside corners are counted as four per rectangular room. The waste allowance covers miter and coped cuts, bad ends, splits and mistakes. A rule of thumb is 10% for simple rooms, 15% for rooms with many corners or diagonal cuts, and more if you're working with a brittle or finished material. These are estimating rules of thumb, not a code requirement. Flooring manufacturers set their own expansion-gap rules, so follow your flooring instructions and local requirements.</p>
+
+<h2>Worked Example</h2>
+<p>Say you're trimming two rooms: Room 1 is 15 × 12 ft with 2 door openings and Room 2 is 12 × 10 ft with 1 opening. Each opening is 3 ft wide and you allow 10% waste.</p>
+<ul>
+<li>Room 1 perimeter: 2 × (15 + 12) = 54 ft. Minus 2 × 3 ft = 6 ft, so 48 ft net.</li>
+<li>Room 2 perimeter: 2 × (12 + 10) = 44 ft. Minus 1 × 3 ft = 3 ft, so 41 ft net.</li>
+<li>Total net trim: 48 + 41 = 89 ft.</li>
+<li>With 10% waste: 89 × 1.10 = 97.9 ft.</li>
+<li>Using 12 ft pieces: 97.9 ÷ 12 = 8.16, rounded up to <strong>9 pieces</strong> (108 ft bought, 10.1 ft left over).</li>
+<li>At $9.00 per piece, the estimated cost is 9 × $9.00 = $81.00. You'd also have 8 inside corners.</li>
+</ul>
+<p>With 8 ft pieces the same job needs 13 pieces (104 ft), and with 16 ft pieces it needs 7 pieces (112 ft). The comparison table in the results shows this for your own numbers.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure wall to wall, not floor area.</strong> Trim follows the perimeter, so square footage is the wrong input. Measure each wall at floor level.</li>
+<li><strong>Don't skip the waste factor.</strong> Corners need two angled cuts each and a single bad cut can ruin a whole piece. Even a very careful installer needs at least 5–10% extra.</li>
+<li><strong>Buy one batch.</strong> If you're pre-finished or stained, buy all pieces together so the color and grain match, and keep a spare stick for repairs.</li>
+<li><strong>Remember closets, stair landings and built-ins.</strong> Closets add wall length, and cabinets or tubs usually remove it. Use the extra length box for odd spots.</li>
+<li><strong>Nail into the baseboard, not the floor.</strong> Fastening through quarter round into a floating floor pins it down and can cause buckling as it expands.</li>
+<li><strong>Round up when in doubt.</strong> The tool deducts door openings. If your openings are uncertain or you want a safety margin, uncheck the deduction or raise the waste allowance.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How much quarter round do I need for a room?</summary><p>Add up the four walls, 2 × (length + width), subtract the width of any doorways, then add 10% for waste. A 12 × 12 ft room with one 3 ft opening needs 45 ft, or 49.5 ft with waste.</p></details>
+<details><summary>Should I subtract doorways from the total?</summary><p>Yes, quarter round doesn't run across a door opening, so deducting it is more accurate. If you want extra safety margin, uncheck the deduction box or increase the waste allowance. The tool still rounds the piece count up.</p></details>
+<details><summary>What's the difference between quarter round and shoe molding?</summary><p>Quarter round is a true quarter-circle, usually about 3/4 inch on each side. Shoe molding is a bit taller than it is wide, so it's lower and more flexible. Both cover the gap between baseboard and floor, and the same calculation works for either.</p></details>
+<details><summary>What waste percentage should I use?</summary><p>Use 10% for plain rectangular rooms and 15% for rooms with many corners, bay windows or diagonal cuts. Add more if you're a beginner or using brittle material. Waste is cheaper than a second trip to the store.</p></details>
+<details><summary>Which length should I buy: 8, 12 or 16 ft?</summary><p>Choose the length that matches your longest walls with the least leftover. Longer pieces mean fewer joints, but they're harder to carry and to cut in small rooms. Check the comparison table for your numbers.</p></details>
+<details><summary>How many corners will I have?</summary><p>A rectangular room has four inside corners, which are typically coped or mitered. Outside corners, such as those around a fireplace hearth or a pony wall, add extra cuts, so allow more waste if your room has them.</p></details>
+<p class="note">This calculator estimates materials only. It is not a design, code or inspection approval, and actual needs vary with your room, flooring and installer. Measure twice and confirm with your supplier.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/sonotube-round-column-concrete-calculator/">Sonotube &amp; Round Column Concrete Calculator</a></li>
+<li><a href="/backsplash-tile-calculator/">Backsplash Tile Calculator</a></li>
+<li><a href="/aluminum-fence-calculator/">Aluminum Fence Calculator</a></li>
+<li><a href="/wire-fence-calculator/">Wire Fence Calculator</a></li>
+<li><a href="/board-on-board-fence-calculator/">Board on Board Fence Calculator</a></li>
+<li><a href="/pipe-strip-width-calculator/">Pipe Strip Width Calculator (Coil Width for Pipe Forming)</a></li>
+</ul>
+</div>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/quarter-round-calculator/">Toolwick</a></p>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var FT=3.280839895;
+var unit='ft',rooms=[{l:'15',w:'12',o:'2'}],summary='';
+function fmt(n,d){d=d==null?2:d;return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fl(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
+function uLabel(){return unit==='m'?'m':'ft'}
+function renderRooms(){
+ var u=uLabel();
+ $('rooms').innerHTML=rooms.map(function(r,i){
+  return '<div class="room"><div class="room-h"><strong>Room '+(i+1)+'</strong>'+(rooms.length>1?'<button type="button" class="link-btn" data-rm="'+i+'" aria-label="Remove room '+(i+1)+'">Remove</button>':'')+'</div><div class="grid3">'+
+  '<div><label for="l'+i+'">Length (<span class="u">'+u+'</span>)<span class="sr"> room '+(i+1)+'</span></label><input type="number" id="l'+i+'" inputmode="decimal" min="0" step="any" value="'+r.l+'" aria-describedby="err-l'+i+'"><div class="err" id="err-l'+i+'"></div></div>'+
+  '<div><label for="w'+i+'">Width (<span class="u">'+u+'</span>)<span class="sr"> room '+(i+1)+'</span></label><input type="number" id="w'+i+'" inputmode="decimal" min="0" step="any" value="'+r.w+'" aria-describedby="err-w'+i+'"><div class="err" id="err-w'+i+'"></div></div>'+
+  '<div><label for="o'+i+'">Door openings<span class="sr"> room '+(i+1)+'</span></label><input type="number" id="o'+i+'" inputmode="numeric" min="0" step="1" value="'+r.o+'" aria-describedby="err-o'+i+'"><div class="err" id="err-o'+i+'"></div></div>'+
+  '</div></div>';
+ }).join('');
+ $('addRoom').disabled=rooms.length>=20;
+}
+function syncRooms(){
+ rooms=rooms.map(function(r,i){return {l:$('l'+i).value,w:$('w'+i).value,o:$('o'+i).value}});
+}
+function setErr(id,msg){
+ var inp=$(id),er=$('err-'+id);
+ if(er)er.textContent=msg||'';
+ if(inp){inp.classList.toggle('invalid',!!msg);if(msg)inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid')}
+}
+function num(id,o){
+ var v=$(id).value.trim();
+ if(v===''){
+  if(o.req){setErr(id,'Enter a value.');return NaN}
+  return o.def;
+ }
+ var n=Number(v);
+ if(!isFinite(n)){setErr(id,'Enter a valid number.');return NaN}
+ if(o.gt?n<=o.min:n<o.min){setErr(id,'Must be '+(o.gt?'greater than ':'at least ')+o.min+'.');return NaN}
+ if(n>o.max){setErr(id,'Must be '+fl(o.max)+' or less.');return NaN}
+ if(o.int&&n%1!==0){setErr(id,'Use a whole number.');return NaN}
+ setErr(id,'');return n;
+}
+function draw(L,W,O,ow,count,per,ded,net){
+ var u=uLabel(),r=Math.min(2.5,Math.max(.5,L/W)),w=230,h=w/r;
+ if(h>120){h=120;w=h*r}
+ var cx=200,cy=122,x0=cx-w/2,y0=cy-h/2,x1=x0+w,y1=y0+h,s='';
+ s+='<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#0077b6"/></marker></defs>';
+ s+='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#fff" stroke="#1a1a2e" stroke-width="3"/>';
+ s+='<rect x="'+(x0+6)+'" y="'+(y0+6)+'" width="'+(w-12)+'" height="'+(h-12)+'" fill="none" stroke="#0077b6" stroke-width="4"/>';
+ var k=Math.min(O,6);
+ if(k>0){
+  var gw=Math.min(Math.max(ow/L*w,8),w/(k+1)*.8);
+  for(var i=0;i<k;i++){
+   var gx=x0+w*(i+1)/(k+1);
+   s+='<rect x="'+(gx-gw/2)+'" y="'+(y1-10)+'" width="'+gw+'" height="14" fill="#fff"/>';
+   s+='<line x1="'+(gx-gw/2)+'" y1="'+(y1-4)+'" x2="'+(gx-gw/2)+'" y2="'+(y1+4)+'" stroke="#1a1a2e" stroke-width="2"/><line x1="'+(gx+gw/2)+'" y1="'+(y1-4)+'" x2="'+(gx+gw/2)+'" y2="'+(y1+4)+'" stroke="#1a1a2e" stroke-width="2"/>';
+  }
+  s+='<text x="'+cx+'" y="'+(y1+22)+'" text-anchor="middle" font-size="13" fill="#1a1a2e">'+O+' opening'+(O>1?'s':'')+' × '+fl(ow)+' '+u+(O>6?' (6 shown)':'')+'</text>';
+ }
+ s+='<line x1="'+x0+'" y1="'+(y0-4)+'" x2="'+x0+'" y2="'+(y0-26)+'" stroke="#e0e0e0" stroke-dasharray="3 3"/><line x1="'+x1+'" y1="'+(y0-4)+'" x2="'+x1+'" y2="'+(y0-26)+'" stroke="#e0e0e0" stroke-dasharray="3 3"/>';
+ s+='<line x1="'+x0+'" y1="'+(y0-20)+'" x2="'+x1+'" y2="'+(y0-20)+'" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+ s+='<text x="'+cx+'" y="'+(y0-27)+'" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a2e">Length '+fl(L)+' '+u+'</text>';
+ s+='<line x1="'+(x0-4)+'" y1="'+y0+'" x2="'+(x0-26)+'" y2="'+y0+'" stroke="#e0e0e0" stroke-dasharray="3 3"/><line x1="'+(x0-4)+'" y1="'+y1+'" x2="'+(x0-26)+'" y2="'+y1+'" stroke="#e0e0e0" stroke-dasharray="3 3"/>';
+ s+='<line x1="'+(x0-20)+'" y1="'+y0+'" x2="'+(x0-20)+'" y2="'+y1+'" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+ s+='<text x="'+(x0-28)+'" y="'+cy+'" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a2e" transform="rotate(-90 '+(x0-28)+' '+cy+')">Width '+fl(W)+' '+u+'</text>';
+ s+='<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="12" fill="#1a1a2e">Room 1</text>';
+ s+='<line x1="80" y1="236" x2="108" y2="236" stroke="#0077b6" stroke-width="4"/><text x="114" y="240" font-size="12" fill="#1a1a2e">Quarter round</text>';
+ s+='<line x1="230" y1="236" x2="258" y2="236" stroke="#1a1a2e" stroke-width="3"/><text x="264" y="240" font-size="12" fill="#1a1a2e">Wall</text>';
+ var sv=$('dg');sv.innerHTML=s;
+ sv.setAttribute('aria-label','Room plan '+fl(L)+' by '+fl(W)+' '+u+' with quarter round along the walls'+(k>0?' and '+O+' door openings':''));
+ if(net!=null){
+  $('cap').textContent='Room 1: perimeter '+fl(per)+' '+u+(ded>0?' − openings '+fl(ded)+' '+u:'')+' = '+fl(net)+' '+u+' of trim.'+(count>1?' Diagram shows Room 1 of '+count+'; totals below include all rooms.':'');
+ }
+}
+function calculate(){
+ syncRooms();
+ ['ow','extra','price'].forEach(function(i){setErr(i,'')});
+ var f=unit==='m'?FT:1,ok=true,deduct=$('deduct').checked,wp=+$('waste').value,P=+$('plen').value;
+ var ow=deduct?num('ow',{min:0,max:50,def:0}):0;
+ if(!deduct)setErr('ow','');
+ var extra=num('extra',{min:0,max:10000,def:0});
+ var price=num('price',{min:0,max:10000,def:null});
+ if(Number.isNaN(ow)||Number.isNaN(extra)||Number.isNaN(price))ok=false;
+ var rs=[];
+ rooms.forEach(function(r,i){
+  var L=num('l'+i,{min:0,gt:true,max:1000,req:true}),W=num('w'+i,{min:0,gt:true,max:1000,req:true}),O=num('o'+i,{min:0,max:50,int:true,def:0});
+  if(Number.isNaN(L)||Number.isNaN(W)||Number.isNaN(O)){ok=false;return}
+  var per=2*(L+W),ded=deduct?O*ow:0,net=per-ded;
+  if(net<=0){setErr('o'+i,'Openings are wider than the walls. Check the count or opening width.');ok=false;return}
+  rs.push({L:L,W:W,O:O,per:per,ded:ded,net:net});
+ });
+ var res=$('results');
+ if(!ok){
+  res.classList.remove('show');res.innerHTML='';
+  var bad=document.querySelector('#tool .invalid');if(bad)bad.focus();
+  return;
+ }
+ var totPer=0,totDed=0,net=0;
+ rs.forEach(function(r){totPer+=r.per*f;totDed+=r.ded*f;net+=r.net*f});
+ var exFt=extra*f;net+=exFt;
+ var wasteFt=net*(1+wp/100);
+ function pcs(len){return Math.ceil(Number((wasteFt/len).toFixed(6)))}
+ var pieces=pcs(P),bought=pieces*P,left=bought-wasteFt,corners=rooms.length*4;
+ var cost=price!=null?pieces*price:null;
+ var r0=rs[0];
+ var h='<div class="bigl">You need</div><div class="big">'+fmt(pieces,0)+'</div><div class="bigl">piece'+(pieces===1?'':'s')+' of '+P+' ft quarter round</div>'+
+ '<p class="sub">'+fmt(wasteFt)+' ft ('+fmt(wasteFt*.3048)+' m) to buy, including '+wp+'% waste.</p>';
+ h+='<div class="tw"><table><thead><tr><th>Item</th><th class="n">Amount</th></tr></thead><tbody>'+
+ '<tr><td>Total wall perimeter</td><td class="n">'+fmt(totPer)+' ft</td></tr>'+
+ '<tr><td>Door openings deducted</td><td class="n">−'+fmt(totDed)+' ft</td></tr>'+
+ '<tr><td>Extra trim length</td><td class="n">+'+fmt(exFt)+' ft</td></tr>'+
+ '<tr><td>Net trim length</td><td class="n">'+fmt(net)+' ft ('+fmt(net*.3048)+' m)</td></tr>'+
+ '<tr><td>With '+wp+'% waste</td><td class="n">'+fmt(wasteFt)+' ft</td></tr>'+
+ '<tr><td>Length purchased ('+fmt(pieces,0)+' × '+P+' ft)</td><td class="n">'+fmt(bought)+' ft</td></tr>'+
+ '<tr><td>Leftover after waste allowance</td><td class="n">'+fmt(left)+' ft</td></tr>'+
+ '<tr><td>Inside corners (rectangular rooms)</td><td class="n">'+fmt(corners,0)+'</td></tr>'+
+ (cost!=null?'<tr><td>Estimated cost</td><td class="n">$'+fmt(cost)+'</td></tr>':'')+
+ '</tbody></table></div>';
+ h+='<h3 class="rh">Room breakdown</h3><div class="tw"><table id="rt" class="'+(rs.length>10?'lim':'')+'"><thead><tr><th>Room</th><th class="n">Perimeter (ft)</th><th class="n">Openings (ft)</th><th class="n">Net (ft)</th></tr></thead><tbody>'+
+ rs.map(function(r,i){return '<tr'+(i>=10?' class="x"':'')+'><td>Room '+(i+1)+'</td><td class="n">'+fmt(r.per*f)+'</td><td class="n">−'+fmt(r.ded*f)+'</td><td class="n">'+fmt(r.net*f)+'</td></tr>'}).join('')+
+ '</tbody></table></div>';
+ if(rs.length>10)h+='<button type="button" class="btn2" id="showAll">Show all '+rs.length+' rooms</button>';
+ h+='<h3 class="rh">Compare piece lengths</h3><div class="tw"><table><thead><tr><th>Piece length</th><th class="n">Pieces</th><th class="n">Total (ft)</th><th class="n">Extra (ft)</th></tr></thead><tbody>'+
+ [8,12,16].map(function(len){var n=pcs(len),b=n*len;return '<tr'+(len===P?' class="hl"':'')+'><td>'+len+' ft'+(len===P?' (selected)':'')+'</td><td class="n">'+fmt(n,0)+'</td><td class="n">'+fmt(b)+'</td><td class="n">'+fmt(b-wasteFt)+'</td></tr>'}).join('')+
+ '</tbody></table></div>';
+ h+='<button type="button" class="copy" id="copyBtn">Copy results</button><p class="note">Estimate only. Pieces are always rounded up. Confirm measurements and flooring expansion-gap requirements before you buy.</p>';
+ summary='Quarter round estimate (Toolwick)\nRooms: '+rs.length+'\nNet trim: '+fmt(net)+' ft\nWith '+wp+'% waste: '+fmt(wasteFt)+' ft\nPieces needed: '+pieces+' x '+P+' ft\nInside corners: '+corners+(cost!=null?'\nEstimated cost: $'+fmt(cost):'');
+ requestAnimationFrame(function(){
+  res.classList.remove('show');
+  res.innerHTML=h;
+  draw(r0.L,r0.W,r0.O,ow,rooms.length,r0.per,r0.ded,r0.net);
+  requestAnimationFrame(function(){res.classList.add('show')});
+ });
+}
+function copyText(t,btn){
+ function done(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy results'},2000)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb()})}else fb();
+ function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+}
+function changeUnit(nu){
+ syncRooms();
+ var k=nu==='m'?0.3048:1/0.3048;
+ function cv(v){return v===''||!isFinite(Number(v))?v:String(Math.round(Number(v)*k*100)/100)}
+ rooms=rooms.map(function(r){return {l:cv(r.l),w:cv(r.w),o:r.o}});
+ ['ow','extra'].forEach(function(i){$(i).value=cv($(i).value)});
+ unit=nu;renderRooms();
+ document.querySelectorAll('.u').forEach(function(e){e.textContent=uLabel()});
+ $('results').classList.remove('show');$('results').innerHTML='';
+}
+$('unit').addEventListener('change',function(){changeUnit(this.value)});
+$('waste').addEventListener('input',function(){$('wv').textContent=this.value+'%'});
+$('calc').addEventListener('click',function(){requestAnimationFrame(calculate)});
+$('addRoom').addEventListener('click',function(){
+ syncRooms();if(rooms.length>=20)return;
+ rooms.push({l:'',w:'',o:'1'});renderRooms();$('l'+(rooms.length-1)).focus();
+});
+$('tool').addEventListener('click',function(e){
+ var t=e.target;
+ if(t.getAttribute&&t.getAttribute('data-rm')!==null){syncRooms();rooms.splice(+t.getAttribute('data-rm'),1);renderRooms()}
+ else if(t.id==='copyBtn')copyText(summary,t);
+ else if(t.id==='showAll'){$('rt').classList.remove('lim');t.style.display='none'}
+});
+$('tool').addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();requestAnimationFrame(calculate)}
+});
+$('yr').textContent=new Date().getFullYear();
+renderRooms();
+draw(15,12,2,3,1,0,0,null);
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
