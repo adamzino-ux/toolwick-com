@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Shed Roof Calculator | Toolwick</title>
+<meta name="description" content="Free shed roof calculator: get rafter length, pitch angle, roof area, sheathing and shingle counts for a single-slope roof, with a rafter span check.">
+<link rel="canonical" href="https://toolwick.com/shed-roof-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #eee;padding:1rem 0}
+nav a{font-weight:700;font-size:1.15rem;color:#0077b6;text-decoration:none}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;margin:2.25rem 0 .75rem;line-height:1.3}
+h3{font-size:1.05rem;margin:1.75rem 0 .5rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 10px rgba(0,0,0,.06);margin:2rem 0}
+.dgw{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:.4rem}
+.hint{font-size:.82rem;color:#666;margin:.35rem 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem;margin-top:1.25rem}
+.full{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;color:#1a1a2e;background:#fff}
+input:focus,select:focus{outline:2px solid #0077b6;outline-offset:1px;border-color:#0077b6}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+.ticks{display:flex;justify-content:space-between;font-size:.78rem;color:#666;margin-top:-.2rem}
+.err{border-color:#e74c3c!important}
+.em{color:#c0392b;font-size:.85rem;margin-top:.3rem}
+.em[hidden]{display:none}
+.btn{display:block;width:100%;min-height:48px;margin-top:1.5rem;padding:12px 24px;background:#0077b6;color:#fff;border:0;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#006299}
+.btn:focus-visible,.cp:focus-visible,summary:focus-visible{outline:3px solid #0077b6;outline-offset:2px}
+.cp{min-height:44px;padding:8px 16px;background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;margin-top:1.25rem}
+.cp:hover{background:#eef7fc}
+#results{opacity:0;transition:opacity .3s ease}
+#results.show{opacity:1}
+.big-wrap{margin-top:2rem;padding:1.25rem;background:#f8f9fa;border-radius:8px;text-align:center}
+.kl{font-size:.85rem;color:#444;font-weight:500}
+.big{font-size:2.6rem;font-weight:800;color:#0077b6;line-height:1.2;margin:.2rem 0}
+.sub{font-size:.95rem;color:#444}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:.6rem .75rem;border-bottom:1px solid #ddd;font-weight:600}
+td{padding:.6rem .75rem;border-bottom:1px solid #eee}
+tbody tr:nth-child(odd) td{background:#fafafa}
+tbody tr:nth-child(even) td{background:#fff}
+th.n,td.n{text-align:right}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.cur td{background:#e3f1f9;font-weight:600}
+.ok{color:#1b6e3a;font-weight:700}.bad{color:#c0392b;font-weight:700}
+.note{background:#f8f9fa;border-left:4px solid #0077b6;padding:.8rem 1rem;border-radius:4px;font-size:.9rem;margin:1rem 0}
+.warn{background:#fff8e6;border-left-color:#d68910}
+.ad-slot{min-height:0;margin:0}
+.content ul{padding-left:1.25rem}
+.content li{margin-bottom:.5rem}
+pre{background:#f8f9fa;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+details{border-bottom:1px solid #eee;padding:.4rem 0}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+details p{margin:.2rem 0 1rem}
+.rel{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem}
+.rel a{display:flex;align-items:center;min-height:44px}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#555;text-align:center}
+footer a{margin:0 .5rem;color:#0077b6;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.rel{grid-template-columns:1fr}h1{font-size:1.6rem}.big{font-size:2.2rem}}
+@media(max-width:480px){.card{padding:1.25rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/shed-roof-calculator/">
+<meta property="og:title" content="Shed Roof Calculator">
+<meta property="og:description" content="Free shed roof calculator: get rafter length, pitch angle, roof area, sheathing and shingle counts for a single-slope roof, with a rafter span check.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"><a href="/">Toolwick</a></nav>
+<h1>Shed Roof Calculator</h1>
+<p>This free shed roof calculator finds rafter length, roof angle, high-wall height, roof area and material counts for a single-slope (mono-pitch) roof, plus a conservative rafter span check. Enter your building size and pitch, and the diagram redraws with your numbers.</p>
+
+<div class="card">
+<div class="dgw">
+<svg id="dg" viewBox="0 0 500 282" role="img" aria-labelledby="dgT dgD" style="width:100%;height:auto;display:block">
+<title id="dgT">Shed roof cross-section diagram</title>
+<desc id="dgD">Side view of a single-slope roof showing building width, rise, rafter length and roof angle.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a2e"/></marker></defs>
+<line x1="15" y1="225" x2="485" y2="225" stroke="#e0e0e0" stroke-width="3"/>
+<polygon id="wg" fill="#0077b6" fill-opacity=".08"/>
+<line id="g1" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="6 5"/>
+<line id="r2" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="6 5"/>
+<line id="e0" stroke="#e0e0e0" stroke-width="2"/>
+<line id="e1" stroke="#e0e0e0" stroke-width="2"/>
+<line id="wl" stroke="#0077b6" stroke-width="4"/>
+<line id="wh" stroke="#0077b6" stroke-width="4"/>
+<polyline id="rf" fill="none" stroke="#0077b6" stroke-width="6" stroke-linecap="round"/>
+<path id="ac" fill="none" stroke="#0077b6" stroke-width="2"/>
+<line id="wd" stroke="#1a1a2e" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line id="rd" stroke="#1a1a2e" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="tA" font-size="19" font-weight="600" fill="#1a1a2e">Angle</text>
+<text id="tW" font-size="19" font-weight="600" fill="#1a1a2e" text-anchor="middle">Width</text>
+<text id="tR" font-size="19" font-weight="600" fill="#1a1a2e">Rise</text>
+<text id="tF" font-size="19" font-weight="600" fill="#1a1a2e" text-anchor="middle">Rafter length</text>
+</svg>
+</div>
+<p class="hint">Schematic side view. Overhangs are drawn approximately; the numbers are exact.</p>
+
+<form id="f" novalidate>
+<div class="grid">
+<div class="full"><label for="units">Units</label>
+<select id="units"><option value="imp">Imperial (feet / inches)</option><option value="met">Metric (meters / centimeters)</option></select></div>
+
+<div><label for="width">Building width, wall to wall (<span data-u="len">ft</span>)</label>
+<input id="width" type="number" inputmode="decimal" step="any" min="0" value="10" aria-describedby="e-width">
+<div class="hint">The direction the rafters run.</div><div class="em" id="e-width" hidden></div></div>
+
+<div><label for="length">Building length along the eave (<span data-u="len">ft</span>)</label>
+<input id="length" type="number" inputmode="decimal" step="any" min="0" value="12" aria-describedby="e-length">
+<div class="em" id="e-length" hidden></div></div>
+
+<div><label for="wall">Low wall height (<span data-u="len">ft</span>)</label>
+<input id="wall" type="number" inputmode="decimal" step="any" min="0" value="8" aria-describedby="e-wall">
+<div class="em" id="e-wall" hidden></div></div>
+
+<div><label for="pitch">Roof pitch (rise per 12 of run)</label>
+<input id="pitch" type="number" inputmode="decimal" step="any" min="0" value="4" aria-describedby="e-pitch">
+<div class="em" id="e-pitch" hidden></div></div>
+
+<div class="full"><label for="slider">Pitch slider (1:12 to 12:12)</label>
+<input id="slider" type="range" min="1" max="12" step="0.5" value="4">
+<div class="ticks"><span>Low slope</span><span>Steep</span></div></div>
+
+<div><label for="eave">Low-side eave overhang (<span data-u="sm">in</span>)</label>
+<input id="eave" type="number" inputmode="decimal" step="any" min="0" value="12" aria-describedby="e-eave">
+<div class="em" id="e-eave" hidden></div></div>
+
+<div><label for="high">High-side overhang (<span data-u="sm">in</span>)</label>
+<input id="high" type="number" inputmode="decimal" step="any" min="0" value="0" aria-describedby="e-high">
+<div class="em" id="e-high" hidden></div></div>
+
+<div><label for="rake">Rake overhang, each end (<span data-u="sm">in</span>)</label>
+<input id="rake" type="number" inputmode="decimal" step="any" min="0" value="12" aria-describedby="e-rake">
+<div class="em" id="e-rake" hidden></div></div>
+
+<div><label for="waste">Waste allowance (%)</label>
+<input id="waste" type="number" inputmode="decimal" step="any" min="0" value="10" aria-describedby="e-waste">
+<div class="em" id="e-waste" hidden></div></div>
+
+<div><label for="size">Rafter size (nominal)</label>
+<select id="size"><option>2x4</option><option>2x6</option><option selected>2x8</option><option>2x10</option><option>2x12</option></select></div>
+
+<div><label for="space">Rafter spacing (on center)</label>
+<select id="space"><option value="12">12 in (300 mm)</option><option value="16" selected>16 in (400 mm)</option><option value="24">24 in (600 mm)</option></select></div>
+
+<div class="full"><label for="load">Roof live / snow load</label>
+<select id="load"><option value="20" selected>20 psf (minimum, little or no snow)</option><option value="30">30 psf</option><option value="40">40 psf</option><option value="50">50 psf</option><option value="60">60 psf (heavy snow)</option></select></div>
+</div>
+<button class="btn" type="submit">Calculate Shed Roof</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<div class="content">
+<h2>How to Use This Shed Roof Calculator</h2>
+<p>Enter the wall-to-wall width (the direction your rafters run), the building length along the eave, the low-wall height and a pitch, using the number box or the slider. Add your overhangs, pick a rafter size, spacing and roof load, then press Calculate. You get the rafter length, roof angle, high-wall height, roof area, rafter count, sheathing sheets, shingle bundles and a conservative span check, and the diagram updates with your values.</p>
+
+<h2>Why This Matters</h2>
+<p>A shed roof, also called a mono-pitch or lean-to roof, is a single sloping plane. It is the default choice for backyard sheds, workshops, carports, porch covers and modern tiny homes. It looks simple, but the numbers drive everything. Rafter length decides how many 12-, 14- or 16-foot boards you buy. The rise sets how tall the high wall must be. The pitch decides which roofing you are allowed to use.</p>
+<p>Picture a 10 × 12 ft shed with a 4:12 roof and a 12-inch eave overhang. If you cut rafters to the flat 11-foot run and forget the slope, they come out about seven inches short. Choose 2×6 rafters at 16 inches on center for that 10-foot span under a 20 psf load, and they fall below the conservative limit this tool applies. Getting these figures right before you shop saves a return trip, wasted plywood and a roof that sags under its first snowfall. Homeowners pricing a weekend build, contractors writing a materials list and students checking trigonometry can all use it.</p>
+
+<h2>How It's Calculated</h2>
+<p>Geometry comes from the pitch (rise per 12 units of run). Overhangs are measured horizontally.</p>
+<pre>slope factor = √(1 + (pitch ÷ 12)²)
+angle        = arctan(pitch ÷ 12)
+rafter length = (width + eave overhang + high overhang) × slope factor
+rise          = width × pitch ÷ 12
+high wall     = low wall + rise
+roof area     = rafter length × (length + 2 × rake overhang)
+rafters       = ⌈length ÷ spacing⌉ + 1</pre>
+<p>Area with waste is multiplied by (1 + waste%). Sheathing sheets assume 4 × 8 ft (32 sq ft) panels, and bundles assume three per roofing square (100 sq ft). Every count is rounded up, and the order length is the next even foot above the rafter length.</p>
+<p>The span check is a screening estimate, not a span table. It assumes a 10 psf dead load on the slope plus your live or snow load on the horizontal projection, spanning the full building width with no mid support. It uses 750 psi bending stress, 1.2 million psi modulus, 135 psi shear and an L/180 deflection limit, takes the smallest of the three results and rounds down to 0.1 ft. The birdsmouth depth limit is one-quarter of the rafter depth (IRC R802.7 end-notch rule). The pitch warnings follow IRC R905.2.2 for asphalt shingles. Local codes vary, and this tool is not engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>A 10 × 12 ft shed, 8 ft low wall, 4:12 pitch, 12 in eave overhang, 12 in rake overhang, 2×8 rafters at 16 in on center, 20 psf load and 10% waste:</p>
+<ul>
+<li>Slope factor: √(1 + 0.3333²) = 1.0541, and the angle is 18.43°.</li>
+<li>Rafter length: (10 + 1) × 1.0541 = 11.60 ft, or 11′ 7 3/16″. Order 12-ft boards.</li>
+<li>Rise: 10 × 4 ÷ 12 = 3.33 ft, so the high wall is 8 + 3.33 = 11.33 ft (11′ 4″).</li>
+<li>Roof area: 11.595 × (12 + 2) = 162.3 sq ft. With 10% waste it is 178.6 sq ft, which is 6 sheathing sheets and 6 shingle bundles.</li>
+<li>Rafters: ⌈144 ÷ 16⌉ + 1 = 10.</li>
+<li>Span check: 2×8 allows 12.7 ft at 16 in and 20 psf, which clears the 10 ft span. 2×6 allows only 9.6 ft, so 2×8 is the smallest passing size.</li>
+<li>Maximum birdsmouth depth: 7.25 ÷ 4 = 1.81 in.</li>
+</ul>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li>Measure the horizontal width between bearing walls, never along the slope. Slope length is what the calculator gives you.</li>
+<li>Decide the overhang first. Every 12 inches of horizontal overhang adds about 12.7 inches of rafter at 4:12.</li>
+<li>Remember that the rise adds to your high-wall stud length. Check your local height limit for accessory buildings before framing.</li>
+<li>Do not cut a birdsmouth deeper than one-quarter of the rafter depth. If the rafter will not seat properly, go up a size or use a ledger and connectors.</li>
+<li>Use rafter-to-wall connectors such as hurricane ties, especially in high-wind areas, and cut one test rafter before cutting all of them.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How do I calculate shed roof rafter length?</summary><p>Multiply the horizontal run (width plus overhangs) by the slope factor √(1 + (pitch ÷ 12)²). An 11 ft run at 4:12 gives 11.60 ft. Add a little extra if you plan to trim the tails after installing the rafters.</p></details>
+<details><summary>What is the minimum pitch for a shed roof?</summary><p>Asphalt shingles need at least 2:12 under IRC R905.2.2, with double underlayment from 2:12 up to 4:12. Standing-seam metal can go lower, depending on the manufacturer. Many builders choose 3:12 to 4:12 for reliable drainage and snow shedding.</p></details>
+<details><summary>What size rafters do I need for a 10×12 shed?</summary><p>It depends on the span direction, spacing and snow load. With rafters spanning the 10 ft width at 16 in on center and 20 psf, 2×8 passes this tool's check while 2×6 does not. Confirm with your local span tables or building department.</p></details>
+<details><summary>How much roof overhang should a shed have?</summary><p>Twelve inches is common, and 6 to 24 inches covers most sheds. Beyond 24 inches you usually need lookouts or an engineering review. This calculator measures overhang horizontally, not along the slope.</p></details>
+<details><summary>How many bundles of shingles does a shed roof need?</summary><p>Standard bundles cover a third of a roofing square (100 sq ft), so you need three bundles per square. The example roof is 1.79 squares with waste, which rounds up to 6 bundles.</p></details>
+<details><summary>Does the span check replace span tables or an engineer?</summary><p>No. It is a conservative screening estimate that ignores species and grade, notches, ceiling loads and local snow or wind provisions. Use your jurisdiction's tables or a design professional for permits and unusual spans.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/hip-roof-calculator/">Hip Roof Calculator</a></li>
+<li><a href="/gambrel-roof-calculator/">Gambrel Roof Calculator</a></li>
+<li><a href="/roof-cricket-calculator/">Roof Cricket Calculator</a></li>
+<li><a href="/roof-overhang-calculator/">Roof Overhang Calculator</a></li>
+<li><a href="/roof-sheathing-calculator/">Roof Sheathing Calculator</a></li>
+<li><a href="/roof-replacement-cost-calculator/">Roof Replacement Cost Calculator</a></li>
+</ul>
+</div>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/shed-roof-calculator/">Toolwick</a></p>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id),FT=3.28084;
+let unit='imp',txt='';
+const DEP={'2x4':3.5,'2x6':5.5,'2x8':7.25,'2x10':9.25,'2x12':11.25};
+const F=['width','length','wall','pitch','eave','high','rake','waste'];
+const fmt=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function ftIn(ft){let t=Math.ceil(ft*192-1e-6);const f=Math.floor(t/192);t-=f*192;const w=Math.floor(t/16),s=t%16;let fr='';if(s){const g=gcd(s,16);fr=' '+s/g+'/'+16/g}return f+'′ '+w+fr+'″'}
+const L=ft=>unit==='imp'?fmt(ft)+' ft':fmt(ft/FT)+' m';
+const LB=ft=>unit==='imp'?fmt(ft)+' ft ('+ftIn(ft)+')':fmt(ft/FT)+' m ('+fmt(ft/FT*1000,0)+' mm)';
+const AR=a=>unit==='imp'?fmt(a,1)+' ft²':fmt(a*0.092903,2)+' m²';
+function allow(d,s,live,sf){
+const w=(live+10*sf)*s/12,S=1.5*d*d/6,I=1.5*d*d*d/12,A=1.5*d;
+const b=Math.sqrt(8*(750*S/12)/w);
+const df=Math.cbrt(384*1.2e6*I/(900*(w/12)))/12;
+const sh=2*(2/3*135*A)/w;
+return Math.floor(Math.min(b,df,sh)*10)/10}
+const tbl=(h,rows)=>'<div class="tw"><table><thead><tr>'+h.map((x,i)=>'<th'+(i?' class="n"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr'+(r.c?' class="cur"':'')+'>'+r.d.map((x,i)=>'<td'+(i?' class="n"':'')+'>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const kv=(a,b)=>({d:[a,b]});
+function draw(d){
+const r=d?d.r:1/3,s=Math.min(1,150/(260*r)),w=260*s,rp=w*r,cx=195,x0=cx-w/2,x1=cx+w/2,yG=225,yL=165,yH=yL-rp;
+const mx=Math.min(40,40/Math.max(r,1));
+const ov=v=>v>0?Math.min(mx,Math.max(12,v/d.W*w)):0;
+const eo=d?ov(d.oe):0,ho=d?ov(d.oh):0;
+const A=(id,o)=>{const e=$(id);for(const k in o)e.setAttribute(k,o[k])};
+A('wl',{x1:x0,y1:yG,x2:x0,y2:yL});A('wh',{x1:x1,y1:yG,x2:x1,y2:yH});
+A('g1',{x1:x0,y1:yL,x2:x1+34,y2:yL});A('r2',{x1:x1,y1:yH,x2:x1+34,y2:yH});
+A('wg',{points:x0+','+yL+' '+x1+','+yL+' '+x1+','+yH});
+const ax=x0-eo,ay=yL+eo*r,bx=x1+ho,by=yH-ho*r;
+A('rf',{points:ax+','+ay+' '+bx+','+by});
+const an=Math.atan(r),R=34;
+A('ac',{d:'M'+(x0+R)+','+yL+' A'+R+','+R+' 0 0 0 '+(x0+R*Math.cos(an))+','+(yL-R*Math.sin(an))});
+A('tA',{x:x0+R+8,y:yL+24});
+A('e0',{x1:x0,y1:yG,x2:x0,y2:254});A('e1',{x1:x1,y1:yG,x2:x1,y2:254});
+A('wd',{x1:x0,y1:248,x2:x1,y2:248});A('tW',{x:cx,y:276});
+A('rd',{x1:x1+28,y1:yL,x2:x1+28,y2:yH});A('tR',{x:x1+36,y:(yL+yH)/2+6});
+const ph=Math.atan2(by-ay,bx-ax),mxp=(ax+bx)/2,myp=(ay+by)/2,px=mxp+Math.sin(ph)*18,py=myp-Math.cos(ph)*18;
+A('tF',{x:px,y:py,transform:'rotate('+ph*180/Math.PI+' '+px+' '+py+')'});
+$('tA').textContent=d?fmt(d.ang)+'°':'Angle';
+$('tW').textContent=d?'Width '+L(d.W):'Width';
+$('tR').textContent=d?'Rise '+L(d.rise):'Rise';
+$('tF').textContent=d?'Rafter '+L(d.raf):'Rafter length'}
+function calculate(focus){
+const res=$('results');
+const k=unit==='imp'?1:FT,ki=unit==='imp'?1:1/2.54,g=id=>{const s=$(id).value.trim();return s===''?NaN:Number(s)};
+const W=g('width')*k,Ln=g('length')*k,H=g('wall')*k,p=g('pitch'),eIn=g('eave')*ki,hIn=g('high')*ki,rIn=g('rake')*ki,wp=g('waste');
+const imp=unit==='imp',er={};
+if(!(W>0&&W<=100))er.width='Enter a width greater than 0, up to '+(imp?'100 ft':'30 m')+'.';
+if(!(Ln>0&&Ln<=100))er.length='Enter a length greater than 0, up to '+(imp?'100 ft':'30 m')+'.';
+if(!(H>0&&H<=30))er.wall='Enter a wall height greater than 0, up to '+(imp?'30 ft':'9 m')+'.';
+if(!(p>0&&p<=24))er.pitch='Enter a pitch greater than 0 and up to 24 (a roof needs slope to drain).';
+if(!(eIn>=0&&eIn<=60))er.eave='Enter 0 or more, up to '+(imp?'60 in':'150 cm')+'.';
+if(!(hIn>=0&&hIn<=60))er.high='Enter 0 or more, up to '+(imp?'60 in':'150 cm')+'.';
+if(!(rIn>=0&&rIn<=60))er.rake='Enter 0 or more, up to '+(imp?'60 in':'150 cm')+'.';
+if(!(wp>=0&&wp<=50))er.waste='Enter a waste percentage from 0 to 50.';
+let first=null;
+F.forEach(id=>{const el=$(id),m=$('e-'+id);if(er[id]){el.classList.add('err');el.setAttribute('aria-invalid','true');m.textContent=er[id];m.hidden=false;if(!first)first=el}else{el.classList.remove('err');el.removeAttribute('aria-invalid');m.hidden=true}});
+if(first){res.classList.remove('show');res.innerHTML='';txt='';draw(null);if(focus)first.focus();return}
+const r=p/12,sf=Math.sqrt(1+r*r),ang=Math.atan(r)*180/Math.PI,oe=eIn/12,oh=hIn/12,orr=rIn/12;
+const run=W+oe+oh,raf=run*sf,rise=W*r,high=H+rise,rl=Ln+2*orr,area=raf*rl,aw=area*(1+wp/100);
+const sz=$('size').value,sp=+$('space').value,ld=+$('load').value;
+const sheets=Math.ceil(aw/32-1e-9),bund=Math.ceil(aw/100*3-1e-9),n=Math.ceil(Ln*12/sp-1e-9)+1;
+const stock=Math.max(4,Math.ceil(raf/2-1e-9)*2);
+const al=allow(DEP[sz],sp,ld,sf),ok=W<=al;
+const bm=Math.floor(DEP[sz]/4*100)/100,pt=+p.toFixed(2);
+const szr=Object.keys(DEP).map(s=>{const a=allow(DEP[s],sp,ld,sf);return{d:[s,L(a),a>=W?'<span class="ok">OK</span>':'<span class="bad">Too long</span>'],c:s===sz,ok:a>=W,s}});
+const minS=szr.find(x=>x.ok);
+const wn=[];
+if(p<2)wn.push(`<strong>Low slope:</strong> asphalt shingles are not permitted below 2:12 (IRC R905.2.2). Use standing-seam metal or a low-slope membrane and follow the manufacturer's minimum pitch.`);
+else if(p<4)wn.push(`<strong>Shallow slope:</strong> 2:12 up to 4:12 requires double underlayment under asphalt shingles (IRC R905.2.2).`);
+if(p>12)wn.push(`<strong>Steep roof:</strong> pitches above 12:12 need roof jacks and fall protection during installation.`);
+if(!ok)wn.push(`<strong>Rafter span:</strong> ${sz} at ${sp} in o.c. allows ${L(al)} under this tool's conservative limits, but your span is ${L(W)}. ${minS?'Use '+minS.s+' or larger, or reduce the spacing.':'No size from 2x4 to 2x12 passes. Add a mid-span beam or wall, or use engineered lumber.'}`);
+if(eIn>24||hIn>24||rIn>24)wn.push(`<strong>Large overhang:</strong> overhangs over 24 in generally need lookouts or an engineering review.`);
+if(W>20)wn.push(`<strong>Long span:</strong> spans over 20 ft normally need an engineered design.`);
+const pr=[1,2,3,4,5,6,8,10,12];if(pr.indexOf(pt)<0){pr.push(pt);pr.sort((a,b)=>a-b)}
+const cmp=pr.map(q=>{const f=Math.sqrt(1+(q/12)**2),rf=run*f;return{d:[q+':12',fmt(Math.atan(q/12)*180/Math.PI)+'°',L(rf),L(W*q/12),AR(rf*rl)],c:q===pt}});
+const gm=[kv('Pitch',pt+':12'),kv('Roof angle',fmt(ang)+'°'),kv('Slope',fmt(r*100,1)+'%'),kv('Rafter length',LB(raf)),kv('Horizontal run incl. overhangs',L(run)),kv('Rise across building width',LB(rise)),kv('High wall height',LB(high)),kv('Plumb cut angle (from vertical)',fmt(ang)+'°'),kv('Speed square setting',pt+' on common scale'),kv('Max birdsmouth depth (¼ of depth)',imp?fmt(bm)+' in':fmt(bm*25.4,1)+' mm')];
+const mt=[kv('Roof length incl. rake overhangs',L(rl)),kv('Roof surface area',AR(area)),kv('Area with '+fmt(wp,0)+'% waste',AR(aw)),kv('Roofing squares with waste',fmt(aw/100)),kv('Shingle bundles (3 per square)',fmt(bund,0)),kv('4×8 sheathing sheets',fmt(sheets,0)),kv('Rafters ('+sp+' in o.c.)',fmt(n,0)),kv('Order stock length',stock+' ft'+(imp?'':' ('+fmt(stock/FT)+' m)')),kv('Total rafter lumber',fmt(n*stock,0)+' ft')];
+const wh=wn.map(x=>'<div class="note warn">'+x+'</div>').join('');
+const verdict=ok?`<div class="note"><strong>${sz} at ${sp} in o.c.:</strong> allowable span ${L(al)} vs. your span ${L(W)}. <span class="ok">Within</span> this tool's conservative screening limit.</div>`:'';
+const html=`<div class="big-wrap"><div class="kl">Rafter length (along the slope, including overhang)</div><div class="big">${L(raf)}</div><div class="sub">${imp?ftIn(raf)+' · ':''}${pt}:12 pitch · ${fmt(ang)}° · ${fmt(r*100,1)}% slope</div></div>${wh}<h3>Roof geometry</h3>${tbl(['Measurement','Value'],gm)}<h3>Materials</h3>${tbl(['Item','Quantity'],mt)}<h3>Rafter span check (${ld} psf, ${sp} in o.c.)</h3>${verdict}${tbl(['Size','Max span','Status'],szr)}<h3>Pitch comparison for your building</h3>${tbl(['Pitch','Angle','Rafter','Rise','Area'],cmp)}<div class="note">Rules of thumb follow IRC roof-slope (R905.2.2) and notching (R802.7) provisions plus simplified beam formulas. Lengths, counts and the order length are rounded up and spans rounded down. Local codes vary. This is not engineering, permit or inspection approval.</div><button type="button" class="cp" id="copyBtn">Copy results</button>`;
+txt=['Shed Roof Calculator (toolwick.com)','Pitch: '+pt+':12 ('+fmt(ang)+'°)','Building: '+L(W)+' wide x '+L(Ln)+' long, low wall '+L(H),'Rafter length: '+LB(raf),'Rise: '+L(rise)+'; high wall: '+L(high),'Roof area: '+AR(area)+' ('+AR(aw)+' with waste)','Sheathing sheets: '+sheets+'; shingle bundles: '+bund,'Rafters: '+n+' x '+sz+' at '+sp+' in o.c., order '+stock+' ft stock','Span check: allowable '+L(al)+' vs '+L(W)+' - '+(ok?'within':'EXCEEDS')+' conservative limit','Local codes vary; not engineering or permit approval.'].join('\n');
+const dd={W,r,oe,oh,rise,raf,ang};
+requestAnimationFrame(()=>{const was=res.classList.contains('show');res.innerHTML=html;draw(dd);if(!was)requestAnimationFrame(()=>requestAnimationFrame(()=>res.classList.add('show')))})}
+function setUnit(nu){
+if(nu===unit)return;
+const a=nu==='met'?[1/FT,2.54]:[FT,1/2.54];
+const cv=(id,m,d)=>{const v=parseFloat($(id).value);if(!isNaN(v))$(id).value=+(v*m).toFixed(d)};
+['width','length','wall'].forEach(i=>cv(i,a[0],2));['eave','high','rake'].forEach(i=>cv(i,a[1],1));
+unit=nu;
+document.querySelectorAll('[data-u=len]').forEach(e=>e.textContent=nu==='imp'?'ft':'m');
+document.querySelectorAll('[data-u=sm]').forEach(e=>e.textContent=nu==='imp'?'in':'cm')}
+$('f').addEventListener('submit',e=>{e.preventDefault();requestAnimationFrame(()=>calculate(true))});
+$('units').addEventListener('change',()=>{setUnit($('units').value);requestAnimationFrame(()=>calculate(false))});
+['size','space','load'].forEach(i=>$(i).addEventListener('change',()=>requestAnimationFrame(()=>calculate(false))));
+$('pitch').addEventListener('input',()=>{const v=parseFloat($('pitch').value);if(v>0)$('slider').value=Math.min(12,Math.max(1,v))});
+$('slider').addEventListener('input',()=>{$('pitch').value=$('slider').value});
+$('slider').addEventListener('change',()=>requestAnimationFrame(()=>calculate(false)));
+$('results').addEventListener('click',e=>{
+if(e.target.id!=='copyBtn')return;
+const b=e.target,done=()=>{b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy results'},2000)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>{})}
+else{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(t)}});
+$('yr').textContent=new Date().getFullYear();
+draw(null);
+requestAnimationFrame(()=>calculate(false));
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
