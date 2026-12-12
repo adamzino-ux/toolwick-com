@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Acreage Calculator | Toolwick</title>
+<meta name="description" content="Free acreage calculator: find acres from length and width, triangle, circle, trapezoid or three sides. Converts to sq ft, hectares and more.">
+<link rel="canonical" href="https://toolwick.com/acreage-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Acreage Calculator", "url": "https://toolwick.com/acreage-calculator/", "description": "Free acreage calculator: find acres from length and width, triangle, circle, trapezoid or three sides. Converts to sq ft, hectares and more.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Acreage Calculator", "item": "https://toolwick.com/acreage-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many square feet are in an acre?", "acceptedAnswer": {"@type": "Answer", "text": "One acre is exactly 43,560 square feet. To convert square feet to acres, divide by 43,560. To go the other way, multiply acres by 43,560."}}, {"@type": "Question", "name": "How do I calculate acres from length and width?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the length by the width, both in feet, to get square feet. Then divide by 43,560. For example, 400 ft × 300 ft = 120,000 sq ft, which is 2.755 acres."}}, {"@type": "Question", "name": "How do I find the acreage of an irregular lot?", "acceptedAnswer": {"@type": "Answer", "text": "Break the lot into simple shapes, such as rectangles and triangles, and calculate each one. Add the acres together. If you only know three side lengths of a triangular piece, use the 3 Sides tab, which applies Heron's formula."}}, {"@type": "Question", "name": "How big is one acre in feet?", "acceptedAnswer": {"@type": "Answer", "text": "An acre has no required shape. As a square it is about 208.7 feet on each side. Traditionally it is one chain by one furlong, which is 66 feet by 660 feet."}}, {"@type": "Question", "name": "Will this match the acreage on my deed?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Deeds and plats rely on surveyed boundaries, which may include curves, easements, or rights-of-way. Treat this result as a planning estimate and rely on a licensed surveyor and your recorded documents for legal acreage."}}, {"@type": "Question", "name": "How many acres is a circle?", "acceptedAnswer": {"@type": "Answer", "text": "Square the radius, multiply by π (3.14159), and divide by 43,560 if the radius is in feet. A circle with a 500 ft radius covers about 18.03 acres."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .6rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6;text-decoration:underline}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram text{fill:#1a1a2e;font-size:13px;font-family:inherit}
+.diagram .dm{stroke:#0077b6;stroke-width:1.5;marker-start:url(#ar);marker-end:url(#ar)}
+.diagram .gd{stroke:#e0e0e0;stroke-width:1.5}
+.diagram .ds{stroke:#0077b6;stroke-width:1.5;stroke-dasharray:5 4}
+.diagram .sp{fill:#eaf4fa;stroke:#0077b6;stroke-width:2.5;stroke-linejoin:round}
+.sh{display:none}.sh.on{display:inline}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.tab{flex:1 1 auto;min-height:44px;padding:8px 14px;border:1px solid #ccc;background:#fff;color:#1a1a2e;border-radius:6px;font:inherit;font-size:.9rem;cursor:pointer}
+.tab[aria-pressed=true]{background:#0077b6;border-color:#0077b6;color:#fff}
+.panel{display:none}.panel.on{display:block}
+.row{display:grid;gap:1rem;margin-bottom:1rem}
+@media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;background:#fff;color:#1a1a2e}
+input:focus,select:focus,.tab:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.bad{border-color:#e74c3c}
+.err{color:#c0392b;font-size:.85rem;min-height:0;margin-top:.3rem}
+.hint{font-size:.85rem;color:#666;margin:.25rem 0 0}
+.btn{width:100%;min-height:44px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-weight:600;cursor:pointer;margin-top:.5rem}
+.btn:hover{background:#006299}
+#results{margin-top:1.5rem}
+.res{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.res{animation:none}}
+.keybox{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1rem}
+.big{font-size:2.6rem;font-weight:800;color:#0077b6;line-height:1.1;word-break:break-word}
+.sub{color:#444;font-size:.95rem;margin-top:.4rem}
+.bar{height:10px;background:#e3e9ed;border-radius:5px;margin:.8rem auto 0;max-width:320px}
+.bar span{display:block;height:100%;background:#0077b6;border-radius:5px}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tbody tr:nth-child(odd){background:#fafafa}tbody tr:nth-child(even){background:#fff}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:.9rem;color:#444;margin:.4rem 0}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;min-height:44px;padding:8px 18px;font:inherit;font-size:.9rem;cursor:pointer;margin-top:.5rem}
+.copy:hover{background:#f0f7fb}
+.disc{font-size:.85rem;color:#666;margin-top:1.25rem}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e8e8e8;padding:.7rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.3rem 0 .6rem}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0;display:grid;gap:.5rem}
+.rel a{display:block;padding:12px 16px;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;min-height:44px}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#666}
+footer a{margin-right:1rem}
+@media(max-width:480px){.card{padding:1.25rem}h1{font-size:1.6rem}.big{font-size:2.2rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/acreage-calculator/">
+<meta property="og:title" content="Acreage Calculator">
+<meta property="og:description" content="Free acreage calculator: find acres from length and width, triangle, circle, trapezoid or three sides. Converts to sq ft, hectares and more.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<main>
+<h1>Acreage Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>This free acreage calculator converts the dimensions of a lot, field or parcel into acres. Choose a shape, enter your measurements in feet, yards, meters, rods or miles, and see the area in acres, square feet, hectares and more.</p>
+
+<div class="card" id="tool">
+<div class="diagram">
+<svg viewBox="0 0 400 210" role="img" aria-label="Diagram of the selected land shape with labeled dimensions that update with your values">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<g class="sh on" id="g_rect">
+<rect class="sp" x="120" y="30" width="220" height="110"/>
+<line class="gd" x1="120" y1="140" x2="120" y2="166"/><line class="gd" x1="340" y1="140" x2="340" y2="166"/>
+<line class="dm" x1="120" y1="160" x2="340" y2="160"/>
+<text id="t_rl" data-n="Length" x="230" y="180" text-anchor="middle">Length</text>
+<line class="gd" x1="106" y1="30" x2="120" y2="30"/><line class="gd" x1="106" y1="140" x2="120" y2="140"/>
+<line class="dm" x1="106" y1="30" x2="106" y2="140"/>
+<text id="t_rw" data-n="Width" x="98" y="90" text-anchor="end">Width</text>
+</g>
+<g class="sh" id="g_tri">
+<polygon class="sp" points="100,140 340,140 250,35"/>
+<line class="ds" x1="250" y1="35" x2="250" y2="140"/>
+<path d="M250 130h-10v10" fill="none" stroke="#0077b6" stroke-width="1.5"/>
+<line class="dm" x1="100" y1="160" x2="340" y2="160"/>
+<text id="t_tb" data-n="Base" x="220" y="180" text-anchor="middle">Base</text>
+<text id="t_th" data-n="Height" x="243" y="90" text-anchor="end">Height</text>
+</g>
+<g class="sh" id="g_circ">
+<circle class="sp" cx="200" cy="85" r="65"/>
+<line class="gd" x1="135" y1="85" x2="265" y2="85"/>
+<line class="ds" x1="200" y1="85" x2="265" y2="85"/>
+<circle cx="200" cy="85" r="3" fill="#0077b6"/>
+<text id="t_cr" data-n="Radius" x="232" y="75" text-anchor="middle">Radius</text>
+</g>
+<g class="sh" id="g_trap">
+<polygon class="sp" points="160,35 300,35 350,145 90,145"/>
+<line class="ds" x1="160" y1="35" x2="160" y2="145"/>
+<text id="t_pa" data-n="Side A (top)" x="230" y="25" text-anchor="middle">Side A (top)</text>
+<line class="dm" x1="90" y1="162" x2="350" y2="162"/>
+<text id="t_pb" data-n="Side B (bottom)" x="220" y="182" text-anchor="middle">Side B (bottom)</text>
+<text id="t_ph" data-n="Height" x="168" y="95" text-anchor="start">Height</text>
+</g>
+<g class="sh" id="g_sss">
+<polygon class="sp" points="100,140 340,140 230,35"/>
+<line class="dm" x1="100" y1="160" x2="340" y2="160"/>
+<text id="t_sa" data-n="Side a" x="220" y="180" text-anchor="middle">Side a</text>
+<text id="t_sb" data-n="Side b" x="296" y="80" text-anchor="start">Side b</text>
+<text id="t_sc" data-n="Side c" x="156" y="80" text-anchor="end">Side c</text>
+</g>
+<text id="dArea" x="200" y="204" text-anchor="middle" style="font-weight:700">Area = length × width</text>
+</svg>
+</div>
+
+<div class="tabs" role="group" aria-label="Land shape">
+<button type="button" class="tab" data-s="rect" aria-pressed="true">Rectangle</button>
+<button type="button" class="tab" data-s="tri" aria-pressed="false">Triangle</button>
+<button type="button" class="tab" data-s="circ" aria-pressed="false">Circle</button>
+<button type="button" class="tab" data-s="trap" aria-pressed="false">Trapezoid</button>
+<button type="button" class="tab" data-s="sss" aria-pressed="false">3 Sides</button>
+</div>
+
+<div class="panel on" id="p_rect"><div class="row">
+<div><label for="rl">Length</label><input id="rl" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_rl"><div class="err" id="e_rl"></div></div>
+<div><label for="rw">Width</label><input id="rw" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_rw"><div class="err" id="e_rw"></div></div>
+</div></div>
+<div class="panel" id="p_tri"><div class="row">
+<div><label for="tb">Base</label><input id="tb" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_tb"><div class="err" id="e_tb"></div></div>
+<div><label for="th">Height (perpendicular to base)</label><input id="th" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_th"><div class="err" id="e_th"></div></div>
+</div></div>
+<div class="panel" id="p_circ"><div class="row">
+<div><label for="cr">Radius (center to edge)</label><input id="cr" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_cr"><div class="err" id="e_cr"></div></div>
+</div></div>
+<div class="panel" id="p_trap"><div class="row">
+<div><label for="pa">Side A (top, parallel)</label><input id="pa" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_pa"><div class="err" id="e_pa"></div></div>
+<div><label for="pb">Side B (bottom, parallel)</label><input id="pb" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_pb"><div class="err" id="e_pb"></div></div>
+<div><label for="ph">Height between A and B</label><input id="ph" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_ph"><div class="err" id="e_ph"></div></div>
+</div></div>
+<div class="panel" id="p_sss"><div class="row">
+<div><label for="sa">Side a</label><input id="sa" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_sa"><div class="err" id="e_sa"></div></div>
+<div><label for="sb">Side b</label><input id="sb" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_sb"><div class="err" id="e_sb"></div></div>
+<div><label for="sc">Side c</label><input id="sc" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_sc"><div class="err" id="e_sc"></div></div>
+</div></div>
+
+<div class="row">
+<div><label for="unit">Measurement unit</label>
+<select id="unit"><option value="ft">Feet (ft)</option><option value="yd">Yards (yd)</option><option value="m">Meters (m)</option><option value="in">Inches (in)</option><option value="rd">Rods (rd)</option><option value="ch">Chains (ch)</option><option value="mi">Miles (mi)</option><option value="km">Kilometers (km)</option></select></div>
+<div><label for="price">Price per acre, optional ($)</label><input id="price" type="text" inputmode="decimal" autocomplete="off" aria-describedby="e_price"><div class="err" id="e_price"></div></div>
+</div>
+<button type="button" class="btn" id="calcBtn">Calculate Acres</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+<p class="disc">Planning estimate only, not a survey. Legal boundaries come from your recorded deed and a licensed land surveyor, and local rules vary.</p>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/acreage-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Acreage Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/acreage-calculator/&quot;&gt;Acreage Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/acreage-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<section>
+<h2>How to Use This Acreage Calculator</h2>
+<p>Pick the shape that best matches your land: rectangle, triangle, circle, trapezoid, or a triangle where you only know the three side lengths. Select your measurement unit, type in the dimensions, and press Calculate. The result shows total acres, a breakdown in other area units, and an optional total price if you enter a price per acre. The diagram above updates with your numbers so you can confirm you entered each side where you meant to.</p>
+
+<h2>Why This Matters</h2>
+<p>Acreage drives almost every decision about rural and suburban land. Listings advertise price per acre, so a quick check of whether a "2-acre lot" is really 87,120 square feet can save you from overpaying. A parcel that is 150 feet by 580 feet is only about 2 acres, and many buyers are surprised how narrow that feels on the ground.</p>
+<p>Farmers and gardeners use acreage to buy the right amount of seed, fertilizer, lime or herbicide. Application rates are quoted per acre, and a 10 percent error in area becomes a 10 percent error in product and cost. Contractors use acreage to scope clearing, grading, and erosion-control work, and many local stormwater rules start at one acre of disturbance. Homeowners use it for mowing quotes, fencing, septic planning, and property tax questions.</p>
+<p>Because real lots are rarely perfect rectangles, this tool also handles triangles, circles such as pivot irrigation, trapezoids, and three-side triangles. You can split an odd parcel into these shapes, calculate each, and add the acres together.</p>
+
+<h2>How It's Calculated</h2>
+<p>Every shape is first converted to square feet, then divided by 43,560, the number of square feet in one acre. The formulas are:</p>
+<ul>
+<li><strong>Rectangle:</strong> length × width</li>
+<li><strong>Triangle:</strong> ½ × base × height</li>
+<li><strong>Circle:</strong> π × radius²</li>
+<li><strong>Trapezoid:</strong> ½ × (side A + side B) × height</li>
+<li><strong>Triangle from 3 sides (Heron's formula):</strong> √[s(s−a)(s−b)(s−c)], where s = (a + b + c) ÷ 2</li>
+</ul>
+<p>Length units convert to feet first: 1 yard = 3 ft, 1 meter = 3.28084 ft, 1 rod = 16.5 ft, 1 chain = 66 ft, 1 mile = 5,280 ft. Hectares use 1 ft = 0.3048 m exactly. The tool displays the exact result, plus a "rounded up for ordering" figure to the next 0.1 acre, so you do not under-buy seed, sod, or fertilizer.</p>
+<div class="tw"><table><thead><tr><th>Common size</th><th class="n">Equivalent</th></tr></thead><tbody>
+<tr><td>1 acre</td><td class="n">43,560 sq ft</td></tr>
+<tr><td>1 acre as a square</td><td class="n">about 208.7 ft per side</td></tr>
+<tr><td>1 acre as a rectangle</td><td class="n">66 ft × 660 ft</td></tr>
+<tr><td>½ acre</td><td class="n">21,780 sq ft</td></tr>
+<tr><td>¼ acre</td><td class="n">10,890 sq ft</td></tr>
+<tr><td>1 hectare</td><td class="n">2.471 acres</td></tr>
+<tr><td>1 square mile</td><td class="n">640 acres</td></tr>
+</tbody></table></div>
+
+<h2>Worked Example</h2>
+<p>Say you are looking at a rectangular field that measures 330 feet by 660 feet, listed at $4,500 per acre.</p>
+<ul>
+<li>Choose <strong>Rectangle</strong> and the unit <strong>Feet</strong>.</li>
+<li>Enter 660 for length and 330 for width, and 4,500 for price per acre.</li>
+<li>Area = 660 × 330 = 217,800 sq ft.</li>
+<li>Acres = 217,800 ÷ 43,560 = <strong>5.000 acres</strong>.</li>
+<li>Total price = 5 × $4,500 = <strong>$22,500</strong>.</li>
+<li>The same field is about 2.02 hectares and roughly 3.8 football fields.</li>
+</ul>
+<p>For a circular area, such as a 200 ft radius: π × 200² = 125,664 sq ft, which is 2.885 acres.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Use perpendicular height.</strong> For triangles and trapezoids, height is the straight-line distance at a right angle to the base, not the length of a slanted side.</li>
+<li><strong>Do not mix units.</strong> Entering one side in feet and another in yards gives a wrong answer. Convert first, or measure everything in the same unit.</li>
+<li><strong>Split irregular lots.</strong> Divide the parcel into rectangles and triangles, calculate each, and add the acres. Subtract any piece you cut out, such as a pond or an easement.</li>
+<li><strong>Round up when buying materials.</strong> Seed, sod, mulch and fertilizer are sold in whole units, and waste is normal. Use the rounded-up figure and add a margin.</li>
+<li><strong>Check against the deed.</strong> Acreage on a plat or tax record is the legal figure. Your measurement is a useful estimate, not a replacement for a boundary survey.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How many square feet are in an acre?</summary><p>One acre is exactly 43,560 square feet. To convert square feet to acres, divide by 43,560. To go the other way, multiply acres by 43,560.</p></details>
+<details><summary>How do I calculate acres from length and width?</summary><p>Multiply the length by the width, both in feet, to get square feet. Then divide by 43,560. For example, 400 ft × 300 ft = 120,000 sq ft, which is 2.755 acres.</p></details>
+<details><summary>How do I find the acreage of an irregular lot?</summary><p>Break the lot into simple shapes, such as rectangles and triangles, and calculate each one. Add the acres together. If you only know three side lengths of a triangular piece, use the 3 Sides tab, which applies Heron's formula.</p></details>
+<details><summary>How big is one acre in feet?</summary><p>An acre has no required shape. As a square it is about 208.7 feet on each side. Traditionally it is one chain by one furlong, which is 66 feet by 660 feet.</p></details>
+<details><summary>Will this match the acreage on my deed?</summary><p>Not necessarily. Deeds and plats rely on surveyed boundaries, which may include curves, easements, or rights-of-way. Treat this result as a planning estimate and rely on a licensed surveyor and your recorded documents for legal acreage.</p></details>
+<details><summary>How many acres is a circle?</summary><p>Square the radius, multiply by π (3.14159), and divide by 43,560 if the radius is in feet. A circle with a 500 ft radius covers about 18.03 acres.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/gutter-installation-cost-calculator/">Gutter Installation Cost Calculator</a></li>
+<li><a href="/shed-roof-calculator/">Shed Roof Calculator</a></li>
+<li><a href="/kitchen-cabinet-cost-calculator/">Kitchen Cabinet Cost Calculator</a></li>
+<li><a href="/popcorn-ceiling-removal-cost-calculator/">Popcorn Ceiling Removal Cost Calculator</a></li>
+<li><a href="/quarter-round-calculator/">Quarter Round Calculator</a></li>
+<li><a href="/backsplash-tile-calculator/">Backsplash Tile Calculator</a></li>
+</ul>
+</section>
+</main>
+<div class="ad-slot" id="ad-bottom"></div>
+<footer>
+<a href="/about/">About</a><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a>
+<div style="margin-top:.75rem">© <span id="yr">2025</span> toolwick.com</div>
+</footer>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var F={ft:1,yd:3,m:1/0.3048,'in':1/12,rd:16.5,ch:66,mi:5280,km:1000/0.3048};
+var AB={ft:'ft',yd:'yd',m:'m','in':'in',rd:'rd',ch:'ch',mi:'mi',km:'km'};
+var SH={rect:['rl','rw'],tri:['tb','th'],circ:['cr'],trap:['pa','pb','ph'],sss:['sa','sb','sc']};
+var DEF={rect:'Area = length × width',tri:'Area = ½ × base × height',circ:'Area = π × radius²',trap:'Area = ½ × (A + B) × height',sss:'Area = √[s(s−a)(s−b)(s−c)]'};
+var shape='rect',lastText='';
+var ALL=['rl','rw','tb','th','cr','pa','pb','ph','sa','sb','sc','price'];
+function fm(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d})}
+function fa(n){return fm(n,n>=1000?0:n>=1?2:4)}
+function setErr(id,msg){var el=$(id);el.classList.toggle('bad',!!msg);el.setAttribute('aria-invalid',msg?'true':'false');$('e_'+id).textContent=msg||''}
+function parse(id){
+var s=$(id).value.replace(/,/g,'').trim();
+if(s==='')return{e:'Enter a value.'};
+var n=Number(s);
+if(!isFinite(n)||n<=0)return{e:'Enter a number greater than zero.'};
+if(n>1e7)return{e:'That number is too large. Check your units.'};
+return{v:n};
+}
+function resetDiagram(){
+document.querySelectorAll('.diagram text[data-n]').forEach(function(t){t.textContent=t.getAttribute('data-n')});
+$('dArea').textContent=DEF[shape];
+}
+function clearAll(){
+ALL.forEach(function(id){setErr(id,'')});
+$('results').innerHTML='';resetDiagram();
+}
+function setShape(s){
+shape=s;
+document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s?'true':'false')});
+document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p_'+s)});
+document.querySelectorAll('.sh').forEach(function(g){g.classList.toggle('on',g.id==='g_'+s)});
+clearAll();
+}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){setShape(b.dataset.s)})});
+$('unit').addEventListener('change',clearAll);
+document.querySelectorAll('#tool input').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();calculate()}})});
+$('calcBtn').addEventListener('click',calculate);
+function calculate(){
+var vals={},ok=true,pv=null;
+SH[shape].forEach(function(id){var r=parse(id);if(r.e){setErr(id,r.e);ok=false}else{setErr(id,'');vals[id]=r.v}});
+var ps=$('price').value.replace(/[,$\s]/g,'');
+if(ps!==''){var p=Number(ps);if(!isFinite(p)||p<0||p>1e12){setErr('price','Enter a price of zero or more.');ok=false}else{setErr('price','');pv=p}}else setErr('price','');
+if(ok&&shape==='sss'){
+var a=vals.sa,b=vals.sb,c=vals.sc;
+if(a+b<=c||a+c<=b||b+c<=a){setErr('sc','These sides cannot form a triangle. Each side must be shorter than the other two combined.');ok=false}
+}
+if(!ok){$('results').innerHTML='';resetDiagram();return}
+var u=$('unit').value,k=F[u],area,per=null,v=vals;
+if(shape==='rect'){area=v.rl*v.rw;per=2*(v.rl+v.rw)}
+else if(shape==='tri'){area=.5*v.tb*v.th}
+else if(shape==='circ'){area=Math.PI*v.cr*v.cr;per=2*Math.PI*v.cr}
+else if(shape==='trap'){area=.5*(v.pa+v.pb)*v.ph}
+else{var s=(v.sa+v.sb+v.sc)/2;area=Math.sqrt(s*(s-v.sa)*(s-v.sb)*(s-v.sc));per=v.sa+v.sb+v.sc}
+var sqft=area*k*k;
+if(!isFinite(sqft)||sqft<=0){setErr(SH[shape][0],'Could not calculate an area from these values.');$('results').innerHTML='';return}
+var acres=sqft/43560;
+var perFt=per===null?null:per*k;
+var whole=Math.floor(acres+1e-9),rem=sqft-whole*43560;if(rem<0.5)rem=0;
+var sqm=sqft*0.09290304;
+var acStr=acres.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:acres>=100?2:acres>=1?3:4});
+var up=Math.ceil(acres*10-1e-9)/10;
+var h='<div class="res"><div class="keybox"><div class="big">'+acStr+'</div><div class="sub">acres</div>';
+if(whole>=1&&rem>=1)h+='<div class="sub">= '+fm(whole,0)+' acres + '+fm(rem,0)+' sq ft</div>';
+if(acres<1)h+='<div class="bar" aria-hidden="true"><span style="width:'+Math.max(1,acres*100).toFixed(1)+'%"></span></div><div class="sub">'+fm(acres*100,1)+'% of one acre</div>';
+h+='</div><div class="tw"><table><thead><tr><th>Unit</th><th class="n">Area</th></tr></thead><tbody>'
++'<tr><td>Acres</td><td class="n">'+fm(acres,4)+'</td></tr>'
++'<tr><td>Square feet</td><td class="n">'+fa(sqft)+'</td></tr>'
++'<tr><td>Square yards</td><td class="n">'+fa(sqft/9)+'</td></tr>'
++'<tr><td>Square meters</td><td class="n">'+fa(sqm)+'</td></tr>'
++'<tr><td>Hectares</td><td class="n">'+fm(sqm/10000,4)+'</td></tr>'
++'<tr><td>Square miles</td><td class="n">'+fm(sqft/27878400,5)+'</td></tr>'
++'<tr><td>Square rods (perches)</td><td class="n">'+fa(sqft/272.25)+'</td></tr>';
+if(perFt!==null)h+='<tr><td>Perimeter (feet)</td><td class="n">'+fa(perFt)+'</td></tr>';
+h+='</tbody></table></div>';
+var tot=null;
+if(pv!==null){tot=acres*pv;h+='<p class="note"><strong>Estimated total price:</strong> $'+tot.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' at $'+pv.toLocaleString('en-US',{maximumFractionDigits:2})+' per acre.</p>'}
+h+='<p class="note"><strong>Ordering tip:</strong> round up to '+fm(up,1)+' acres when buying seed, fertilizer or sod.</p>';
+h+='<p class="note">About '+fm(sqft/57600,2)+' American football fields, including end zones.</p>';
+h+='<button type="button" class="copy" id="copyBtn">Copy results</button></div>';
+lastText='Acreage: '+acStr+' acres ('+fa(sqft)+' sq ft, '+fm(sqm/10000,4)+' hectares)'+(tot!==null?'. Estimated price: $'+tot.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'')+'. Calculated at toolwick.com/acreage-calculator/';
+requestAnimationFrame(function(){
+$('results').innerHTML=h;
+SH[shape].forEach(function(id){var t=$('t_'+id);t.textContent=t.getAttribute('data-n')+' '+fm(vals[id],2)+' '+AB[u]});
+$('dArea').textContent='Area = '+acStr+' acres';
+});
+}
+$('results').addEventListener('click',function(e){
+if(e.target.id!=='copyBtn')return;
+var btn=e.target;
+function done(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy results'},2000)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){fallback()})}else fallback();
+function fallback(){var ta=document.createElement('textarea');ta.value=lastText;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done()}
+});
+$('yr').textContent=new Date().getFullYear();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
