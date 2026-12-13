@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Heater Size Calculator (Tank Gallons &amp; First Hour Rating)</title>
+<meta name="description" content="Free water heater size calculator: find the right tank gallons and first hour rating (FHR) for your household, fuel type, and peak-hour hot water use.">
+<link rel="canonical" href="https://toolwick.com/water-heater-size-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Water Heater Size Calculator (Tank Gallons & First Hour Rating)", "url": "https://toolwick.com/water-heater-size-calculator/", "description": "Free water heater size calculator: find the right tank gallons and first hour rating (FHR) for your household, fuel type, and peak-hour hot water use.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Water Heater Size Calculator (Tank Gallons & First Hour Rating)", "item": "https://toolwick.com/water-heater-size-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size water heater do I need for a family of 4?", "acceptedAnswer": {"@type": "Answer", "text": "Most four-person homes land between 50 and 65 gallons for an electric tank and 40 to 50 gallons for a gas tank. Your exact answer depends on how many showers overlap in the busiest hour, so use the calculator rather than a headcount chart."}}, {"@type": "Question", "name": "What is first hour rating (FHR)?", "acceptedAnswer": {"@type": "Answer", "text": "FHR is the number of gallons of hot water a full tank can deliver in one hour of continuous use, starting with a fully heated tank. It combines stored hot water and recovery speed, and it is printed on the EnergyGuide label."}}, {"@type": "Question", "name": "Is a bigger water heater always better?", "acceptedAnswer": {"@type": "Answer", "text": "No. Larger tanks cost more to buy and lose more heat while standing idle. Choose the smallest size whose FHR still meets your peak-hour need, and use the next size up only if you expect to add fixtures or people."}}, {"@type": "Question", "name": "How many gallons does a shower use?", "acceptedAnswer": {"@type": "Answer", "text": "A 2.0 gpm showerhead running 8 minutes uses 16 gallons of mixed water. With 55°F inlet water and a 120°F tank, about 12 of those gallons come from the heater. Older 2.5 gpm heads use roughly 25% more."}}, {"@type": "Question", "name": "Do electric and gas water heaters size differently?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A typical gas burner recovers about twice as many gallons per hour as a 4,500 W electric element, so a gas tank can be smaller for the same FHR. Electric units rely more on storage volume."}}, {"@type": "Question", "name": "Should I choose a tankless water heater instead?", "acceptedAnswer": {"@type": "Answer", "text": "Tankless units are sized by flow rate (gpm) and temperature rise, not tank gallons. They suit homes with limited space or modest simultaneous demand, but they need large gas lines or high-amperage electrical service. Ask an installer to size one for your peak flow."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.7rem;line-height:1.25;margin:2rem 0 1rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.75rem;margin:0 0 1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1rem}
+.full{grid-column:1/-1}
+.f{margin-bottom:.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=number],select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;background:#fff;color:#1a1a2e}
+input[type=range]{width:100%;height:44px;margin:0;padding:0;accent-color:#0077b6;background:none}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.invalid{border-color:#e74c3c!important}
+.err{color:#b03a2e;font-size:.85rem;margin:.3rem 0 0;min-height:0}
+.hint{color:#666;font-size:.85rem;margin:.3rem 0 0}
+output{font-weight:700;color:#0077b6}
+button{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;font-family:inherit}
+button:hover{background:#006299}
+#go{width:100%;margin-top:1rem}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;padding:6px 14px;font-size:.85rem;min-height:44px}
+.copy:hover{background:#eaf5fb}
+.fade{animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+#results{margin-top:1.5rem}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.rhead h2{margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.stat{background:#f8f9fa;border-radius:8px;padding:1rem;text-align:center}
+.stat .lbl{font-size:.85rem;color:#444}
+.big{font-size:2rem;font-weight:800;color:#0077b6;line-height:1.2}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#fafafa}
+th.n,td.n{text-align:right}
+tr.rec td{font-weight:700;color:#005a8c}
+.note{background:#f8f9fa;border-left:4px solid #0077b6;padding:1rem;border-radius:0 6px 6px 0;font-size:.92rem;margin:1rem 0}
+.warn{background:#fff4f2;border-left-color:#e74c3c}
+.small{font-size:.85rem;color:#666}
+details{border-bottom:1px solid #e8e8e8;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 1rem}
+.rel{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.rel a{display:block;padding:12px 16px;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;min-height:44px}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #eee;margin-top:2rem;padding:1.5rem 0 2rem;font-size:.9rem;color:#666;text-align:center}
+footer a{color:#0077b6;text-decoration:underline;margin:0 .5rem;display:inline-block;min-height:44px;line-height:44px}
+li{margin-bottom:.5rem}
+@media(max-width:560px){.grid,.stats,.rel{grid-template-columns:1fr}.card{padding:1.25rem}h1{font-size:1.45rem}.wrap{padding:0 1rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/water-heater-size-calculator/">
+<meta property="og:title" content="Water Heater Size Calculator (Tank Gallons &amp; First Hour Rating)">
+<meta property="og:description" content="Free water heater size calculator: find the right tank gallons and first hour rating (FHR) for your household, fuel type, and peak-hour hot water use.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<h1>Water Heater Size Calculator (Tank Gallons & First Hour Rating)</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>Use this water heater size calculator to find the tank gallons and first hour rating (FHR) your household needs during its busiest hour. Enter your peak-hour showers, appliances, water temperatures and fuel type to get a conservative recommendation.</p>
+
+<div class="card">
+<figure class="diagram" style="margin:0 0 1.5rem">
+<svg viewBox="0 0 420 250" role="img" aria-label="Diagram of a storage water heater showing total tank capacity, the roughly 70 percent usable hot water zone, cold inlet, hot outlet, and first hour rating needed">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<rect x="140" y="40" width="140" height="160" rx="14" fill="#f8f9fa" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M142 54a12 12 0 0 1 12-12h112a12 12 0 0 1 12 12v98H142z" fill="#dff0f9"/>
+<line x1="140" y1="152" x2="280" y2="152" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="210" y="181" text-anchor="middle" font-size="12" fill="#666">mixing zone (~30%)</text>
+<line x1="160" y1="14" x2="160" y2="40" stroke="#0077b6" stroke-width="3"/>
+<line x1="160" y1="40" x2="160" y2="190" stroke="#0077b6" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="125" y1="14" x2="160" y2="14" stroke="#0077b6" stroke-width="3"/>
+<text x="118" y="19" text-anchor="end" font-size="14" fill="#1a1a2e">Cold in</text>
+<line x1="262" y1="40" x2="262" y2="14" stroke="#0077b6" stroke-width="3"/>
+<line x1="262" y1="14" x2="330" y2="14" stroke="#0077b6" stroke-width="3"/>
+<text x="338" y="19" font-size="14" fill="#1a1a2e">Hot out</text>
+<text id="svgTank" x="210" y="106" text-anchor="middle" font-size="22" font-weight="700" fill="#0077b6">— gal</text>
+<text x="210" y="126" text-anchor="middle" font-size="12" fill="#1a1a2e">recommended tank</text>
+<line x1="112" y1="40" x2="140" y2="40" stroke="#e0e0e0" stroke-width="1.5"/>
+<line x1="112" y1="152" x2="140" y2="152" stroke="#e0e0e0" stroke-width="1.5"/>
+<line x1="124" y1="42" x2="124" y2="150" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="116" y="88" text-anchor="end" font-size="13" fill="#1a1a2e">usable (70%)</text>
+<text id="svgUsable" x="116" y="108" text-anchor="end" font-size="14" font-weight="700" fill="#1a1a2e">—</text>
+<line x1="280" y1="200" x2="312" y2="200" stroke="#e0e0e0" stroke-width="1.5"/>
+<line x1="280" y1="40" x2="312" y2="40" stroke="#e0e0e0" stroke-width="1.5"/>
+<line x1="304" y1="42" x2="304" y2="198" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="312" y="116" font-size="13" fill="#1a1a2e">total</text>
+<text x="312" y="134" font-size="13" fill="#1a1a2e">capacity</text>
+<text id="svgFHR" x="210" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1a2e">Need FHR ≥ — gal/hr</text>
+<text id="svgEst" x="210" y="243" text-anchor="middle" font-size="13" fill="#1a1a2e">Est. FHR of this tank: —</text>
+</svg>
+</figure>
+
+<form id="f" novalidate>
+<div class="grid">
+<div class="full f"><label for="hh">Household size (fills typical peak-hour use)</label>
+<select id="hh"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4" selected>4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="custom">Custom (edit values below)</option></select></div>
+<div class="f"><label for="showers">Showers in the peak hour</label><input type="number" id="showers" inputmode="numeric" min="0" max="20" step="1" value="3"><p class="err" id="showersErr"></p></div>
+<div class="f"><label for="baths">Baths in the peak hour</label><input type="number" id="baths" inputmode="numeric" min="0" max="10" step="1" value="0"><p class="err" id="bathsErr"></p></div>
+<div class="f"><label for="dw">Dishwasher loads</label><input type="number" id="dw" inputmode="numeric" min="0" max="10" step="1" value="1"><p class="err" id="dwErr"></p></div>
+<div class="f"><label for="cw">Clothes washer loads (warm/hot)</label><input type="number" id="cw" inputmode="numeric" min="0" max="10" step="1" value="1"><p class="err" id="cwErr"></p></div>
+<div class="full f"><label for="sinks">Sink uses (hand washing, shaving, kitchen)</label><input type="number" id="sinks" inputmode="numeric" min="0" max="40" step="1" value="5"><p class="err" id="sinksErr"></p></div>
+<div class="f"><label for="gpm">Showerhead flow: <output id="gpmOut">2.0</output> gpm</label><input type="range" id="gpm" min="1.5" max="2.5" step="0.1" value="2.0"></div>
+<div class="f"><label for="mins">Minutes per shower: <output id="minsOut">8</output></label><input type="range" id="mins" min="3" max="20" step="1" value="8"></div>
+<div class="f"><label for="tin">Incoming cold water temp (°F)</label><input type="number" id="tin" inputmode="decimal" min="32" max="95" step="1" value="55"><p class="err" id="tinErr"></p></div>
+<div class="f"><label for="tset">Tank thermostat setting</label><select id="tset"><option value="120" selected>120°F (recommended)</option><option value="125">125°F</option><option value="130">130°F</option><option value="140">140°F</option></select></div>
+<div class="full f"><label for="fuel">Heater type and input</label><select id="fuel"><option value="e45" selected>Electric — 4,500 W element</option><option value="e55">Electric — 5,500 W element</option><option value="g40">Natural gas / propane — 40,000 BTU/h</option><option value="g50">Natural gas / propane — 50,000 BTU/h</option></select>
+<p class="hint">Heat pump models: use the FHR printed on the EnergyGuide label instead of the recovery estimate.</p></div>
+</div>
+<button type="submit" id="go">Calculate Water Heater Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/water-heater-size-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Water Heater Size Calculator (Tank Gallons &amp;amp; First Hour Rating)&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/water-heater-size-calculator/&quot;&gt;Water Heater Size Calculator (Tank Gallons &amp;amp; First Hour Rating)&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/water-heater-size-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<h2>How to Use This Water Heater Size Calculator</h2>
+<p>Pick your household size to load typical peak-hour use, or type your own counts for showers, baths, dishwasher and washing machine loads, and sink uses. Set your showerhead flow, shower length, incoming water temperature, thermostat setting and heater type. The calculator returns a recommended tank size in gallons, the first hour rating (FHR) you should look for on the EnergyGuide label, and a table showing which standard tank sizes pass.</p>
+
+<h2>Why This Matters</h2>
+<p>An undersized water heater is the classic cause of lukewarm second showers. An oversized one wastes money: a 80-gallon tank keeps roughly 30 more gallons hot around the clock than a 50-gallon tank, and that standby loss shows up on every utility bill. Sizing by the busiest hour of the day, not by the number of bedrooms, is how plumbers avoid both problems.</p>
+<p>Consider a family of five on a school morning. Four teenagers shower back to back at 2.0 gpm for 8 minutes each while the dishwasher runs. That single hour can pull 60 to 70 gallons of hot water from the tank, even though the same family uses far less at 2 p.m. A heater that is fine for an average day can fail exactly when everyone needs it. This matters most when you are replacing a unit in a remodel, adding a bathroom or soaking tub, moving to a cold climate where incoming water is 40°F, or switching fuel types where recovery speed differs sharply. Electric tanks recover slowly, so they need more storage. Gas tanks recover roughly twice as fast, so the same household can often use a smaller tank.</p>
+
+<h2>How It's Calculated</h2>
+<p>This tool follows the U.S. Department of Energy first-hour-rating method, a common rule of thumb for storage water heaters. It is a sizing estimate only. Local codes vary, and this is not engineering, permit or inspection approval.</p>
+<ul>
+<li><strong>Hot-water fraction</strong> = (105°F − inlet temp) ÷ (thermostat temp − inlet temp). Showers and baths are mixed to 105°F, so only part of each gallon comes from the tank.</li>
+<li><strong>Shower hot gallons</strong> = flow (gpm) × minutes × hot-water fraction. A bath is assumed to be 30 gallons mixed.</li>
+<li><strong>Appliance and sink use</strong> (hot-side gallons per use): dishwasher 6, clothes washer 7, sink use 2.</li>
+<li><strong>Peak-hour demand</strong> = sum of all uses. <strong>FHR needed</strong> = demand × 1.10, rounded up to the next whole gallon.</li>
+<li><strong>Recovery (gal/hr)</strong> = input BTU/h × efficiency ÷ (8.34 × 77°F). Electric uses 3.412 BTU/h per watt at 98%; gas uses 76%. The 77°F rise matches the standard FHR test, so it compares fairly with label ratings.</li>
+<li><strong>Estimated FHR</strong> = 0.70 × tank gallons + recovery. Only about 70% of a tank is delivered before cold water mixes in.</li>
+<li><strong>Storage floor</strong>: usable volume (0.70 × tank) must cover at least half of the peak-hour demand.</li>
+</ul>
+<p>The result is rounded up to the next standard size: 30, 40, 50, 65, 80, 100 or 120 gallons. Rounding always goes to the larger size.</p>
+
+<h2>Worked Example</h2>
+<p>A four-person home with electric service: 3 showers, 1 dishwasher load, 1 washer load and 5 sink uses in the peak hour. Showerheads are 2.0 gpm, showers last 8 minutes, incoming water is 55°F, and the thermostat is 120°F with a 4,500 W element.</p>
+<ol>
+<li>Hot-water fraction = (105 − 55) ÷ (120 − 55) = 0.769.</li>
+<li>Each shower uses 2.0 × 8 × 0.769 = 12.3 hot gallons, so 3 showers = 36.9 gal.</li>
+<li>Add 6 (dishwasher) + 7 (washer) + 10 (5 sink uses) = 59.9 gal peak-hour demand.</li>
+<li>FHR needed = 59.9 × 1.10 = 65.9, rounded up to <strong>66 gal/hr</strong>.</li>
+<li>Recovery = 4,500 × 3.412 × 0.98 ÷ (8.34 × 77) = 23.4 gal/hr.</li>
+<li>Minimum tank by FHR = (66 − 23.4) ÷ 0.70 = 60.8 gal. The storage floor is 59.9 ÷ 1.4 = 42.8 gal, so FHR controls.</li>
+<li>A 50-gallon tank has an estimated FHR of 58.4, which is too low. A 65-gallon tank reaches 68.9, so the recommendation is <strong>65 gallons</strong>.</li>
+</ol>
+<p>Switching the same home to a 40,000 BTU/h gas heater raises recovery to 47.3 gal/hr, and the storage floor then points to a 50-gallon tank.</p>
+
+<h2>Tips & Common Mistakes</h2>
+<ul>
+<li><strong>Compare FHR, not tank size.</strong> Two 50-gallon heaters can have FHR ratings 20 gallons apart. Check the yellow EnergyGuide label before you buy.</li>
+<li><strong>Size for your worst hour.</strong> Count the real peak, such as the weekday morning or a weekend with guests, not an average hour.</li>
+<li><strong>Account for cold climates.</strong> Winter inlet water of 40°F cuts the hot-water fraction and increases how much the tank must heat. Enter your coldest-month temperature.</li>
+<li><strong>Don't forget big fixtures.</strong> A soaking tub, body sprays or multiple showerheads can double a shower's flow. Enter the real gpm.</li>
+<li><strong>Check the install, not just the size.</strong> A bigger or higher-input heater may need a larger gas line, new venting, a 30 A circuit with 10 AWG copper, a T&P relief valve and an expansion tank. Have a licensed plumber or electrician confirm.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What size water heater do I need for a family of 4?</summary><p>Most four-person homes land between 50 and 65 gallons for an electric tank and 40 to 50 gallons for a gas tank. Your exact answer depends on how many showers overlap in the busiest hour, so use the calculator rather than a headcount chart.</p></details>
+<details><summary>What is first hour rating (FHR)?</summary><p>FHR is the number of gallons of hot water a full tank can deliver in one hour of continuous use, starting with a fully heated tank. It combines stored hot water and recovery speed, and it is printed on the EnergyGuide label.</p></details>
+<details><summary>Is a bigger water heater always better?</summary><p>No. Larger tanks cost more to buy and lose more heat while standing idle. Choose the smallest size whose FHR still meets your peak-hour need, and use the next size up only if you expect to add fixtures or people.</p></details>
+<details><summary>How many gallons does a shower use?</summary><p>A 2.0 gpm showerhead running 8 minutes uses 16 gallons of mixed water. With 55°F inlet water and a 120°F tank, about 12 of those gallons come from the heater. Older 2.5 gpm heads use roughly 25% more.</p></details>
+<details><summary>Do electric and gas water heaters size differently?</summary><p>Yes. A typical gas burner recovers about twice as many gallons per hour as a 4,500 W electric element, so a gas tank can be smaller for the same FHR. Electric units rely more on storage volume.</p></details>
+<details><summary>Should I choose a tankless water heater instead?</summary><p>Tankless units are sized by flow rate (gpm) and temperature rise, not tank gallons. They suit homes with limited space or modest simultaneous demand, but they need large gas lines or high-amperage electrical service. Ask an installer to size one for your peak flow.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/tank-volume-calculator/">Tank Volume Calculator</a></li>
+<li><a href="/ice-and-water-shield-calculator/">Ice and Water Shield Calculator</a></li>
+<li><a href="/water-softener-sizing-calculator/">Water Softener Sizing Calculator</a></li>
+<li><a href="/septic-tank-size-calculator/">Septic Tank Size Calculator</a></li>
+<li><a href="/acreage-calculator/">Acreage Calculator</a></li>
+<li><a href="/gutter-installation-cost-calculator/">Gutter Installation Cost Calculator</a></li>
+</ul>
+
+<nav class="cluster-nav" aria-label="More Plumbing &amp; HVAC Calculators" style="max-width:640px;margin:2rem auto;padding:0 1.5rem"><h2 style="font-size:1.1rem;margin-bottom:.5rem">More Plumbing &amp; HVAC Calculators</h2><ul style="padding-left:1.1rem;line-height:1.9"><li><a href="/ice-and-water-shield-calculator/">Ice and Water Shield Calculator</a></li><li><a href="/septic-tank-size-calculator/">Septic Tank Size Calculator</a></li><li><a href="/water-softener-sizing-calculator/">Water Softener Sizing Calculator</a></li><li><a href="/btu-heating-cooling-load-calculator/">BTU Heating &amp; Cooling Load Calculator</a></li><li><a href="/boiler-btu-output-pipe-size-calculator/">Boiler BTU Output &amp; Pipe Size Calculator</a></li><li><a href="/culvert-pipe-size-calculator/">Culvert Pipe Size Calculator</a></li><li><a href="/furnace-sizing-calculator/">Furnace Sizing Calculator</a></li><li><a href="/gas-pipe-sizing-calculator/">Gas Pipe Sizing Calculator</a></li><li><a href="/hvac-plumbing-calculators/"><strong>All Plumbing &amp; HVAC calculators →</strong></a></li></ul></nav>
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer>
+<p><a href="/about/">About</a> | <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> | <a href="/contact/">Contact</a></p>
+<p>© <span id="yr">2025</span> toolwick.com</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var SIZES=[30,40,50,65,80,100,120];
+var FUELS={e45:{w:4500},e55:{w:5500},g40:{btu:40000},g50:{btu:50000}};
+var PRESETS={1:[1,0,0,0,2],2:[2,0,1,0,3],3:[3,0,1,1,4],4:[3,0,1,1,5],5:[4,0,1,1,6],6:[4,1,1,1,7]};
+var IDS=['showers','baths','dw','cw','sinks'];
+var lastText='';
+function $(i){return document.getElementById(i)}
+function fmt(n,d){d=d||0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function err(id,m){$(id).classList.add('invalid');$(id).setAttribute('aria-invalid','true');$(id).setAttribute('aria-describedby',id+'Err');$(id+'Err').textContent=m}
+function clr(id){$(id).classList.remove('invalid');$(id).removeAttribute('aria-invalid');$(id).removeAttribute('aria-describedby');$(id+'Err').textContent=''}
+$('yr').textContent=new Date().getFullYear();
+$('gpm').addEventListener('input',function(){$('gpmOut').textContent=(+this.value).toFixed(1)});
+$('mins').addEventListener('input',function(){$('minsOut').textContent=this.value});
+$('hh').addEventListener('change',function(){var p=PRESETS[this.value];if(!p)return;IDS.forEach(function(id,i){$(id).value=p[i];clr(id)})});
+IDS.forEach(function(id){$(id).addEventListener('input',function(){$('hh').value='custom'})});
+$('f').addEventListener('submit',function(e){e.preventDefault();requestAnimationFrame(calculate)});
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='copyBtn')copyTxt(lastText,e.target)});
+function copyTxt(t,btn){
+ function done(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy results'},2000)}
+ function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(ta)}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb)}else{fb()}
+}
+function setSvg(tank,usable,fhr,est){
+ $('svgTank').textContent=tank;$('svgUsable').textContent=usable;$('svgFHR').textContent=fhr;$('svgEst').textContent=est;
+}
+function calculate(){
+ var ok=true,v={};
+ var lim={showers:20,baths:10,dw:10,cw:10,sinks:40};
+ IDS.forEach(function(id){
+  var raw=$(id).value.trim(),n=Number(raw);
+  if(raw===''||!isFinite(n)||n<0||n>lim[id]||Math.floor(n)!==n){err(id,'Enter a whole number from 0 to '+lim[id]+' (0 if none).');ok=false}
+  else{v[id]=n;clr(id)}
+ });
+ var rt=$('tin').value.trim(),tin=Number(rt);
+ if(rt===''||!isFinite(tin)||tin<32||tin>95){err('tin','Enter a temperature between 32 and 95 °F.');ok=false}else clr('tin');
+ if(ok&&v.showers+v.baths+v.dw+v.cw+v.sinks===0){err('showers','Enter at least one hot-water use in the peak hour.');ok=false}
+ if(!ok){$('results').innerHTML='';setSvg('— gal','—','Need FHR ≥ — gal/hr','Est. FHR of this tank: —');return}
+ var tset=+$('tset').value,gpm=+$('gpm').value,mins=+$('mins').value,fk=$('fuel').value,fuel=FUELS[fk];
+ var frac=(105-tin)/(tset-tin);
+ var each=[gpm*mins*frac,30*frac,6,7,2];
+ var names=['Showers','Baths','Dishwasher loads','Clothes washer loads','Sink uses'];
+ var D=0,rows='';
+ IDS.forEach(function(id,i){var s=v[id]*each[i];D+=s;if(v[id]>0)rows+='<tr><td>'+names[i]+'</td><td class="n">'+fmt(v[id])+'</td><td class="n">'+fmt(each[i],1)+'</td><td class="n">'+fmt(s,1)+'</td></tr>'});
+ var need=Math.ceil(D*1.10);
+ var btuh=fuel.w?fuel.w*3.412*0.98:fuel.btu*0.76;
+ var rec=btuh/(8.34*77);
+ var rawF=(need-rec)/0.7,floor=D/1.4,minTank=Math.max(rawF,floor,30);
+ var limiting=(rawF>=floor&&rawF>=30)?'first hour rating':(floor>rawF&&floor>=30?'storage floor':'30-gallon minimum');
+ var best=null,trows='';
+ SIZES.forEach(function(s){
+  var est=0.7*s+rec,meets=est>=need&&0.7*s>=0.5*D;
+  if(meets&&best===null)best=s;
+  var isRec=(best===s);
+  trows+='<tr'+(isRec?' class="rec"':'')+'><td class="n">'+s+'</td><td class="n">'+fmt(est,1)+'</td><td>'+(isRec?'✓ Recommended':(meets?'Meets need':'Too small'))+'</td></tr>';
+ });
+ var shown=best?best:120,estShown=0.7*shown+rec;
+ var tankTxt=best?best+' gal':'Over 120 gal';
+ var h='<div class="fade"><div class="rhead"><h2>Your Results</h2><button type="button" id="copyBtn" class="copy">Copy results</button></div>';
+ h+='<div class="stats"><div class="stat"><div class="lbl">Recommended tank size</div><div class="big">'+tankTxt+'</div></div><div class="stat"><div class="lbl">First hour rating needed</div><div class="big">'+fmt(need)+' gal/hr</div></div></div>';
+ h+='<p>Peak-hour hot water demand is about <strong>'+fmt(D,1)+' gallons</strong>. With a 10% buffer, look for a heater whose EnergyGuide FHR is at least <strong>'+fmt(need)+' gal/hr</strong>. Estimated recovery for your heater is '+fmt(rec,1)+' gal/hr. The minimum tank volume is '+fmt(minTank,1)+' gal (set by the '+limiting+'), rounded up to the next standard size.</p>';
+ if(!best)h+='<div class="note warn"><strong>Demand exceeds a single 120-gallon tank.</strong> Consider two heaters in parallel, a higher-input or commercial unit, or staggering use. Ask a licensed plumber to size the system.</div>';
+ h+='<div class="tw"><table><caption class="small" style="text-align:left;caption-side:top;padding:0 0 6px">Peak-hour demand breakdown</caption><thead><tr><th>Use</th><th class="n">Count</th><th class="n">Hot gal each</th><th class="n">Subtotal (gal)</th></tr></thead><tbody>'+rows+'<tr><td><strong>Total</strong></td><td></td><td></td><td class="n"><strong>'+fmt(D,1)+'</strong></td></tr></tbody></table></div>';
+ h+='<div class="tw"><table><caption class="small" style="text-align:left;caption-side:top;padding:0 0 6px">Standard tank sizes vs. your need ('+fmt(need)+' gal/hr)</caption><thead><tr><th class="n">Tank (gal)</th><th class="n">Est. FHR (gal/hr)</th><th>Result</th></tr></thead><tbody>'+trows+'</tbody></table></div>';
+ var inst;
+ if(fuel.w){
+  var amps=fuel.w/240,need125=amps*1.25,brk=[15,20,25,30,35,40,45,50,60].filter(function(b){return b>=need125})[0]||60;
+  var awg=brk<=15?'14':brk<=20?'12':brk<=30?'10':brk<=40?'8':'6';
+  inst='Electric: a '+fmt(fuel.w)+' W element draws '+fmt(amps,1)+' A at 240 V. Applying the 125% rule (NEC 422.13) gives '+fmt(need125,1)+' A, so plan on a '+brk+' A double-pole breaker and '+awg+' AWG copper (NEC 310.16, 60°C column). Always follow the nameplate.';
+ }else{
+  inst='Gas: '+fmt(fuel.btu)+' BTU/h is about '+fmt(fuel.btu/1000)+' cubic feet per hour of natural gas. Confirm gas-line capacity, venting and combustion air against the manufacturer instructions and NFPA 54 / IFGC.';
+ }
+ h+='<div class="note">'+inst+'</div>';
+ h+='<p class="small">Method: DOE first-hour-rating rule of thumb, rounded up to the larger size. Local codes vary. This estimate is not engineering, permit or inspection approval; have a licensed plumber or electrician confirm the final selection and installation.</p></div>';
+ $('results').innerHTML=h;
+ lastText='Water heater size: '+tankTxt+' tank; first hour rating needed: '+fmt(need)+' gal/hr. Peak-hour demand: '+fmt(D,1)+' gal. Heater recovery: '+fmt(rec,1)+' gal/hr. Inlet '+tin+'°F, tank '+tset+'°F. (toolwick.com water heater size calculator)';
+ setSvg(best?best+' gal':'120+ gal','≈ '+fmt(0.7*shown)+' gal','Need FHR ≥ '+fmt(need)+' gal/hr','Est. FHR of this tank: '+fmt(estShown,1)+' gal/hr');
+}
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
