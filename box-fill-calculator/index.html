@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free Electrical Box Fill Calculator (NEC) | Toolwick</title>
+<meta name="description" content="Free box fill calculator for NEC 314.16. Count conductors, clamps, devices and grounds to check whether your electrical box is big enough.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://toolwick.com/box-fill-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Electrical Box Fill Calculator (NEC)", "url": "https://toolwick.com/box-fill-calculator/", "description": "Free box fill calculator for NEC 314.16. Count conductors, clamps, devices and grounds to check whether your electrical box is big enough.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Electrical Box Fill Calculator (NEC)", "item": "https://toolwick.com/box-fill-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate box fill?", "acceptedAnswer": {"@type": "Answer", "text": "Add a volume allowance for every conductor, clamp, fitting, device yoke and ground in the box, using Table 314.16(B). Compare the total with the box volume in cubic inches. If the total is higher, you need a bigger box."}}, {"@type": "Question", "name": "How many 12 AWG wires fit in a standard box?", "acceptedAnswer": {"@type": "Answer", "text": "By volume alone, a 3 × 2 × 2½ in. device box (12.5 in³) holds five 12 AWG conductors, and a 4 × 1½ in. square box (21.0 in³) holds nine. Those figures ignore clamps, grounds and devices, which reduce the real number considerably."}}, {"@type": "Question", "name": "Do ground wires count in box fill?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the 2020 and 2023 NEC, up to four grounds and bonding jumpers share one allowance based on the largest, and each additional one adds 0.25 allowance. An additional isolated-ground set gets its own full allowance. Older editions counted all grounds as one allowance."}}, {"@type": "Question", "name": "Does a receptacle or switch count as a wire in box fill?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each yoke or strap with one or more devices counts as two allowances at the size of the largest conductor connected to it. A device wider than a single 2 in. device counts double for each gang it needs."}}, {"@type": "Question", "name": "Do wire nuts count toward box fill?", "acceptedAnswer": {"@type": "Answer", "text": "No. Wire connectors are not counted in the NEC volume calculation, although they still take up physical space. Pigtails that start and end inside the box are not counted either."}}, {"@type": "Question", "name": "What can I do if my box is overfilled?", "acceptedAnswer": {"@type": "Answer", "text": "Switch to a deeper or larger box, add a marked-volume extension ring, or move a splice to another box. Never compress the extra wiring in and hope for the best, since an overfilled box can fail inspection and overheat."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1a2e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;font-size:1rem}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:.5rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 1rem}
+h2{font-size:1.35rem;margin:2.5rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:1.5rem;text-align:center}
+.diagram svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;border:1px solid #ddd;border-radius:6px;padding:12px 16px;font-size:1rem;min-height:44px;font-family:inherit;color:#1a1a2e;background:#fff}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,.tw:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.err{border-color:#e74c3c!important}
+.errmsg{color:#c0392b;font-size:.85rem;margin-top:.4rem}
+.field{margin-bottom:1.5rem}
+.hide{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:.5rem;align-items:center}
+.grid input{padding:12px 8px;text-align:center}
+.grid .h{font-size:.8rem;font-weight:600;color:#444;line-height:1.3}
+.grid .g{font-size:.9rem;font-weight:500;color:#1a1a2e;margin:0}
+.grid .g small{display:block;color:#666;font-size:.75rem;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.chk{display:flex;align-items:center;gap:.6rem;min-height:44px;font-size:.95rem;color:#1a1a2e;font-weight:500;margin:0}
+.chk input{width:22px;height:22px;min-height:0;padding:0;flex:none}
+.hint{font-size:.8rem;color:#666;margin:.35rem 0 0}
+button{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;font-family:inherit}
+button:hover{background:#006299}
+.main{width:100%}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;font-size:.85rem;padding:8px 16px;margin-top:1rem}
+.copy:hover{background:#f0f7fb}
+#results{margin-top:1.5rem}
+.res{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.res{animation:none}}
+.big{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.1}
+.sub{color:#555;font-size:.9rem;margin-bottom:1rem}
+.status{padding:12px 16px;border-radius:6px;font-weight:600;margin-bottom:1rem}
+.ok{background:#e8f4fa;color:#00527a;border:1px solid #0077b6}
+.bad{background:#fdecea;color:#a12622;border:1px solid #e74c3c}
+.bar{height:12px;background:#e9ecef;border-radius:6px;overflow:hidden;margin-bottom:1rem}
+.bar span{display:block;height:100%;background:#0077b6}
+.bar.over span{background:#e74c3c}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd}
+td{padding:10px 12px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#fafafa}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;background:#f8f9fa!important}
+.note{font-size:.85rem;color:#555;background:#f8f9fa;border-radius:6px;padding:12px 16px;margin-top:1rem}
+.safety{margin:1.25rem 0;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00}
+.content ul,.content ol{padding-left:1.25rem}
+.content li{margin-bottom:.5rem}
+.formula{background:#f8f9fa;border-left:4px solid #0077b6;padding:12px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;margin:1rem 0;overflow-x:auto}
+details{border-bottom:1px solid #e0e0e0;padding:.5rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 1rem;color:#333}
+.related ul{list-style:none;padding:0;margin:0}
+.related li{margin:0;border-bottom:1px solid #eee}
+.related a{display:block;padding:12px 0;min-height:44px}
+.ad-slot{min-height:0;margin:0}
+footer{margin-top:3rem;padding:1.5rem 0 2rem;border-top:1px solid #eee;font-size:.9rem;color:#666;text-align:center}
+footer a{color:#666;text-decoration:underline;margin:0 .5rem;display:inline-block;min-height:44px;line-height:44px}
+@media (max-width:640px){.card{padding:1.25rem}h1{font-size:1.6rem}.two{grid-template-columns:1fr}.big{font-size:2rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/box-fill-calculator/">
+<meta property="og:title" content="Electrical Box Fill Calculator (NEC)">
+<meta property="og:description" content="Free box fill calculator for NEC 314.16. Count conductors, clamps, devices and grounds to check whether your electrical box is big enough.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<h1>Electrical Box Fill Calculator (NEC)</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>This box fill calculator checks whether an electrical box is large enough for the wiring you plan to put in it, using the volume-allowance method of NEC Section 314.16. Choose a box, enter your conductors, clamps, devices and grounds, and get the required volume in cubic inches.</p>
+
+<div class="card">
+<div class="diagram">
+<svg viewBox="0 0 400 232" role="img" id="dsvg" aria-label="Diagram of an electrical box showing how full it is. Press Calculate to update.">
+<title>Electrical box fill diagram</title>
+<line x1="86" y1="30" x2="110" y2="30" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line x1="86" y1="170" x2="110" y2="170" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line x1="92" y1="30" x2="92" y2="170" stroke="#0077b6" stroke-width="1.5"/>
+<polygon points="92,30 88,39 96,39" fill="#0077b6"/>
+<polygon points="92,170 88,161 96,161" fill="#0077b6"/>
+<text x="84" y="95" text-anchor="end" font-size="15" fill="#1a1a2e">Box volume</text>
+<text x="84" y="114" text-anchor="end" font-size="15" font-weight="700" fill="#1a1a2e" id="dVol">— in³</text>
+<rect x="112" y="168" width="156" height="0" id="dFill" fill="#0077b6" fill-opacity=".3"/>
+<rect x="110" y="30" width="160" height="140" rx="4" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<g stroke="#0077b6" stroke-width="3" stroke-linecap="round" fill="none"><path d="M150 6V70"/><path d="M190 6V70"/><path d="M230 6V70"/></g>
+<g id="dM" visibility="hidden">
+<line x1="112" y1="0" x2="278" y2="0" stroke="#1a1a2e" stroke-dasharray="5 3"/>
+<text x="282" y="-4" font-size="15" fill="#1a1a2e">Required</text>
+<text x="282" y="14" font-size="15" font-weight="700" fill="#1a1a2e" id="dR2"></text>
+</g>
+<text x="190" y="198" text-anchor="middle" font-size="15" fill="#1a1a2e" id="dName">Press Calculate to update</text>
+<text x="190" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#0077b6" id="dStat"></text>
+</svg>
+</div>
+
+<form id="f" novalidate>
+<div class="field">
+<label for="box">Box type (NEC Table 314.16(A) standard sizes)</label>
+<select id="box">
+<optgroup label="Round / octagonal">
+<option value="12.5">4 × 1¼ in. round/octagonal — 12.5 in³</option>
+<option value="15.5">4 × 1½ in. round/octagonal — 15.5 in³</option>
+<option value="21.5">4 × 2⅛ in. round/octagonal — 21.5 in³</option>
+</optgroup>
+<optgroup label="Square">
+<option value="18.0">4 × 1¼ in. square — 18.0 in³</option>
+<option value="21.0" selected>4 × 1½ in. square — 21.0 in³</option>
+<option value="30.3">4 × 2⅛ in. square — 30.3 in³</option>
+<option value="25.5">4-11/16 × 1¼ in. square — 25.5 in³</option>
+<option value="29.5">4-11/16 × 1½ in. square — 29.5 in³</option>
+<option value="42.0">4-11/16 × 2⅛ in. square — 42.0 in³</option>
+</optgroup>
+<optgroup label="Device">
+<option value="7.5">3 × 2 × 1½ in. device — 7.5 in³</option>
+<option value="8.0">3 × 2 × 1¾ in. device — 8.0 in³</option>
+<option value="10.0">3 × 2 × 2 in. device — 10.0 in³</option>
+<option value="10.5">3 × 2 × 2¼ in. device — 10.5 in³</option>
+<option value="12.5">3 × 2 × 2½ in. device — 12.5 in³</option>
+<option value="14.0">3 × 2 × 2¾ in. device — 14.0 in³</option>
+<option value="18.0">3 × 2 × 3½ in. device — 18.0 in³</option>
+<option value="10.3">4 × 2⅛ × 1½ in. device — 10.3 in³</option>
+<option value="13.0">4 × 2⅛ × 1⅞ in. device — 13.0 in³</option>
+<option value="14.5">4 × 2⅛ × 2⅛ in. device — 14.5 in³</option>
+</optgroup>
+<optgroup label="Masonry">
+<option value="14.0">3¾ × 2 × 2½ in. masonry — 14.0 in³</option>
+<option value="21.0">3¾ × 2 × 3½ in. masonry — 21.0 in³</option>
+</optgroup>
+<optgroup label="Other">
+<option value="custom">Custom — volume marked on the box</option>
+</optgroup>
+</select>
+</div>
+<div class="field hide" id="cvWrap">
+<label for="customVol">Marked box volume (in³)</label>
+<input type="number" id="customVol" min="0" step="0.1" inputmode="decimal" value="">
+<div class="errmsg" id="eVol" role="alert" hidden></div>
+</div>
+
+<div class="field">
+<div class="grid" role="group" aria-label="Conductors by AWG size">
+<div class="h">Wire size</div><div class="h">Conductors</div><div class="h">Looped, unbroken ≥12 in. (counts ×2)</div>
+<label class="g" for="c18">18 AWG<small>1.50 in³ each</small></label><input type="number" id="c18" min="0" step="1" inputmode="numeric" value="0"><input type="number" id="l18" min="0" step="1" inputmode="numeric" value="0" aria-label="18 AWG looped conductors">
+<label class="g" for="c16">16 AWG<small>1.75 in³ each</small></label><input type="number" id="c16" min="0" step="1" inputmode="numeric" value="0"><input type="number" id="l16" min="0" step="1" inputmode="numeric" value="0" aria-label="16 AWG looped conductors">
+<label class="g" for="c14">14 AWG<small>2.00 in³ each</small></label><input type="number" id="c14" min="0" step="1" inputmode="numeric" value="0"><input type="number" id="l14" min="0" step="1" inputmode="numeric" value="0" aria-label="14 AWG looped conductors">
+<label class="g" for="c12">12 AWG<small>2.25 in³ each</small></label><input type="number" id="c12" min="0" step="1" inputmode="numeric" value="4"><input type="number" id="l12" min="0" step="1" inputmode="numeric" value="0" aria-label="12 AWG looped conductors">
+<label class="g" for="c10">10 AWG<small>2.50 in³ each</small></label><input type="number" id="c10" min="0" step="1" inputmode="numeric" value="0"><input type="number" id="l10" min="0" step="1" inputmode="numeric" value="0" aria-label="10 AWG looped conductors">
+<label class="g" for="c8">8 AWG<small>3.00 in³ each</small></label><input type="number" id="c8" min="0" step="1" inputmode="numeric" value="0"><input type="number" id="l8" min="0" step="1" inputmode="numeric" value="0" aria-label="8 AWG looped conductors">
+<label class="g" for="c6">6 AWG<small>5.00 in³ each</small></label><input type="number" id="c6" min="0" step="1" inputmode="numeric" value="0"><input type="number" id="l6" min="0" step="1" inputmode="numeric" value="0" aria-label="6 AWG looped conductors">
+</div>
+<p class="hint">Count each insulated conductor that enters the box and is spliced, terminated or passes through, not each cable (a 12/2 cable = 2 conductors). Enter a looped or coiled unbroken conductor of 12 in. or more only in the right-hand column, where it counts twice. Leave out bare grounds (entered below) and pigtails that never leave the box.</p>
+<div class="errmsg" id="eCond" role="alert" hidden></div>
+</div>
+
+<div class="two field">
+<div>
+<label for="egc">Largest equipment grounding conductor</label>
+<select id="egc">
+<option value="0">None in box</option>
+<option value="14">14 AWG</option>
+<option value="12" selected>12 AWG</option>
+<option value="10">10 AWG</option>
+<option value="8">8 AWG</option>
+<option value="6">6 AWG</option>
+</select>
+</div>
+<div>
+<label for="egcN">Grounds / bonding jumpers in box</label>
+<input type="number" id="egcN" min="0" step="1" inputmode="numeric" value="2">
+<p class="hint">Bare grounds from every cable plus any jumpers. Ignored if “None”.</p>
+</div>
+</div>
+<div class="field">
+<label for="egcX">Additional isolated-ground sets</label>
+<input type="number" id="egcX" min="0" step="1" inputmode="numeric" value="0">
+<p class="hint">Rare (NEC 250.146(D)). Each set adds one more full allowance, sized here at your largest ground.</p>
+<div class="errmsg" id="eEgc" role="alert" hidden></div>
+</div>
+
+<div class="two field">
+<div>
+<label for="dev">Device yokes (count per gang)</label>
+<input type="number" id="dev" min="0" step="1" inputmode="numeric" value="1">
+<p class="hint">Switch, receptacle, dimmer: one per yoke. A device wider than a standard 2 in. device counts once for every gang it needs, so a double-wide device is 2.</p>
+</div>
+<div>
+<label for="devSz">Largest conductor connected to the devices</label>
+<select id="devSz">
+<option value="0" selected>Largest in box (conservative)</option>
+<option value="18">18 AWG</option>
+<option value="16">16 AWG</option>
+<option value="14">14 AWG</option>
+<option value="12">12 AWG</option>
+<option value="10">10 AWG</option>
+<option value="8">8 AWG</option>
+<option value="6">6 AWG</option>
+</select>
+<p class="hint">NEC sizes each yoke by the largest conductor connected to it.</p>
+</div>
+</div>
+<div class="field">
+<label for="sup">Luminaire studs / hickeys</label>
+<input type="number" id="sup" min="0" step="1" inputmode="numeric" value="0">
+<p class="hint">Count once per type of fitting.</p>
+<div class="errmsg" id="eOther" role="alert" hidden></div>
+</div>
+
+<div class="field"><label class="chk" for="clamps"><input type="checkbox" id="clamps" checked> Box has internal cable clamps</label></div>
+
+<button type="submit" class="main" id="calcBtn">Calculate Box Fill</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+<p class="note">Follows the NEC 314.16 counting rules as worded in the 2020 and 2023 editions. Older editions (2017 and earlier) count all equipment grounds as a single allowance, so this tool is equal or more conservative there. Local codes and adopted editions vary. This is an estimate, not a permit, inspection or engineering approval. Each line is rounded up to the next 0.01 in³, so the table always adds up to the total.</p>
+</div>
+
+<aside class="safety" role="note">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician for electrical work. See our <a href="/terms/">terms</a>.</aside>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/box-fill-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Electrical Box Fill Calculator (NEC)&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/box-fill-calculator/&quot;&gt;Electrical Box Fill Calculator (NEC)&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/box-fill-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<div class="content">
+<h2>How to Use This Box Fill Calculator</h2>
+<p>Pick your box from the standard list, or choose “Custom” and type the volume stamped inside the box. Enter how many conductors of each AWG size enter the box, then add grounds, internal clamps, luminaire studs and device yokes. Press Calculate to see the required volume in cubic inches, the percentage of the box used, a line-by-line table, and the smallest boxes of the same type that would fit if yours is overfilled.</p>
+
+<h2>Why This Matters</h2>
+<p>Overfilled boxes are one of the most common rough-in inspection failures, and one of the quiet causes of electrical trouble. Cramming conductors into a box that is too small forces tight bends, pinches insulation against sharp metal edges, and traps heat, which can shorten the life of the wiring and make connections harder to make up properly.</p>
+<p>The numbers add up faster than most people expect. A 3 × 2 × 2½ in. device box holds 12.5 in³. A single receptacle fed by two 12/2 cables needs four conductors (9.00 in³), a ground allowance (2.25 in³) and the device yoke (4.50 in³), which already totals 15.75 in³ before counting any clamps. That box is overfilled.</p>
+<p>Electricians run this calculation when swapping a switch for a smart dimmer, adding a cable to an existing box, choosing a deeper box in a remodel, or planning kitchen and bath rough-in where many cables meet. Homeowners benefit as well, because the inspector will count, and an undersized box is far cheaper to fix before the drywall goes up.</p>
+
+<h2>How It's Calculated</h2>
+<p>NEC 314.16(B) gives every item in a box a volume allowance based on wire size from Table 314.16(B). The required volume is the sum of those allowances:</p>
+<div class="formula">Required = Σ(conductors × allowance) + clamps + fittings + (yokes × 2 × allowance) + grounds</div>
+<div class="tw" tabindex="0" role="region" aria-label="Allowance per conductor table"><table>
+<thead><tr><th>Wire size</th><th class="n">Allowance per conductor (in³)</th></tr></thead>
+<tbody>
+<tr><td>18 AWG</td><td class="n">1.50</td></tr>
+<tr><td>16 AWG</td><td class="n">1.75</td></tr>
+<tr><td>14 AWG</td><td class="n">2.00</td></tr>
+<tr><td>12 AWG</td><td class="n">2.25</td></tr>
+<tr><td>10 AWG</td><td class="n">2.50</td></tr>
+<tr><td>8 AWG</td><td class="n">3.00</td></tr>
+<tr><td>6 AWG</td><td class="n">5.00</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Conductors:</strong> each conductor that originates outside the box and is spliced or terminated inside counts once. An unbroken conductor that passes through counts once, or twice if it is a loop or coil at least twice the free length required by NEC 300.14 (12 in.).</li>
+<li><strong>Clamps:</strong> one or more internal cable clamps together count as one allowance, based on the largest conductor present in the box.</li>
+<li><strong>Luminaire studs and hickeys:</strong> one allowance for each type of fitting, based on the largest conductor in the box.</li>
+<li><strong>Devices:</strong> each yoke or strap counts as two allowances, based on the largest conductor connected to a device on that yoke. A device wider than a single 2 in. device box gets a double allowance for each gang it needs. By default this tool uses the largest conductor in the box, the conservative choice; the device selector lets you use the actual connected size.</li>
+<li><strong>Equipment grounds:</strong> up to four grounding conductors and bonding jumpers share one allowance, sized by the largest. Each one beyond four adds 0.25 allowance. A separate isolated-ground set adds one more full allowance, sized by the largest ground in that set.</li>
+<li><strong>Not counted:</strong> wire connectors, and any conductor (such as a pigtail) that does not leave the box. The conductor it splices to still counts. NEC also exempts certain grounds and small fixture wires that come from a domed luminaire or canopy and end in the box, so leave those out.</li>
+</ul>
+<p>Each line is rounded up to 0.01 in³, and the lines are added. If the required volume is no more than the box volume, the box passes. This tool covers 18 through 6 AWG; larger conductors fall under NEC 314.28.</p>
+
+<h2>Worked Example</h2>
+<p>You are installing a receptacle in a 4 × 1½ in. square box (21.0 in³) with two 12/2 NM cables, internal clamps and bare grounds. These are the tool's default inputs.</p>
+<ol>
+<li>Conductors: two 12/2 cables give 4 insulated 12 AWG conductors. 4 × 2.25 = <strong>9.00 in³</strong>.</li>
+<li>Grounds: two bare grounds are fewer than four, so they share one 12 AWG allowance = <strong>2.25 in³</strong>.</li>
+<li>Clamps: one allowance at the largest conductor (12 AWG) = <strong>2.25 in³</strong>.</li>
+<li>Device: one receptacle yoke counts twice. 2 × 2.25 = <strong>4.50 in³</strong>.</li>
+<li>Total required: 9.00 + 2.25 + 2.25 + 4.50 = <strong>18.00 in³</strong>.</li>
+</ol>
+<p>The box holds 21.00 in³, so 3.00 in³ remain (85.7% full). It passes, though the tool flags it as over 80%. Now add a third 12/2 cable for a feed-through: that is 2 more conductors (+4.50 in³), and the third ground still shares the single allowance, so the total becomes 22.50 in³. That exceeds 21.0, so the box fails. The tool then suggests larger square boxes, starting with the 4-11/16 × 1¼ in. square (25.5 in³) and the deeper 4-11/16 × 1½ in. (29.5 in³).</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Count conductors, not cables.</strong> A 14/3 cable has three insulated conductors plus a ground, and each of the three gets a full allowance.</li>
+<li><strong>Don't forget the device.</strong> A receptacle or switch yoke counts as two conductors, which is the item most often missed. A wide device needs one pair per gang.</li>
+<li><strong>Mixed wire sizes matter.</strong> One 10 AWG conductor raises the allowance for every clamp and fitting in the box to 2.50 in³ each. Devices are sized by the largest conductor connected to them, so use the device selector if your large conductor does not land on the yoke.</li>
+<li><strong>Use the marked volume when there is one.</strong> Extension rings and some plaster rings are stamped with their volume, and that volume can be added to the box beneath it. Always follow the marking on the product.</li>
+<li><strong>Leave some headroom.</strong> A box that passes at 98% is legal but miserable to wire. If you are above about 80%, consider a deeper box, and remember wire connectors still take physical room.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How do I calculate box fill?</summary><p>Add a volume allowance for every conductor, clamp, fitting, device yoke and ground in the box, using Table 314.16(B). Compare the total with the box volume in cubic inches. If the total is higher, you need a bigger box.</p></details>
+<details><summary>How many 12 AWG wires fit in a standard box?</summary><p>By volume alone, a 3 × 2 × 2½ in. device box (12.5 in³) holds five 12 AWG conductors, and a 4 × 1½ in. square box (21.0 in³) holds nine. Those figures ignore clamps, grounds and devices, which reduce the real number considerably.</p></details>
+<details><summary>Do ground wires count in box fill?</summary><p>Yes. In the 2020 and 2023 NEC, up to four grounds and bonding jumpers share one allowance based on the largest, and each additional one adds 0.25 allowance. An additional isolated-ground set gets its own full allowance. Older editions counted all grounds as one allowance.</p></details>
+<details><summary>Does a receptacle or switch count as a wire in box fill?</summary><p>Yes. Each yoke or strap with one or more devices counts as two allowances at the size of the largest conductor connected to it. A device wider than a single 2 in. device counts double for each gang it needs.</p></details>
+<details><summary>Do wire nuts count toward box fill?</summary><p>No. Wire connectors are not counted in the NEC volume calculation, although they still take up physical space. Pigtails that start and end inside the box are not counted either.</p></details>
+<details><summary>What can I do if my box is overfilled?</summary><p>Switch to a deeper or larger box, add a marked-volume extension ring, or move a splice to another box. Never compress the extra wiring in and hope for the best, since an overfilled box can fail inspection and overheat.</p></details>
+</div>
+
+<div class="related content">
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/cable-tray-fill-sizing-calculator/">Cable Tray Fill &amp; Sizing Calculator</a></li>
+<li><a href="/conduit-fill-calculator/">Conduit Fill Calculator</a></li>
+<li><a href="/electrical-load-calculator/">Electrical Load &amp; Circuit Breaker Calculator</a></li>
+<li><a href="/water-heater-size-calculator/">Water Heater Size Calculator (Tank Gallons &amp; First Hour Rating)</a></li>
+<li><a href="/acreage-calculator/">Acreage Calculator</a></li>
+<li><a href="/gutter-installation-cost-calculator/">Gutter Installation Cost Calculator</a></li>
+</ul>
+</div>
+
+<nav class="cluster-nav" aria-label="More Electrical &amp; Lighting Calculators" style="max-width:640px;margin:2rem auto;padding:0 1.5rem"><h2 style="font-size:1.1rem;margin-bottom:.5rem">More Electrical &amp; Lighting Calculators</h2><ul style="padding-left:1.1rem;line-height:1.9"><li><a href="/cable-tray-fill-sizing-calculator/">Cable Tray Fill &amp; Sizing Calculator</a></li><li><a href="/conduit-fill-calculator/">Conduit Fill Calculator</a></li><li><a href="/electrical-load-calculator/">Electrical Load &amp; Circuit Breaker Calculator</a></li><li><a href="/recessed-lighting-layout-spacing-calculator/">Ceiling Recessed Lighting Layout Calculator</a></li><li><a href="/generator-size-calculator/">Generator Size Calculator (Standby &amp; Portable)</a></li><li><a href="/generator-transfer-switch-load-calculator/">Generator Transfer Switch Load Calculator</a></li><li><a href="/wire-gauge-ampacity-calculator/">Wire Gauge &amp; Ampacity Calculator</a></li><li><a href="/electrical-calculators/"><strong>All Electrical &amp; Lighting calculators →</strong></a></li></ul></nav>
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer>
+<div><a href="/about/">About</a> | <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> | <a href="/contact/">Contact</a></div>
+<div>© <span id="yr">2025</span> toolwick.com</div>
+</footer>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var AW={18:1.5,16:1.75,14:2,12:2.25,10:2.5,8:3,6:5};
+var G=[18,16,14,12,10,8,6];
+var lastText='';
+$('yr').textContent=new Date().getFullYear();
+function fmt(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function clearErr(){
+  document.querySelectorAll('.err').forEach(function(e){e.classList.remove('err');e.removeAttribute('aria-invalid')});
+  document.querySelectorAll('.errmsg').forEach(function(e){e.hidden=true;e.textContent=''});
+}
+function flag(ids,msgId,msg){
+  ids.forEach(function(i){var e=$(i);e.classList.add('err');e.setAttribute('aria-invalid','true')});
+  var m=$(msgId);m.hidden=false;m.textContent=msg;
+}
+function toInt(s){s=s.trim();if(s==='')return 0;var n=Number(s);return(Number.isInteger(n)&&n>=0&&n<=500)?n:NaN}
+function dia(s){
+  var f=$('dFill'),g=$('dM');
+  if(!s){
+    f.setAttribute('height',0);f.setAttribute('y',168);g.setAttribute('visibility','hidden');
+    $('dVol').textContent='— in³';$('dName').textContent='Press Calculate to update';$('dStat').textContent='';
+    $('dsvg').setAttribute('aria-label','Diagram of an electrical box showing how full it is. Press Calculate to update.');
+    return;
+  }
+  var p=Math.min(s.pct,100)/100,h=140*p-2;if(h<0)h=0;
+  var my=Math.min(170-140*p,152);
+  f.setAttribute('height',h);f.setAttribute('y',168-h);
+  f.setAttribute('fill',s.ok?'#0077b6':'#e74c3c');
+  g.setAttribute('transform','translate(0,'+my+')');g.setAttribute('visibility','visible');
+  $('dVol').textContent=fmt(s.vol)+' in³';
+  $('dR2').textContent=fmt(s.req)+' in³';
+  $('dName').textContent=s.name;
+  $('dStat').textContent=fmt(s.pct,0)+'% full — '+(s.ok?'fits':'OVERFILLED');
+  $('dStat').setAttribute('fill',s.ok?'#0077b6':'#c0392b');
+  $('dsvg').setAttribute('aria-label','Electrical box '+s.name+' with '+fmt(s.vol)+' cubic inches. Required fill '+fmt(s.req)+' cubic inches, '+fmt(s.pct,0)+' percent. '+(s.ok?'Fits.':'Overfilled.'));
+}
+function names(arr){
+  var seen={},out=[];
+  arr.forEach(function(o){if(!seen[o.n]&&out.length<3){seen[o.n]=1;out.push(o.n+' ('+fmt(o.v,1)+' in³)')}});
+  return out.join('; ');
+}
+function calc(){
+  clearErr();
+  var sel=$('box'),vol=NaN,name='';
+  if(sel.value==='custom'){
+    var s=$('customVol').value.trim(),n=Number(s);
+    if(s===''||!isFinite(n)||n<=0||n>5000){flag(['customVol'],'eVol','Enter the volume marked on the box, between 0.1 and 5,000 in³.')}
+    else{vol=n;name='Marked-volume box'}
+  }else{vol=parseFloat(sel.value);name=sel.options[sel.selectedIndex].text.split(' — ')[0]}
+  var cnt={},bad=[],L=0;
+  G.forEach(function(g){
+    var a=toInt($('c'+g).value),b=toInt($('l'+g).value);
+    if(a!==a)bad.push('c'+g);
+    if(b!==b)bad.push('l'+g);
+    if(a===a&&b===b){cnt[g]=[a,b];if(a+b>0)L=g}
+  });
+  if(bad.length)flag(bad,'eCond','Use whole numbers from 0 to 500 in the highlighted fields.');
+  else if(!L)flag(['c12'],'eCond','Enter at least one conductor that enters the box.');
+  var dev=toInt($('dev').value),sup=toInt($('sup').value),ex=toInt($('egcX').value),en=toInt($('egcN').value),ob=[];
+  if(dev!==dev)ob.push('dev');if(sup!==sup)ob.push('sup');
+  if(ob.length)flag(ob,'eOther','Use whole numbers from 0 to 500 in the highlighted fields.');
+  var eg=Number($('egc').value),ge=[];
+  if(ex!==ex)ge.push('egcX');
+  if(eg>0&&en!==en)ge.push('egcN');
+  if(ge.length)flag(ge,'eEgc','Use whole numbers from 0 to 500 in the highlighted fields.');
+  else if(eg===0&&ex>0)flag(['egc'],'eEgc','Choose a grounding conductor size for the isolated-ground sets.');
+  else if(eg>0&&en===0)flag(['egcN'],'eEgc','Enter how many grounds are in the box, or choose “None in box”.');
+  var A=0,dA=0;
+  if(L){
+    A=AW[L];
+    if(eg>0&&en>0&&AW[eg]>A)A=AW[eg];
+    var ds=Number($('devSz').value);
+    dA=A;
+    if(ds>0){
+      if(dev>0&&AW[ds]>A)flag(['devSz'],'eOther','That conductor size is larger than anything entered for this box. Add it to the conductor counts or pick a smaller size.');
+      else dA=AW[ds];
+    }
+  }
+  var firstErr=document.querySelector('.err');
+  if(firstErr||!(vol>0)){
+    $('results').innerHTML='';dia(null);
+    if(firstErr)firstErr.focus();
+    return;
+  }
+  var rows=[];
+  G.forEach(function(g){
+    var a=cnt[g][0],b=cnt[g][1],q=a+2*b;
+    if(q)rows.push([g+' AWG conductors'+(b?' ('+a+' + '+b+' loop'+(b>1?'s':'')+' × 2)':''),q,AW[g]]);
+  });
+  if($('clamps').checked)rows.push(['Internal cable clamps (one allowance)',1,A]);
+  if(sup)rows.push(['Luminaire studs / hickeys',sup,A]);
+  if(dev)rows.push(['Device yokes ('+dev+' × 2)',2*dev,dA]);
+  if(eg>0&&en>0){
+    rows.push(['Equipment grounds (first four share one allowance)',1,AW[eg]]);
+    if(en>4)rows.push(['Grounds beyond four ('+(en-4)+' × 0.25)',(en-4)*0.25,AW[eg]]);
+    if(ex)rows.push(['Isolated-ground sets ('+ex+' × 1)',ex,AW[eg]]);
+  }
+  var tr='',txt=[],cents=0;
+  rows.forEach(function(r){
+    var c=Math.ceil(r[1]*r[2]*100-1e-9);cents+=c;
+    tr+='<tr><td>'+r[0]+'</td><td class="n">'+(Number.isInteger(r[1])?fmt(r[1],0):fmt(r[1]))+'</td><td class="n">'+fmt(r[2])+'</td><td class="n">'+fmt(c/100)+'</td></tr>';
+    txt.push('  '+r[0]+': '+fmt(c/100)+' in³');
+  });
+  var req=cents/100;
+  var ok=req<=vol+1e-9,pct=req/vol*100,rem=vol-req;
+  var fam=sel.value==='custom'?'':sel.options[sel.selectedIndex].parentNode.label;
+  var all=[].slice.call(sel.options).filter(function(o){return o.value!=='custom'}).map(function(o){return{v:parseFloat(o.value),n:o.text.split(' — ')[0],f:o.parentNode.label}}).sort(function(a,b){return a.v-b.v});
+  var rec='';
+  if(!ok){
+    var fit=all.filter(function(o){return o.v>=req-1e-9});
+    var same=fam?fit.filter(function(o){return o.f===fam}):[];
+    if(same.length)rec='Smallest standard '+fam.toLowerCase()+' boxes that fit: '+names(same)+'.';
+    else if(fit.length)rec=(fam?'No larger standard '+fam.toLowerCase()+' box is big enough. Other box types that fit by volume: ':'Standard boxes that fit by volume: ')+names(fit)+'.';
+    else rec='Required volume exceeds every standard box listed. Use a larger marked-volume box or a pull/junction box sized under NEC 314.28.';
+    if(fit.length)rec+=' A marked-volume extension ring can also add capacity. Check that the shape and depth suit your application.';
+  }else if(pct>80)rec='This box is over 80% full. It is allowed, but consider the next larger box for easier, safer wiring.';
+  var statusTxt=ok?'✔ Fits: '+fmt(pct,1)+'% of the box is used, '+fmt(rem)+' in³ to spare.':'✖ Overfilled: needs '+fmt(req-vol)+' in³ more than the box provides ('+fmt(pct,1)+'% of capacity).';
+  lastText='Box fill (NEC 314.16, 2020/2023 wording)\nBox: '+name+' — '+fmt(vol)+' in³\n'+txt.join('\n')+'\nRequired volume: '+fmt(req)+' in³\nResult: '+statusTxt.replace(/^[✔✖] /,'')+(rec?'\n'+rec:'')+'\nEstimate only; verify with local code and your inspector. Source: toolwick.com/box-fill-calculator/';
+  var html='<div class="res"><div class="big">'+fmt(req)+' in³</div><div class="sub">minimum box volume required (rounded up)</div>'
+   +'<div class="status '+(ok?'ok':'bad')+'">'+statusTxt+'</div>'
+   +'<div class="bar'+(ok?'':' over')+'" aria-hidden="true"><span style="width:'+Math.min(pct,100)+'%"></span></div>'
+   +'<p style="margin-bottom:.25rem"><strong>Box:</strong> '+name+' — '+fmt(vol)+' in³</p>'
+   +'<p style="margin-bottom:.25rem"><strong>Largest conductor present:</strong> '+fmt(A)+' in³ allowance (used for clamps and fittings)</p>'
+   +(rec?'<p style="font-size:.9rem;color:#333;margin-top:.75rem">'+rec+'</p>':'')
+   +'<div class="tw" tabindex="0" role="region" aria-label="Box fill breakdown table"><table><thead><tr><th>Item</th><th class="n">Allowances</th><th class="n">In³ each</th><th class="n">Volume (in³)</th></tr></thead><tbody>'+tr
+   +'</tbody><tfoot><tr><td colspan="3">Total required</td><td class="n">'+fmt(req)+'</td></tr></tfoot></table></div>'
+   +'<button type="button" class="copy" id="copyBtn">Copy results</button></div>';
+  $('results').innerHTML=html;
+  dia({pct:pct,req:req,vol:vol,name:name,ok:ok});
+}
+$('f').addEventListener('submit',function(e){e.preventDefault();requestAnimationFrame(calc)});
+$('box').addEventListener('change',function(){$('cvWrap').classList.toggle('hide',this.value!=='custom')});
+$('results').addEventListener('click',function(e){
+  if(e.target.id!=='copyBtn')return;
+  var b=e.target;
+  function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy results'},2000)}
+  function fb(){var t=document.createElement('textarea');t.value=lastText;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(t);done()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fb)}else fb();
+});
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
