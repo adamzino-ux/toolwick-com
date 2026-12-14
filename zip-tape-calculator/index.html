@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZIP System Tape Calculator (Rolls for Sheathing Seams) | Toolwick</title>
+<meta name="description" content="Free zip tape calculator: enter wall length, height and openings to estimate feet of ZIP System tape and how many rolls to buy for sheathing seams.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://toolwick.com/zip-tape-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ZIP System Tape Calculator (Rolls for Sheathing Seams)", "url": "https://toolwick.com/zip-tape-calculator/", "description": "Free zip tape calculator: enter wall length, height and openings to estimate feet of ZIP System tape and how many rolls to buy for sheathing seams.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "ZIP System Tape Calculator (Rolls for Sheathing Seams)", "item": "https://toolwick.com/zip-tape-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many rolls of ZIP tape do I need for a house?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on wall area, panel size and the number of openings. Panel seams alone run about 0.35 to 0.4 linear feet of tape per square foot of wall for 4×8 panels. Corners, openings and waste push that to roughly 0.5 to 0.7. The default example (120 ft of 9-ft wall, 10 openings) needs about 0.57 ft per square foot, or 7 rolls of 90-ft tape."}}, {"@type": "Question", "name": "How wide is ZIP System tape?", "acceptedAnswer": {"@type": "Answer", "text": "The standard ZIP System flashing tape is 3.75 inches wide and commonly sold in 90-ft rolls. Stretch tape for corners and penetrations is a different product with its own width and roll length. Check your package and use the custom length field if needed."}}, {"@type": "Question", "name": "Do I have to tape every seam on ZIP sheathing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The manufacturer's instructions call for sealing all panel joints so the sheathing works as the weather barrier. A joint left untaped can let water behind the siding."}}, {"@type": "Question", "name": "Does panel orientation change how much tape I need?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Vertical panels give long vertical seams and one horizontal seam per extra panel row, while horizontal panels give long horizontal seams and short staggered butt joints. The comparison table shows both for every panel size. Panels at least as long as your wall height cut the horizontal seams."}}, {"@type": "Question", "name": "How much waste should I allow for ZIP tape?", "acceptedAnswer": {"@type": "Answer", "text": "10% is a sensible default for a simple wall. Use 15–20% for walls with many openings, gables or short wall segments, since tape is easy to waste on cuts, overlaps and mistakes. The slider ranges from 5% to 30% and defaults to 10%."}}, {"@type": "Question", "name": "Can I use this calculator for window flashing tape?", "acceptedAnswer": {"@type": "Answer", "text": "It estimates tape along the perimeter of each opening, which is a reasonable starting point. Flashing details differ by window type and manufacturer, so follow their instructions and add extra for sills, head flashing and stretch-tape corners."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:.5rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.75rem;line-height:1.25;margin:1.5rem 0 .75rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:1.5rem 0 2rem}
+.diag{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:1.5rem}
+.diag svg{display:block;width:100%;height:auto}
+.cap{font-size:.85rem;color:#555;margin:.5rem 0 0}
+.g{display:grid;grid-template-columns:1fr;gap:1rem}
+.full{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:48px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:1rem;color:#1a1a2e;background:#fff}
+input[type=range]{padding:0;border:0;min-height:44px;accent-color:#0077b6}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.err{border-color:#e74c3c}
+.msg{color:#c0392b;font-size:.85rem;margin-top:.25rem}
+.hint{font-size:.8rem;color:#666;margin-top:.25rem}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;min-height:48px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-weight:600;font-size:1rem;margin-top:1.5rem}
+.btn:hover{background:#006299}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;min-height:44px;padding:8px 16px;font-size:.9rem;margin-top:1rem;width:100%}
+#results{opacity:0;transition:opacity .3s ease}
+#results.in{opacity:1}
+.rs{margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e0e0e0}
+.big{font-size:2.6rem;font-weight:800;color:#0077b6;line-height:1.1}
+.sub{color:#444;margin:.5rem 0 1rem}
+.tw{overflow-x:auto;margin:.5rem 0 1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e5e5e5}
+tr:nth-child(even) td{background:#fafafa}
+.n,th.n{text-align:right}
+.cur td,.tot td{font-weight:700}
+h3{font-size:1rem;margin:1.25rem 0 .25rem}
+.bar{height:12px;background:#e8eef2;border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:#0077b6}
+.note{background:#f8f9fa;border-left:4px solid #0077b6;padding:1rem;font-size:.88rem;color:#444;margin-top:1.25rem}
+.safety{margin:1.25rem 0;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e5e5e5}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details p{color:#333}
+ul,ol{padding-left:1.25rem}
+li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0;margin:0 0 1rem}
+.rel li{margin:0}
+.rel a{display:block;padding:10px 0;min-height:44px;border-bottom:1px solid #eee}
+footer{background:#f8f9fa;margin-top:2rem;padding:1.5rem 0;font-size:.9rem;color:#555}
+footer a{color:#0077b6;text-decoration:underline}
+footer p{margin:.5rem 0}
+@media(min-width:641px){.g{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.card{padding:1.25rem}.big{font-size:2.2rem}h1{font-size:1.5rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/zip-tape-calculator/">
+<meta property="og:title" content="ZIP System Tape Calculator (Rolls for Sheathing Seams)">
+<meta property="og:description" content="Free zip tape calculator: enter wall length, height and openings to estimate feet of ZIP System tape and how many rolls to buy for sheathing seams.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<div class="wrap">
+<h1>ZIP Tape Calculator — Rolls of ZIP System Tape for Sheathing Seams</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>This zip tape calculator estimates how many rolls of ZIP System tape you need to seal the panel seams on your wall sheathing. Enter wall length, height, panel size and openings to get linear feet of tape, a waste allowance and a roll count that is always rounded up.</p>
+
+<div class="card">
+<div class="diag">
+<svg id="svg" viewBox="0 0 520 270" role="img" aria-label="Wall elevation showing sheathing panel seams to be taped">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a2e"/></marker></defs>
+<g id="dg"></g>
+</svg>
+<p class="cap" id="cap">Blue lines are the seams you tape.</p>
+</div>
+
+<form id="f" novalidate>
+<div class="g">
+<div><label for="len">Total wall length (ft)</label><input id="len" type="number" inputmode="decimal" step="any" min="0" value="120" aria-describedby="lenE"><div class="hint">All exterior walls added together</div><div class="msg" id="lenE"></div></div>
+<div><label for="ht">Wall height per story (ft)</label><input id="ht" type="number" inputmode="decimal" step="any" min="0" value="9" aria-describedby="htE"><div class="msg" id="htE"></div></div>
+<div><label for="stories">Number of stories</label><input id="stories" type="number" inputmode="numeric" step="1" min="1" value="1" aria-describedby="storiesE"><div class="msg" id="storiesE"></div></div>
+<div><label for="corners">Corner seams to tape</label><input id="corners" type="number" inputmode="numeric" step="1" min="0" value="4" aria-describedby="cornersE"><div class="msg" id="cornersE"></div></div>
+<div><label for="panel">Panel size</label><select id="panel"><option value="8">4 × 8 ft</option><option value="9">4 × 9 ft</option><option value="10">4 × 10 ft</option></select></div>
+<div><label for="orient">Panel orientation</label><select id="orient"><option value="v">Vertical (long edge up)</option><option value="h">Horizontal (long edge across)</option></select></div>
+<div><label for="opens">Windows and doors (count)</label><input id="opens" type="number" inputmode="numeric" step="1" min="0" value="10" aria-describedby="opensE"><div class="msg" id="opensE"></div></div>
+<div><label for="ow">Average opening width (ft)</label><input id="ow" type="number" inputmode="decimal" step="any" min="0" value="3" aria-describedby="owE"><div class="msg" id="owE"></div></div>
+<div><label for="oh">Average opening height (ft)</label><input id="oh" type="number" inputmode="decimal" step="any" min="0" value="4" aria-describedby="ohE"><div class="msg" id="ohE"></div></div>
+<div><label for="roll">Tape roll size</label><select id="roll"><option value="90">Standard 3.75 in tape, 90 ft roll</option><option value="60">Stretch tape, 60 ft roll</option><option value="custom">Custom length</option></select></div>
+<div id="custWrap" hidden><label for="cust">Custom roll length (ft)</label><input id="cust" type="number" inputmode="decimal" step="any" min="0" value="90" aria-describedby="custE"><div class="msg" id="custE"></div></div>
+<div><label for="price">Price per roll (optional)</label><input id="price" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" aria-describedby="priceE"><div class="msg" id="priceE"></div></div>
+<div class="full"><label for="waste">Waste and overlap allowance: <output id="wv" for="waste">10%</output></label><input id="waste" type="range" min="5" max="30" step="1" value="10"><div class="ticks"><span>5%</span><span>30%</span></div></div>
+</div>
+<button type="submit" class="btn">Calculate Tape Rolls</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<div class="safety" role="note">Estimates for planning only. Building codes and conditions vary by location. Follow the current manufacturer installation instructions and check with your local building department. This is not engineering, permit or inspection approval.</div>
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/zip-tape-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;ZIP System Tape Calculator (Rolls for Sheathing Seams)&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/zip-tape-calculator/&quot;&gt;ZIP System Tape Calculator (Rolls for Sheathing Seams)&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/zip-tape-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<h2>How to Use This ZIP Tape Calculator</h2>
+<p>Start with the wall: enter the total length of the exterior walls you are sheathing and the wall height for one story, then the number of stories. Choose your panel size (4×8, 4×9 or 4×10 ft) and whether the panels run vertically or horizontally, then add the number of corners and window or door openings, and set a waste allowance. The calculator returns total linear feet of tape, the number of rolls to buy (always rounded up), a seam-by-seam breakdown, and a comparison of every panel size and orientation so you can see which layout needs the least tape.</p>
+
+<h2>Why This Matters</h2>
+<p>Running out of tape on the day the crew finishes sheathing is a classic job-site delay, and a second trip to the supply yard can cost more than the tape itself. A weather barrier is only as good as its seams. ZIP System panels rely on tape across every joint to act as the water-resistive barrier, so a skipped seam or a half-covered corner gives rain a path behind the siding. Over-ordering is not free either, because tape is sold by the roll and a production builder buying for dozens of houses feels every extra roll.</p>
+<p>People use a zip tape calculator when pricing a bid, ordering for a one-story ranch with 120 ft of perimeter, or deciding whether 4×9 panels are worth the upgrade. On a 9-ft wall, vertical 4×9 sheets remove the horizontal seam entirely. On a 120-ft perimeter that is 120 ft of tape, or about one and a third rolls of 90-ft tape, saved before waste. DIYers building a shed, garage or addition get the same benefit: an accurate count means one trip instead of three. Taller walls, multiple stories and lots of windows push the number up quickly, which is why a quick estimate beats guessing.</p>
+
+<h2>How It's Calculated</h2>
+<p>The tool adds up the length of every seam you need to cover, adds a waste allowance, and divides by the roll length. It follows the common rule of thumb that every panel joint is taped, with panels 4 ft wide and 8, 9 or 10 ft long. It is a material estimate, not a code calculation, and the horizontal-panel case is an approximation (explained below).</p>
+<ul>
+<li><strong>Vertical panels, vertical joints</strong> = (ceil(wall length ÷ 4) − 1) × wall height × stories.</li>
+<li><strong>Vertical panels, horizontal seams</strong> = (ceil(wall height ÷ panel length) − 1) runs per story, each as long as the wall.</li>
+<li><strong>Horizontal panels, horizontal seams</strong> = (ceil(wall height ÷ 4) − 1) runs per story, each as long as the wall.</li>
+<li><strong>Horizontal panels, butt joints</strong> = ceil(wall length ÷ panel length) × wall height × stories. Real butt joints are short, staggered 4-ft pieces, one per panel row. Adding them up gives about the same total length as full-height joints, and rounding the joint count up covers the stagger. Treat this as an approximation, not a cut list.</li>
+<li><strong>Story lines</strong> = (stories − 1) runs, each as long as the wall.</li>
+<li><strong>Corners</strong> = corner count × wall height × stories.</li>
+<li><strong>Openings</strong> = count × 2 × (width + height).</li>
+<li><strong>Total tape</strong> = sum of the above × (1 + waste %). <strong>Rolls</strong> = ceil(total ÷ roll length).</li>
+</ul>
+<p>Every choice leans toward more tape: openings are not subtracted from the wall length, partial panels count as full panels, and rolls are rounded up. Local codes vary, and the weather-resistive barrier rules in IRC R703 are enforced differently by jurisdiction. Always follow the current ZIP System installation instructions from Huber and your local building department. This estimate is not engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>A one-story house has 120 ft of exterior wall, 9-ft walls, 4×8 panels set vertically, 4 corners, and 10 windows and doors averaging 3 ft × 4 ft. Waste is 10% and rolls are 90 ft.</p>
+<ol>
+<li>Vertical joints: ceil(120 ÷ 4) − 1 = 29 joints × 9 ft = <strong>261 ft</strong>.</li>
+<li>Horizontal seams: ceil(9 ÷ 8) = 2 rows, so 1 seam × 120 ft = <strong>120 ft</strong>.</li>
+<li>Corners: 4 × 9 ft = <strong>36 ft</strong>.</li>
+<li>Openings: 10 × 2 × (3 + 4) = <strong>140 ft</strong>.</li>
+<li>Subtotal = 557 ft. Waste at 10% = 55.7 ft. Total = <strong>612.7 ft</strong>.</li>
+<li>Rolls: 612.7 ÷ 90 = 6.81, rounded up to <strong>7 rolls</strong>, leaving about 17.3 ft of spare tape.</li>
+</ol>
+<p>Switching the same wall to 4×9 vertical panels removes the horizontal seam, because ceil(9 ÷ 9) = 1 row. The subtotal drops to 261 + 36 + 140 = 437 ft, waste is 43.7 ft, and the total is 480.7 ft. That is 5.34 rolls, rounded up to <strong>6 rolls</strong>, one roll fewer. Horizontal 4×8 panels on the same wall come to about 606.1 ft (135 ft of butt joints, 240 ft of horizontal seams, plus corners and openings), which is still 7 rolls. The comparison table in the results shows every combination for your own numbers.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Add waste for complicated walls.</strong> Gables, many short wall segments and lots of cut-down panels create extra seams. Use 15–20% on complex houses.</li>
+<li><strong>Check the roll size on the package.</strong> Flashing tape and stretch tape come in different widths and lengths. Use the custom roll option if yours differs.</li>
+<li><strong>Don't forget rough openings.</strong> Window and door flashing often uses more tape than the panel seams. Follow the window maker's and Huber's flashing sequence.</li>
+<li><strong>Prepare the surface.</strong> Seams need to be clean and dry, with panels gapped as the instructions specify, and the tape pressed down firmly with a roller. Tape that isn't pressed down can fail.</li>
+<li><strong>Keep a few spare feet.</strong> Overdriven nails, dings and repairs also need tape, so don't plan to use every last inch of the final roll.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How many rolls of ZIP tape do I need for a house?</summary><p>It depends on wall area, panel size and the number of openings. Panel seams alone run about 0.35 to 0.4 linear feet of tape per square foot of wall for 4×8 panels. Corners, openings and waste push that to roughly 0.5 to 0.7. The default example (120 ft of 9-ft wall, 10 openings) needs about 0.57 ft per square foot, or 7 rolls of 90-ft tape.</p></details>
+<details><summary>How wide is ZIP System tape?</summary><p>The standard ZIP System flashing tape is 3.75 inches wide and commonly sold in 90-ft rolls. Stretch tape for corners and penetrations is a different product with its own width and roll length. Check your package and use the custom length field if needed.</p></details>
+<details><summary>Do I have to tape every seam on ZIP sheathing?</summary><p>Yes. The manufacturer's instructions call for sealing all panel joints so the sheathing works as the weather barrier. A joint left untaped can let water behind the siding.</p></details>
+<details><summary>Does panel orientation change how much tape I need?</summary><p>Yes. Vertical panels give long vertical seams and one horizontal seam per extra panel row, while horizontal panels give long horizontal seams and short staggered butt joints. The comparison table shows both for every panel size. Panels at least as long as your wall height cut the horizontal seams.</p></details>
+<details><summary>How much waste should I allow for ZIP tape?</summary><p>10% is a sensible default for a simple wall. Use 15–20% for walls with many openings, gables or short wall segments, since tape is easy to waste on cuts, overlaps and mistakes. The slider ranges from 5% to 30% and defaults to 10%.</p></details>
+<details><summary>Can I use this calculator for window flashing tape?</summary><p>It estimates tape along the perimeter of each opening, which is a reasonable starting point. Flashing details differ by window type and manufacturer, so follow their instructions and add extra for sills, head flashing and stretch-tape corners.</p></details>
+
+<h2>Related Tools</h2>
+<h3>Sheathing and tape</h3>
+<ul class="rel">
+<li><a href="/wall-sheathing-calculator/">Wall Sheathing Calculator</a></li>
+<li><a href="/roof-sheathing-calculator/">Roof Sheathing Calculator</a></li>
+<li><a href="/joint-compound-drywall-tape-calculator/">Joint Compound &amp; Drywall Tape Calculator</a></li>
+</ul>
+<h3>More Toolwick calculators</h3>
+<ul class="rel">
+<li><a href="/solar-panel-calculator/">Solar Panel Calculator (System Size &amp; Number of Panels)</a></li>
+<li><a href="/cabinet-painting-cost-calculator/">Cabinet Painting Cost Calculator</a></li>
+<li><a href="/box-fill-calculator/">Electrical Box Fill Calculator (NEC)</a></li>
+</ul>
+</div>
+
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer><div class="wrap">
+<p><a href="/about/">About</a> | <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> | <a href="/contact/">Contact</a></p>
+<p>© <span id="yr">2025</span> toolwick.com. ZIP System is a trademark of Huber Engineered Woods LLC; Toolwick is not affiliated with Huber.</p>
+</div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n,d){d=d===undefined?1:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var nf=function(n){return n.toLocaleString('en-US',{maximumFractionDigits:1})};
+var ci=function(n){return Math.ceil(+n.toFixed(6))};
+var ids=['len','ht','stories','corners','opens','ow','oh','price','cust'];
+var last='';
+$('yr').textContent=new Date().getFullYear();
+
+function val(i){var v=$(i).value.trim();return v===''?NaN:Number(v)}
+function opt(i){return $(i).value.trim()===''?0:Number($(i).value)}
+function clr(){ids.forEach(function(i){$(i).classList.remove('err');$(i).removeAttribute('aria-invalid');$(i+'E').textContent=''})}
+
+function read(){
+  clr();var bad=[];
+  function b(i,m){$(i).classList.add('err');$(i).setAttribute('aria-invalid','true');$(i+'E').textContent=m;bad.push(i)}
+  var L=val('len'),H=val('ht'),S=val('stories'),C=opt('corners'),O=opt('opens'),ow=opt('ow'),oh=opt('oh'),pr=opt('price');
+  if(!(L>0&&L<=5000))b('len','Enter a total wall length above 0 and up to 5,000 ft.');
+  if(!(H>0&&H<=30))b('ht','Enter a wall height above 0 and up to 30 ft.');
+  if(!(Number.isInteger(S)&&S>=1&&S<=6))b('stories','Enter a whole number of stories from 1 to 6.');
+  if(!(Number.isInteger(C)&&C>=0&&C<=200))b('corners','Enter a whole number from 0 to 200.');
+  if(!(Number.isInteger(O)&&O>=0&&O<=500))b('opens','Enter a whole number from 0 to 500.');
+  if(Number.isInteger(O)&&O>0){
+    if(!(ow>0&&ow<=30))b('ow','Enter a width above 0 and up to 30 ft.');
+    if(!(oh>0&&oh<=30))b('oh','Enter a height above 0 and up to 30 ft.');
+  }
+  if(!(pr>=0&&pr<=10000))b('price','Enter a price of 0 or more, or leave blank.');
+  var R=$('roll').value==='custom'?val('cust'):Number($('roll').value);
+  if($('roll').value==='custom'&&!(R>=10&&R<=1000))b('cust','Enter a roll length from 10 to 1,000 ft.');
+  if(bad.length){$(bad[0]).focus();return null}
+  return {L:L,H:H,S:S,C:C,O:O,ow:ow,oh:oh,pr:pr,R:R,pl:Number($('panel').value),vert:$('orient').value==='v',W:Number($('waste').value)};
+}
+
+function calc(p){
+  var across=p.vert?4:p.pl,down=p.vert?p.pl:4;
+  /* vertical panels: one joint between each pair of 4-ft panels.
+     horizontal panels: staggered butt joints, rounded up to cover the stagger */
+  var joints=p.vert?Math.max(0,ci(p.L/across)-1):ci(p.L/across);
+  var rows=ci(p.H/down);
+  var r={joints:joints,rows:rows};
+  r.vRuns=joints*p.S;r.vLen=r.vRuns*p.H;
+  r.hRuns=(rows-1)*p.S;r.hLen=r.hRuns*p.L;
+  r.sRuns=p.S-1;r.sLen=r.sRuns*p.L;
+  r.cRuns=p.C*p.S;r.cLen=p.C*p.H*p.S;
+  r.oLen=p.O*2*(p.ow+p.oh);
+  r.sub=r.vLen+r.hLen+r.sLen+r.cLen+r.oLen;
+  r.wasteFt=r.sub*p.W/100;
+  r.total=r.sub+r.wasteFt;
+  r.rolls=ci(r.total/p.R);
+  r.exact=r.total/p.R;
+  r.left=r.rolls*p.R-r.total;
+  return r;
+}
+
+function draw(p,r){
+  var across=p.vert?4:p.pl,down=p.vert?p.pl:4;
+  var dw=Math.min(p.L,across*5),s=Math.min(400/dw,150/p.H),x0=30,y0=30,w=dw*s,h=p.H*s,yb=y0+h,e=1e-6;
+  var q=function(n){return n.toFixed(1)};
+  var ln=function(a,b,c,d){return '<line x1="'+q(a)+'" y1="'+q(b)+'" x2="'+q(c)+'" y2="'+q(d)+'"/>'};
+  var sm='',x,y,k,off,ya,yc;
+  if(p.vert){
+    for(x=across;x<dw-e;x+=across)sm+=ln(x0+x*s,y0,x0+x*s,yb);
+    for(y=down;y<p.H-e;y+=down)sm+=ln(x0,yb-y*s,x0+w,yb-y*s);
+  }else{
+    for(y=down;y<p.H-e;y+=down)sm+=ln(x0,yb-y*s,x0+w,yb-y*s);
+    for(k=0;k*down<p.H-e;k++){
+      off=k%2?across/2:across;ya=yb-k*down*s;yc=Math.max(y0,yb-(k+1)*down*s);
+      for(x=off;x<dw-e;x+=across)sm+=ln(x0+x*s,yc,x0+x*s,ya);
+    }
+  }
+  var g='<rect x="'+x0+'" y="'+y0+'" width="'+q(w)+'" height="'+q(h)+'" fill="#f8f9fa" stroke="#1a1a2e" stroke-width="1.5"/>';
+  g+='<g stroke="#0077b6" stroke-width="3" stroke-linecap="round">'+sm+'</g>';
+  g+='<text x="'+q(x0+Math.min(across,dw)*s/2)+'" y="'+q(yb-Math.min(down,p.H)*s/2+6)+'" font-size="18" font-weight="600" fill="#1a1a2e" text-anchor="middle">4×'+p.pl+'</text>';
+  g+='<g stroke="#e0e0e0" stroke-dasharray="4 3">'+ln(x0,yb,x0,yb+28)+ln(x0+w,yb,x0+w,yb+28)+ln(x0+w,y0,x0+w+26,y0)+ln(x0+w,yb,x0+w+26,yb)+'</g>';
+  g+='<line x1="'+x0+'" y1="'+q(yb+22)+'" x2="'+q(x0+w)+'" y2="'+q(yb+22)+'" stroke="#1a1a2e" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+  g+='<text x="'+q(x0+w/2)+'" y="'+q(yb+46)+'" font-size="18" fill="#1a1a2e" text-anchor="middle">Wall length: '+nf(p.L)+' ft</text>';
+  g+='<line x1="'+q(x0+w+18)+'" y1="'+y0+'" x2="'+q(x0+w+18)+'" y2="'+q(yb)+'" stroke="#1a1a2e" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+  g+='<text x="'+q(x0+w+42)+'" y="'+q(y0+h/2)+'" font-size="18" fill="#1a1a2e" text-anchor="middle" transform="rotate(90 '+q(x0+w+42)+' '+q(y0+h/2)+')">'+nf(p.H)+' ft high</text>';
+  g+='<line x1="30" y1="'+q(yb+72)+'" x2="62" y2="'+q(yb+72)+'" stroke="#0077b6" stroke-width="3" stroke-linecap="round"/>';
+  g+='<text x="70" y="'+q(yb+78)+'" font-size="16" fill="#1a1a2e">Taped seams: '+nf(r.sub)+' ft (before waste)</text>';
+  $('dg').innerHTML=g;
+  $('svg').setAttribute('viewBox','0 0 520 '+Math.round(yb+90));
+  $('svg').setAttribute('aria-label','Wall elevation, '+nf(p.L)+' ft long by '+nf(p.H)+' ft high, 4 by '+p.pl+' ft panels '+(p.vert?'vertical':'horizontal')+', '+r.rolls+' rolls of tape needed');
+  $('cap').textContent='Blue lines are the seams you tape. The drawing shows one story'+(dw<p.L?' and the first '+nf(dw)+' ft of wall':'')+'; the numbers use your full wall.';
+}
+
+function go(){
+  var p=read(),res=$('results');
+  if(!p){res.classList.remove('in');res.innerHTML='';last='';return}
+  var r=calc(p);
+  var rows=[[p.vert?'Vertical panel seams':'Butt joints (staggered, approx.)',r.vRuns,r.vLen],['Horizontal panel seams',r.hRuns,r.hLen],['Story-line seams',r.sRuns,r.sLen],['Corner seams',r.cRuns,r.cLen],['Window and door perimeters',p.O,r.oLen]];
+  var t='';
+  rows.forEach(function(x){t+='<tr><td>'+x[0]+'</td><td class="n">'+fmt(x[1],0)+'</td><td class="n">'+fmt(x[2])+'</td></tr>'});
+  t+='<tr><td>Subtotal</td><td class="n">—</td><td class="n">'+fmt(r.sub)+'</td></tr>';
+  t+='<tr><td>Waste ('+p.W+'%)</td><td class="n">—</td><td class="n">'+fmt(r.wasteFt)+'</td></tr>';
+  t+='<tr class="tot"><td>Total tape needed</td><td class="n">—</td><td class="n">'+fmt(r.total)+'</td></tr>';
+  var cmp='';
+  [8,9,10].forEach(function(pl){[true,false].forEach(function(v){
+    var o=Object.assign({},p,{pl:pl,vert:v}),x=calc(o),cur=pl===p.pl&&v===p.vert;
+    cmp+='<tr'+(cur?' class="cur"':'')+'><td>4×'+pl+' ft'+(cur?' (selected)':'')+'</td><td>'+(v?'Vertical':'Horizontal')+'</td><td class="n">'+fmt(x.total)+'</td><td class="n">'+fmt(x.rolls,0)+'</td></tr>';
+  })});
+  var pct=r.rolls>0?Math.min(100,r.total/(r.rolls*p.R)*100):0;
+  var cost=p.pr>0?'<p class="sub"><strong>Estimated tape cost:</strong> $'+fmt(r.rolls*p.pr,2)+' ('+fmt(r.rolls,0)+' × $'+fmt(p.pr,2)+')</p>':'';
+  var rl=nf(p.R)+' ft';
+  last='ZIP tape estimate\nWall: '+nf(p.L)+' ft long × '+nf(p.H)+' ft high × '+p.S+' stor'+(p.S>1?'ies':'y')+'\nPanels: 4×'+p.pl+' ft, '+(p.vert?'vertical':'horizontal')+'\nSeams: '+fmt(r.sub)+' ft + '+p.W+'% waste = '+fmt(r.total)+' ft\nRolls ('+rl+' each): '+fmt(r.rolls,0)+'\nEstimate only; follow manufacturer instructions and local code.';
+  var html='<div class="rs"><div class="big">'+fmt(r.rolls,0)+' roll'+(r.rolls===1?'':'s')+'</div>'+
+  '<p class="sub">'+fmt(r.total)+' ft of tape including '+p.W+'% waste ('+fmt(r.exact,2)+' rolls of '+rl+' before rounding up).'+(r.rolls===0?' No seams to tape with these inputs.':'')+'</p>'+cost+
+  '<div class="bar" aria-hidden="true"><span style="width:'+pct.toFixed(1)+'%"></span></div><p class="hint">'+fmt(pct)+'% of the purchased tape is used; about '+fmt(Math.max(0,r.left))+' ft left over.</p>'+
+  '<h3>Seam breakdown</h3><div class="tw"><table><thead><tr><th>Seam type</th><th class="n">Runs</th><th class="n">Length (ft)</th></tr></thead><tbody>'+t+'</tbody></table></div>'+
+  '<h3>Compare panel layouts</h3><div class="tw"><table><thead><tr><th>Panel</th><th>Orientation</th><th class="n">Tape (ft)</th><th class="n">Rolls</th></tr></thead><tbody>'+cmp+'</tbody></table></div>'+
+  '<button type="button" class="copy" id="copyBtn">Copy results</button>'+
+  '<div class="note">Formula: sum of vertical, horizontal, story-line, corner and opening seams × (1 + waste), divided by roll length and rounded up. Horizontal-panel butt joints are an approximation. Estimate only, not engineering, permit or inspection approval. Follow the current Huber ZIP System installation instructions; local codes (including IRC R703 weather-resistive barrier requirements) vary.</div></div>';
+  res.classList.remove('in');
+  res.innerHTML=html;
+  draw(p,r);
+  requestAnimationFrame(function(){res.classList.add('in')});
+}
+
+$('f').addEventListener('submit',function(e){e.preventDefault();requestAnimationFrame(go)});
+$('roll').addEventListener('change',function(){$('custWrap').hidden=this.value!=='custom'});
+$('waste').addEventListener('input',function(){$('wv').textContent=this.value+'%'});
+$('results').addEventListener('click',function(e){
+  if(e.target.id!=='copyBtn')return;
+  var b=e.target;
+  var done=function(){b.textContent='Copied!';setTimeout(function(){var c=$('copyBtn');if(c)c.textContent='Copy results'},2000)};
+  function fb(){var a=document.createElement('textarea');a.value=last;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(last).then(done,fb)}else fb();
+});
+requestAnimationFrame(go);
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
