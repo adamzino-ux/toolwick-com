@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Expansion Tank Sizing Calculator | Toolwick</title>
+<meta name="description" content="Free expansion tank sizing calculator for hydronic heating and potable water heaters. Get the minimum tank volume, acceptance factor and precharge pressure.">
+<link rel="canonical" href="https://toolwick.com/expansion-tank-sizing-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Expansion Tank Sizing Calculator", "url": "https://toolwick.com/expansion-tank-sizing-calculator/", "description": "Free expansion tank sizing calculator for hydronic heating and potable water heaters. Get the minimum tank volume, acceptance factor and precharge pressure.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Expansion Tank Sizing Calculator", "item": "https://toolwick.com/expansion-tank-sizing-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size expansion tank do I need for a 50-gallon water heater?", "acceptedAnswer": {"@type": "Answer", "text": "With about 5 gallons of piping, 60 psi supply, a 150 psi relief valve and 50°F to 120°F water, the minimum is roughly 1.2 gallons, so a 2-gallon tank is the usual answer. Higher supply pressure, a hotter setpoint or a bigger system can push you to 4.5 gallons or more."}}, {"@type": "Question", "name": "Where does an expansion tank get installed?", "acceptedAnswer": {"@type": "Answer", "text": "On a potable system it goes on the cold supply line near the water heater, downstream of the check valve or PRV. On a hydronic system it is normally placed near the boiler at the point of no pressure change, often on the circulator suction side. Always follow the tank manufacturer's orientation and support instructions."}}, {"@type": "Question", "name": "What should the expansion tank precharge be?", "acceptedAnswer": {"@type": "Answer", "text": "Match the air precharge to the static water pressure at the tank: the supply pressure for potable systems, the fill pressure for hydronic systems. Set it with the water side isolated and drained of pressure."}}, {"@type": "Question", "name": "Does antifreeze change the expansion tank size?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Glycol mixtures expand more than plain water, and a 50% propylene glycol loop can expand about 1.5 times as much. Pick the glycol percentage in the calculator so the tank is not undersized."}}, {"@type": "Question", "name": "Can I install an expansion tank that is too big?", "acceptedAnswer": {"@type": "Answer", "text": "An oversized tank will not harm the system as long as its pressure rating suits the application and it is precharged correctly. The only costs are price and space. An undersized tank is the real problem."}}, {"@type": "Question", "name": "Why does the calculator use 90% of the relief valve pressure?", "acceptedAnswer": {"@type": "Answer", "text": "Relief valves can begin to weep before reaching their rated setting. Using 90% as the maximum operating pressure gives a smaller pressure window and therefore a larger, more conservative tank."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;font-size:1.1rem;color:#0077b6;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;margin:2.5rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{width:100%;height:auto;display:block;margin:0 auto 1.5rem;background:#f8f9fa;border-radius:8px}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.5rem}
+.tab{flex:1;min-height:44px;background:#f8f9fa;color:#1a1a2e;border:1px solid #ddd;border-radius:6px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;padding:6px 8px}
+.tab[aria-selected=true]{background:#0077b6;color:#fff;border-color:#0077b6}
+.panel{display:none}.panel.on{display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.f{margin-bottom:1.1rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;border:1px solid #ddd;border-radius:6px;padding:12px 16px;font:inherit;font-size:1rem;min-height:44px;background:#fff;color:#1a1a2e}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+input.bad{border-color:#e74c3c}
+.err{display:none;color:#c0392b;font-size:.85rem;margin-top:.3rem}
+.hint{color:#666;font-size:.8rem;margin-top:.3rem}
+.rng{display:flex;justify-content:space-between;color:#666;font-size:.8rem}
+.btn{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-weight:600;font-size:1rem;cursor:pointer;width:100%;min-height:44px}
+.btn:hover{background:#006299}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer;min-height:44px;margin-top:1rem}
+.copy:hover{background:#f0f7fb}
+#results{margin-top:2rem}
+.fade{animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+.res{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1.25rem}
+.res small{display:block;color:#444;font-size:.85rem}
+.key{font-size:2.4rem;font-weight:700;color:#0077b6;line-height:1.2}
+.res .sub{font-size:1rem;font-weight:600;margin-top:.4rem}
+.tw{overflow-x:auto;margin-bottom:1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#fafafa}
+th.n,td.n{text-align:right}
+tr.cur td{font-weight:700;color:#0077b6}
+h3{font-size:1.05rem;margin:1.25rem 0 .5rem}
+.warn{background:#fff8e1;border:1px solid #f0c36d;color:#5c4300;border-radius:6px;padding:.75rem 1rem;font-size:.88rem;margin-bottom:.75rem}
+.note{color:#666;font-size:.85rem}
+.formula{background:#f8f9fa;border-left:4px solid #0077b6;padding:.75rem 1rem;margin:0 0 1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto}
+details{border-bottom:1px solid #e0e0e0;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;padding:.6rem 0;min-height:44px}
+details p{margin:0 0 .8rem}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;color:#666;font-size:.9rem}
+footer a{color:#0077b6;text-decoration:underline;margin-right:1rem;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.card{padding:1.25rem}h1{font-size:1.6rem}.key{font-size:2rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/expansion-tank-sizing-calculator/">
+<meta property="og:title" content="Expansion Tank Sizing Calculator">
+<meta property="og:description" content="Free expansion tank sizing calculator for hydronic heating and potable water heaters. Get the minimum tank volume, acceptance factor and precharge pressure.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<h1>Expansion Tank Sizing Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>Use this expansion tank sizing calculator to find the minimum diaphragm tank volume for a closed hydronic heating loop or a potable hot water system. Enter your system volume, temperatures and pressures to get the expansion volume, acceptance factor and a rounded-up nominal tank size.</p>
+
+<div class="card">
+<svg class="diagram" viewBox="0 0 420 240" role="img" aria-labelledby="svgt">
+<title id="svgt">Diaphragm expansion tank diagram showing air precharge, expansion water volume, maximum pressure and tank size</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker>
+<clipPath id="tc"><rect x="150" y="25" width="100" height="150" rx="40"/></clipPath>
+</defs>
+<line x1="120" y1="25" x2="290" y2="25" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<line x1="120" y1="175" x2="290" y2="175" stroke="#e0e0e0" stroke-dasharray="4 3"/>
+<rect x="195" y="16" width="10" height="9" fill="#1a1a2e"/>
+<rect id="s-water" x="150" y="130" width="100" height="45" fill="#0077b6" fill-opacity=".25" clip-path="url(#tc)"/>
+<rect x="150" y="25" width="100" height="150" rx="40" fill="none" stroke="#0077b6" stroke-width="3"/>
+<line id="s-dia" x1="150" y1="130" x2="250" y2="130" stroke="#0077b6" stroke-width="2" stroke-dasharray="5 3" clip-path="url(#tc)"/>
+<line x1="200" y1="175" x2="200" y2="206" stroke="#0077b6" stroke-width="6"/>
+<text x="200" y="76" text-anchor="middle" font-size="12" fill="#666">AIR</text>
+<text x="200" y="226" text-anchor="middle" font-size="12" fill="#1a1a2e">To system</text>
+<line x1="137" y1="27" x2="137" y2="173" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line id="s-dim" x1="263" y1="132" x2="263" y2="173" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<g font-size="13" fill="#1a1a2e">
+<text x="127" y="50" text-anchor="end">Air precharge</text>
+<text id="s-pre" x="127" y="67" text-anchor="end" font-weight="700" fill="#0077b6">— psig</text>
+<text x="127" y="110" text-anchor="end">Tank volume</text>
+<text id="s-tank" x="127" y="127" text-anchor="end" font-weight="700" fill="#0077b6">— gal</text>
+<text x="277" y="50">Max pressure</text>
+<text id="s-max" x="277" y="67" font-weight="700" fill="#0077b6">— psig</text>
+<text x="277" y="110">Expansion water</text>
+<text id="s-ve" x="277" y="127" font-weight="700" fill="#0077b6">— gal</text>
+</g>
+</svg>
+
+<div class="tabs" role="tablist" aria-label="System type">
+<button class="tab" role="tab" id="t-hyd" aria-selected="true" aria-controls="p-hyd" type="button">Hydronic heating</button>
+<button class="tab" role="tab" id="t-pot" aria-selected="false" aria-controls="p-pot" type="button">Potable water heater</button>
+</div>
+
+<div class="panel on" id="p-hyd" role="tabpanel" aria-labelledby="t-hyd">
+<div class="row">
+<div class="f"><label for="h-vol">System water volume (gallons)</label><input type="number" id="h-vol" inputmode="decimal" step="any" value="25"><div class="err" id="h-vol-e"></div><div class="hint">Boiler + piping + radiation + buffer tank.</div></div>
+<div class="f"><label for="h-cold">Fill (cold) temperature (°F)</label><input type="number" id="h-cold" inputmode="decimal" step="any" value="50"><div class="err" id="h-cold-e"></div></div>
+</div>
+<div class="f"><label for="h-temp">Maximum operating temperature: <span id="h-temp-v">180</span> °F</label><input type="range" id="h-temp" min="100" max="240" step="1" value="180"><div class="rng"><span>100 °F</span><span>240 °F</span></div></div>
+<div class="row">
+<div class="f"><label for="h-fill">Fill pressure / tank precharge (psig)</label><input type="number" id="h-fill" inputmode="decimal" step="any" value="12"><div class="err" id="h-fill-e"></div></div>
+<div class="f"><label for="h-relief">Relief valve setting (psig)</label><input type="number" id="h-relief" inputmode="decimal" step="any" value="30"><div class="err" id="h-relief-e"></div></div>
+</div>
+<div class="row">
+<div class="f"><label for="h-glycol">Antifreeze (propylene glycol)</label><select id="h-glycol"><option value="0">None (plain water)</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option></select></div>
+<div class="f"><label for="h-height">Height of highest point above tank (ft, optional)</label><input type="number" id="h-height" inputmode="decimal" step="any" placeholder="e.g. 20"><div class="err" id="h-height-e"></div></div>
+</div>
+</div>
+
+<div class="panel" id="p-pot" role="tabpanel" aria-labelledby="t-pot">
+<div class="row">
+<div class="f"><label for="p-heater">Water heater capacity (gallons)</label><input type="number" id="p-heater" inputmode="decimal" step="any" value="50"><div class="err" id="p-heater-e"></div></div>
+<div class="f"><label for="p-pipe">Hot-side piping volume (gallons)</label><input type="number" id="p-pipe" inputmode="decimal" step="any" value="5"><div class="err" id="p-pipe-e"></div><div class="hint">½″ copper ≈ 0.012 gal/ft, ¾″ ≈ 0.025 gal/ft.</div></div>
+</div>
+<div class="f"><label for="p-cold">Incoming cold water temperature (°F)</label><input type="number" id="p-cold" inputmode="decimal" step="any" value="50"><div class="err" id="p-cold-e"></div></div>
+<div class="f"><label for="p-temp">Water heater set temperature: <span id="p-temp-v">120</span> °F</label><input type="range" id="p-temp" min="100" max="180" step="1" value="120"><div class="rng"><span>100 °F</span><span>180 °F</span></div></div>
+<div class="row">
+<div class="f"><label for="p-supply">Static supply pressure (psig)</label><input type="number" id="p-supply" inputmode="decimal" step="any" value="60"><div class="err" id="p-supply-e"></div><div class="hint">Measure with a gauge at a hose bib.</div></div>
+<div class="f"><label for="p-relief">Relief valve setting (psig)</label><input type="number" id="p-relief" inputmode="decimal" step="any" value="150"><div class="err" id="p-relief-e"></div></div>
+</div>
+</div>
+
+<button class="btn" id="calcBtn" type="button">Calculate Tank Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<p class="note" style="margin-top:.75rem">Sizing estimate only. Not engineering, permit or inspection approval — local codes vary.</p>
+<div id="results" aria-live="polite" aria-atomic="true" hidden></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/expansion-tank-sizing-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Expansion Tank Sizing Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/expansion-tank-sizing-calculator/&quot;&gt;Expansion Tank Sizing Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/expansion-tank-sizing-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<h2>How to Use This Expansion Tank Sizing Calculator</h2>
+<p>Pick the tab that matches your system: <strong>Hydronic heating</strong> for a closed boiler loop, or <strong>Potable water heater</strong> for domestic hot water. Enter the water volume, the cold and hot temperatures, the pressure the tank will be pre-charged to, and the relief valve setting. The calculator returns the water expansion volume, the acceptance factor of the tank, the minimum total tank volume and the next nominal size up. Moving the temperature slider recalculates instantly once you have a result, so you can compare scenarios and see how the setpoint changes the answer. The table below the result shows neighbouring temperatures side by side.</p>
+
+<h2>Why This Matters</h2>
+<p>Water is not compressible, but it does expand when heated. Take a 50-gallon water heater plus 5 gallons of piping, heated from 50°F to 120°F. That water grows by about 1.1%, or roughly 0.6 gallon. In an open system that extra water simply pushes back into the street main. Once a check valve, backflow preventer or pressure reducing valve closes the system, the water has nowhere to go and pressure climbs to the relief valve setting. You see this as a dripping T&P valve, banging pipes, leaking faucets or a shortened heater life.</p>
+<p>Hydronic systems have the same problem on a bigger scale. A 25-gallon heating loop heated from 50°F to 180°F expands by about 3%, close to 0.8 gallon. Without a correctly sized tank the boiler relief valve will discharge every heating cycle. Plumbers, HVAC technicians, landlords replacing a failed tank and homeowners installing a new water heater all need a quick, defensible number. The tank must also be charged to the right pressure, and that is why the pressures matter as much as the volume.</p>
+
+<h2>How It's Calculated</h2>
+<p>The tool uses the Boyle's-law method found in manufacturer sizing guides and the ASHRAE Handbook for diaphragm tanks. Water density comes from a built-in table interpolated at 5°C steps.</p>
+<div class="formula">Expansion % = (ρ cold ÷ ρ hot − 1) × glycol factor<br>
+Ve = System volume × Expansion %<br>
+Pi = precharge + 14.7 &nbsp; Pf = 0.9 × relief + 14.7 (psia)<br>
+Acceptance factor = 1 − Pi ÷ Pf<br>
+Tank volume = Ve ÷ Acceptance factor</div>
+<p>Glycol raises expansion; the tool multiplies by (1 + glycol% ÷ 100), a conservative approximation. For hydronic systems with a height entered, the precharge is raised to at least height ÷ 2.31 + 4 psi so the top of the system stays pressurised.</p>
+<p><strong>Conservative rounding:</strong> the final pressure uses 90% of the relief setting, so the valve is not asked to operate at its limit, and the result is rounded up to the next nominal tank size. Thermal expansion control is required by model plumbing codes such as IPC 607.3 and UPC 608 when the system is closed. Boiler loops are governed by the boiler maker and ASME relief rules. This is a sizing aid, not engineering, permit or inspection approval, and you should confirm with the tank manufacturer's chart and your local authority.</p>
+
+<h2>Worked Example</h2>
+<p>A hydronic loop holds 25 gallons of plain water. It is filled at 50°F, runs at up to 180°F, has a 12 psig fill pressure and a 30 psig relief valve (the tool's default inputs).</p>
+<ol>
+<li><strong>Density:</strong> 50°F (10°C) is 999.70 kg/m³. 180°F (82.2°C) is about 970.37 kg/m³.</li>
+<li><strong>Expansion:</strong> 999.70 ÷ 970.37 − 1 = 3.02%.</li>
+<li><strong>Expansion volume:</strong> 25 × 0.0302 = 0.76 gallon.</li>
+<li><strong>Pressures:</strong> Pi = 12 + 14.7 = 26.7 psia. Pf = (0.9 × 30) + 14.7 = 41.7 psia.</li>
+<li><strong>Acceptance factor:</strong> 1 − 26.7 ÷ 41.7 = 0.360.</li>
+<li><strong>Tank volume:</strong> 0.76 ÷ 0.360 = 2.10 gallons minimum.</li>
+<li><strong>Recommended:</strong> the next nominal size up is a 4.5-gallon tank, which accepts about 1.62 gallons, comfortably above the 0.76 gallon expansion.</li>
+</ol>
+<p>Notice that 2.10 gallons is just over a 2-gallon tank. Rounding up rather than down keeps the relief valve from seeing pressure spikes.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Set the precharge before installing.</strong> Check the air side with a tire gauge while the tank is isolated and unpressurised, and match it to the fill or static pressure. A factory precharge of 12 or 40 psi is rarely right for your system.</li>
+<li><strong>Do not size from the water heater label alone.</strong> Include piping volume and use a measured supply pressure. High street pressure shrinks the acceptance factor and needs a larger tank.</li>
+<li><strong>Use the manufacturer's acceptance rating.</strong> "Tank volume" and "acceptance volume" are different numbers. Always compare the expansion volume to the acceptance volume at your pressures.</li>
+<li><strong>Bigger is safe, smaller is not.</strong> Going up a size costs little. Going down risks relief valve discharge.</li>
+<li><strong>Check the tank every year.</strong> A waterlogged tank has a ruptured diaphragm; tap it, and if the whole tank sounds full or water comes from the air valve, replace it.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What size expansion tank do I need for a 50-gallon water heater?</summary><p>With about 5 gallons of piping, 60 psi supply, a 150 psi relief valve and 50°F to 120°F water, the minimum is roughly 1.2 gallons, so a 2-gallon tank is the usual answer. Higher supply pressure, a hotter setpoint or a bigger system can push you to 4.5 gallons or more.</p></details>
+<details><summary>Where does an expansion tank get installed?</summary><p>On a potable system it goes on the cold supply line near the water heater, downstream of the check valve or PRV. On a hydronic system it is normally placed near the boiler at the point of no pressure change, often on the circulator suction side. Always follow the tank manufacturer's orientation and support instructions.</p></details>
+<details><summary>What should the expansion tank precharge be?</summary><p>Match the air precharge to the static water pressure at the tank: the supply pressure for potable systems, the fill pressure for hydronic systems. Set it with the water side isolated and drained of pressure.</p></details>
+<details><summary>Does antifreeze change the expansion tank size?</summary><p>Yes. Glycol mixtures expand more than plain water, and a 50% propylene glycol loop can expand about 1.5 times as much. Pick the glycol percentage in the calculator so the tank is not undersized.</p></details>
+<details><summary>Can I install an expansion tank that is too big?</summary><p>An oversized tank will not harm the system as long as its pressure rating suits the application and it is precharged correctly. The only costs are price and space. An undersized tank is the real problem.</p></details>
+<details><summary>Why does the calculator use 90% of the relief valve pressure?</summary><p>Relief valves can begin to weep before reaching their rated setting. Using 90% as the maximum operating pressure gives a smaller pressure window and therefore a larger, more conservative tank.</p></details>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/water-heater-size-calculator/">Water Heater Size Calculator (Tank Gallons &amp; First Hour Rating)</a></li>
+<li><a href="/tank-volume-calculator/">Tank Volume Calculator</a></li>
+<li><a href="/septic-tank-size-calculator/">Septic Tank Size Calculator</a></li>
+<li><a href="/carpet-tile-calculator/">Carpet Tile Calculator</a></li>
+<li><a href="/skim-coat-calculator/">Skim Coat Calculator</a></li>
+<li><a href="/drywall-corner-bead-calculator/">Drywall Corner Bead Calculator</a></li>
+</ul>
+
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer>
+<a href="/about/">About</a><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a>
+<div>© 2025 toolwick.com</div>
+</footer>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const DT=[999.84,999.96,999.70,999.10,998.21,997.05,995.65,994.03,992.22,990.21,988.04,985.69,983.20,980.55,977.77,974.84,971.79,968.60,965.31,961.89,958.35,954.70,950.95,947.10,943.11];
+const STD=[2,4.5,8,14,20,26,32,44,62,86,119];
+let mode='hyd',last='';
+function dens(f){const c=(f-32)/1.8;let i=Math.floor(c/5);if(i<0)i=0;if(i>23)i=23;return DT[i]+(DT[i+1]-DT[i])*(c-i*5)/5}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function up(n,d){const m=Math.pow(10,d);return Math.ceil(n*m-1e-9)/m}
+function sz(V,cold,hot,Pi,Pm,gm){const r=(dens(cold)/dens(hot)-1)*gm,Ve=V*r,AF=1-(Pi+14.7)/(Pm+14.7);return{r:r,Ve:Ve,AF:AF,Vt:Ve/AF}}
+function rec(Vt){const s=STD.find(x=>x>=Vt-1e-9);if(s)return{n:1,size:s,total:s,txt:fmt(s,1)+' gal'};const n=Math.ceil(Vt/119);return{n:n,size:119,total:n*119,txt:n+' × 119 gal'}}
+function clearErrs(){document.querySelectorAll('.err').forEach(e=>{e.style.display='none';e.textContent=''});document.querySelectorAll('input.bad').forEach(i=>{i.classList.remove('bad');i.removeAttribute('aria-invalid')})}
+function setErr(id,msg){const i=$(id),e=$(id+'-e');i.classList.add('bad');i.setAttribute('aria-invalid','true');e.textContent=msg;e.style.display='block'}
+function fail(){$('results').innerHTML='';$('results').hidden=true}
+function calc(){
+clearErrs();let errs=0;
+function g(id,lab,min,max){const raw=$(id).value.trim();const v=Number(raw);if(raw===''||!isFinite(v)){setErr(id,lab+' is required — enter a number.');errs++;return null}if(v<min||v>max){setErr(id,lab+' must be between '+fmt(min,0)+' and '+fmt(max,0)+'.');errs++;return null}return v}
+let V,cold,hot,Pi,Pm,gm=1,warns=[],offs,tmax,lines=[],gl=0,ht=0,Pig;
+if(mode==='hyd'){
+V=g('h-vol','System volume',0.5,5000);cold=g('h-cold','Fill temperature',32,90);const fill=g('h-fill','Fill pressure',1,100);const rel=g('h-relief','Relief setting',5,200);
+if($('h-height').value.trim()!=='')ht=g('h-height','Height',0,1000);
+if(errs)return fail();
+hot=+$('h-temp').value;gl=+$('h-glycol').value;gm=1+gl/100;Pm=0.9*rel;
+const minF=ht>0?ht/2.31+4:0;Pig=Math.max(fill,minF);
+if(Pig>=Pm-0.5){if(minF>fill)setErr('h-height','Height needs about '+fmt(minF,1)+' psig, which is at or above the max operating pressure ('+fmt(Pm,1)+' psig). Use a higher-rated relief valve.');else setErr('h-fill','Fill pressure must be below 90% of the relief setting ('+fmt(Pm,1)+' psig).');return fail()}
+Pi=Pig;if(minF>fill)warns.push('Fill pressure raised to '+fmt(Pig,1)+' psig to keep the top of the system pressurised (height ÷ 2.31 + 4 psi). Set the tank precharge and fill to this value.');
+offs=[-30,-15,0,15,30];tmax=240;
+}else{
+const hv=g('p-heater','Heater capacity',1,1000),pv=g('p-pipe','Piping volume',0,500);cold=g('p-cold','Cold water temperature',32,90);const sp=g('p-supply','Supply pressure',10,200);const rel=g('p-relief','Relief setting',50,300);
+if(errs)return fail();
+V=hv+pv;hot=+$('p-temp').value;Pm=0.9*rel;
+if(sp>=Pm-0.5){setErr('p-supply','Supply pressure must be below 90% of the relief setting ('+fmt(Pm,1)+' psig). Add a pressure reducing valve or use a higher relief rating.');return fail()}
+Pi=sp;Pig=sp;offs=[-20,-10,0,10,20];tmax=180;
+warns.push('Thermal expansion tanks are normally required where a check valve, backflow preventer or PRV closes the supply (see IPC 607.3 / UPC 608 and local code).');
+}
+const R=sz(V,cold,hot,Pi,Pm,gm),rc=rec(R.Vt);
+if(R.AF<0.15)warns.push('The pressure window is very narrow (acceptance factor '+fmt(R.AF,3)+'), which drives the tank size up. A lower fill/supply pressure or a higher relief rating would shrink the tank.');
+if(rc.n>1)warns.push('Required volume exceeds the largest single nominal size; '+rc.n+' tanks piped in parallel (or one large vessel) are needed.');
+warns.push('Sizing estimate only — not engineering, permit or inspection approval. Confirm with the tank manufacturer\'s acceptance chart and local code.');
+const Ve=up(R.Ve,2),Vt=up(R.Vt,2),acc=rc.total*R.AF;
+let sc='';
+offs.forEach(o=>{const t=hot+o;if(t<=cold+5||t>tmax)return;const s=sz(V,cold,t,Pi,Pm,gm),r2=rec(s.Vt);sc+='<tr'+(o===0?' class="cur"':'')+'><td>'+fmt(t,0)+' °F</td><td class="n">'+fmt(s.r*100,2)+'%</td><td class="n">'+fmt(up(s.Ve,2),2)+'</td><td class="n">'+fmt(up(s.Vt,2),2)+'</td><td class="n">'+r2.txt+'</td></tr>'});
+const rw=(k,v)=>'<tr><td>'+k+'</td><td class="n">'+v+'</td></tr>';
+const rows=rw('System water volume',fmt(V,2)+' gal')+rw('Temperature range',fmt(cold,0)+' → '+fmt(hot,0)+' °F')+rw('Water expansion'+(gl?' (incl. '+gl+'% glycol)':''),fmt(R.r*100,2)+'%')+rw('Expansion volume',fmt(Ve,2)+' gal')+rw('Tank precharge (initial pressure)',fmt(Pig,1)+' psig')+rw('Max operating pressure (90% of relief)',fmt(Pm,1)+' psig')+rw('Acceptance factor',fmt(R.AF,3))+rw('Minimum tank volume',fmt(Vt,2)+' gal')+rw('Recommended nominal size',rc.txt)+rw('Acceptance of recommended size',fmt(acc,2)+' gal');
+last='Expansion tank sizing ('+(mode==='hyd'?'hydronic':'potable')+')\nSystem volume: '+fmt(V,2)+' gal\nTemperature: '+fmt(cold,0)+' to '+fmt(hot,0)+' F\nExpansion volume: '+fmt(Ve,2)+' gal\nPrecharge: '+fmt(Pig,1)+' psig, max pressure '+fmt(Pm,1)+' psig\nAcceptance factor: '+fmt(R.AF,3)+'\nMinimum tank volume: '+fmt(Vt,2)+' gal\nRecommended: '+rc.txt+'\nSizing estimate only; confirm with manufacturer and local code.';
+const html='<div class="fade"><div class="res"><small>Minimum expansion tank volume</small><div class="key">'+fmt(Vt,2)+' gal</div><div class="sub">Recommended nominal size: '+rc.txt+'</div></div>'+warns.map(w=>'<div class="warn">'+w+'</div>').join('')+'<h3>Sizing details</h3><div class="tw"><table><thead><tr><th>Item</th><th class="n">Value</th></tr></thead><tbody>'+rows+'</tbody></table></div><h3>What if the '+(mode==='hyd'?'maximum':'set')+' temperature changes?</h3><div class="tw"><table><thead><tr><th>Hot temp</th><th class="n">Expansion</th><th class="n">Exp. gal</th><th class="n">Min gal</th><th class="n">Nominal</th></tr></thead><tbody>'+sc+'</tbody></table></div><p class="note">Nominal sizes vary by manufacturer. Always pick a tank whose rated acceptance volume at your pressures is at least the expansion volume.</p><button class="copy" type="button" id="copyBtn">Copy result</button></div>';
+requestAnimationFrame(()=>{
+const rs=$('results');rs.innerHTML=html;rs.hidden=false;
+const frac=Math.min(1,R.Ve/rc.total),wh=150*frac,y=175-wh;
+const w=$('s-water');w.setAttribute('y',y);w.setAttribute('height',wh);
+$('s-dia').setAttribute('y1',y);$('s-dia').setAttribute('y2',y);
+const d=$('s-dim');d.setAttribute('y1',Math.min(y+2,170));d.setAttribute('y2',173);
+$('s-pre').textContent=fmt(Pig,1)+' psig';$('s-max').textContent=fmt(Pm,1)+' psig';$('s-tank').textContent=rc.txt;$('s-ve').textContent=fmt(Ve,2)+' gal';
+});
+}
+function run(){requestAnimationFrame(calc)}
+$('calcBtn').addEventListener('click',run);
+document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}})});
+[['h-temp','h-temp-v'],['p-temp','p-temp-v']].forEach(p=>{$(p[0]).addEventListener('input',()=>{$(p[1]).textContent=$(p[0]).value;if(!$('results').hidden&&$('results').innerHTML)run()})});
+function tab(m){mode=m;['hyd','pot'].forEach(k=>{$('p-'+k).classList.toggle('on',k===m);$('t-'+k).setAttribute('aria-selected',k===m)});$('results').hidden=true}
+$('t-hyd').addEventListener('click',()=>tab('hyd'));$('t-pot').addEventListener('click',()=>tab('pot'));
+$('results').addEventListener('click',e=>{if(e.target.id!=='copyBtn')return;const b=e.target;const ok=()=>{b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy result'},2000)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(last).then(ok,()=>{})}else{const t=document.createElement('textarea');t.value=last;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(x){}document.body.removeChild(t)}});
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
