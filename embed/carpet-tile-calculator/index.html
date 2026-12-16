@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Carpet Tile Calculator | Toolwick</title>
+<meta name="description" content="Free carpet tile calculator: enter room and tile size to get the exact number of tiles and boxes to order, with waste allowance, layout grid and cost.">
+<link rel="canonical" href="https://toolwick.com/carpet-tile-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.15rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;margin:2.5rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+.lead{color:#444;font-size:1.05rem}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.cap{font-size:.85rem;color:#666;margin:.25rem 0 0;text-align:center}
+.field{margin-bottom:1.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;min-height:44px;background:#fff;color:#1a1a2e}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.bad{border-color:#e74c3c}
+.err{color:#c0392b;font-size:.85rem;margin-top:.3rem;min-height:0}
+.hint{font-size:.85rem;color:#666;margin-top:.3rem}
+.row{display:block}
+@media(min-width:641px){.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}}
+input[type=range]{padding:0;min-height:44px;border:0;accent-color:#0077b6}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+.btn{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;width:100%;min-height:44px;font-family:inherit}
+.btn:hover{background:#006299}
+#results{margin-top:1.5rem}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.key{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1.25rem}
+.big{font-size:2.5rem;font-weight:800;color:#0077b6;line-height:1.1}
+.sub{color:#444;margin-top:.4rem}
+.tw{overflow-x:auto;margin-bottom:1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #eee}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+td.n,th.n{text-align:right}
+tr.cur td{font-weight:700}
+h3{font-size:1rem;margin:0 0 .5rem}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:8px 14px;font-size:.85rem;cursor:pointer;min-height:44px;font-family:inherit}
+.note{font-size:.85rem;color:#666;margin-top:1rem}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+details{border-bottom:1px solid #e0e0e0;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0;display:flex;align-items:center}
+details p{color:#333}
+.formula{background:#f8f9fa;border-left:3px solid #0077b6;padding:.75rem 1rem;margin:0 0 1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto}
+a{color:#0077b6}
+.rel{list-style:none;padding:0;display:grid;gap:.5rem}
+.rel a{display:block;padding:12px 16px;background:#f8f9fa;border-radius:6px;min-height:44px}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2rem;font-size:.9rem;color:#666}
+footer a{margin-right:1rem;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:640px){.card{padding:1.25rem}h1{font-size:1.6rem}.big{font-size:2.1rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/carpet-tile-calculator/">
+<meta property="og:title" content="Carpet Tile Calculator">
+<meta property="og:description" content="Free carpet tile calculator: enter room and tile size to get the exact number of tiles and boxes to order, with waste allowance, layout grid and cost.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<main>
+<h1>Carpet Tile Calculator</h1>
+<p class="lead">Use this free carpet tile calculator to find out how many carpet tiles and how many boxes you need for a rectangular room. Enter the room size, tile size and a waste allowance, and get a rounded-up order quantity, a layout check and an optional cost estimate.</p>
+
+<section class="card" aria-label="Carpet tile calculator">
+<div class="diagram">
+<svg id="dgm" viewBox="0 0 440 270" role="img" aria-label="Top-down diagram of a room with a carpet tile grid, showing room length, room width and tile size">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#0077b6"/></marker></defs>
+<g id="dg"></g>
+</svg>
+<p class="cap">Diagram updates when you calculate. Shaded blue = full tiles; light edge zone = cut tiles.</p>
+</div>
+
+<div class="field">
+<label for="units">Measurement system</label>
+<select id="units"><option value="imp">Imperial (feet / inches)</option><option value="met">Metric (metres / centimetres)</option></select>
+</div>
+<div class="row">
+<div class="field"><label for="len">Room length (<span class="ru">ft</span>)</label><input id="len" type="number" inputmode="decimal" step="any" min="0" value="12" aria-describedby="e-len"><div class="err" id="e-len"></div></div>
+<div class="field"><label for="wid">Room width (<span class="ru">ft</span>)</label><input id="wid" type="number" inputmode="decimal" step="any" min="0" value="15" aria-describedby="e-wid"><div class="err" id="e-wid"></div></div>
+</div>
+<div class="field">
+<label for="preset">Tile size preset</label>
+<select id="preset">
+<option value="0">50 &times; 50 cm (about 19.7 in)</option>
+<option value="1" selected>24 &times; 24 in (about 61 cm)</option>
+<option value="2">18 &times; 18 in (about 45.7 cm)</option>
+<option value="3">36 &times; 36 in (about 91.4 cm)</option>
+<option value="4">12 &times; 12 in (about 30.5 cm)</option>
+<option value="5">25 &times; 100 cm plank (about 9.8 &times; 39.4 in)</option>
+<option value="custom">Custom size</option>
+</select>
+</div>
+<div class="row">
+<div class="field"><label for="tw">Tile width, along room length (<span class="tu">in</span>)</label><input id="tw" type="number" inputmode="decimal" step="any" min="0" value="24" aria-describedby="e-tw"><div class="err" id="e-tw"></div></div>
+<div class="field"><label for="tl">Tile length, along room width (<span class="tu">in</span>)</label><input id="tl" type="number" inputmode="decimal" step="any" min="0" value="24" aria-describedby="e-tl"><div class="err" id="e-tl"></div></div>
+</div>
+<div class="field">
+<label for="pattern">Installation pattern</label>
+<select id="pattern">
+<option value="10">Straight / ashlar / brick (about 10% waste)</option>
+<option value="5">Monolithic, simple room (about 5% waste)</option>
+<option value="15">Diagonal (about 15% waste)</option>
+<option value="20">Herringbone or complex (about 20% waste)</option>
+</select>
+</div>
+<div class="field">
+<label for="waste">Waste allowance: <strong id="wv">10%</strong></label>
+<input id="waste" type="range" min="0" max="25" step="1" value="10">
+<div class="ticks" aria-hidden="true"><span>0%</span><span>10%</span><span>25%</span></div>
+</div>
+<div class="row">
+<div class="field"><label for="per">Tiles per box</label><input id="per" type="number" inputmode="numeric" step="1" min="1" value="12" aria-describedby="e-per"><div class="err" id="e-per"></div></div>
+<div class="field"><label for="price">Price per box, $ (optional)</label><input id="price" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 60" aria-describedby="e-price"><div class="err" id="e-price"></div></div>
+</div>
+<button class="btn" id="go" type="button">Calculate Carpet Tiles</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</section>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<section>
+<h2>How to Use This Carpet Tile Calculator</h2>
+<p>Enter the room length and width, choose a tile size (or type your own), and set how much extra you want for cuts and mistakes. Add the number of tiles in each box and, if you like, the price per box. The calculator returns the number of tiles to buy, the boxes to order, the spare tiles left over and the estimated cost, plus a table comparing different waste allowances. Tile width is measured along the room length, so a plank tile runs the way you plan to lay it.</p>
+
+<h2>Why This Matters</h2>
+<p>Carpet tiles are sold in sealed boxes, usually 12 to 20 tiles each, and every box comes from a specific dye lot. If you come up one box short, the replacement may be a slightly different shade, and that mismatch shows under daylight for years. Ordering too many wastes money: a box of 24-inch tiles covers 48 square feet and often costs $50 to $90.</p>
+<p>The people who benefit most are homeowners finishing a basement or home office, landlords turning over a rental unit, and facilities managers recarpeting a 2,000 square foot office floor in sections. A 12 × 15 ft bedroom needs about 50 tiles, while a 40 × 60 ft open-plan office needs roughly 660 once edge cuts are included. Because tile edges along walls must be cut, a small room needs proportionally more waste than a big one. You also want a few spares stored away, since a stained or burned tile can be swapped out in minutes, one of the main reasons people choose tiles over broadloom.</p>
+
+<h2>How It's Calculated</h2>
+<p>The calculator works two ways and uses the larger result, so the answer is never on the low side.</p>
+<div class="formula">Floor area = length × width<br>Tile area = tile width × tile length<br>Tiles (area method) = ROUND UP( area × (1 + waste %) ÷ tile area )</div>
+<p>Next it checks the layout grid. Every tile position along the walls needs a whole tile, even if you only use part of it:</p>
+<div class="formula">Columns = ROUND UP( room length ÷ tile width )<br>Rows = ROUND UP( room width ÷ tile length )<br>Tiles (grid method) = columns × rows<br>Full tiles = ROUND DOWN(length ÷ tile width) × ROUND DOWN(width ÷ tile length)</div>
+<p>The recommended quantity is the higher of the two. Boxes are then rounded up: boxes = ROUND UP(tiles needed ÷ tiles per box). All rounding goes upward, never down. The default waste allowance follows the common flooring rule of thumb of 5–10% for straight patterns and more for diagonal or herringbone layouts. This is an estimate, not an installer's measurement, and manufacturer guidance can differ.</p>
+
+<h2>Worked Example</h2>
+<p>A 12 × 15 ft room with 24 × 24 inch tiles (2 × 2 ft), 10% waste and 12 tiles per box, which are the default values above:</p>
+<ol>
+<li>Floor area: 12 × 15 = <strong>180 sq ft</strong>. Tile area: 2 × 2 = <strong>4 sq ft</strong>.</li>
+<li>Area method with no waste: 180 ÷ 4 = 45 tiles. With 10% waste: 180 × 1.10 ÷ 4 = 49.5, rounded up to <strong>50 tiles</strong>.</li>
+<li>Grid method: 12 ÷ 2 = 6 columns; 15 ÷ 2 = 7.5, rounded up to 8 rows. Grid = 6 × 8 = 48 tiles (42 full plus 6 cut).</li>
+<li>Higher of 50 and 48 gives <strong>50 tiles</strong>.</li>
+<li>Boxes: 50 ÷ 12 = 4.17, rounded up to <strong>5 boxes</strong> (60 tiles), leaving 10 spare tiles.</li>
+<li>At $60 per box the cost is 5 × $60 = <strong>$300</strong>.</li>
+</ol>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure at the widest points.</strong> Rooms are rarely perfectly square. Measure each wall and use the largest length and width. For L-shaped rooms, calculate each rectangle separately and add the results.</li>
+<li><strong>Buy everything in one order.</strong> Dye lots vary between production runs, so purchase all boxes together and check that the lot numbers match.</li>
+<li><strong>Don't skip the spares.</strong> Keep at least one unopened box, or about 5% extra, for future repairs. Discontinued styles are hard to match later.</li>
+<li><strong>Plan the starting line.</strong> Start from the room centre rather than a wall so edge tiles on opposite sides are the same size. Skinny slivers along one wall look poor and are hard to hold down.</li>
+<li><strong>Check the subfloor and the directions.</strong> Follow the manufacturer's instructions on flatness, moisture limits, adhesive and arrow direction. Local requirements vary, and this tool is not a substitute for professional advice.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How many carpet tiles do I need for a room?</summary><p>Divide the floor area by the area of one tile, add 5–10% for cuts and waste, and round up. For example, 180 sq ft of floor with 4 sq ft tiles needs 45 tiles, or 50 with 10% waste. This carpet tile calculator also checks the layout grid, so edge cuts are covered.</p></details>
+<details><summary>How much extra carpet tile should I buy?</summary><p>Plan on 5% for a simple, square room laid straight, 10% for typical rooms or brick patterns, and 15–20% for diagonal or herringbone layouts. Rooms with many alcoves, columns or angled walls need the upper end. Round up to a whole box, because the spare tiles are useful for future repairs.</p></details>
+<details><summary>How many carpet tiles are in a box?</summary><p>It depends on the product. Common 50 × 50 cm tiles come 20 per box (5 m²), and 24 × 24 inch tiles are often 12 per box (48 sq ft). Check the label or product page and enter the number in the "Tiles per box" field.</p></details>
+<details><summary>How do I calculate carpet tiles for an L-shaped room?</summary><p>Split the room into two rectangles, run the calculator for each, and add the tile counts. Use the same waste allowance for both, then order boxes based on the combined total so you don't round up twice.</p></details>
+<details><summary>Should I mix tiles from different boxes?</summary><p>Yes, and it helps. Pulling tiles from several boxes as you lay spreads out slight shade differences between them. Just make sure every box shares the same dye lot number, and follow any arrow direction marked on the back.</p></details>
+<details><summary>How many square feet is 50 x 50 cm carpet tile?</summary><p>A 50 × 50 cm tile is 0.25 m², or about 2.69 sq ft. A box of 20 covers 5 m², which is roughly 53.8 sq ft. Select the 50 × 50 cm preset to use these values automatically.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/backsplash-tile-calculator/">Backsplash Tile Calculator</a></li>
+<li><a href="/tile-installation-cost-calculator/">Tile Installation Cost Calculator</a></li>
+<li><a href="/stair-carpet-calculator/">Stair Carpet Calculator</a></li>
+<li><a href="/carpet-calculator-square-yards/">Carpet Calculator</a></li>
+<li><a href="/shower-wall-tile-calculator/">Shower Wall Tile Calculator</a></li>
+<li><a href="/bathroom-tile-layout-planner/">Bathroom Tile Layout Planner</a></li>
+</ul>
+</section>
+</main>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/carpet-tile-calculator/">Toolwick</a></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const EPS=1e-9;
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rd=(x,d)=>Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+const PRESETS=[[50,50],[60.96,60.96],[45.72,45.72],[91.44,91.44],[30.48,30.48],[25,100]];
+const KEYS=[['len','len'],['wid','wid'],['tw','tw'],['tl','tl'],['per','per'],['price','price']];
+let shown=false,lastCopy='';
+const imp=()=>$('units').value==='imp';
+
+function setTile(){
+  const p=$('preset').value; if(p==='custom')return;
+  const k=imp()?2.54:1,a=PRESETS[+p];
+  $('tw').value=rd(a[0]/k,3);$('tl').value=rd(a[1]/k,3);
+}
+function clearErrors(){
+  KEYS.forEach(k=>{$('e-'+k[0]).textContent='';$(k[1]).classList.remove('bad');$(k[1]).removeAttribute('aria-invalid');});
+}
+function showErrors(e){
+  clearErrors();
+  Object.keys(e).forEach(k=>{$('e-'+k).textContent=e[k];$(k).classList.add('bad');$(k).setAttribute('aria-invalid','true');});
+}
+function read(){
+  const g=id=>{const v=$(id).value.trim();return v===''?NaN:Number(v)};
+  const v={L:g('len'),W:g('wid'),tw:g('tw'),tl:g('tl'),per:g('per'),price:$('price').value.trim()===''?null:g('price'),w:+$('waste').value};
+  const e={},ru=imp()?'ft':'m',tu=imp()?'in':'cm',maxR=imp()?1000:300,maxT=imp()?120:300;
+  if(!(v.L>0))e.len='Enter a room length greater than 0.';else if(v.L>maxR)e.len='Length must be '+fmt(maxR)+' '+ru+' or less.';
+  if(!(v.W>0))e.wid='Enter a room width greater than 0.';else if(v.W>maxR)e.wid='Width must be '+fmt(maxR)+' '+ru+' or less.';
+  if(!(v.tw>0))e.tw='Enter a tile width greater than 0.';else if(v.tw>maxT)e.tw='Tile width must be '+fmt(maxT)+' '+tu+' or less.';
+  if(!(v.tl>0))e.tl='Enter a tile length greater than 0.';else if(v.tl>maxT)e.tl='Tile length must be '+fmt(maxT)+' '+tu+' or less.';
+  if(!(v.per>=1)||Math.floor(v.per)!==v.per)e.per='Enter a whole number of tiles per box (1 or more).';else if(v.per>1000)e.per='Tiles per box must be 1,000 or less.';
+  if(v.price!==null&&!(v.price>=0))e.price='Enter a price of 0 or more, or leave blank.';
+  if(!Object.keys(e).length){
+    const f=imp()?0.3048:1,t=imp()?0.0254:0.01;
+    if((v.L*f*v.W*f)/(v.tw*t*v.tl*t)>2e6)e.tw='That would need over 2 million tiles. Check the tile size and room size.';
+  }
+  return {v,e,ru,tu};
+}
+function calc(){
+  const r=read();
+  if(Object.keys(r.e).length){
+    showErrors(r.e);shown=false;lastCopy='';
+    requestAnimationFrame(()=>{$('results').innerHTML='';});
+    return;
+  }
+  clearErrors();
+  const v=r.v,f=imp()?0.3048:1,t=imp()?0.0254:0.01;
+  const Lm=v.L*f,Wm=v.W*f,twm=v.tw*t,tlm=v.tl*t;
+  const area=Lm*Wm,ta=twm*tlm,SQFT=0.09290304;
+  const base=Math.ceil(area/ta-EPS);
+  const need=w=>Math.max(Math.ceil(area*(1+w/100)/ta-EPS),grid);
+  const cols=Math.ceil(Lm/twm-EPS),rows=Math.ceil(Wm/tlm-EPS);
+  const fc=Math.max(0,Math.floor(Lm/twm+EPS)),fr=Math.max(0,Math.floor(Wm/tlm+EPS));
+  const grid=cols*rows,full=fc*fr,cut=grid-full;
+  const withW=Math.ceil(area*(1+v.w/100)/ta-EPS);
+  const rec=Math.max(withW,grid);
+  const boxes=Math.ceil(rec/v.per-EPS),bought=boxes*v.per,spare=bought-rec;
+  const cost=v.price!==null?boxes*v.price:null;
+  const hasP=v.price!==null;
+  const sqft=x=>fmt(x/SQFT,1)+' sq ft ('+fmt(x,1)+' m²)';
+  const rows1=[
+    ['Room size',fmt(v.L,2)+' × '+fmt(v.W,2)+' '+r.ru],
+    ['Floor area',sqft(area)],
+    ['Tile size',fmt(v.tw,2)+' × '+fmt(v.tl,2)+' '+r.tu+' ('+fmt(ta/SQFT,2)+' sq ft)'],
+    ['Tiles to cover floor, no waste',fmt(base)],
+    ['Tiles with '+v.w+'% waste',fmt(withW)],
+    ['Layout grid ('+fmt(cols)+' × '+fmt(rows)+')',fmt(full)+' full + '+fmt(cut)+' cut = '+fmt(grid)],
+    ['Tiles needed (higher of the two)',fmt(rec)],
+    ['Boxes to order ('+fmt(v.per)+' per box)',fmt(boxes)],
+    ['Tiles purchased / spare',fmt(bought)+' / '+fmt(spare)],
+    ['Coverage purchased',sqft(bought*ta)]
+  ];
+  if(hasP)rows1.push(['Estimated cost','$'+fmt(cost,2)]);
+  let ws=[5,10,15,20];if(ws.indexOf(v.w)<0){ws.push(v.w);ws.sort((a,b)=>a-b);}
+  let h='<div class="fade"><div class="key"><div class="big">'+fmt(rec)+' tiles</div><div class="sub">Order <strong>'+fmt(boxes)+' box'+(boxes===1?'':'es')+'</strong> ('+fmt(bought)+' tiles), '+fmt(spare)+' spare'+(hasP?' · about <strong>$'+fmt(cost,2)+'</strong>':'')+'</div></div>';
+  h+='<h3>Breakdown</h3><div class="tw"><table><tbody>'+rows1.map(x=>'<tr><td>'+x[0]+'</td><td class="n">'+x[1]+'</td></tr>').join('')+'</tbody></table></div>';
+  h+='<h3>Compare waste allowances</h3><div class="tw"><table><thead><tr><th>Waste</th><th class="n">Tiles</th><th class="n">Boxes</th><th class="n">Spare</th>'+(hasP?'<th class="n">Cost</th>':'')+'</tr></thead><tbody>';
+  h+=ws.map(w=>{const n=need(w),b=Math.ceil(n/v.per-EPS);return '<tr'+(w===v.w?' class="cur"':'')+'><td>'+w+'%'+(w===v.w?' (yours)':'')+'</td><td class="n">'+fmt(n)+'</td><td class="n">'+fmt(b)+'</td><td class="n">'+fmt(b*v.per-n)+'</td>'+(hasP?'<td class="n">$'+fmt(b*v.price,2)+'</td>':'')+'</tr>';}).join('');
+  h+='</tbody></table></div><button class="copy" id="copyBtn" type="button">Copy results</button>';
+  h+='<p class="note">Estimate only. Quantities are rounded up and follow the common 5–10% flooring waste rule of thumb; manufacturer instructions and local requirements vary. Confirm measurements on site and buy all boxes from the same dye lot. This is not installer, engineering or inspection approval.</p></div>';
+  lastCopy='Carpet tile estimate\nRoom: '+fmt(v.L,2)+' × '+fmt(v.W,2)+' '+r.ru+' ('+sqft(area)+')\nTile: '+fmt(v.tw,2)+' × '+fmt(v.tl,2)+' '+r.tu+'\nWaste: '+v.w+'%\nTiles needed: '+fmt(rec)+'\nBoxes: '+fmt(boxes)+' ('+fmt(v.per)+' per box), '+fmt(spare)+' spare tiles'+(hasP?'\nEstimated cost: $'+fmt(cost,2):'');
+  shown=true;
+  requestAnimationFrame(()=>{
+    $('results').innerHTML=h;
+    draw(Lm,Wm,twm,tlm,v,r,fc,fr,full,cut);
+  });
+}
+function draw(Lm,Wm,twm,tlm,v,r,fc,fr,full,cut){
+  const AW=320,AH=165,s=Math.min(AW/Lm,AH/Wm),rw=Lm*s,rh=Wm*s;
+  const x0=80+(AW-rw)/2,y0=42+(AH-rh)/2,tx=twm*s,ty=tlm*s;
+  const ft=n=>n.toFixed(1);
+  let g='<rect x="'+ft(x0)+'" y="'+ft(y0)+'" width="'+ft(rw)+'" height="'+ft(rh)+'" fill="rgba(26,26,46,.05)"/>';
+  g+='<rect x="'+ft(x0)+'" y="'+ft(y0)+'" width="'+ft(Math.min(fc*tx,rw))+'" height="'+ft(Math.min(fr*ty,rh))+'" fill="rgba(0,119,182,.16)"/>';
+  const nc=Math.ceil(rw/tx),nr=Math.ceil(rh/ty);
+  if(nc<=80&&nr<=80&&tx>=3&&ty>=3){
+    let d='';
+    for(let i=1;i<nc;i++){const x=x0+i*tx;d+='M'+ft(x)+' '+ft(y0)+'V'+ft(y0+rh);}
+    for(let j=1;j<nr;j++){const y=y0+j*ty;d+='M'+ft(x0)+' '+ft(y)+'H'+ft(x0+rw);}
+    g+='<path d="'+d+'" stroke="#0077b6" stroke-opacity=".45" stroke-width=".7" fill="none"/>';
+  }
+  g+='<rect x="'+ft(x0)+'" y="'+ft(y0)+'" width="'+ft(rw)+'" height="'+ft(rh)+'" fill="none" stroke="#0077b6" stroke-width="2"/>';
+  const dy=y0-12,dx=x0-12;
+  g+='<path d="M'+ft(x0)+' '+ft(y0)+'V'+ft(dy-5)+'M'+ft(x0+rw)+' '+ft(y0)+'V'+ft(dy-5)+'M'+ft(x0)+' '+ft(y0)+'H'+ft(dx-5)+'M'+ft(x0)+' '+ft(y0+rh)+'H'+ft(dx-5)+'" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>';
+  g+='<line x1="'+ft(x0)+'" y1="'+ft(dy)+'" x2="'+ft(x0+rw)+'" y2="'+ft(dy)+'" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+  g+='<line x1="'+ft(dx)+'" y1="'+ft(y0)+'" x2="'+ft(dx)+'" y2="'+ft(y0+rh)+'" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+  const tc='fill="#1a1a2e" font-size="13" font-weight="600" text-anchor="middle"';
+  g+='<text x="'+ft(x0+rw/2)+'" y="'+ft(dy-6)+'" '+tc+'>'+fmt(v.L,2)+' '+r.ru+'</text>';
+  const lx=dx-7,ly=y0+rh/2;
+  g+='<text x="'+ft(lx)+'" y="'+ft(ly)+'" '+tc+' transform="rotate(-90 '+ft(lx)+' '+ft(ly)+')">'+fmt(v.W,2)+' '+r.ru+'</text>';
+  g+='<rect x="60" y="226" width="12" height="12" fill="rgba(0,119,182,.3)" stroke="#0077b6"/><text x="78" y="237" font-size="12" fill="#1a1a2e">Full tiles: '+fmt(fc)+' × '+fmt(fr)+' = '+fmt(full)+'</text>';
+  g+='<rect x="250" y="226" width="12" height="12" fill="rgba(26,26,46,.08)" stroke="#0077b6" stroke-dasharray="2 2"/><text x="268" y="237" font-size="12" fill="#1a1a2e">Cut: '+fmt(cut)+'</text>';
+  g+='<text x="60" y="258" font-size="12" fill="#1a1a2e">Tile: '+fmt(v.tw,2)+' × '+fmt(v.tl,2)+' '+r.tu+'</text>';
+  $('dg').innerHTML=g;
+}
+function units(){
+  const toImp=imp(),rf=toImp?1/0.3048:0.3048,tf=toImp?1/2.54:2.54;
+  document.querySelectorAll('.ru').forEach(e=>e.textContent=toImp?'ft':'m');
+  document.querySelectorAll('.tu').forEach(e=>e.textContent=toImp?'in':'cm');
+  ['len','wid'].forEach(id=>{const n=Number($(id).value);if($(id).value.trim()!==''&&n>=0)$(id).value=rd(n*rf,2);});
+  if($('preset').value==='custom'){['tw','tl'].forEach(id=>{const n=Number($(id).value);if($(id).value.trim()!==''&&n>=0)$(id).value=rd(n*tf,3);});}
+  else setTile();
+  if(shown)calc();else initDiagram();
+}
+function initDiagram(){
+  const r=read();
+  if(Object.keys(r.e).length)return;
+  const v=r.v,f=imp()?0.3048:1,t=imp()?0.0254:0.01;
+  const Lm=v.L*f,Wm=v.W*f,twm=v.tw*t,tlm=v.tl*t;
+  const fc=Math.floor(Lm/twm+EPS),fr=Math.floor(Wm/tlm+EPS);
+  const grid=Math.ceil(Lm/twm-EPS)*Math.ceil(Wm/tlm-EPS);
+  draw(Lm,Wm,twm,tlm,v,r,fc,fr,fc*fr,grid-fc*fr);
+}
+$('go').addEventListener('click',()=>{requestAnimationFrame(calc);});
+document.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();requestAnimationFrame(calc);}}));
+$('units').addEventListener('change',units);
+$('preset').addEventListener('change',setTile);
+['tw','tl'].forEach(id=>$(id).addEventListener('input',()=>{$('preset').value='custom';}));
+$('pattern').addEventListener('change',()=>{$('waste').value=$('pattern').value;$('wv').textContent=$('pattern').value+'%';if(shown)calc();});
+$('waste').addEventListener('input',()=>{$('wv').textContent=$('waste').value+'%';if(shown)requestAnimationFrame(calc);});
+$('results').addEventListener('click',e=>{
+  if(e.target.id!=='copyBtn')return;
+  const b=e.target,done=()=>{b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy results';},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastCopy).then(done,fb);}else fb();
+  function fb(){const a=document.createElement('textarea');a.value=lastCopy;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(x){}document.body.removeChild(a);done();}
+});
+$('yr').textContent=new Date().getFullYear();
+initDiagram();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
