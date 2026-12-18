@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free Nominal vs Actual Lumber Size Calculator | Toolwick</title>
+<meta name="description" content="Free nominal vs actual lumber size calculator. Convert 2x4, 2x6, 4x4 and more to true dimensions in inches and mm, plus board feet and cross-section.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://toolwick.com/nominal-vs-actual-lumber-size-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0;padding:1rem 0}
+nav a{font-weight:700;font-size:1.15rem;color:#0077b6;text-decoration:none}
+h1{font-size:1.8rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2.5rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6;text-decoration:underline}
+nav a{text-decoration:none}
+.intro{color:#333;margin-bottom:2rem}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.dg{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.dg svg{width:100%;height:auto;display:block}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.5rem}
+.tab{flex:1;min-height:44px;padding:6px 8px;background:#f8f9fa;border:1px solid #ddd;border-radius:6px;color:#1a1a2e;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.tab.active{background:#0077b6;border-color:#0077b6;color:#fff}
+.tab:focus-visible,.btn:focus-visible,.link:focus-visible,.copy:focus-visible,summary:focus-visible,.tw:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.hidden{display:none}
+.f{margin-bottom:1.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:1rem;color:#1a1a2e;background:#fff}
+input:focus,select:focus{outline:2px solid #0077b6;outline-offset:1px;border-color:#0077b6}
+input.err,select.err{border-color:#e74c3c}
+.em{color:#c0392b;font-size:.85rem;margin-top:.3rem}
+.hint{font-size:.9rem;color:#666}
+.btn{display:block;width:100%;min-height:44px;padding:12px 24px;background:#0077b6;color:#fff;border:0;border-radius:6px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer}
+.btn:hover{background:#006299}
+#results{margin-top:1.5rem}
+.res{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:8px;padding:1.25rem}
+.fade{animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.lab{font-size:.85rem;color:#444;font-weight:500}
+.key{font-size:1.9rem;font-weight:700;color:#0077b6;line-height:1.25;word-wrap:break-word}
+.sub{color:#444;font-size:.95rem;margin:.25rem 0 1rem}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:.6rem .75rem;border-bottom:1px solid #ddd;white-space:nowrap}
+th.n{text-align:right}
+td{padding:.6rem .75rem;border-bottom:1px solid #e8e8e8;background:#fff;white-space:nowrap}
+tr.s td{background:#fafafa}
+.n{text-align:right}
+.bar{height:10px;background:#e0e0e0;border-radius:5px;overflow:hidden;margin:.4rem 0 1rem}
+.bar span{display:block;height:100%;background:#0077b6}
+.notes{margin:.5rem 0 1rem;padding-left:1.2rem;font-size:.92rem}
+.notes li{margin-bottom:.4rem}
+.copy,.link{background:#fff;border:1px solid #0077b6;color:#0077b6;border-radius:6px;min-height:44px;padding:8px 16px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.link{margin-top:.5rem}
+.warn{background:#fff8e6;border:1px solid #f0d78c;border-radius:6px;padding:.75rem 1rem;font-size:.92rem;margin:.75rem 0}
+.disc{font-size:.85rem;color:#555;margin-top:1rem}
+.safety{margin:1.25rem 0;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00}
+#ref tr.x{display:none}
+#ref.all tr.x{display:table-row}
+.ad-slot{min-height:0;margin:0}
+ul.l{padding-left:1.2rem}
+ul.l li{margin-bottom:.6rem}
+details{border-bottom:1px solid #e0e0e0;padding:.4rem 0}
+summary{cursor:pointer;font-weight:600;padding:.6rem 0;min-height:44px}
+details p{margin:.25rem 0 .75rem}
+.rel{display:grid;gap:.5rem;padding:0;list-style:none}
+.rel li{padding:.75rem 1rem;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;min-height:44px}
+.rel span{display:block;font-size:.85rem;color:#555}
+code{background:#f0f0f0;padding:1px 5px;border-radius:4px;font-size:.92em}
+footer{margin-top:3rem;padding:1.5rem 0 2.5rem;border-top:1px solid #e0e0e0;color:#555;font-size:.9rem}
+footer a{margin-right:1rem;color:#0077b6;text-decoration:underline;display:inline-block;min-height:24px}
+@media(max-width:480px){.card{padding:1.25rem}h1{font-size:1.55rem}.key{font-size:1.6rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/nominal-vs-actual-lumber-size-calculator/">
+<meta property="og:title" content="Nominal vs Actual Lumber Size Calculator">
+<meta property="og:description" content="Free nominal vs actual lumber size calculator. Convert 2x4, 2x6, 4x4 and more to true dimensions in inches and mm, plus board feet and cross-section.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<main>
+<h1>Nominal vs Actual Lumber Size Calculator</h1>
+<p class="intro">Nominal vs actual lumber size is the gap between the name on the tag (a "2×4") and the real planed dimensions of the board (1 1/2" × 3 1/2"). Pick a nominal size and this calculator shows the true size in inches, fractions and millimeters, plus the cross-section and board feet you actually get. You can also work backward from a tape-measure reading.</p>
+
+<div class="card">
+<div class="dg">
+<svg id="svg" viewBox="0 0 380 256" role="img" aria-label="Lumber cross-section diagram comparing nominal and actual size">
+<defs>
+<marker id="mb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker>
+</defs>
+<g id="dg"></g>
+</svg>
+</div>
+
+<div class="tabs" role="group" aria-label="Calculation mode">
+<button class="tab active" id="tabF" aria-pressed="true" aria-controls="panelF" data-m="f" type="button">Nominal → Actual</button>
+<button class="tab" id="tabR" aria-pressed="false" aria-controls="panelR" data-m="r" type="button">Actual → Nominal</button>
+</div>
+
+<div id="panelF">
+<div class="f"><label for="nt">Nominal thickness</label>
+<select id="nt" aria-describedby="e_nt">
+<option value="1">1" (1x boards)</option>
+<option value="1.25">5/4 (deck &amp; trim boards)</option>
+<option value="2" selected>2" (2x dimensional)</option>
+<option value="3">3"</option>
+<option value="4">4"</option>
+<option value="6">6" (timber)</option>
+<option value="8">8" (timber)</option>
+</select><div class="em" id="e_nt"></div></div>
+<div class="f"><label for="nw">Nominal width</label>
+<select id="nw" aria-describedby="e_nw">
+<option value="2">2"</option>
+<option value="3">3"</option>
+<option value="4" selected>4"</option>
+<option value="6">6"</option>
+<option value="8">8"</option>
+<option value="10">10"</option>
+<option value="12">12"</option>
+<option value="14">14"</option>
+<option value="16">16"</option>
+</select><div class="em" id="e_nw"></div></div>
+<div class="f"><label for="lt">Lumber type</label>
+<select id="lt">
+<option value="s4s" selected>Surfaced dry (S4S, standard store lumber)</option>
+<option value="rough">Rough sawn (approximate, varies by mill)</option>
+</select></div>
+<div class="f"><label for="len">Length in feet (optional, for board feet)</label>
+<input id="len" type="number" inputmode="decimal" step="any" value="8" aria-describedby="e_len">
+<div class="em" id="e_len"></div></div>
+<div class="f"><label for="qty">Number of pieces</label>
+<input id="qty" type="number" inputmode="numeric" step="1" value="1" aria-describedby="e_qty">
+<div class="em" id="e_qty"></div></div>
+<button class="btn" id="goF" type="button">Calculate actual size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</div>
+
+<div id="panelR" class="hidden">
+<p class="hint" style="margin-bottom:1rem">Measure the real board with a tape and enter both sides. Order does not matter.</p>
+<div class="f"><label for="mt">First measured side</label>
+<input id="mt" type="number" inputmode="decimal" step="any" value="1.5" aria-describedby="e_mt">
+<div class="em" id="e_mt"></div></div>
+<div class="f"><label for="mw">Second measured side</label>
+<input id="mw" type="number" inputmode="decimal" step="any" value="3.5" aria-describedby="e_mw">
+<div class="em" id="e_mw"></div></div>
+<div class="f"><label for="mu">Measurement unit</label>
+<select id="mu"><option value="in" selected>Inches (decimal, e.g. 1.5)</option><option value="mm">Millimeters</option></select></div>
+<button class="btn" id="goR" type="button">Find nominal size</button>
+</div>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<div class="safety" role="note">Estimates for planning only. Sizes follow the standard dressed dimensions for softwood lumber, and local codes and suppliers vary. This is not engineering, permit or inspection approval. Verify structural work with your local building department or a licensed engineer or contractor.</div>
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<h2>Common Nominal vs Actual Lumber Sizes</h2>
+<p>Standard surfaced, dry softwood sizes. Tap "Show all sizes" for the full list.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Nominal and actual lumber size table"><table id="ref"></table></div>
+<button class="link" id="showAll" type="button" aria-expanded="false">Show all sizes</button>
+
+<h2>How to Use This Nominal vs Actual Lumber Size Calculator</h2>
+<p>In "Nominal → Actual" mode, choose the thickness and width printed on the tag, the lumber type, and optionally a length and piece count. The result shows the real thickness and width, the cross-section area you get compared with the nominal size, and board feet if you entered a length. In "Actual → Nominal" mode, type what your tape measure reads and the tool finds the closest standard size within 1/8 inch. The diagram redraws as you change the selections, with the dashed gray outline showing the nominal size and the blue rectangle the real one.</p>
+
+<h2>Why This Matters</h2>
+<p>Nominal sizes cause more small mistakes on job sites than almost anything else in lumber. Say you are framing a wall opening with a double 2×10 header. A 2×4 wall is 3 1/2" thick, but two 2×10s side by side are only 3" thick, so the header sits 1/2" shy of the wall surface. It needs a 1/2" plywood spacer between the two boards to come out flush. Or say you are laying a deck with 2×6 boards and 1/8" gaps across a 12-foot (144") width. Nominal math suggests 24 boards, but the real boards are 5 1/2" wide, so 25 fit (140 1/2" including 24 gaps), with about 3 1/2" left over.</p>
+<p>It also matters for cost and strength. A 2×4 has only about 66% of the cross-section its name suggests (5.25 in² against 8 in² if it were truly 2" × 4"), and a 2×12 has about 70%. Span tables, joist hangers, post bases and bolt-hole layouts are all based on the real dressed dimensions. Remodelers matching existing framing, cabinet makers laying out a 3/4" shelf, and anyone ordering from a lumberyard by the board foot all need the true numbers. Old houses add another wrinkle: lumber milled before the 1960s standards may be a full 2" × 4", so a modern 2×4 will not fill the pocket.</p>
+
+<h2>How It's Calculated</h2>
+<p>Sizes follow the dressed (surfaced, dry) dimensions of the American Softwood Lumber Standard, NIST PS 20, which is the basis for the sizes in the NDS design values and common span tables such as those in IRC R502.3. The calculator applies these rules:</p>
+<ul class="l">
+<li><strong>Thickness:</strong> 1x = 3/4"; 5/4 = 1"; 2x, 3x and 4x = nominal minus 1/2" (1 1/2", 2 1/2", 3 1/2"); timbers 5" and thicker are also nominal minus 1/2" (5 1/2", 7 1/2").</li>
+<li><strong>Width, 6" and under:</strong> nominal minus 1/2".</li>
+<li><strong>Width, 8" and over (boards and dimension lumber):</strong> nominal minus 3/4" (7 1/4", 9 1/4", 11 1/4", and so on).</li>
+<li><strong>Timbers (5" and thicker):</strong> both sides are nominal minus 1/2".</li>
+</ul>
+<p>Cross-section is <code>actual thickness × actual width</code>. Board feet are <code>thickness(in) × width(in) × length(ft) ÷ 12</code>. Lumberyards bill with nominal numbers, so the tool also shows the true wood volume for comparison. Hardwood is sold by quarters (4/4, 8/4) and engineered lumber such as LVL has true dimensions, so neither follows these rules. For structural checks, always use the actual size, or the smaller measured size if your board is under standard. The tool does not round in your favor: where a board falls short, it tells you to use the measured dimension.</p>
+
+<h2>Worked Example</h2>
+<p>You are buying eight 2×10 × 12 ft joists, surfaced dry.</p>
+<ul class="l">
+<li><strong>Step 1, actual size:</strong> thickness 2" − 1/2" = 1 1/2". Width 10" − 3/4" = 9 1/4" (9.25").</li>
+<li><strong>Step 2, area:</strong> nominal 2 × 10 = 20.00 in². Actual 1.5 × 9.25 = 13.88 in², which is 69.4% of nominal.</li>
+<li><strong>Step 3, board feet per piece:</strong> as sold, 2 × 10 × 12 ÷ 12 = 20.00 bf. Actual wood, 1.5 × 9.25 × 12 ÷ 12 = 13.88 bf.</li>
+<li><strong>Step 4, the order:</strong> 8 pieces = 160.00 bf billed, about 111.00 bf of real wood, and 96 linear feet. Hangers are labeled by nominal size, so you would buy a 2×10 joist hanger, which is made to fit the 9 1/4" real depth. Check that the hanger's listed lumber size matches your boards.</li>
+</ul>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul class="l">
+<li>Stacking changes the math. Two 2×4s side by side are 3" thick, not 4", and three 2×4s are 4 1/2". Add actual thicknesses, never nominal.</li>
+<li>Use the actual size for spans, notches and bored holes. When a board measures under standard, use the measured size, never the nominal one.</li>
+<li>Hangers, post caps and brackets are usually labeled by nominal size (2×10, 4×4). Check that the product's listed lumber size matches your lumber, and measure if the stock is not standard.</li>
+<li>Rough-sawn and reclaimed boards can be full-size, undersize or tapered. Measure each one and don't assume a size.</li>
+<li>Length is the exception. A 10-foot board is normally a real 10 feet (sometimes slightly over), but precut studs are 92 5/8" for 8-foot walls.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>Why is a 2x4 not actually 2 inches by 4 inches?</summary><p>The name comes from the rough-sawn board before it is dried and planed smooth. Drying shrinks the wood and planing removes about 1/4" from each face, leaving a 2×4 at 1 1/2" × 3 1/2". The name stayed the same, and the standard sizes have been fixed for decades.</p></details>
+<details><summary>What is the actual size of a 4x4 post?</summary><p>A standard surfaced 4×4 is 3 1/2" × 3 1/2". Pressure-treated posts are often the same size, though they can arrive wet and slightly larger. Measure your post before cutting notches or buying a post base.</p></details>
+<details><summary>Do span tables use nominal or actual lumber sizes?</summary><p>Span tables are listed under nominal names, but the calculations behind them use the actual dressed dimensions. Always read the table's stated conditions (species, grade, spacing, load) and confirm the requirements with your local building department.</p></details>
+<details><summary>Is the length of lumber nominal too?</summary><p>No. Boards are sold in 2-foot steps (8, 10, 12, 14, 16 feet) and are normally at least the stated length. Precut studs are 92 5/8" for an 8-foot wall because standard framing adds one bottom plate and a double top plate (three 1 1/2" plates), which brings the framed wall to 97 1/8" and leaves room for sheet goods and flooring.</p></details>
+<details><summary>Why does my board measure slightly different from the table?</summary><p>Moisture content, mill tolerance and planer wear all cause variation, and a difference of 1/16" is common. If a board is more than 1/16" under the standard size, treat the measured dimension as your real size and check the grade stamp.</p></details>
+<details><summary>Can I use this for plywood or hardwood?</summary><p>No. Plywood and OSB are sold by true panel dimensions and a nominal thickness (23/32" for "3/4"). Hardwood is sold by quarters and is surfaced to varying thicknesses. This tool covers softwood dimensional lumber, boards and timbers.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/lumber-board-foot-calculator/">Lumber &amp; Board Foot Calculator</a><span>Price and order lumber by the board foot.</span></li>
+<li><a href="/carpet-tile-calculator/">Carpet Tile Calculator</a><span>Estimate tiles for a room once the framing and subfloor are done.</span></li>
+<li><a href="/return-air-grille-size-calculator/">Return Air Grille Size Calculator</a><span>Size grilles for the openings you frame.</span></li>
+<li><a href="/humidifier-size-calculator/">Humidifier Size Calculator</a><span>Match a humidifier to your home's size.</span></li>
+<li><a href="/well-pressure-tank-size-calculator/">Well Pressure Tank Size Calculator</a><span>Size a pressure tank for a well system.</span></li>
+<li><a href="/expansion-tank-sizing-calculator/">Expansion Tank Sizing Calculator</a><span>Size an expansion tank for a hydronic system.</span></li>
+</ul>
+</main>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/nominal-vs-actual-lumber-size-calculator/">Toolwick</a></p>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var TH=[1,1.25,2,3,4,6,8],WD=[2,3,4,6,8,10,12,14,16];
+var last='';
+function act(t,w,type){
+ if(type==='rough')return [t,w];
+ var at=t===1?0.75:(t===1.25?1:t-0.5),aw;
+ if(t>=5)aw=w-0.5;else aw=w<=6?w-0.5:w-0.75;
+ return [at,aw];
+}
+function nm(t){return t===1.25?'5/4':String(t)}
+function fmt(n,a,b){return n.toLocaleString('en-US',{minimumFractionDigits:a,maximumFractionDigits:b})}
+function d3(n){return fmt(n,2,3)}
+function sd(n,mx){mx=mx||3;var r=Math.round(n*1000)/1000;if(Math.abs(r)<0.0005)return '0.00';return (r>0?'+':'−')+fmt(Math.abs(r),2,mx)}
+function fr(x){
+ var w=Math.floor(x+1e-9),s=Math.round((x-w)*16),n,d=16;
+ if(s===16){w++;s=0}
+ if(!s)return w+'"';
+ n=s;while(n%2===0){n/=2;d/=2}
+ return (w?w+' ':'')+n+'/'+d+'"';
+}
+function setErr(id,m){var e=$(id);e.classList.add('err');e.setAttribute('aria-invalid','true');$('e_'+id).textContent=m}
+function clearErr(){
+ var a=document.querySelectorAll('.err'),i;
+ for(i=0;i<a.length;i++){a[i].classList.remove('err');a[i].removeAttribute('aria-invalid')}
+ a=document.querySelectorAll('.em');for(i=0;i<a.length;i++)a[i].textContent='';
+}
+function show(html,fn){requestAnimationFrame(function(){$('results').innerHTML=html;if(fn)fn()})}
+function tbl(h,rows){
+ var s='<div class="tw" tabindex="0" role="region" aria-label="Results table"><table><thead><tr>',i,j;
+ for(i=0;i<h.length;i++)s+='<th'+(i?' class="n"':'')+'>'+h[i]+'</th>';
+ s+='</tr></thead><tbody>';
+ for(i=0;i<rows.length;i++){s+='<tr'+(i%2?' class="s"':'')+'>';for(j=0;j<rows[i].length;j++)s+='<td'+(j?' class="n"':'')+'>'+rows[i][j]+'</td>';s+='</tr>'}
+ return s+'</tbody></table></div>';
+}
+function dia(nt,nw,at,aw,rough){
+ var g=$('dg');
+ if(nt===null){g.innerHTML='<text x="190" y="130" text-anchor="middle" font-size="14" fill="#1a1a2e">No standard size match</text>';$('svg').setAttribute('aria-label','No standard lumber size matches the measurement');return}
+ var s=Math.min(210/nw,110/nt),NW=nw*s,NH=nt*s,AW=aw*s,AH=at*s,cx=190,cy=125;
+ var nx=cx-NW/2,ny=cy-NH/2,ax=cx-AW/2,ay=cy-AH/2,nr=nx+NW,nb=ny+NH,ar=ax+AW,ab=ay+AH;
+ var T='font-family="-apple-system,Segoe UI,Roboto,sans-serif" fill="#1a1a2e"';
+ var o='<text x="190" y="20" text-anchor="middle" font-size="13" font-weight="700" '+T+'>'+nm(nt)+'×'+nw+' cross-section'+(rough?' (rough sawn)':' (surfaced dry)')+'</text>';
+ o+='<rect x="'+nx+'" y="'+ny+'" width="'+NW+'" height="'+NH+'" fill="#e0e0e0" stroke="#555" stroke-width="1.5" stroke-dasharray="5 4"/>';
+ o+='<rect x="'+ax+'" y="'+ay+'" width="'+AW+'" height="'+AH+'" fill="#cfe6f3" stroke="#0077b6" stroke-width="2.5"/>';
+ var gs='stroke="#ccc" stroke-width="1"';
+ o+='<line x1="'+nx+'" y1="'+ny+'" x2="'+nx+'" y2="'+(ny-22)+'" '+gs+'/><line x1="'+nr+'" y1="'+ny+'" x2="'+nr+'" y2="'+(ny-22)+'" '+gs+'/>';
+ o+='<line x1="'+nx+'" y1="'+(ny-18)+'" x2="'+nr+'" y2="'+(ny-18)+'" stroke="#555" stroke-width="1.2" marker-start="url(#mg)" marker-end="url(#mg)"/>';
+ o+='<text x="190" y="'+(ny-25)+'" text-anchor="middle" font-size="12" '+T+'>'+nw+'" nominal</text>';
+ o+='<line x1="'+ax+'" y1="'+ab+'" x2="'+ax+'" y2="'+(nb+22)+'" '+gs+'/><line x1="'+ar+'" y1="'+ab+'" x2="'+ar+'" y2="'+(nb+22)+'" '+gs+'/>';
+ o+='<line x1="'+ax+'" y1="'+(nb+18)+'" x2="'+ar+'" y2="'+(nb+18)+'" stroke="#0077b6" stroke-width="1.6" marker-start="url(#mb)" marker-end="url(#mb)"/>';
+ o+='<text x="190" y="'+(nb+35)+'" text-anchor="middle" font-size="12" font-weight="700" '+T+'>'+fr(aw)+' actual</text>';
+ o+='<line x1="'+nr+'" y1="'+ny+'" x2="'+(nr+22)+'" y2="'+ny+'" '+gs+'/><line x1="'+nr+'" y1="'+nb+'" x2="'+(nr+22)+'" y2="'+nb+'" '+gs+'/>';
+ o+='<line x1="'+(nr+18)+'" y1="'+ny+'" x2="'+(nr+18)+'" y2="'+nb+'" stroke="#555" stroke-width="1.2" marker-start="url(#mg)" marker-end="url(#mg)"/>';
+ o+='<text x="'+(nr+26)+'" y="'+(cy-2)+'" font-size="12" '+T+'>'+nm(nt)+'"</text><text x="'+(nr+26)+'" y="'+(cy+12)+'" font-size="11" '+T+'>nominal</text>';
+ o+='<line x1="'+ax+'" y1="'+ay+'" x2="'+(nx-22)+'" y2="'+ay+'" '+gs+'/><line x1="'+ax+'" y1="'+ab+'" x2="'+(nx-22)+'" y2="'+ab+'" '+gs+'/>';
+ o+='<line x1="'+(nx-18)+'" y1="'+ay+'" x2="'+(nx-18)+'" y2="'+ab+'" stroke="#0077b6" stroke-width="1.6" marker-start="url(#mb)" marker-end="url(#mb)"/>';
+ o+='<text x="'+(nx-26)+'" y="'+(cy-2)+'" text-anchor="end" font-size="12" font-weight="700" '+T+'>'+fr(at)+'</text><text x="'+(nx-26)+'" y="'+(cy+12)+'" text-anchor="end" font-size="11" '+T+'>actual</text>';
+ o+='<rect x="70" y="238" width="12" height="12" fill="#e0e0e0" stroke="#555" stroke-dasharray="3 2"/><text x="88" y="248" font-size="11" '+T+'>Nominal (the name)</text>';
+ o+='<rect x="210" y="238" width="12" height="12" fill="#cfe6f3" stroke="#0077b6" stroke-width="2"/><text x="228" y="248" font-size="11" '+T+'>Actual (real size)</text>';
+ g.innerHTML=o;
+ $('svg').setAttribute('aria-label','Cross-section of a nominal '+nm(nt)+' by '+nw+' board. Actual size '+fr(at)+' by '+fr(aw)+'.');
+}
+function drawSel(){
+ var t=parseFloat($('nt').value),w=parseFloat($('nw').value),type=$('lt').value;
+ if(!isFinite(t)||!isFinite(w)||w<t)return;
+ var a=act(t,w,type);
+ dia(t,w,a[0],a[1],type==='rough');
+}
+function badInput(id){var el=$(id);return el.value.trim()===''&&el.validity&&el.validity.badInput}
+function calcF(){
+ clearErr();
+ var t=parseFloat($('nt').value),w=parseFloat($('nw').value),type=$('lt').value;
+ var lenS=$('len').value.trim(),qtyS=$('qty').value.trim(),L=null,q=1,ok=true;
+ if(w<t){setErr('nw','Width must be equal to or larger than thickness. Pick a wider board or a thinner thickness.');ok=false}
+ if(badInput('len')){setErr('len','Enter a valid number, or leave blank.');ok=false}
+ else if(lenS!==''){L=Number(lenS);if(!isFinite(L)||L<=0||L>60){setErr('len','Enter a length between 0.1 and 60 feet, or leave blank.');ok=false}}
+ if(badInput('qty')){setErr('qty','Enter a whole number of pieces.');ok=false}
+ else if(qtyS!==''){q=Number(qtyS);if(!isFinite(q)||q<1||q>100000||Math.floor(q)!==q){setErr('qty','Enter a whole number from 1 to 100,000.');ok=false}}
+ else{setErr('qty','Enter a whole number from 1 to 100,000.');ok=false}
+ if(!ok){last='';show('');return}
+ var a=act(t,w,type),at=a[0],aw=a[1],rough=type==='rough';
+ var nA=t*w,aA=at*aw,pct=aA/nA*100,name=nm(t)+'×'+w;
+ var rows=[['Thickness (in)',d3(t),d3(at),sd(at-t)],['Width (in)',d3(w),d3(aw),sd(aw-w)],['Cross-section (in²)',fmt(nA,2,2),fmt(aA,2,2),sd(aA-nA,2)]];
+ var txt='Nominal '+name+(rough?' (rough sawn, approximate)':' (surfaced dry)')+': actual '+fr(at)+' × '+fr(aw)+' ('+fmt(at*25.4,1,1)+' × '+fmt(aw*25.4,1,1)+' mm). Cross-section '+fmt(aA,2,2)+' in² vs '+fmt(nA,2,2)+' in² nominal ('+fmt(pct,1,1)+'%).';
+ var extra='';
+ if(L!==null){
+  var bn=t*w*L/12,ba=at*aw*L/12;
+  rows.push(['Board feet, 1 piece ('+fmt(L,0,2)+' ft)',fmt(bn,2,2),fmt(ba,2,2),sd(ba-bn,2)]);
+  if(q>1)rows.push(['Board feet, '+fmt(q,0,0)+' pieces',fmt(bn*q,2,2),fmt(ba*q,2,2),sd((ba-bn)*q,2)]);
+  extra='<p class="sub" style="margin-bottom:0">Total length: '+fmt(q*L,0,2)+' linear ft. Billed board feet use nominal size; the actual column is the true wood volume.</p>';
+  txt+=' '+fmt(q,0,0)+' pc × '+fmt(L,0,2)+' ft: '+fmt(bn*q,2,2)+' bf billed, '+fmt(ba*q,2,2)+' bf actual.';
+ }
+ var n='<li>Use the <strong>actual</strong> size for spans, notches, holes, hangers and layout. Local codes vary, and this tool is not engineering or permit approval.</li>';
+ if(rough){var sf=act(t,w,'s4s');n='<li>Rough-sawn lumber is cut near nominal but varies by mill and moisture (often within about 1/8"). Measure each piece. If boards may arrive planed, plan with the surfaced size: <strong>'+fr(sf[0])+' × '+fr(sf[1])+'</strong>.</li>'+n}
+ else if(t>=5)n='<li>Timbers (5" and thicker) are surfaced 1/2" under nominal on both sides, so wide timbers keep more of their width than 2x lumber.</li>'+n;
+ else if(w>=8)n='<li>Widths of 8" and over lose 3/4" (not 1/2"), which is why a 2×10 is 9 1/4" wide.</li>'+n;
+ last=txt;
+ var html='<div class="res fade"><div class="lab">Actual size</div><div class="key">'+fr(at)+' × '+fr(aw)+'</div><div class="sub">'+d3(at)+'" × '+d3(aw)+'" &middot; '+fmt(at*25.4,1,1)+' × '+fmt(aw*25.4,1,1)+' mm &middot; nominal '+name+'</div>'
+ +'<div class="lab">Real cross-section is '+fmt(pct,1,1)+'% of nominal</div><div class="bar"><span style="width:'+Math.min(100,pct).toFixed(1)+'%"></span></div>'
+ +tbl(['Measure','Nominal','Actual','Difference'],rows)+extra+'<ul class="notes">'+n+'</ul><button class="copy" type="button">Copy result</button></div>';
+ show(html,function(){dia(t,w,at,aw,rough)});
+}
+function calcR(){
+ clearErr();
+ var u=$('mu').value,bad=false,v=[],ids=['mt','mw'],i;
+ for(i=0;i<2;i++){
+  var s=$(ids[i]).value.trim(),n=Number(s);
+  if(s===''||!isFinite(n)||n<=0){setErr(ids[i],'Enter a measurement greater than zero.');bad=true}
+  else{var inch=u==='mm'?n/25.4:n;if(inch>24){setErr(ids[i],'That is larger than any standard board (max 24 in / 610 mm).');bad=true}else v.push(inch)}
+ }
+ if(bad){last='';show('');return}
+ v.sort(function(a,b){return a-b});
+ var best=null,bs=9,a,j,k,sc,d1,d2;
+ for(j=0;j<TH.length;j++)for(k=0;k<WD.length;k++){
+  if(WD[k]<TH[j])continue;
+  a=act(TH[j],WD[k],'s4s');d1=Math.abs(v[0]-a[0]);d2=Math.abs(v[1]-a[1]);
+  if(d1<=0.125&&d2<=0.125){sc=d1+d2;if(sc<bs){bs=sc;best={t:TH[j],w:WD[k],a:a}}}
+ }
+ if(!best){
+  last='';
+  show('<div class="res fade"><div class="key">No standard match</div><div class="sub">'+d3(v[0])+'" × '+d3(v[1])+'" ('+fmt(v[0]*25.4,1,1)+' × '+fmt(v[1]*25.4,1,1)+' mm) is not within 1/8" of a standard surfaced softwood size.</div><p>It may be rough-sawn, reclaimed, hardwood, engineered lumber, metric stock, or worn or damaged. Use your measured dimensions for layout and strength checks, and do not assume a nominal size.</p></div>',function(){dia(null)});
+  return;
+ }
+ var at=best.a[0],aw=best.a[1],dt=v[0]-at,dw=v[1]-aw,name=nm(best.t)+'×'+best.w,mn=Math.min(dt,dw),mx=Math.max(dt,dw),note;
+ if(mn<-0.0625)note='<div class="warn">At least one side is more than 1/16" <strong>under</strong> the standard size. Use your measured size, not the standard one, for any load-bearing check, and verify the grade stamp.</div>';
+ else if(mx>0.0625)note='<div class="warn">At least one side is more than 1/16" over standard. This is common in lumber that has not fully dried or in stock planed lightly. It may shrink as it dries, so don\'t build a tight fit.</div>';
+ else note='<p class="sub">Your measurements are within 1/16" of the standard size.</p>';
+ last='Measured '+d3(v[0])+'" × '+d3(v[1])+'" matches nominal '+name+' (standard actual '+fr(at)+' × '+fr(aw)+', '+fmt(at*25.4,1,1)+' × '+fmt(aw*25.4,1,1)+' mm).';
+ var html='<div class="res fade"><div class="lab">Closest nominal size</div><div class="key">'+name+'</div><div class="sub">Standard surfaced dry size: '+fr(at)+' × '+fr(aw)+' &middot; '+fmt(at*25.4,1,1)+' × '+fmt(aw*25.4,1,1)+' mm</div>'
+ +tbl(['Measure','You measured','Standard actual','Difference'],[['Thickness (smaller side, in)',d3(v[0]),d3(at),sd(dt)],['Width (larger side, in)',d3(v[1]),d3(aw),sd(dw)]])+note
+ +'<p class="disc" style="margin-top:0">Matches are within 1/8" and assume softwood dimensional lumber. Local codes vary; this is not engineering approval.</p><button class="copy" type="button">Copy result</button></div>';
+ show(html,function(){dia(best.t,best.w,at,aw,false)});
+}
+function copyText(t,b){
+ var done=function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy result'},2000)};
+ var fb=function(){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(x);done()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();
+}
+$('results').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.copy'):null;if(b&&last)copyText(last,b)});
+$('goF').addEventListener('click',function(){requestAnimationFrame(calcF)});
+$('goR').addEventListener('click',function(){requestAnimationFrame(calcR)});
+function enter(id,fn){$(id).addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();requestAnimationFrame(fn)}})}
+enter('panelF',calcF);enter('panelR',calcR);
+// keep diagram and results consistent with the selects
+['nt','nw','lt'].forEach(function(id){
+ $(id).addEventListener('change',function(){
+  clearErr();$('results').innerHTML='';last='';
+  var t=parseFloat($('nt').value),w=parseFloat($('nw').value);
+  if(w<t){setErr('nw','Width must be equal to or larger than thickness. Pick a wider board or a thinner thickness.');return}
+  drawSel();
+ });
+});
+var tabs=document.querySelectorAll('.tab');
+for(var i=0;i<tabs.length;i++)tabs[i].addEventListener('click',function(){
+ var f=this.getAttribute('data-m')==='f',k;
+ for(k=0;k<tabs.length;k++){var on=tabs[k]===this;tabs[k].classList.toggle('active',on);tabs[k].setAttribute('aria-pressed',on?'true':'false')}
+ $('panelF').classList.toggle('hidden',!f);$('panelR').classList.toggle('hidden',f);
+ clearErr();$('results').innerHTML='';last='';
+ if(f)drawSel();
+});
+// reference table
+(function(){
+ var L=[[1,2],[1,3],[1,4],[1,6],[1,8],[1,10],[1,12],[1.25,6],[2,2],[2,3],[2,4],[2,6],[2,8],[2,10],[2,12],[2,14],[4,4],[4,6],[4,8],[4,10],[4,12],[6,6],[6,8],[6,10],[8,8]];
+ var s='<thead><tr><th>Nominal</th><th class="n">Actual (in)</th><th class="n">Actual (mm)</th></tr></thead><tbody>',i,a;
+ for(i=0;i<L.length;i++){
+  a=act(L[i][0],L[i][1],'s4s');
+  s+='<tr class="'+(i>=12?'x ':'')+(i%2?'s':'')+'"><td>'+nm(L[i][0])+'×'+L[i][1]+'</td><td class="n">'+fr(a[0])+' × '+fr(a[1])+'</td><td class="n">'+fmt(a[0]*25.4,1,1)+' × '+fmt(a[1]*25.4,1,1)+'</td></tr>';
+ }
+ $('ref').innerHTML=s+'</tbody>';
+ $('showAll').addEventListener('click',function(){
+  var on=$('ref').classList.toggle('all');
+  this.textContent=on?'Show fewer sizes':'Show all sizes';
+  this.setAttribute('aria-expanded',on?'true':'false');
+ });
+})();
+drawSel();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
