@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Free Humidifier Size Calculator | Toolwick</title>
+<meta name="description" content="Free humidifier size calculator: enter room size, home tightness and outdoor temperature to find the gallons per day of output you need.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://toolwick.com/humidifier-size-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1a2e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.4rem;margin:2.5rem 0 .75rem;line-height:1.3}
+h3{font-size:1.05rem;margin:1.25rem 0 .4rem}
+p{margin:0 0 1rem}
+a{color:#0077b6;text-decoration:underline}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram text{fill:#1a1a2e;font-family:inherit}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.field{margin-bottom:1.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=number],select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;color:#1a1a2e;background:#fff}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible,.tw:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{width:100%;height:44px;padding:0;margin:0;accent-color:#0077b6}
+input.err{border-color:#e74c3c}
+.errmsg{color:#c0392b;font-size:.85rem;margin-top:.3rem}
+button.go{width:100%;min-height:44px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+button.go:hover{background:#006299}
+.terms-note{font-size:.78rem;color:#555;margin:.5rem 0 0;line-height:1.4}
+#results{margin-top:1.5rem}
+.res{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.big{font-size:2.6rem;font-weight:800;color:#0077b6;line-height:1.1}
+.bl{font-size:.9rem;color:#444;margin:.25rem 0 .75rem}
+.sub{background:#f8f9fa;border-radius:6px;padding:.75rem 1rem;margin:0 0 1rem;font-size:.95rem}
+.warn{border-left:4px solid #e67e22;background:#fff7ed;padding:.6rem 1rem;margin:0 0 .75rem;font-size:.92rem;color:#5a3300}
+.rh{font-weight:600;margin:1.25rem 0 .5rem}
+.tw{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:.55rem .75rem;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:.5rem .75rem;border-bottom:1px solid #eee}
+tr:nth-child(even) td{background:#fafafa}
+.n{text-align:right;white-space:nowrap}
+th.n{text-align:right}
+tr.cur td{font-weight:700;color:#0077b6}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;min-height:44px;padding:8px 16px;font-size:.9rem;cursor:pointer;font-family:inherit}
+.copy:hover{background:#f0f8fc}
+.note{font-size:.85rem;color:#555;margin-top:1rem}
+.safety{margin:1.25rem 0;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e0e0e0;padding:.75rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 .5rem}
+ul{padding-left:1.25rem}
+li{margin-bottom:.5rem}
+.formula{background:#f8f9fa;border-radius:6px;padding:1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto;margin-bottom:1rem}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2rem;font-size:.9rem;color:#555;text-align:center}
+footer a{color:#0077b6;text-decoration:underline;margin:0 .5rem;display:inline-block;min-height:44px;line-height:44px}
+.rel{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.rel li{margin:0}
+.rel a{display:block;padding:.75rem 1rem;background:#f8f9fa;border-radius:6px;min-height:44px}
+@media(max-width:640px){
+.card{padding:1.25rem}
+.row,.row2,.rel{grid-template-columns:1fr}
+h1{font-size:1.6rem}
+.big{font-size:2.2rem}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/humidifier-size-calculator/">
+<meta property="og:title" content="Humidifier Size Calculator">
+<meta property="og:description" content="Free humidifier size calculator: enter room size, home tightness and outdoor temperature to find the gallons per day of output you need.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<h1>Humidifier Size Calculator</h1>
+<p>Use this humidifier size calculator to find how many gallons (or litres) of moisture per day your room or home needs, based on room volume, how leaky the building is, and how cold and dry it is outside. You get a recommended rated output that already includes a 20% safety margin and is rounded up, never down.</p>
+
+<div class="card">
+<div class="diagram">
+<svg viewBox="0 0 440 232" role="img" aria-label="Diagram of a room showing length, width and height, with air changes and the humidifier output">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<polygon points="70,80 270,80 340,35 140,35" fill="#f4f9fc" stroke="#0077b6" stroke-width="2"/>
+<polygon points="270,80 340,35 340,125 270,170" fill="#e8f3fa" stroke="#0077b6" stroke-width="2"/>
+<path d="M70 170L140 125H340M140 125V35" fill="none" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="70" y="80" width="200" height="90" fill="#fff" fill-opacity=".7" stroke="#0077b6" stroke-width="2"/>
+<g stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="4 3"><path d="M70 170V200M270 170V200M40 80H70M40 170H70M270 170L296 153M340 125L366 108"/></g>
+<line x1="70" y1="192" x2="270" y2="192" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="44" y1="80" x2="44" y2="170" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="294" y1="154" x2="364" y2="109" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="dL" x="170" y="217" text-anchor="middle" font-size="15" font-weight="600">Length</text>
+<text id="dH" transform="translate(30 125) rotate(-90)" text-anchor="middle" font-size="15" font-weight="600">Height</text>
+<text id="dW" x="352" y="148" font-size="15" font-weight="600">Width</text>
+<text x="170" y="108" text-anchor="middle" font-size="14">Room volume</text>
+<text id="dV" x="170" y="128" text-anchor="middle" font-size="15" font-weight="700" style="fill:#0077b6">—</text>
+<rect x="80" y="146" width="22" height="22" rx="3" fill="#0077b6"/>
+<path d="M88 142q-4-8 0-14M96 142q4-8 0-14" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text id="dOut" x="108" y="162" font-size="14" font-weight="600">Output</text>
+<text id="dAch" x="220" y="20" text-anchor="middle" font-size="14">Air changes per hour · outdoor temp</text>
+</svg>
+</div>
+
+<div class="field">
+<label for="units">Units</label>
+<select id="units"><option value="imperial">Imperial (ft, °F, gallons)</option><option value="metric">Metric (m, °C, litres)</option></select>
+</div>
+<div class="row">
+<div class="field"><label for="len" id="llen">Room length (ft)</label><input type="number" id="len" inputmode="decimal" value="30" min="0" step="any" aria-describedby="len-e"><div class="errmsg" id="len-e"></div></div>
+<div class="field"><label for="wid" id="lwid">Room width (ft)</label><input type="number" id="wid" inputmode="decimal" value="50" min="0" step="any" aria-describedby="wid-e"><div class="errmsg" id="wid-e"></div></div>
+<div class="field"><label for="hgt" id="lhgt">Ceiling height (ft)</label><input type="number" id="hgt" inputmode="decimal" value="8" min="0" step="any" aria-describedby="hgt-e"><div class="errmsg" id="hgt-e"></div></div>
+</div>
+<div class="field">
+<label for="tight">How tight is the building?</label>
+<select id="tight">
+<option value="0.3">Tight — new or well-sealed (0.3 air changes/hr)</option>
+<option value="0.5" selected>Average (0.5 air changes/hr)</option>
+<option value="1">Loose — older or drafty (1.0 air changes/hr)</option>
+</select>
+</div>
+<div class="row2">
+<div class="field"><label for="tin" id="ltin">Indoor temperature (°F)</label><input type="number" id="tin" inputmode="decimal" value="70" step="any" aria-describedby="tin-e"><div class="errmsg" id="tin-e"></div></div>
+<div class="field"><label for="rhout">Outdoor relative humidity (%)</label><input type="number" id="rhout" inputmode="decimal" value="60" step="any" aria-describedby="rhout-e"><div class="errmsg" id="rhout-e"></div></div>
+</div>
+<div class="field">
+<label for="tout">Outdoor temperature: <strong id="toutv">20 °F</strong></label>
+<input type="range" id="tout" min="-20" max="60" step="1" value="20">
+</div>
+<div class="field">
+<label for="rhin">Target indoor humidity: <strong id="rhinv">40%</strong></label>
+<input type="range" id="rhin" min="20" max="60" step="5" value="40">
+</div>
+<button class="go" id="calcBtn" type="button">Calculate Humidifier Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety" role="note">Estimates for planning only. Conditions and local codes vary. This is a rule-of-thumb sizing guide, not engineering, permit or inspection approval. Check the manufacturer's specifications and use a licensed HVAC contractor for furnace-mounted installations.</aside>
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<h2>How to Use This Humidifier Size Calculator</h2>
+<p>Enter the room length, width and ceiling height, then choose how tight the building is. Set the indoor temperature, the outdoor temperature (slider) and the outdoor humidity, and pick a target indoor humidity; 30–45% suits most homes in winter. Press Calculate to see the moisture load, the recommended rated output in gallons per day, a suggested humidifier type, and a table comparing other target humidity levels. Use the units menu to switch to metric at any time. If you want to size for several rooms that share air, add their volumes together and enter the combined floor dimensions.</p>
+
+<h2>Why This Matters</h2>
+<p>Buying the wrong size humidifier is one of the most common winter mistakes. A small tabletop unit rated at 1 gallon per day will never keep up in a 1,500 sq ft house where cold outdoor air leaks in and carries away about 6 gallons of moisture every day. The result is a humidifier that runs nonstop, a hygrometer stuck at 22%, dry skin, static shocks, cracked wood floors and a scratchy throat. Go too big and you create the opposite problem: damp windows, peeling paint and mould in wall cavities.</p>
+<p>Sizing matters most for whole-house furnace humidifiers, which cost a few hundred dollars plus installation, and for nurseries, instrument rooms and home offices with wood furniture where humidity directly affects comfort or materials. Guitar owners, for example, are told to keep instruments near 45–50%. A leaky older home can need two to three times the capacity of an otherwise identical tight new build, because the air change rate drives the load. Calculating the load first lets you compare ratings honestly instead of trusting a box that claims to cover "up to 2,000 sq ft" without saying under what conditions.</p>
+
+<h2>How It's Calculated</h2>
+<p>Humidity is lost mainly through air leakage. Each hour, a fraction of the room's air is replaced by outdoor air that is colder and holds far less water vapor. The humidifier must add the difference. The tool uses this psychrometric rule of thumb:</p>
+<div class="formula">Psat (hPa) = 6.112 × e^(17.62·T / (243.12 + T)), T in °C<br>
+Pw = RH × Psat<br>
+W = 0.62198 × Pw / (1013.25 − Pw)   (lb water per lb dry air)<br>
+Moisture (lb/hr) = Volume (ft³) × ACH × 0.075 × (W indoor − W outdoor)<br>
+Gallons/day = lb/hr × 24 ÷ 8.34<br>
+Recommended rating = load × 1.2, rounded UP to the next 0.5 gal/day</div>
+<p>ACH is air changes per hour: 0.3 for tight, 0.5 for average and 1.0 for loose construction. 0.075 lb/ft³ is the density of air at standard conditions, and 8.34 lb is the weight of one US gallon of water. The 20% margin and upward rounding deliberately favour the larger size, because real-world output falls below nameplate ratings as wicks scale up and rooms are cooler than the lab.</p>
+<h3>What the method leaves out</h3>
+<p>The estimate counts only moisture lost through air leakage. It does not credit moisture that people add: breathing, cooking, showers and drying laundry can contribute a few pints to a few gallons per day in a lived-in home, so the real requirement is often lower and the result leans conservative. It also uses one fixed air density (0.075 lb/ft³) for both indoor and outdoor air, which is a simplification; very cold outdoor air is denser, so the leakage mass is slightly understated in deep cold. Neither effect is modelled, and the 20% margin plus rounding up is meant to absorb the second. Treat the figure as a sizing guide only. Manufacturer instructions and local codes vary.</p>
+<h3>Window condensation limits used for warnings</h3>
+<p>For typical double-pane windows, the tool warns when your target exceeds: 45% above 40 °F outside, 40% from 20–40 °F, 35% from 10–20 °F, 30% from 0–10 °F, 25% from −10–0 °F, 20% from −20 to −10 °F, and 15% below −20 °F. It also warns for any target above 50%.</p>
+
+<h2>Worked Example</h2>
+<p>A 30 ft × 50 ft open-plan house with 8 ft ceilings, average tightness, 70 °F inside, 20 °F and 60% RH outside, and a 40% target:</p>
+<ul>
+<li><strong>Volume:</strong> 30 × 50 × 8 = 12,000 ft³ (1,500 ft² of floor).</li>
+<li><strong>Outside air per hour:</strong> 12,000 × 0.5 = 6,000 ft³, which weighs 6,000 × 0.075 = 450 lb.</li>
+<li><strong>Humidity ratios:</strong> indoor (70 °F, 40%) = 0.00619 lb/lb; outdoor (20 °F, 60%) = 0.00137 lb/lb; difference = 0.00482.</li>
+<li><strong>Moisture needed:</strong> 450 × 0.00482 = 2.17 lb/hr, so 52.1 lb/day ÷ 8.34 = about 6.24 gallons/day (23.6 L/day).</li>
+<li><strong>Recommended rating:</strong> 6.24 × 1.2 = 7.49, rounded up to the next 0.5 = 7.5 gallons/day, a whole-house humidifier class (28.4 L/day).</li>
+</ul>
+<p>That is what the calculator returns with its default values.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Size for the coldest weeks, then use a humidistat.</strong> The load rises by about 80% between a 40 °F day and a 0 °F day (at 60% outdoor humidity and the same indoor target). A humidistat throttles the unit on milder days so a unit sized for January will not overshoot in March.</li>
+<li><strong>Don't ignore leaks.</strong> Sealing attic bypasses and rim joists can cut your load by 30–50%, often cheaper than a larger humidifier.</li>
+<li><strong>Count connected spaces.</strong> Open stairwells and unclosed doors let moisture spread. Add up the volume of every space the humidifier serves, and use a larger size if basements or vented attics are connected.</li>
+<li><strong>Don't chase high numbers.</strong> Setting 50% in a −10 °F cold snap will drip down windows. Lower the target as it gets colder.</li>
+<li><strong>Clean on schedule and use distilled or demineralised water in ultrasonic units.</strong> Scale and bacteria reduce output and spread white dust or microbes.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What size humidifier do I need for 1,000 sq ft?</summary><p>With 8 ft ceilings (8,000 ft³), average tightness, 20 °F outside and a 40% target, the load is about 4.2 gallons per day. With the 20% margin, a 5 gallon-per-day unit is the right class. A drafty home would need roughly double that.</p></details>
+<details><summary>How many gallons per day does a whole-house humidifier produce?</summary><p>Furnace-mounted units typically range from about 6 to 18 gallons per day, depending on the model and the heating air temperature. Console units run 1–4 gallons per day, and tabletop units are generally 0.5–1.5.</p></details>
+<details><summary>Is a bigger humidifier always better?</summary><p>No. An oversized unit overshoots the target, causing condensation on windows and moisture in walls and attics where mould can grow. Choose a capacity near the calculated size and rely on a humidistat to hold the setpoint.</p></details>
+<details><summary>What indoor humidity should I aim for in winter?</summary><p>Most guidance suggests 30–50% for comfort and health, dropping toward 25–30% when outdoor temperatures fall below about 0 °F. The calculator flags targets likely to cause window condensation for your outdoor temperature.</p></details>
+<details><summary>Does ceiling height matter?</summary><p>Yes. The load scales with air volume, not floor area. A room with 12 ft ceilings holds 50% more air than the same room at 8 ft and needs about 50% more moisture added.</p></details>
+<details><summary>Why does my humidifier produce less than its rating?</summary><p>Manufacturers measure output in warm, dry lab conditions and with new wicks. In cooler rooms, with mineral build-up, hard water or a clogged filter, real output can fall by a quarter or more, which is why this tool rounds up and includes a margin.</p></details>
+<details><summary>Does cooking and showering reduce the size I need?</summary><p>Yes, a little. Occupants, cooking and showers add moisture that this calculator does not credit, so a lived-in home may need less than the figure shown. The tool leaves it out on purpose so the result stays on the conservative side.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/well-pressure-tank-size-calculator/">Well Pressure Tank Size Calculator</a></li>
+<li><a href="/return-air-grille-size-calculator/">Return Air Grille Size Calculator</a></li>
+<li><a href="/expansion-tank-sizing-calculator/">Expansion Tank Sizing Calculator</a></li>
+<li><a href="/carpet-tile-calculator/">Carpet Tile Calculator</a></li>
+<li><a href="/skim-coat-calculator/">Skim Coat Calculator</a></li>
+<li><a href="/drywall-corner-bead-calculator/">Drywall Corner Bead Calculator</a></li>
+</ul>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/humidifier-size-calculator/">Toolwick</a></p>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var units='imperial',F=3.28084,L_GAL=3.78541,shown=false,lastText='';
+function fmt(n,d){return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fm(n,d){return Number(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d})}
+function psat(c){return 6.112*Math.exp(17.62*c/(243.12+c))}
+function hr(c,rh){var pw=psat(c)*rh/100;return 0.62198*pw/(1013.25-pw)}
+function load(vol,ach,tinC,toutC,rhin,rhout){var dW=hr(tinC,rhin)-hr(toutC,rhout);var lb=Math.max(0,vol*ach*0.075*dW);return{lb:lb,gpd:lb*24/8.34}}
+function rec(g){return g<=0.005?0:Math.max(0.5,Math.ceil(g*1.2*2-1e-9)/2)}
+function maxRH(f){return f>=40?45:f>=20?40:f>=10?35:f>=0?30:f>=-10?25:f>=-20?20:15}
+function err(id,msg){$(id).classList.add('err');$(id).setAttribute('aria-invalid','true');$(id+'-e').textContent=msg}
+function clr(){['len','wid','hgt','tin','rhout'].forEach(function(i){$(i).classList.remove('err');$(i).removeAttribute('aria-invalid');$(i+'-e').textContent=''})}
+function chk(id,lo,hi,u){var raw=$(id).value.trim(),v=parseFloat(raw);
+if(raw===''||isNaN(v)){err(id,'Please enter a number.');return null}
+if(v<lo||v>hi){err(id,'Enter a value between '+fm(lo,1)+' and '+fm(hi,0)+u+'.');return null}
+return v}
+function dg(g){return units==='metric'?fmt(g*L_GAL,1)+' L/day':fmt(g,1)+' gal/day'}
+function setDiag(o){
+$('dL').textContent=o?'L = '+o.L:'Length';$('dW').textContent=o?'W = '+o.W:'Width';$('dH').textContent=o?'H = '+o.H:'Height';
+$('dV').textContent=o?o.V:'—';$('dOut').textContent=o?o.out:'Output';
+$('dAch').textContent=o?o.ach+' air changes/hr · '+o.to+' outside':'Air changes per hour · outdoor temp'}
+function resetUI(){$('results').innerHTML='';shown=false;setDiag(null)}
+function run(){
+clr();var m=units==='metric',u=m?' m':' ft',tu=m?' °C':' °F';
+var dl=m?[1,300]:[3,1000],dh=m?[1.5,12]:[5,40],tl=m?[10,32]:[50,90];
+var L=chk('len',dl[0],dl[1],u),W=chk('wid',dl[0],dl[1],u),H=chk('hgt',dh[0],dh[1],u),ti=chk('tin',tl[0],tl[1],tu),ro=chk('rhout',0,100,'%');
+if(L===null||W===null||H===null||ti===null||ro===null){resetUI();var f=document.querySelector('input.err');if(f)f.focus();return}
+var k=m?F:1,Lf=L*k,Wf=W*k,Hf=H*k,vol=Lf*Wf*Hf,area=Lf*Wf;
+var to=parseFloat($('tout').value),rhi=parseFloat($('rhin').value),ach=parseFloat($('tight').value);
+var tinC=m?ti:(ti-32)*5/9,toC=m?to:(to-32)*5/9,toF=m?to*9/5+32:to;
+var b=load(vol,ach,tinC,toC,rhi,ro),r=rec(b.gpd);
+var wi=hr(tinC,rhi),wo=hr(toC,ro);
+var big=r===0?'No added humidity needed':dg(r);
+var alt=r===0?'':(m?fmt(r,1)+' gal/day':fmt(r*L_GAL,1)+' L/day');
+var h='<div class="res"><div class="big">'+big+'</div><div class="bl">Recommended humidifier rated output per 24 hours'+(alt?' ('+alt+')':'')+'</div>';
+h+='<p class="sub">Estimated moisture load: <strong>'+fmt(b.gpd,1)+' gal/day</strong> ('+fmt(b.gpd*L_GAL,1)+' L/day) before the 20% margin. Rounded up to the next 0.5 gal/day.</p>';
+if(r===0)h+='<div class="warn">Outdoor air is as humid as your target, so little or no humidification is needed under these conditions.</div>';
+if(rhi>50)h+='<div class="warn">A target above 50% encourages mould and dust mites. Most guidance caps indoor humidity at 50%.</div>';
+var mx=maxRH(toF);
+if(rhi>mx)h+='<div class="warn">At '+fmt(to,0)+tu+' outside, indoor humidity above about '+mx+'% may cause window condensation with double-pane glass. Consider a lower target.</div>';
+var type=r===0?'None':r<=1.5?'Tabletop or small portable':r<=4?'Console (large portable)':r<=6?'Large console or small whole-house unit':'Whole-house (furnace-mounted) unit, or two console units';
+h+='<p><strong>Suggested type:</strong> '+type+'</p>';
+h+='<p class="rh">Calculation breakdown</p><div class="tw" tabindex="0" role="region" aria-label="Calculation breakdown table"><table><thead><tr><th>Item</th><th class="n">Value</th></tr></thead><tbody>';
+function tr(a,v){h+='<tr><td>'+a+'</td><td class="n">'+v+'</td></tr>'}
+tr('Floor area',fmt(area,0)+' ft² ('+fmt(area/10.7639,1)+' m²)');
+tr('Room volume',fmt(vol,0)+' ft³ ('+fmt(vol/35.3147,1)+' m³)');
+tr('Assumed air changes per hour',fmt(ach,1));
+tr('Outdoor air entering per hour',fmt(vol*ach,0)+' ft³');
+tr('Indoor moisture content',fmt(wi*7000,1)+' grains/lb');
+tr('Outdoor moisture content',fmt(wo*7000,1)+' grains/lb');
+tr('Moisture to add',fmt(b.lb,2)+' lb/hr ('+fmt(b.lb*0.453592,2)+' kg/hr)');
+tr('Daily moisture load',fmt(b.gpd,1)+' gal ('+fmt(b.gpd*L_GAL,1)+' L)');
+tr('Safety margin','+20%');
+tr('<strong>Recommended rating</strong>','<strong>'+fmt(r,1)+' gal ('+fmt(r*L_GAL,1)+' L) per day</strong>');
+h+='</tbody></table></div>';
+h+='<p class="rh">Other target humidity levels (same conditions)</p><div class="tw" tabindex="0" role="region" aria-label="Target humidity comparison table"><table><thead><tr><th>Target RH</th><th class="n">Load (gal/day)</th><th class="n">Rating (gal/day)</th><th class="n">Rating (L/day)</th></tr></thead><tbody>';
+for(var t=20;t<=60;t+=5){var x=load(vol,ach,tinC,toC,t,ro),rr=rec(x.gpd);
+h+='<tr'+(t===rhi?' class="cur"':'')+'><td>'+t+'%'+(t===rhi?' (yours)':'')+'</td><td class="n">'+fmt(x.gpd,1)+'</td><td class="n">'+fmt(rr,1)+'</td><td class="n">'+fmt(rr*L_GAL,1)+'</td></tr>'}
+h+='</tbody></table></div>';
+lastText='Humidifier size estimate (toolwick.com): room '+fm(L,1)+' × '+fm(W,1)+' × '+fm(H,1)+u+' ('+fmt(vol,0)+' ft³), '+fmt(ach,1)+' air changes/hr, indoor '+fm(ti,1)+tu+' at '+rhi+'% RH, outdoor '+fm(to,0)+tu+' at '+fm(ro,0)+'% RH. Moisture load '+fmt(b.gpd,1)+' gal/day ('+fmt(b.gpd*L_GAL,1)+' L/day). Recommended rating '+fmt(r,1)+' gal/day ('+fmt(r*L_GAL,1)+' L/day) including 20% margin. Estimate only; check manufacturer specs and local codes.';
+h+='<button type="button" class="copy" id="copyBtn">Copy result</button>';
+h+='<p class="note">Rule-of-thumb psychrometric estimate (infiltration air mass × humidity-ratio difference), not a code requirement, permit or engineering approval. Moisture added by occupants, cooking and showers is not credited, and air density is held at 0.075 lb/ft³, so treat the figure as a conservative sizing guide. Rounded up for safety. Manufacturer instructions and local codes vary.</p></div>';
+requestAnimationFrame(function(){
+$('results').innerHTML=h;shown=true;
+setDiag({L:fm(L,1)+u,W:fm(W,1)+u,H:fm(H,1)+u,V:m?fmt(vol/35.3147,0)+' m³':fmt(vol,0)+' ft³',out:r===0?'0':dg(r),ach:fmt(ach,1),to:fm(to,0)+tu.trim()})})}
+function go(){requestAnimationFrame(run)}
+function lbl(){var m=units==='metric';
+$('llen').textContent='Room length ('+(m?'m':'ft')+')';$('lwid').textContent='Room width ('+(m?'m':'ft')+')';$('lhgt').textContent='Ceiling height ('+(m?'m':'ft')+')';
+$('ltin').textContent='Indoor temperature ('+(m?'°C':'°F')+')';
+$('toutv').textContent=$('tout').value+(m?' °C':' °F');$('rhinv').textContent=$('rhin').value+'%'}
+$('units').addEventListener('change',function(){
+var to=$('units').value;if(to===units)return;var toM=to==='metric';
+['len','wid','hgt'].forEach(function(i){var v=parseFloat($(i).value);if(!isNaN(v))$(i).value=Math.round((toM?v/F:v*F)*10)/10});
+var tv=parseFloat($('tin').value);if(!isNaN(tv))$('tin').value=Math.round(toM?(tv-32)*5/9:tv*9/5+32);
+var ov=parseFloat($('tout').value),nv=Math.round(toM?(ov-32)*5/9:ov*9/5+32);
+$('tout').min=toM?-30:-20;$('tout').max=toM?15:60;$('tout').value=nv;
+units=to;clr();resetUI();lbl()});
+$('tout').addEventListener('input',function(){lbl();if(shown)go()});
+$('rhin').addEventListener('input',function(){lbl();if(shown)go()});
+$('tight').addEventListener('change',function(){if(shown)go()});
+$('calcBtn').addEventListener('click',go);
+document.querySelector('.card').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')){e.preventDefault();go()}});
+$('results').addEventListener('click',function(e){
+if(e.target.id!=='copyBtn')return;var b=e.target;
+function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy result'},2000)}
+function fb(){var t=document.createElement('textarea');t.value=lastText;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(t)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fb)}else fb()});
+$('yr').textContent=new Date().getFullYear();
+lbl();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
