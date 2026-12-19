@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Sheet Metal Gauge Thickness Calculator | Toolwick</title>
+<meta name="description" content="Free sheet metal gauge thickness chart calculator. Convert gauge to inches and mm for steel, galvanized, stainless and aluminum, plus sheet weight.">
+<link rel="canonical" href="https://toolwick.com/sheet-metal-gauge-thickness-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0;padding:.9rem 0}
+nav a{font-weight:700;font-size:1.1rem;color:#0077b6;text-decoration:none}
+h1{font-size:1.8rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2.5rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.lead{color:#444}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-top:1.5rem}
+figure.dg{margin:0 0 1.5rem;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:8px;padding:.75rem}
+figure.dg svg{width:100%;height:auto;display:block}
+figcaption{font-size:.85rem;color:#666;text-align:center;margin-top:.25rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.25rem}
+.tab{flex:1;min-height:44px;padding:10px 12px;border:1px solid #ddd;background:#f8f9fa;color:#1a1a2e;border-radius:6px;font-size:.95rem;font-weight:600;cursor:pointer;font-family:inherit}
+.tab[aria-selected="true"]{background:#0077b6;border-color:#0077b6;color:#fff}
+.f{margin-bottom:1.1rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+.hint{font-weight:400;color:#666}
+input[type=text],select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;background:#fff;color:#1a1a2e}
+input[type=range]{width:100%;height:44px;margin:0;padding:0;accent-color:#0077b6;background:none;border:0}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible,input[type=range]:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.err{border-color:#e74c3c!important}
+.em{color:#c0392b;font-size:.85rem;margin-top:.3rem}
+.em:empty{display:none}
+.row{display:flex;gap:1rem;flex-wrap:wrap}
+.row>.f{flex:1 1 200px;min-width:0}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+.btn{display:block;width:100%;min-height:44px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#006299}
+.btn2{min-height:44px;background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:8px 16px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit}
+.btn2:hover{background:#f0f8fc}
+#out{margin-top:1.5rem}
+.res{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.box{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1rem}
+.key{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.15}
+.sub{color:#444;font-size:.95rem;margin-top:.3rem}
+.warn{background:#fff8e6;border:1px solid #f0d58c;border-radius:6px;padding:.75rem 1rem;font-size:.9rem;margin-bottom:1rem}
+.tw{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.t:not(.all) tr.x{display:none}
+tbody tr.hl{background:#dff0f8;font-weight:700}
+.note{font-size:.85rem;color:#666}
+.cprow{margin-top:.5rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.chart{margin-top:2rem}
+.chart h2{margin-top:0;font-size:1.1rem}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e0e0e0;padding:.75rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 .5rem;color:#333}
+ul{padding-left:1.25rem}
+li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0}
+.rel li{background:#f8f9fa;border-radius:6px;margin-bottom:.5rem}
+.rel a{display:block;padding:12px 16px;min-height:44px}
+footer{margin-top:3rem;border-top:1px solid #e0e0e0;padding:1.5rem 0 2rem;font-size:.9rem;color:#666}
+footer a{color:#0077b6}
+@media(max-width:640px){.card{padding:1.25rem}h1{font-size:1.5rem}.key{font-size:2rem}.tabs{flex-direction:column}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/sheet-metal-gauge-thickness-calculator/">
+<meta property="og:title" content="Sheet Metal Gauge Thickness Calculator">
+<meta property="og:description" content="Free sheet metal gauge thickness chart calculator. Convert gauge to inches and mm for steel, galvanized, stainless and aluminum, plus sheet weight.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Sheet Metal Gauge Thickness Calculator</h1>
+<p class="lead">This sheet metal gauge thickness chart calculator converts a gauge number to exact thickness in inches and millimeters, or finds the gauge that meets a thickness you need. It covers carbon steel, galvanized steel, stainless steel and aluminum, and estimates sheet weight.</p>
+
+<div class="card">
+<figure class="dg">
+<svg id="dg" viewBox="0 0 520 256" role="img" aria-labelledby="dgt" xmlns="http://www.w3.org/2000/svg">
+<title id="dgt">Side view of a metal sheet showing its thickness and sheet length</title>
+<defs>
+<pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#0077b6" stroke-width="1.5" opacity=".55"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0077b6"/></marker>
+</defs>
+<line x1="10" x2="510" y1="244" y2="244" stroke="#e0e0e0" stroke-width="1" opacity="0"/>
+<text id="dTitle" x="190" y="40" text-anchor="middle" font-size="19" font-weight="600" fill="#1a1a2e">16 ga · Carbon steel</text>
+<rect id="sR" x="30" y="80" width="320" height="12" fill="url(#ht)" stroke="#0077b6" stroke-width="2"/>
+<line id="e1" x1="354" x2="402" y1="80" y2="80" stroke="#9a9a9a" stroke-dasharray="4 3"/>
+<line id="e2" x1="354" x2="402" y1="92" y2="92" stroke="#9a9a9a" stroke-dasharray="4 3"/>
+<line id="a1" x1="388" x2="388" y1="50" y2="80" stroke="#0077b6" stroke-width="2" marker-end="url(#ah)"/>
+<line id="a2" x1="388" x2="388" y1="122" y2="92" stroke="#0077b6" stroke-width="2" marker-end="url(#ah)"/>
+<text id="dT1" x="410" y="94" font-size="17" font-weight="700" fill="#1a1a2e">0.0598 in</text>
+<text id="dT2" x="410" y="114" font-size="16" fill="#1a1a2e">1.519 mm</text>
+<line id="v1" x1="30" x2="30" y1="98" y2="208" stroke="#9a9a9a" stroke-dasharray="4 3"/>
+<line id="v2" x1="350" x2="350" y1="98" y2="208" stroke="#9a9a9a" stroke-dasharray="4 3"/>
+<line x1="30" x2="350" y1="200" y2="200" stroke="#0077b6" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text id="dL" x="190" y="188" text-anchor="middle" font-size="16" fill="#1a1a2e">Sheet length (L)</text>
+<text id="dW" x="190" y="228" text-anchor="middle" font-size="16" fill="#1a1a2e">Width (W) runs into the page</text>
+<text id="dWt" x="190" y="248" text-anchor="middle" font-size="16" font-weight="700" fill="#0077b6"></text>
+</svg>
+<figcaption>Side view, not to scale: thickness is exaggerated so it stays visible.</figcaption>
+</figure>
+
+<div class="tabs" role="tablist" aria-label="Calculation mode">
+<button class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="p1" type="button">Gauge → Thickness</button>
+<button class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="p2" type="button">Thickness → Gauge</button>
+</div>
+
+<div class="f">
+<label for="mat">Material</label>
+<select id="mat">
+<option value="steel">Carbon steel (Manufacturers' Standard Gauge)</option>
+<option value="galv">Galvanized steel</option>
+<option value="ss">Stainless steel</option>
+<option value="al">Aluminum (Brown &amp; Sharpe / AWG)</option>
+</select>
+</div>
+
+<div id="p1" role="tabpanel" aria-labelledby="tab1">
+<div class="f">
+<label for="gauge">Gauge number</label>
+<select id="gauge"></select>
+</div>
+<div class="f">
+<label for="gs">Gauge slider <span class="hint">(moving right = thinner metal)</span></label>
+<input type="range" id="gs" min="0" max="30" value="0" step="1">
+<div class="ticks"><span>Thickest</span><span>Thinnest</span></div>
+</div>
+</div>
+
+<div id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
+<div class="row">
+<div class="f">
+<label for="tv">Required minimum thickness</label>
+<input type="text" id="tv" inputmode="decimal" autocomplete="off" value="0.070" aria-describedby="e-tv">
+<div class="em" id="e-tv" role="alert"></div>
+</div>
+<div class="f">
+<label for="tu">Thickness unit</label>
+<select id="tu"><option value="in">inches</option><option value="mm">millimeters</option></select>
+</div>
+</div>
+</div>
+
+<div class="row">
+<div class="f">
+<label for="w">Sheet width <span class="hint">(optional, for weight)</span></label>
+<input type="text" id="w" inputmode="decimal" autocomplete="off" placeholder="e.g. 48" aria-describedby="e-w">
+<div class="em" id="e-w" role="alert"></div>
+</div>
+<div class="f">
+<label for="l">Sheet length <span class="hint">(optional)</span></label>
+<input type="text" id="l" inputmode="decimal" autocomplete="off" placeholder="e.g. 96" aria-describedby="e-l">
+<div class="em" id="e-l" role="alert"></div>
+</div>
+</div>
+<div class="row">
+<div class="f">
+<label for="du">Sheet size unit</label>
+<select id="du"><option value="in">inches</option><option value="ft">feet</option><option value="mm">millimeters</option><option value="cm">centimeters</option><option value="m">meters</option></select>
+</div>
+<div class="f">
+<label for="q">Number of sheets</label>
+<input type="text" id="q" inputmode="numeric" autocomplete="off" value="1" aria-describedby="e-q">
+<div class="em" id="e-q" role="alert"></div>
+</div>
+</div>
+
+<button class="btn" id="go" type="button">Calculate</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+
+<div id="out" aria-live="polite" aria-atomic="true"></div>
+<div class="cprow"><button class="btn2" id="cp" type="button" hidden>Copy results</button></div>
+
+<div class="chart">
+<h2 id="chartTitle">Gauge chart</h2>
+<div class="tw t" id="chartWrap">
+<table>
+<thead><tr><th>Gauge</th><th class="n">Inches</th><th class="n">mm</th><th class="n">lb/ft²</th><th class="n">kg/m²</th></tr></thead>
+<tbody id="chartBody"></tbody>
+</table>
+</div>
+<button class="btn2" id="showAll" type="button" aria-expanded="false">Show all gauges</button>
+<p class="note" style="margin-top:.75rem">Nominal thicknesses from commonly published gauge tables. Gauge standards are not legally uniform and mills apply tolerances (often about ±10%), so confirm the real thickness on your mill certificate or with calipers. This tool is not engineering, permit or inspection approval; local codes and project specifications vary.</p>
+</div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<section>
+<h2>How to Use This Sheet Metal Gauge Thickness Calculator</h2>
+<p>Choose your material first, because the same gauge number means different thicknesses in steel, stainless and aluminum. In the Gauge → Thickness tab, pick a gauge from the list or drag the slider to see its thickness in inches and millimeters. In the Thickness → Gauge tab, enter the minimum thickness your design needs and the tool returns the thinnest gauge that meets or exceeds it.</p>
+<p>If you add a sheet width, length and quantity, the results also include the weight per square foot, the weight of each sheet and the total for your order. The diagram updates with your values, and the Copy button saves a text summary.</p>
+</section>
+
+<section>
+<h2>Why This Matters</h2>
+<p>Gauge numbers run backwards from what most people expect: a bigger number means thinner metal. They also are not universal. A 16 gauge carbon steel sheet is 0.0598 in thick, while 16 gauge aluminum is 0.0508 in, about 15% thinner. Ordering by gauge alone without naming the material is one of the most common causes of wrong-thickness parts.</p>
+<p>Real jobs depend on getting this right. HVAC installers pick 26 gauge galvanized for typical residential duct and heavier gauges for large trunk lines. Auto body workers patch rusted floor pans with 18 to 20 gauge steel to match the original panel. Fabricators build stainless kitchen counters from 14 or 16 gauge, and roofers choose between 26 and 29 gauge panels. Weight matters as well: a 4×8 ft sheet of 11 gauge steel weighs about 156 lb, while 16 gauge is about 78 lb. That difference decides whether one person can lift a sheet, what a truck can carry and which hoist you need.</p>
+</section>
+
+<section>
+<h2>How It's Calculated</h2>
+<p>Gauge is not a formula. It is a lookup system, so the calculator uses published tables: Manufacturers' Standard Gauge for carbon steel, the galvanized sheet gauge (which includes the zinc coating), the common stainless steel gauge table, and Brown &amp; Sharpe (AWG) for aluminum. Everything else is arithmetic:</p>
+<ul>
+<li><strong>Millimeters</strong> = inches × 25.4</li>
+<li><strong>Weight per ft²</strong> = thickness (in) × density (lb/ft³) ÷ 12</li>
+<li><strong>Weight per m²</strong> = lb/ft² × 4.88243</li>
+<li><strong>Sheet weight</strong> = lb/ft² × (width × length in ft²) × quantity</li>
+</ul>
+<p>Densities used are 490 lb/ft³ for carbon steel, 500 for galvanized steel, 499 for stainless and 168.6 for aluminum. For Thickness → Gauge, the tool always rounds toward thicker metal. It returns the thinnest gauge whose nominal thickness is at least your requirement (with a 0.00005 in allowance for rounding of typed values), never a thinner gauge that is merely "closest."</p>
+</section>
+
+<section>
+<h2>Worked Example</h2>
+<p>Say you are cutting a 48 × 96 in sheet of 16 gauge carbon steel.</p>
+<ol>
+<li>Look up 16 gauge steel: 0.0598 in. In millimeters, 0.0598 × 25.4 = 1.519 mm.</li>
+<li>Weight per square foot: 0.0598 × 490 ÷ 12 = 2.442 lb/ft² (11.92 kg/m²).</li>
+<li>Sheet area: 48 × 96 = 4,608 in², which is 32 ft².</li>
+<li>Sheet weight: 2.442 × 32 = about 78.14 lb (35.44 kg).</li>
+</ol>
+<p>Now the reverse. Your design needs at least 0.070 in of steel. 15 gauge is 0.0673 in, which is too thin. 14 gauge is 0.0747 in, which meets the requirement with a 6.7% margin, so 14 gauge is the answer.</p>
+</section>
+
+<section>
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Always name the material with the gauge,</strong> or better, specify the decimal thickness. "16 ga" is ambiguous across metals.</li>
+<li><strong>Round toward thicker, not thinner.</strong> If the exact gauge you need falls between two sizes, use the heavier one unless an engineer says otherwise.</li>
+<li><strong>Expect tolerance.</strong> Real sheet can vary by roughly ±10%. Measure with a micrometer or calipers, and for galvanized sheet measure the coated thickness.</li>
+<li><strong>Don't mix gauge tables.</strong> Wire gauge, sheet gauge and aluminum gauge differ even when the numbers match.</li>
+<li><strong>Plan for fabrication and handling.</strong> Thicker sheet needs larger bend radii, more press brake tonnage and heavier lifting. Check the weight output before you order.</li>
+</ul>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+<details><summary>What is the thickness of 16 gauge sheet metal?</summary><p>It depends on the metal. 16 gauge carbon steel is 0.0598 in (1.519 mm), galvanized steel is 0.0635 in, stainless steel is 0.0625 in and aluminum is 0.0508 in. Select your material above to see the exact value.</p></details>
+<details><summary>Why does a higher gauge number mean thinner metal?</summary><p>The system comes from wire drawing, where each pass through a die made the wire thinner and the gauge number counted the number of passes. More passes meant a thinner product, and sheet gauges kept that convention.</p></details>
+<details><summary>Is 14 gauge or 16 gauge steel thicker?</summary><p>14 gauge is thicker. Carbon steel 14 gauge is 0.0747 in versus 0.0598 in for 16 gauge, about 25% thicker and 25% heavier per square foot.</p></details>
+<details><summary>Why is galvanized steel thicker than standard steel at the same gauge?</summary><p>Galvanized gauge values include the zinc coating on both faces, so each gauge is slightly thicker than the bare carbon steel gauge. For example, 20 gauge is 0.0396 in galvanized versus 0.0359 in plain steel.</p></details>
+<details><summary>Can I use this calculator to choose gauge for a structural load?</summary><p>No. It gives nominal thickness and weight only. Structural capacity, span and fastening depend on the product, the design standard and local codes, so confirm with the manufacturer's data or a licensed engineer.</p></details>
+<details><summary>How do I convert sheet metal gauge to millimeters?</summary><p>Find the gauge's thickness in inches from the chart for your material and multiply by 25.4. This calculator does it automatically and shows both units side by side.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/stucco-mix-coverage-coat-thickness-calculator/">Stucco Mix Coverage &amp; Coat Thickness Calculator</a></li>
+<li><a href="/garage-slab-thickness-reinforcement-calculator/">Garage Concrete Slab Thickness &amp; Reinforcement Calculator</a></li>
+<li><a href="/plywood-sheet-goods-cut-optimizer/">Plywood &amp; Sheet Goods Cut Optimizer</a></li>
+<li><a href="/wire-gauge-ampacity-calculator/">Wire Gauge &amp; Ampacity Calculator</a></li>
+<li><a href="/nominal-vs-actual-lumber-size-calculator/">Nominal vs Actual Lumber Size Calculator</a></li>
+<li><a href="/humidifier-size-calculator/">Humidifier Size Calculator</a></li>
+</ul>
+</section>
+</main>
+
+<div class="wrap"></div>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/sheet-metal-gauge-thickness-calculator/">Toolwick</a></p>
+
+<script>
+(function(){
+var D={
+steel:{n:'Carbon steel',std:"Manufacturers' Standard Gauge",rho:490,s:'3:.2391,4:.2242,5:.2092,6:.1943,7:.1793,8:.1644,9:.1495,10:.1345,11:.1196,12:.1046,13:.0897,14:.0747,15:.0673,16:.0598,17:.0538,18:.0478,19:.0418,20:.0359,21:.0329,22:.0299,23:.0269,24:.0239,25:.0209,26:.0179,27:.0164,28:.0149,29:.0135,30:.012,31:.0105,32:.0097,33:.009,34:.0082,35:.0075,36:.0067'},
+galv:{n:'Galvanized steel',std:'galvanized sheet gauge (includes zinc coating)',rho:500,s:'8:.1681,9:.1532,10:.1382,11:.1233,12:.1084,13:.0934,14:.0785,15:.071,16:.0635,17:.0575,18:.0516,19:.0456,20:.0396,21:.0366,22:.0336,23:.0306,24:.0276,25:.0247,26:.0217,27:.0202,28:.0187,29:.0172,30:.0157'},
+ss:{n:'Stainless steel',std:'stainless steel sheet gauge',rho:499,s:'3:.25,4:.2344,5:.2187,6:.2031,7:.1875,8:.1719,9:.1562,10:.1406,11:.125,12:.1094,13:.0938,14:.0781,15:.0703,16:.0625,17:.0562,18:.05,19:.0438,20:.0375,21:.0344,22:.0312,23:.0281,24:.025,25:.0219,26:.0187,27:.0172,28:.0156,29:.0141,30:.0125'},
+al:{n:'Aluminum',std:'Brown & Sharpe (AWG)',rho:168.6,s:'1:.2893,2:.2576,3:.2294,4:.2043,5:.1819,6:.162,7:.1443,8:.1285,9:.1144,10:.1019,11:.0907,12:.0808,13:.072,14:.0641,15:.0571,16:.0508,17:.0453,18:.0403,19:.0359,20:.032,21:.0285,22:.0253,23:.0226,24:.0201,25:.0179,26:.0159,27:.0142,28:.0126,29:.0113,30:.01,31:.0089,32:.008'}
+};
+for(var k in D){D[k].g=D[k].s.split(',').map(function(x){var p=x.split(':');return [+p[0],+p[1]]})}
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var fv=function(n){return n.toLocaleString('en-US',{maximumFractionDigits:3})};
+var UF={in:1,ft:12,mm:1/25.4,cm:1/2.54,m:100/2.54};
+var mode=1,showAll=false,lastText='';
+var row=function(a,b){return '<tr><td>'+a+'</td><td class="n">'+b+'</td></tr>'};
+var tbl=function(r){return '<div class="tw"><table><thead><tr><th>Property</th><th class="n">Value</th></tr></thead><tbody>'+r+'</tbody></table></div>'};
+
+function pn(s){s=s.replace(/,/g,'').trim();if(s==='')return null;if(!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s))return NaN;return Number(s)}
+function err(id,msg){var e=$(id);e.classList.add('err');e.setAttribute('aria-invalid','true');$('e-'+id).textContent=msg}
+function clearErr(){['tv','w','l','q'].forEach(function(id){var e=$(id);e.classList.remove('err');e.removeAttribute('aria-invalid');$('e-'+id).textContent=''})}
+
+function A(id,o){var e=$(id);for(var k in o)e.setAttribute(k,o[k])}
+function dgm(t,title,tin,tmm,L,W,wt){
+var h=6+t*110,y0=80,y1=y0+h,mid=(y0+y1)/2;
+A('sR',{y:y0,height:h});A('e1',{y1:y0,y2:y0});A('e2',{y1:y1,y2:y1});
+A('a1',{y1:y0-30,y2:y0});A('a2',{y1:y1+30,y2:y1});
+A('dT1',{y:mid+2});A('dT2',{y:mid+22});A('v1',{y1:y1+6});A('v2',{y1:y1+6});
+$('dTitle').textContent=title;$('dT1').textContent=tin;$('dT2').textContent=tmm;
+$('dL').textContent=L;$('dW').textContent=W;$('dWt').textContent=wt;
+}
+function dgDefault(){var m=D[$('mat').value];var r=m.g.filter(function(x){return x[0]===+$('gauge').value})[0]||m.g[0];dgm(r[1],r[0]+' ga · '+m.n,fmt(r[1],4)+' in',fmt(r[1]*25.4,3)+' mm','Sheet length (L)','Width (W) runs into the page','')}
+
+function fillGauges(){
+var g=D[$('mat').value].g,cur=+$('gauge').value||16,h='',b=1e9,pick=g[0][0];
+g.forEach(function(r){h+='<option value="'+r[0]+'">'+r[0]+' ga — '+fmt(r[1],4)+' in</option>';var d=Math.abs(r[0]-cur);if(d<b){b=d;pick=r[0]}});
+$('gauge').innerHTML=h;$('gauge').value=pick;
+var s=$('gs');s.max=g.length-1;s.value=$('gauge').selectedIndex;
+}
+function renderChart(sel){
+var m=D[$('mat').value],h='';
+m.g.forEach(function(r,i){var l=r[1]*m.rho/12;
+h+='<tr class="'+(i>11?'x':'')+(r[0]===sel?' hl':'')+'"><td>'+r[0]+' ga</td><td class="n">'+fmt(r[1],4)+'</td><td class="n">'+fmt(r[1]*25.4,3)+'</td><td class="n">'+fmt(l,3)+'</td><td class="n">'+fmt(l*4.88243,2)+'</td></tr>'});
+$('chartBody').innerHTML=h;
+$('chartTitle').textContent='Gauge chart — '+m.n+' ('+m.std+')';
+$('chartWrap').classList.toggle('all',showAll);
+var b=$('showAll');b.hidden=m.g.length<=12;
+b.textContent=showAll?'Show fewer gauges':'Show all '+m.g.length+' gauges';b.setAttribute('aria-expanded',showAll);
+}
+
+function readSize(){
+var ok=true,u=$('du').value,w=pn($('w').value),l=pn($('l').value),q=pn($('q').value),area=null;
+if(q===null)q=1;
+if(isNaN(q)||q<1||q>1e6||q%1){err('q','Enter a whole number from 1 to 1,000,000.');ok=false}
+if(w!==null||l!==null){
+[['w',w,'Width'],['l',l,'Length']].forEach(function(a){
+if(a[1]===null){err(a[0],a[2]+' is needed for sheet weight (or clear both size fields).');ok=false}
+else if(isNaN(a[1])||a[1]<=0){err(a[0],a[2]+' must be a number greater than zero.');ok=false}
+else if(a[1]*UF[u]>12000){err(a[0],a[2]+' is too large (maximum 1,000 ft).');ok=false}
+});
+if(ok)area=w*UF[u]*l*UF[u];
+}
+return ok?{area:area,w:w,l:l,u:u,q:q}:null;
+}
+
+function nbr(g,i){
+var s='';
+if(i>0)s+=row('Next thicker gauge',g[i-1][0]+' ga — '+fmt(g[i-1][1],4)+' in');
+if(i<g.length-1)s+=row('Next thinner gauge',g[i+1][0]+' ga — '+fmt(g[i+1][1],4)+' in');
+return s;
+}
+
+function fail(){
+$('out').innerHTML='';$('cp').hidden=true;lastText='';dgDefault();
+}
+
+function calc(){
+clearErr();
+var m=D[$('mat').value],g=m.g,sz=readSize(),tr,u,i,r,rec,near,html,txt,notes='';
+if(mode===2){
+var v=pn($('tv').value);u=$('tu').value;
+if(v===null){err('tv','Enter the minimum thickness you need.');}
+else if(isNaN(v)||v<=0){err('tv','Thickness must be a number greater than zero.');}
+else{
+tr=u==='mm'?v/25.4:v;
+if(tr>g[0][1]+5e-5){err('tv','That is thicker than the heaviest '+m.n.toLowerCase()+' gauge in this chart ('+fmt(g[0][1],4)+' in / '+fmt(g[0][1]*25.4,3)+' mm). Thicker material is plate, not sheet.');}
+}
+if(!$('tv').classList.contains('err')&&sz){/*ok*/}else{fail();return}
+}else if(!sz){fail();return}
+if(!sz){fail();return}
+
+if(mode===1){
+i=g.findIndex(function(x){return x[0]===+$('gauge').value});r=g[i];rec=r;
+}else{
+rec=g[0];g.forEach(function(x){if(x[1]>=tr-5e-5)rec=x});
+i=g.indexOf(rec);r=rec;
+near=g[0];g.forEach(function(x){if(Math.abs(x[1]-tr)<Math.abs(near[1]-tr))near=x});
+}
+var t=r[1],lb=t*m.rho/12,kg=lb*4.88243,rows='',e=0,ek=0;
+var name=r[0]+' ga '+m.n.toLowerCase();
+var lines=[];
+if(mode===1){
+html='<div class="box"><div class="key">'+fmt(t,4)+' in</div><div class="sub">'+fmt(t*25.4,3)+' mm · '+r[0]+' ga '+m.n+'</div></div>';
+rows=row('Material / standard',m.n+' — '+m.std)+row('Gauge',r[0]+' ga')+row('Thickness (inches)',fmt(t,4)+' in')+row('Thickness (millimeters)',fmt(t*25.4,3)+' mm')+row('Thickness (mils)',fmt(t*1000,1)+' mil');
+lines.push(name+': '+fmt(t,4)+' in ('+fmt(t*25.4,3)+' mm)');
+}else{
+var margin=(t/tr-1)*100;
+html='<div class="box"><div class="key">'+r[0]+' ga</div><div class="sub">Thinnest '+m.n.toLowerCase()+' gauge that meets or exceeds '+fmt(tr,4)+' in ('+fmt(tr*25.4,3)+' mm)</div></div>';
+if(near!==rec)html+='<div class="warn">The closest gauge number is <strong>'+near[0]+' ga ('+fmt(near[1],4)+' in)</strong>, but it is thinner than you need, so it is not recommended. The result rounds up to the thicker gauge.</div>';
+rows=row('Material / standard',m.n+' — '+m.std)+row('Required thickness',fmt(tr,4)+' in / '+fmt(tr*25.4,3)+' mm')+row('Recommended gauge',r[0]+' ga')+row('Gauge thickness',fmt(t,4)+' in / '+fmt(t*25.4,3)+' mm')+row('Margin over requirement','+'+fmt(margin,1)+'%');
+lines.push('Required: '+fmt(tr,4)+' in ('+fmt(tr*25.4,3)+' mm)');
+lines.push('Recommended: '+name+' = '+fmt(t,4)+' in ('+fmt(t*25.4,3)+' mm), +'+fmt(margin,1)+'% margin');
+}
+rows+=row('Weight per sq ft',fmt(lb,3)+' lb/ft²')+row('Weight per sq m',fmt(kg,2)+' kg/m²');
+lines.push('Weight: '+fmt(lb,3)+' lb/ft² ('+fmt(kg,2)+' kg/m²)');
+var Ltxt='Sheet length (L)',Wtxt='Width (W) runs into the page',wtxt=fmt(lb,3)+' lb/ft²';
+if(sz.area){
+var a=sz.area/144;e=lb*a;ek=e*.45359237;
+rows+=row('Sheet area (each)',fmt(a,2)+' ft² ('+fmt(sz.area*.00064516,3)+' m²)')+row('Weight each sheet',fmt(e,2)+' lb ('+fmt(ek,2)+' kg)');
+lines.push('Sheet '+fv(sz.w)+' × '+fv(sz.l)+' '+sz.u+': '+fmt(e,2)+' lb ('+fmt(ek,2)+' kg) each');
+if(sz.q>1){rows+=row('Total, '+fmt(sz.q,0)+' sheets',fmt(e*sz.q,2)+' lb ('+fmt(ek*sz.q,2)+' kg)');lines.push('Total '+fmt(sz.q,0)+' sheets: '+fmt(e*sz.q,2)+' lb ('+fmt(ek*sz.q,2)+' kg)')}
+Ltxt='Length L = '+fv(sz.l)+' '+sz.u;Wtxt='Width W = '+fv(sz.w)+' '+sz.u+' (into the page)';wtxt='≈ '+fmt(e,2)+' lb ('+fmt(ek,2)+' kg) each';
+}
+rows+=nbr(g,i);
+html+=tbl(rows);
+html+='<p class="note">Nominal values per the '+m.std+' table. Mill tolerance is typically about ±10%, so verify actual thickness with calipers or the mill certificate. Where a result had to be rounded, it was rounded to the thicker gauge. This is a reference estimate, not engineering, permit or inspection approval; local codes and specifications vary.</p>';
+lastText='Sheet Metal Gauge Thickness Calculator (toolwick.com)\n'+lines.join('\n');
+$('out').innerHTML='<div class="res">'+html+'</div>';
+$('cp').hidden=false;
+dgm(t,r[0]+' ga · '+m.n,fmt(t,4)+' in',fmt(t*25.4,3)+' mm',Ltxt,Wtxt,wtxt);
+renderChart(r[0]);
+}
+
+function go(){requestAnimationFrame(calc)}
+function setMode(n){
+mode=n;
+$('p1').hidden=n!==1;$('p2').hidden=n!==2;
+$('tab1').setAttribute('aria-selected',n===1);$('tab2').setAttribute('aria-selected',n===2);
+clearErr();$('out').innerHTML='';$('cp').hidden=true;renderChart(null);dgDefault();
+}
+
+$('tab1').addEventListener('click',function(){setMode(1)});
+$('tab2').addEventListener('click',function(){setMode(2)});
+$('go').addEventListener('click',go);
+document.querySelector('.card').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();go()}});
+$('mat').addEventListener('change',function(){fillGauges();$('out').innerHTML='';$('cp').hidden=true;clearErr();renderChart(null);dgDefault()});
+$('gauge').addEventListener('change',function(){$('gs').value=$('gauge').selectedIndex;go()});
+$('gs').addEventListener('input',function(){$('gauge').selectedIndex=+$('gs').value;go()});
+$('showAll').addEventListener('click',function(){showAll=!showAll;$('chartWrap').classList.toggle('all',showAll);var m=D[$('mat').value];this.textContent=showAll?'Show fewer gauges':'Show all '+m.g.length+' gauges';this.setAttribute('aria-expanded',showAll)});
+$('cp').addEventListener('click',function(){
+var b=this;
+function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy results'},2000)}
+function fb(){var t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fb)}else fb();
+});
+$('yr').textContent=new Date().getFullYear();
+fillGauges();renderChart(null);dgDefault();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
