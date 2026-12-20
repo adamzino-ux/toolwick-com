@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Wind Load Calculator (ASCE 7 Wind Pressure) | Toolwick</title>
+<meta name="description" content="Free wind load calculator using ASCE 7 velocity pressure. Enter wind speed, height and exposure to get design pressure in psf and total force.">
+<link rel="canonical" href="https://toolwick.com/wind-load-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;margin:2.5rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.field{margin-bottom:1.1rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;color:#1a1a2e;background:#fff}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666;margin-top:-.4rem}
+.hint{font-size:.8rem;color:#666;margin-top:.3rem}
+.bad{border-color:#e74c3c!important}
+.err{color:#c0392b;font-size:.82rem;margin-top:.3rem;min-height:0}
+.btn{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;width:100%;min-height:44px;font-family:inherit}
+.btn:hover{background:#006299}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:8px 16px;font-size:.85rem;cursor:pointer;min-height:44px;font-family:inherit;margin-top:1rem;width:100%}
+.copy:hover{background:#f0f8ff}
+#results{margin-top:1.5rem}
+.res{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.res{animation:none}}
+.key{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1.25rem}
+.key .big{font-size:2.6rem;font-weight:800;color:#0077b6;line-height:1.1}
+.key .sub{color:#444;font-size:.95rem;margin-top:.35rem}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.me td{font-weight:700;background:#e8f3fa!important}
+.bar{display:block;height:8px;background:#0077b6;border-radius:4px;min-width:2px}
+.note{font-size:.85rem;color:#555;background:#fff8e6;border:1px solid #f0dca0;border-radius:6px;padding:.75rem 1rem;margin-top:1rem}
+.ad-slot{min-height:0;margin:0}
+ul{padding-left:1.25rem;margin:0 0 1rem}
+li{margin-bottom:.5rem}
+details{border-bottom:1px solid #e8e8e8;padding:.75rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 .5rem}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+.formula{background:#f8f9fa;border-left:4px solid #0077b6;padding:.75rem 1rem;margin:1rem 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#666}
+footer a{color:#0077b6;text-decoration:underline;margin-right:1rem}
+.related a{display:block;padding:10px 0;border-bottom:1px solid #eee;min-height:44px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:1.25rem}h1{font-size:1.6rem}.key .big{font-size:2.2rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/wind-load-calculator/">
+<meta property="og:title" content="Wind Load Calculator (ASCE 7 Wind Pressure)">
+<meta property="og:description" content="Free wind load calculator using ASCE 7 velocity pressure. Enter wind speed, height and exposure to get design pressure in psf and total force.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<h1>Wind Load Calculator (ASCE 7 Wind Pressure)</h1>
+<p>This free wind load calculator estimates design wind pressure in psf and total wind force on a wall, roof zone, or sign using the ASCE 7 velocity pressure method. Enter your wind speed, height, and exposure to get a conservatively rounded result in seconds.</p>
+
+<div class="card">
+<div class="diagram">
+<svg viewBox="0 0 420 250" role="img" aria-label="Wind blowing on a building with height dimension and pressure labels">
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0077b6"/></marker>
+<marker id="ar2" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#0077b6"/></marker>
+</defs>
+<line x1="20" y1="210" x2="400" y2="210" stroke="#1a1a2e" stroke-width="2"/>
+<line x1="280" y1="70" x2="345" y2="70" stroke="#bbb" stroke-dasharray="4 3"/>
+<line x1="280" y1="210" x2="345" y2="210" stroke="#bbb" stroke-dasharray="4 3"/>
+<rect x="170" y="70" width="110" height="140" fill="#eaf5fb" stroke="#0077b6" stroke-width="2.5"/>
+<g stroke="#0077b6" stroke-width="2.5" marker-end="url(#ar)">
+<line x1="30" y1="100" x2="160" y2="100"/><line x1="30" y1="140" x2="160" y2="140"/><line x1="30" y1="180" x2="160" y2="180"/>
+</g>
+<line x1="330" y1="72" x2="330" y2="208" stroke="#0077b6" stroke-width="1.8" marker-start="url(#ar2)" marker-end="url(#ar)"/>
+<g fill="#1a1a2e" font-size="13" font-family="sans-serif">
+<text id="svV" x="30" y="78">V = 115 mph</text>
+<text id="svH" x="338" y="145">h = 30 ft</text>
+<text id="svCp" x="225" y="132" text-anchor="middle">Cp = 0.80</text>
+<text id="svA" x="225" y="152" text-anchor="middle">A = 200 sq ft</text>
+<text id="svQ" x="210" y="235" text-anchor="middle">Enter values and press Calculate</text>
+<text x="30" y="200" font-size="11" fill="#555">Wind</text>
+</g>
+</svg>
+</div>
+
+<div class="grid">
+<div class="field">
+<label for="v">Basic wind speed V (mph, 3-sec gust)</label>
+<input type="number" id="v" value="115" inputmode="decimal" step="any" aria-describedby="e-v">
+<div class="err" id="e-v"></div>
+</div>
+<div class="field">
+<label for="vs">Quick adjust wind speed</label>
+<input type="range" id="vs" min="85" max="200" step="5" value="115">
+<div class="ticks"><span>85</span><span>140</span><span>200</span></div>
+</div>
+<div class="field">
+<label for="h">Height above grade h (ft)</label>
+<input type="number" id="h" value="30" inputmode="decimal" step="any" aria-describedby="e-h">
+<div class="err" id="e-h"></div>
+</div>
+<div class="field">
+<label for="exp">Exposure category</label>
+<select id="exp">
+<option value="B">B – Urban / suburban / wooded</option>
+<option value="C" selected>C – Open terrain, scattered obstructions</option>
+<option value="D">D – Flat, unobstructed, coastal</option>
+</select>
+</div>
+<div class="field">
+<label for="kd">Wind directionality Kd</label>
+<select id="kd">
+<option value="0.85" selected>0.85 – Buildings, solid signs, walls</option>
+<option value="0.90">0.90 – Square chimneys, tanks</option>
+<option value="0.95">0.95 – Round chimneys, tanks</option>
+</select>
+</div>
+<div class="field">
+<label for="kzt">Topographic factor Kzt</label>
+<input type="number" id="kzt" value="1" inputmode="decimal" step="any" aria-describedby="e-kzt">
+<div class="hint">1.00 for flat sites; hills and escarpments raise it.</div>
+<div class="err" id="e-kzt"></div>
+</div>
+<div class="field">
+<label for="elev">Site elevation above sea level (ft)</label>
+<input type="number" id="elev" value="0" inputmode="decimal" step="any" aria-describedby="e-elev">
+<div class="err" id="e-elev"></div>
+</div>
+<div class="field">
+<label for="g">Gust effect factor G</label>
+<input type="number" id="g" value="0.85" inputmode="decimal" step="any" aria-describedby="e-g">
+<div class="hint">0.85 for rigid structures.</div>
+<div class="err" id="e-g"></div>
+</div>
+<div class="field">
+<label for="pre">Surface / pressure coefficient preset</label>
+<select id="pre">
+<option value="ww" selected>Windward wall (Cp +0.8)</option>
+<option value="lw">Leeward wall, L/B = 1 (Cp −0.5)</option>
+<option value="sw">Side wall (Cp −0.7)</option>
+<option value="rf">Flat roof, 0 to h/2 zone (Cp −0.9)</option>
+<option value="sign">Solid freestanding wall or sign (Cf 1.8, approx.)</option>
+<option value="custom">Custom coefficient</option>
+</select>
+</div>
+<div class="field">
+<label for="cp">Pressure coefficient Cp / Cf (− = suction)</label>
+<input type="number" id="cp" value="0.8" inputmode="decimal" step="any" aria-describedby="e-cp">
+<div class="err" id="e-cp"></div>
+</div>
+<div class="field">
+<label for="gi">Enclosure (internal pressure GCpi)</label>
+<select id="gi">
+<option value="0.18" selected>Enclosed building (±0.18)</option>
+<option value="0.55">Partially enclosed (±0.55)</option>
+<option value="0">None – open sign or freestanding wall (0)</option>
+</select>
+</div>
+<div class="field">
+<label for="area">Surface area (sq ft, optional)</label>
+<input type="number" id="area" value="200" inputmode="decimal" step="any" aria-describedby="e-area">
+<div class="hint">Leave blank to skip total force.</div>
+<div class="err" id="e-area"></div>
+</div>
+</div>
+<button class="btn" id="go" type="button">Calculate Wind Load</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<h2>How to Use This Wind Load Calculator</h2>
+<p>Enter the basic wind speed for your site (from the ASCE 7 wind map or your local building department), the height of the surface above grade, and the exposure category. Pick a surface preset to fill in the pressure coefficient, or type your own. The calculator returns the velocity pressure q, the net design pressure in psf and kPa rounded up to the next whole psf, and the total force if you enter an area. A table below the result shows how the pressure changes at other wind speeds.</p>
+
+<h2>Why This Matters</h2>
+<p>Wind is the load that most often takes things down: fences, carports, pergolas, billboards, storefront glass, roof sheathing and shed doors. Gravity loads are predictable, but wind pressure grows with the square of the speed. Going from 90 mph to 130 mph does not add 44 percent; it more than doubles the pressure, from about 16 psf to about 33 psf at the same height and exposure.</p>
+<p>Contractors use a wind load calculator to size post embedment and anchor bolts for signs and fences, to check that a 20 ft wide wall of garage doors can resist suction, or to decide whether a temporary structure needs ballast. Homeowners use it to sanity-check a carport or pergola kit rated for "90 mph" when the local design speed is 120 mph. Designers of rooftop equipment, solar racking and screen walls need the same numbers to size connections.</p>
+<p>A 12 ft tall by 20 ft long solid fence in open terrain at 115 mph sees roughly 40 psf at the pressure coefficient used for freestanding walls, which is nearly 10,000 lb of horizontal force across 240 sq ft. That is a surprising number for something that looks flimsy, and it explains why wind failures are usually foundation and connection failures rather than material failures.</p>
+
+<h2>How It's Calculated</h2>
+<p>The calculator follows the ASCE 7-16 analytical procedure for velocity pressure and for pressure on enclosed or open surfaces. First it finds the velocity pressure at height z:</p>
+<div class="formula">q = 0.00256 × Kz × Kzt × Kd × Ke × V²   (psf, V in mph)</div>
+<p>Kz comes from the exposure category: <code>Kz = 2.01 × (z / zg)^(2/α)</code>, where α and zg are 7.0 and 1,200 ft for Exposure B, 9.5 and 900 ft for C, and 11.5 and 700 ft for D. Heights below 15 ft use z = 15 ft. Ke is the ground elevation factor, <code>e^(−0.0000362 × elevation in ft)</code>.</p>
+<p>For a building surface, net pressure is the external pressure minus or plus the internal pressure:</p>
+<div class="formula">p = q × G × Cp ∓ q × GCpi</div>
+<p>For a freestanding wall or sign the calculator uses the same form with Cf in place of Cp and no internal pressure. Both internal-pressure signs are evaluated and the larger magnitude governs. For enclosed and partially enclosed buildings, a minimum of 16 psf is applied. The final design pressure is rounded up to the next whole psf, and force is that pressure times area, rounded up to the next pound. For simplicity, q is evaluated at the height you enter for all surfaces, which is slightly conservative for leeward and side walls and roofs, where the code uses qh.</p>
+<p>ASCE 7-22 keeps the same equation form but uses updated wind speed maps and some revised factors, so check which edition your jurisdiction has adopted. Local codes vary, and special wind regions, hurricane-prone areas and tall or flexible structures need a full engineering analysis.</p>
+
+<h2>Worked Example</h2>
+<p>An enclosed building in open terrain: V = 115 mph, h = 30 ft, Exposure C, Kd = 0.85, Kzt = 1.0, sea-level elevation (Ke = 1.0), G = 0.85, windward wall Cp = +0.8, GCpi = ±0.18, area 200 sq ft.</p>
+<ul>
+<li><strong>Kz:</strong> 2.01 × (30 / 900)^(2/9.5) = 2.01 × 0.4887 = 0.982</li>
+<li><strong>q:</strong> 0.00256 × 0.982 × 1.0 × 0.85 × 1.0 × 115² = 28.27 psf</li>
+<li><strong>External:</strong> 28.27 × 0.85 × 0.8 = 19.22 psf</li>
+<li><strong>Internal:</strong> 28.27 × 0.18 = 5.09 psf</li>
+<li><strong>Cases:</strong> 19.22 − 5.09 = 14.13 psf, or 19.22 + 5.09 = 24.31 psf. The larger one governs.</li>
+<li><strong>Rounded up:</strong> 25 psf (1.20 kPa)</li>
+<li><strong>Force on 200 sq ft:</strong> 25 × 200 = 5,000 lb</li>
+</ul>
+<p>The calculator's default inputs reproduce these numbers.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Use the right wind speed.</strong> Use the ultimate design speed for your risk category from the ASCE 7 map or local jurisdiction, not the weather-report gust. Mixing ultimate and allowable-stress speeds is the most common error.</li>
+<li><strong>Don't pick a friendlier exposure.</strong> A lot with a few trees is not automatically Exposure B. Open fields, lakes and coastlines upwind within a mile or so usually mean C or D.</li>
+<li><strong>Remember suction.</strong> Roofs, leeward walls and cladding fail by being pulled off. Check fasteners and uplift connections, not just the push on the windward face.</li>
+<li><strong>Add windward and leeward for total force.</strong> A whole-building lateral load is the sum of the windward push and leeward suction on the projected area. Run both presets.</li>
+<li><strong>Corners and edges get more.</strong> Components and cladding near corners and roof edges see much higher local pressures than this field-of-surface estimate. Use ASCE 7 Chapter 30 for those zones.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How do you calculate wind load in psf?</summary><p>Compute velocity pressure q = 0.00256 × Kz × Kzt × Kd × Ke × V², then multiply by the gust factor G and the pressure coefficient for the surface. For buildings, subtract the internal pressure effect. The result is pressure in pounds per square foot.</p></details>
+<details><summary>What wind speed should I use?</summary><p>Use the basic (ultimate) design wind speed for your location and risk category from the ASCE 7 maps, or the value your local building department publishes. Typical values range from 105 mph inland to 160 mph or more along hurricane coasts.</p></details>
+<details><summary>What is the difference between Exposure B, C and D?</summary><p>Exposure B is urban, suburban or wooded terrain that slows the wind near the ground. Exposure C is open terrain with scattered obstructions. Exposure D is flat, unobstructed terrain facing large open water. Higher exposure letters mean higher pressure at the same height and speed.</p></details>
+<details><summary>Does this wind load calculator replace an engineer?</summary><p>No. It is a planning and checking estimate based on ASCE 7-16 formulas. It is not engineering, permit or inspection approval, and it does not cover roof zones, components and cladding, tall flexible structures or special wind regions. Local codes vary, so confirm with your building official.</p></details>
+<details><summary>Why does the result round up?</summary><p>Wind-related members, anchors and footings should never be sized from a number that has been rounded down. The tool rounds pressure up to the next whole psf and force up to the next pound so the result errs on the safe side.</p></details>
+<details><summary>How do I convert psf to kPa?</summary><p>Multiply psf by 0.04788 to get kilopascals. For example, 25 psf is about 1.20 kPa. Force in pounds converts to kilonewtons by multiplying by 0.004448.</p></details>
+
+<h2>Related Tools</h2>
+<div class="related">
+<a href="/well-pressure-tank-size-calculator/">Well Pressure Tank Size Calculator</a>
+<a href="/ceiling-drywall-hanger-spacing-load-calculator/">Ceiling Drywall Hanger Spacing &amp; Load Calculator</a>
+<a href="/suspended-ceiling-load-capacity-calculator/">Suspended Ceiling Load Capacity Calculator</a>
+<a href="/generator-transfer-switch-load-calculator/">Generator Transfer Switch Load Calculator</a>
+<a href="/btu-heating-cooling-load-calculator/">BTU Heating &amp; Cooling Load Calculator</a>
+<a href="/electrical-load-calculator/">Electrical Load &amp; Circuit Breaker Calculator</a>
+</div>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/wind-load-calculator/">Toolwick</a></p>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var EXPO={B:[7,1200],C:[9.5,900],D:[11.5,700]};
+var PRE={ww:0.8,lw:-0.5,sw:-0.7,rf:-0.9,sign:1.8};
+var lastText='';
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function num(i){var s=$(i).value.trim();return s===''?NaN:Number(s)}
+function setErr(i,m){$(i).classList.toggle('bad',!!m);$('e-'+i).textContent=m||'';$(i).setAttribute('aria-invalid',m?'true':'false')}
+function Kz(h,e){var a=EXPO[e][0],zg=EXPO[e][1];return 2.01*Math.pow(Math.max(h,15)/zg,2/a)}
+function calc(V,P){
+var kz=Kz(P.h,P.exp),q=0.00256*kz*P.kzt*P.kd*P.ke*V*V;
+var ext=q*P.g*P.cp,int=q*P.gi,a=ext-int,b=ext+int;
+var gov=Math.abs(a)>=Math.abs(b)?a:b,min=false;
+if(P.gi>0&&Math.abs(gov)<16){gov=(ext<0?-1:1)*16;min=true}
+return{kz:kz,q:q,ext:ext,int:int,a:a,b:b,gov:gov,min:min,rnd:Math.ceil(Math.abs(gov)-1e-9)};
+}
+function validate(){
+var ok=true;
+function chk(id,lo,hi,msg,opt){
+var v=num(id);
+if(opt&&$(id).value.trim()===''){setErr(id,'');return}
+if(isNaN(v)||v<lo||v>hi){setErr(id,msg);ok=false}else setErr(id,'');
+}
+chk('v',50,250,'Enter a wind speed between 50 and 250 mph.');
+chk('h',1,700,'Enter a height between 1 and 700 ft (formula limit for Exposure D).');
+chk('kzt',1,3,'Kzt must be between 1.00 and 3.00.');
+chk('elev',0,20000,'Enter an elevation between 0 and 20,000 ft.');
+chk('g',0.5,2,'G must be between 0.50 and 2.00.');
+chk('cp',-3,3,'Enter a coefficient between −3 and 3.');
+var a=$('area').value.trim();
+if(a!==''){var av=Number(a);if(isNaN(av)||av<=0||av>10000000){setErr('area','Enter an area greater than 0, or leave blank.');ok=false}else setErr('area','')}else setErr('area','');
+return ok;
+}
+function run(){
+if(!validate()){requestAnimationFrame(function(){$('results').innerHTML=''});return}
+var V=num('v'),P={h:num('h'),exp:$('exp').value,kd:+$('kd').value,kzt:num('kzt'),ke:Math.exp(-0.0000362*num('elev')),g:num('g'),cp:num('cp'),gi:+$('gi').value};
+var areaS=$('area').value.trim(),area=areaS===''?0:Number(areaS);
+var r=calc(V,P),dir=r.gov<0?'outward (suction, pulling away from the surface)':'inward (pushing toward the surface)';
+var kpa=r.rnd*0.04788,force=Math.ceil(r.rnd*area-1e-9);
+var rows=[
+['Exposure '+P.exp+' coefficient Kz (z = '+fmt(Math.max(P.h,15),0)+' ft min 15)',fmt(r.kz,3)],
+['Topographic Kzt',fmt(P.kzt,2)],['Directionality Kd',fmt(P.kd,2)],['Ground elevation Ke',fmt(P.ke,3)],
+['Velocity pressure q (psf)',fmt(r.q,2)],
+['External pressure q·G·Cp (psf)',fmt(r.ext,2)],
+['Internal pressure q·GCpi (psf, ±)',fmt(r.int,2)],
+['Case 1: external − internal (psf)',fmt(r.a,2)],
+['Case 2: external + internal (psf)',fmt(r.b,2)],
+['Governing net pressure (psf)',fmt(r.gov,2)+(r.min?' (16 psf minimum applied)':'')],
+['Design pressure, rounded up (psf)',fmt(r.rnd,0)],
+['Design pressure, rounded up (kPa)',fmt(kpa,2)]
+];
+if(area>0){rows.push(['Total force on '+fmt(area,0)+' sq ft, rounded up (lb)',fmt(force,0)]);rows.push(['Total force (kN)',fmt(force*0.004448,2)])}
+var t='<div class="tw"><table><thead><tr><th>Item</th><th class="n">Value</th></tr></thead><tbody>';
+for(var i=0;i<rows.length;i++)t+='<tr><td>'+rows[i][0]+'</td><td class="n">'+rows[i][1]+'</td></tr>';
+t+='</tbody></table></div>';
+var sp=[90,100,110,120,130,140,150,160];
+if(sp.indexOf(V)<0){sp.push(V);sp.sort(function(a,b){return a-b})}
+var data=[],mx=1;
+for(var j=0;j<sp.length;j++){var x=calc(sp[j],P);data.push(x);if(x.rnd>mx)mx=x.rnd}
+var s='<div class="tw"><table><thead><tr><th class="n">Speed (mph)</th><th class="n">q (psf)</th><th class="n">Design p (psf)</th><th>Relative</th></tr></thead><tbody>';
+for(j=0;j<sp.length;j++){s+='<tr'+(sp[j]===V?' class="me"':'')+'><td class="n">'+fmt(sp[j],sp[j]%1?1:0)+'</td><td class="n">'+fmt(data[j].q,2)+'</td><td class="n">'+fmt(data[j].rnd,0)+'</td><td style="min-width:90px"><span class="bar" style="width:'+Math.max(2,data[j].rnd/mx*100)+'%"></span></td></tr>'}
+s+='</tbody></table></div>';
+var html='<div class="res"><div class="key"><div class="big">'+fmt(r.rnd,0)+' psf</div><div class="sub">Design wind pressure (rounded up), acting '+dir+'<br>≈ '+fmt(kpa,2)+' kPa'+(area>0?' · '+fmt(force,0)+' lb total':'')+'</div></div>'+t+
+'<h2 style="font-size:1.1rem;margin:1.5rem 0 .25rem">Same site at other wind speeds</h2>'+s+
+'<button class="copy" type="button" id="copyBtn">Copy results</button>'+
+'<div class="note">Estimate per ASCE 7-16 velocity pressure method (Eq. 26.10-1 and Ch. 27/29). Not engineering, permit or inspection approval; local codes vary. Corners, roof edges, components and cladding need separate analysis.</div></div>';
+lastText='Wind load (ASCE 7-16 method)\nV='+V+' mph, h='+P.h+' ft, Exposure '+P.exp+', Kd='+P.kd+', Kzt='+P.kzt+', G='+P.g+', Cp='+P.cp+', GCpi='+P.gi+'\nKz='+fmt(r.kz,3)+', q='+fmt(r.q,2)+' psf\nNet governing pressure='+fmt(r.gov,2)+' psf\nDesign pressure (rounded up)='+fmt(r.rnd,0)+' psf ('+fmt(kpa,2)+' kPa)'+(area>0?'\nForce on '+fmt(area,0)+' sq ft='+fmt(force,0)+' lb':'')+'\nEstimate only; not engineering approval.';
+requestAnimationFrame(function(){
+$('results').innerHTML=html;
+$('svV').textContent='V = '+fmt(V,V%1?1:0)+' mph';
+$('svH').textContent='h = '+fmt(P.h,P.h%1?1:0)+' ft';
+$('svCp').textContent=(P.gi===0&&$('pre').value==='sign'?'Cf = ':'Cp = ')+(P.cp>0?'+':'')+fmt(P.cp,2);
+$('svA').textContent=area>0?'A = '+fmt(area,0)+' sq ft':'';
+$('svQ').textContent='q = '+fmt(r.q,1)+' psf · design p = '+(r.gov<0?'−':'')+fmt(r.rnd,0)+' psf';
+});
+}
+$('go').addEventListener('click',run);
+['v','h','exp','kd','kzt','elev','g','pre','cp','gi','area'].forEach(function(i){
+$(i).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run()}});
+});
+$('v').addEventListener('input',function(){var n=Number(this.value);if(!isNaN(n)&&n>=85&&n<=200)$('vs').value=n});
+$('vs').addEventListener('input',function(){$('v').value=this.value;if($('results').innerHTML)run()});
+$('pre').addEventListener('change',function(){
+var k=this.value;if(k==='custom')return;
+$('cp').value=PRE[k];setErr('cp','');
+if(k==='sign')$('gi').value='0';else if($('gi').value==='0')$('gi').value='0.18';
+});
+$('cp').addEventListener('input',function(){$('pre').value='custom'});
+$('results').addEventListener('click',function(e){
+if(e.target.id!=='copyBtn')return;
+var b=e.target;
+function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy results'},2000)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,done)}
+else{var ta=document.createElement('textarea');ta.value=lastText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done()}
+});
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
