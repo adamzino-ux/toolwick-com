@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transformer Size Calculator (kVA, Amps &amp; Fuse/Breaker) | Toolwick</title>
+<meta name="description" content="Free transformer size calculator: find the right kVA rating, primary and secondary amps, and fuse or breaker size for single- and three-phase loads.">
+<link rel="canonical" href="https://toolwick.com/transformer-size-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #eee;padding:1rem 0}
+nav a{font-weight:700;font-size:1.15rem;color:#0077b6;text-decoration:none}
+h1{font-size:1.8rem;line-height:1.25;margin:1.5rem 0 .75rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem;line-height:1.3}
+h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-top:1.5rem}
+.diagram{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:8px;padding:1rem;margin-top:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram p{font-size:.85rem;color:#555;margin:.5rem 0 0;text-align:center}
+.field{margin-bottom:1.25rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;color:#1a1a2e;background:#fff}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+.field.err input{border-color:#e74c3c}
+.msg{color:#c0392b;font-size:.85rem;margin-top:.3rem;min-height:0}
+.row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){.row{grid-template-columns:1fr 1fr;gap:1rem}}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+button{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;min-height:44px;font-size:1rem;font-weight:600;cursor:pointer;width:100%;font-family:inherit}
+button:hover{background:#006299}
+button.copy{width:auto;background:#fff;color:#0077b6;border:1px solid #0077b6;font-size:.85rem;padding:8px 16px;margin-top:1rem}
+button.copy:hover{background:#f0f8fc}
+#results{margin-top:1.5rem}
+.res{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.res{animation:none}}
+.key{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center}
+.key .lbl{font-size:.85rem;color:#555;font-weight:500}
+.key .big{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.2}
+.key .sub{font-size:.9rem;color:#555}
+.stats{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:1rem}
+@media(min-width:520px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{border:1px solid #e0e0e0;border-radius:8px;padding:.75rem;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:#1a1a2e}
+.stat span{font-size:.8rem;color:#555}
+.bar{height:14px;background:#e8eef2;border-radius:7px;overflow:hidden;margin:.4rem 0 .25rem}
+.bar span{display:block;height:100%;background:#0077b6}
+.tw{overflow-x:auto;margin:.5rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:420px}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;font-weight:600}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#fafafa}
+.n{text-align:right}
+th.n{text-align:right}
+.note{font-size:.88rem;color:#555;margin:.4rem 0}
+.warn{background:#fff8e6;border:1px solid #f0d58a;border-radius:6px;padding:.75rem 1rem;font-size:.9rem;margin:1rem 0;color:#5a4500}
+details{border-bottom:1px solid #e0e0e0}
+summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600}
+details p{margin:0 0 1rem}
+.ad-slot{min-height:0;margin:0}
+.related ul{padding-left:1.2rem}
+.related li{margin:.4rem 0}
+footer{background:#f8f9fa;margin-top:3rem;padding:1.5rem 0;font-size:.9rem;color:#555}
+footer a{margin-right:1rem}
+.formula{background:#f8f9fa;border-left:3px solid #0077b6;padding:.75rem 1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;margin:0 0 1rem;overflow-x:auto}
+@media(max-width:639px){.card{padding:1.25rem}h1{font-size:1.5rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/transformer-size-calculator/">
+<meta property="og:title" content="Transformer Size Calculator (kVA, Amps &amp; Fuse/Breaker)">
+<meta property="og:description" content="Free transformer size calculator: find the right kVA rating, primary and secondary amps, and fuse or breaker size for single- and three-phase loads.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Transformer Size Calculator (kVA, Amps &amp; Fuse/Breaker)</h1>
+<p>Use this transformer size calculator to turn your load into a standard kVA rating, then get the primary and secondary full-load amps and the maximum fuse or breaker size for single-phase and three-phase transformers.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 520 235" role="img" aria-label="Transformer diagram showing primary voltage, current and protection, the kVA rating, and secondary voltage, current and protection">
+<rect x="212" y="34" width="96" height="132" rx="6" fill="none" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5 4"/>
+<g stroke="#0077b6" stroke-width="2.5" fill="none">
+<line x1="40" y1="50" x2="235" y2="50"/><line x1="40" y1="150" x2="235" y2="150"/>
+<line x1="285" y1="50" x2="480" y2="50"/><line x1="285" y1="150" x2="480" y2="150"/>
+<path d="M235 50a10 10 0 0 0 0 20a10 10 0 0 0 0 20a10 10 0 0 0 0 20a10 10 0 0 0 0 20a10 10 0 0 0 0 20"/>
+<path d="M285 50a10 10 0 0 1 0 20a10 10 0 0 1 0 20a10 10 0 0 1 0 20a10 10 0 0 1 0 20a10 10 0 0 1 0 20"/>
+<line x1="252" y1="42" x2="252" y2="158"/><line x1="268" y1="42" x2="268" y2="158"/>
+<rect x="90" y="38" width="50" height="24" fill="#fff"/><rect x="380" y="38" width="50" height="24" fill="#fff"/>
+</g>
+<g fill="#0077b6"><circle cx="40" cy="50" r="4"/><circle cx="40" cy="150" r="4"/><circle cx="480" cy="50" r="4"/><circle cx="480" cy="150" r="4"/>
+<polygon points="185,44 195,50 185,56"/><polygon points="445,44 455,50 445,56"/></g>
+<g fill="#1a1a2e" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+<text id="dPD" x="115" y="28" text-anchor="middle" font-size="16">Pri. ≤ — A</text>
+<text id="dSD" x="405" y="28" text-anchor="middle" font-size="16">Sec. ≤ — A</text>
+<text x="20" y="80" font-size="13" font-weight="600" letter-spacing="1">PRIMARY</text>
+<text id="dPV" x="20" y="106" font-size="22" font-weight="700">— V</text>
+<text id="dPI" x="20" y="130" font-size="16">I = — A</text>
+<text x="315" y="80" font-size="13" font-weight="600" letter-spacing="1">SECONDARY</text>
+<text id="dSV" x="315" y="106" font-size="22" font-weight="700">— V</text>
+<text id="dSI" x="315" y="130" font-size="16">I = — A</text>
+<text id="dK" x="260" y="198" text-anchor="middle" font-size="28" font-weight="700" fill="#0077b6">— kVA</text>
+<text id="dPh" x="260" y="222" text-anchor="middle" font-size="15">—</text>
+</g>
+</svg>
+<p>Diagram updates with your results. Device ratings shown are maximum sizes per NEC Table 450.3(B).</p>
+</div>
+
+<div class="card">
+<form id="f" novalidate>
+<div class="field">
+<label for="preset">Common configuration (optional)</label>
+<select id="preset">
+<option value="3,480,208" selected>480 V 3-phase → 208 V 3-phase</option>
+<option value="">Custom (enter voltages below)</option>
+<option value="3,600,208">600 V 3-phase → 208 V 3-phase</option>
+<option value="3,208,480">208 V 3-phase → 480 V 3-phase (step-up)</option>
+<option value="1,480,240">480 V 1-phase → 240 V 1-phase</option>
+<option value="1,240,120">240 V 1-phase → 120 V 1-phase</option>
+<option value="3,12470,480">12,470 V 3-phase → 480 V 3-phase</option>
+</select>
+</div>
+<div class="field">
+<label for="phase">Phase</label>
+<select id="phase"><option value="3">Three-phase</option><option value="1">Single-phase</option></select>
+</div>
+<div class="row">
+<div class="field"><label for="v1">Primary voltage (V, line-to-line)</label><input id="v1" type="number" inputmode="decimal" step="any" value="480" aria-describedby="v1E"><div class="msg" id="v1E"></div></div>
+<div class="field"><label for="v2">Secondary voltage (V, line-to-line)</label><input id="v2" type="number" inputmode="decimal" step="any" value="208" aria-describedby="v2E"><div class="msg" id="v2E"></div></div>
+</div>
+<div class="field">
+<label for="mode">Enter your load as</label>
+<select id="mode"><option value="kw" selected>kW (real power)</option><option value="kva">kVA (apparent power)</option><option value="amps">Amps on the secondary</option></select>
+</div>
+<div class="row">
+<div class="field"><label for="load" id="loadL">Load (kW)</label><input id="load" type="number" inputmode="decimal" step="any" value="60" aria-describedby="loadE"><div class="msg" id="loadE"></div></div>
+<div class="field" id="pfF"><label for="pf">Power factor (0.1–1.0)</label><input id="pf" type="number" inputmode="decimal" step="any" value="0.9" aria-describedby="pfE"><div class="msg" id="pfE"></div></div>
+</div>
+<div class="field">
+<label for="growth">Future growth / spare capacity: <strong><span id="gv">25</span>%</strong></label>
+<input id="growth" type="range" min="0" max="50" step="5" value="25">
+<div class="ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span></div>
+</div>
+<button type="submit" id="calcBtn">Calculate Transformer Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<section>
+<h2>How to Use This Transformer Size Calculator</h2>
+<p>Pick single-phase or three-phase, then enter the primary and secondary line-to-line voltages. Enter your load in kW (with power factor), kVA, or as secondary amps, and set a growth margin with the slider. The calculator returns the next standard kVA size, the full-load amps on both sides, the minimum conductor ampacity, and the maximum fuse or breaker ratings under NEC Table 450.3(B).</p>
+
+<h2>Why This Matters</h2>
+<p>A transformer is one of the most expensive and longest-lived pieces of electrical equipment in a building, so getting the size right the first time matters. Undersize it and it runs hot. As a rule of thumb, insulation life roughly halves for every 8–10 °C of extra winding temperature, so a unit pushed to 110% of nameplate every day can fail years early. Oversize it dramatically and you pay for copper and steel you never use, along with higher no-load losses and a higher available fault current at the secondary.</p>
+<p>Typical cases: a machine shop adding a 40 kW CNC mill to an existing 480 V panel that needs a 208 V subpanel; a contractor feeding a 120/240 V single-phase service from a 480 V supply; or a facility manager checking whether a 75 kVA unit can take another 15 kW of lighting. In each case you need the kVA rating, the current on both sides to size conductors, and the protective device limit so the inspector doesn't send you back. A 25% growth margin is a common planning figure because loads almost never shrink.</p>
+
+<h2>How It's Calculated</h2>
+<p>First the load is converted to apparent power in kVA, then the growth margin is added, and the result is rounded up to the next standard transformer size.</p>
+<div class="formula">kVA = kW ÷ power factor<br>kVA (1-phase) = V × I ÷ 1,000<br>kVA (3-phase) = √3 × V × I ÷ 1,000<br>Required kVA = load kVA × (1 + growth %)</div>
+<p>Full-load amps (FLA) are calculated for the selected standard size, not the raw load, so conductors and protection are sized for the transformer's full rating:</p>
+<div class="formula">FLA (1-phase) = kVA × 1,000 ÷ V<br>FLA (3-phase) = kVA × 1,000 ÷ (√3 × V)</div>
+<p>Overcurrent protection follows NEC (NFPA 70, 2020/2023) Table 450.3(B) for transformers rated 1,000 V or less. With primary-only protection, the device may be rated up to 125% of primary FLA (the next higher standard size under 240.6(A) is permitted), 167% if the primary current is 2–9 A, and 300% below 2 A. If you also protect the secondary at up to 125% of secondary FLA, the primary device may go up to 250%. Conductor minimum ampacity is shown as 125% of FLA, a common conservative rule, before any temperature or bundling corrections from NEC 310.16. These are rules of thumb that follow the NEC; local codes and amendments vary, and results are not engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>A shop has a 60 kW load at 0.9 power factor, fed from 480 V three-phase and stepped down to 208 V three-phase, with 25% growth allowance. These are the tool's default inputs.</p>
+<ol>
+<li>Load kVA = 60 ÷ 0.9 = 66.67 kVA.</li>
+<li>Required kVA = 66.67 × 1.25 = 83.34 kVA (rounded up).</li>
+<li>Next standard three-phase size above 83.34 kVA: 75 is too small, so choose <strong>112.5 kVA</strong>.</li>
+<li>Primary FLA = 112,500 ÷ (1.732 × 480) = 135.32 A. Secondary FLA = 112,500 ÷ (1.732 × 208) = 312.27 A.</li>
+<li>Primary-only protection: 135.32 × 1.25 = 169.15 A, so the next standard size, <strong>175 A</strong>, is the maximum.</li>
+<li>With secondary protection: primary max 250% = 338.29 A, so 300 A; secondary 125% = 390.34 A, so 400 A.</li>
+<li>Today's loading: 66.67 ÷ 112.5 = 59.3%.</li>
+</ol>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Don't size on kW alone.</strong> Transformers are rated in kVA. A 100 kW load at 0.8 PF is 125 kVA, not 100.</li>
+<li><strong>Use line-to-line voltage for three-phase.</strong> Enter 208 V, not 120 V, for a 208Y/120 V secondary.</li>
+<li><strong>The fuse/breaker numbers are maximums.</strong> You can use a smaller device if it carries the load and rides through inrush, which can reach 8–12 times FLA for a fraction of a second.</li>
+<li><strong>Primary-only protection does not protect secondary conductors.</strong> Check NEC 240.21(C) for secondary conductor rules and tap lengths.</li>
+<li><strong>Check nameplate impedance and ambient temperature.</strong> K-rated units or derating may be needed for harmonic-heavy loads such as VFDs and LED drivers.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What size transformer do I need for a 100 kW load?</summary><p>At 0.9 power factor, 100 kW is 111.1 kVA. With a 25% growth margin that becomes 138.9 kVA, so a standard three-phase 150 kVA transformer is the right choice. At a lower power factor, you will need more kVA.</p></details>
+<details><summary>How do I calculate transformer amps?</summary><p>For single-phase, divide kVA × 1,000 by the voltage. For three-phase, divide kVA × 1,000 by 1.732 × the line-to-line voltage. A 75 kVA, 480 V three-phase primary draws 75,000 ÷ 831.4 = 90.2 A.</p></details>
+<details><summary>What size fuse or breaker goes on a transformer primary?</summary><p>For primary-only protection and primary current of 9 A or more, the NEC allows up to 125% of primary FLA, rounded up to the next standard rating. If the secondary also has protection, the primary can be up to 250%. Always confirm with your local inspector.</p></details>
+<details><summary>What is the difference between kVA and kW?</summary><p>kVA is apparent power, the voltage times current the transformer must carry. kW is the real power doing useful work. kW equals kVA times power factor, so a poor power factor needs a larger transformer for the same kW.</p></details>
+<details><summary>Why does the calculator round up to a standard size?</summary><p>Transformers are built in a fixed set of kVA ratings, such as 45, 75, 112.5, 150 and 225 kVA in three-phase. The calculator always rounds up so the unit is never loaded past its rating by your stated demand.</p></details>
+<details><summary>Can I run a transformer at 100% of its rating?</summary><p>Yes, a transformer can carry its nameplate kVA continuously if its temperature rise and ambient limits are respected. In practice, designers keep typical loading around 60–80% for efficiency, headroom, and longer life.</p></details>
+</section>
+
+<section class="related">
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/three-phase-power-calculator/">Three Phase Power Calculator (Amps, kW &amp; kVA)</a></li>
+<li><a href="/watts-to-amps-calculator/">Watts to Amps Calculator</a></li>
+<li><a href="/electrical-load-calculator/">Electrical Load &amp; Circuit Breaker Calculator</a></li>
+<li><a href="/landscaping-cost-calculator/">Landscaping Cost Calculator</a></li>
+<li><a href="/sheet-metal-gauge-thickness-calculator/">Sheet Metal Gauge Thickness Calculator</a></li>
+<li><a href="/nominal-vs-actual-lumber-size-calculator/">Nominal vs Actual Lumber Size Calculator</a></li>
+</ul>
+</section>
+</main>
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/transformer-size-calculator/">Toolwick</a></p>
+
+<script>
+const S1=[1,1.5,2,3,5,7.5,10,15,25,37.5,50,75,100,167,250,333,500];
+const S3=[3,6,9,15,30,45,75,112.5,150,225,300,500,750,1000,1500,2000,2500,3000,3750,5000];
+const OC=[1,3,6,10,15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400,450,500,600,700,800,1000,1200,1600,2000,2500,3000,4000,5000,6000];
+const $=id=>document.getElementById(id);
+const fmt=(n,mn,mx)=>n.toLocaleString('en-US',{minimumFractionDigits:mn,maximumFractionDigits:mx==null?mn:mx});
+const up=(x,a)=>{for(const s of a)if(s>=x-1e-9)return s;return null};
+const dn=(x,a)=>{let r=null;for(const s of a)if(s<=x+1e-9)r=s;return r};
+const ceil1=x=>Math.ceil(x*10-1e-9)/10;
+const ceil2=x=>Math.ceil(x*100-1e-9)/100;
+let lastText='';
+
+function setErr(id,msg){
+  const el=$(id);el.closest('.field').classList.toggle('err',!!msg);
+  $(id+'E').textContent=msg||'';el.setAttribute('aria-invalid',msg?'true':'false');
+}
+function setDiagram(d){
+  $('dPD').textContent=d.pd;$('dSD').textContent=d.sd;$('dPV').textContent=d.pv;$('dSV').textContent=d.sv;
+  $('dPI').textContent=d.pi;$('dSI').textContent=d.si;$('dK').textContent=d.k;$('dPh').textContent=d.ph;
+}
+const blank={pd:'Pri. ≤ — A',sd:'Sec. ≤ — A',pv:'— V',sv:'— V',pi:'I = — A',si:'I = — A',k:'— kVA',ph:'—'};
+function clearResults(){$('results').innerHTML='';lastText='';setDiagram(blank)}
+
+function proto(I,kind){
+  let pct,d;
+  if(kind==='p2'){pct=250;d=dn(I*2.5,OC)}
+  else if(kind==='s'){if(I>=9){pct=125;d=up(I*1.25,OC)}else{pct=167;d=dn(I*1.67,OC)}}
+  else if(I>=9){pct=125;d=up(I*1.25,OC)}
+  else if(I>=2){pct=167;d=dn(I*1.67,OC)}
+  else{pct=300;d=dn(I*3,OC)}
+  return{pct,limit:I*pct/100,d};
+}
+
+function calculate(){
+  const ph=+$('phase').value,v1=parseFloat($('v1').value),v2=parseFloat($('v2').value);
+  const mode=$('mode').value,ld=parseFloat($('load').value),pf=parseFloat($('pf').value),g=+$('growth').value;
+  let ok=true;
+  const chk=(id,c,m)=>{setErr(id,c?'':m);if(!c)ok=false};
+  chk('v1',v1>0&&v1<=500000,'Enter a primary voltage between 1 and 500,000 V.');
+  chk('v2',v2>0&&v2<=500000,'Enter a secondary voltage between 1 and 500,000 V.');
+  chk('load',ld>0&&ld<=1e7,'Enter a load greater than 0 (and under 10,000,000).');
+  if(mode==='kw')chk('pf',pf>=0.1&&pf<=1,'Power factor must be between 0.1 and 1.0.');else setErr('pf','');
+  if(!ok){clearResults();return}
+
+  const k=ph===3?Math.sqrt(3):1;
+  const loadKVA=mode==='kva'?ld:mode==='kw'?ld/pf:k*v2*ld/1000;
+  const req=ceil2(loadKVA*(1+g/100));
+  const list=ph===3?S3:S1;
+  const idx=list.findIndex(s=>s>=req-1e-9);
+  const phTxt=ph===3?'Three-phase':'Single-phase';
+  let html='',txt='';
+
+  if(idx<0){
+    html=`<div class="res"><div class="key"><div class="lbl">Required capacity</div><div class="big">${fmt(req,2)} kVA</div><div class="sub">${phTxt} · above the largest standard size (${fmt(list[list.length-1],0)} kVA)</div></div>
+    <div class="warn">This load is larger than a single standard ${phTxt.toLowerCase()} transformer in our size list. Consider splitting the load across multiple units, or consult a manufacturer and an engineer for a custom or substation-class unit.</div></div>`;
+    txt=`Transformer size: required ${fmt(req,2)} kVA exceeds standard sizes (${phTxt}).`;
+    lastText=txt;
+    $('results').innerHTML=html;
+    setDiagram(Object.assign({},blank,{k:'Custom',ph:phTxt,pv:fmt(v1,0,2)+' V',sv:fmt(v2,0,2)+' V'}));
+    return;
+  }
+
+  const size=list[idx];
+  const I1=size*1000/(k*v1),I2=size*1000/(k*v2);
+  const pct=loadKVA/size*100;
+  const rows=[];
+  let pd='Pri. n/a',sd='Sec. n/a';
+  const dv=x=>x.d?fmt(x.d,0)+' A':'Consult mfr.';
+  if(v1<=1000){
+    const a=proto(I1,'p1'),b=proto(I1,'p2');
+    rows.push(['Primary, primary-only scheme',a.pct,a.limit,dv(a)],['Primary, with secondary protection',b.pct,b.limit,dv(b)]);
+    if(a.d)pd='Pri. ≤ '+fmt(a.d,0)+' A';
+  }
+  if(v2<=1000){
+    const c=proto(I2,'s');
+    rows.push(['Secondary protection',c.pct,c.limit,dv(c)]);
+    if(c.d)sd='Sec. ≤ '+fmt(c.d,0)+' A';
+  }
+  const protHtml=rows.length?`<div class="tw"><table><thead><tr><th>Device</th><th class="n">Max %</th><th class="n">Limit (A)</th><th class="n">Standard rating</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}%</td><td class="n">${fmt(r[2],2)}</td><td class="n"><strong>${r[3]}</strong></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">NEC 450.3(B) tables used here apply at 1,000 V or less on each side.</p>';
+  const warns=[];
+  if(v1>1000)warns.push('Primary voltage is above 1,000 V. NEC 450.3(A) applies to that side, so the primary device is not calculated here. Ask the utility or an engineer for medium-voltage protection.');
+  if(v2>1000)warns.push('Secondary voltage is above 1,000 V, so secondary protection is not calculated here (NEC 450.3(A)).');
+  if(v2>v1)warns.push('Step-up configuration: confirm the transformer is rated for step-up use.');
+
+  const near=[];
+  for(let i=Math.max(0,idx-1);i<=Math.min(list.length-1,idx+2);i++){
+    const s=list[i];
+    near.push(`<tr><td>${fmt(s,0,1)} kVA${i===idx?' <strong>(selected)</strong>':''}</td><td class="n">${fmt(loadKVA/s*100,1)}%</td><td class="n">${fmt(s*1000/(k*v1),2)}</td><td class="n">${fmt(s*1000/(k*v2),2)}</td></tr>`);
+  }
+
+  html=`<div class="res">
+  <div class="key"><div class="lbl">Recommended transformer size</div><div class="big">${fmt(size,0,1)} kVA</div><div class="sub">${phTxt} · next standard size at or above ${fmt(req,2)} kVA required</div></div>
+  <div class="stats"><div class="stat"><b>${fmt(I1,2)} A</b><span>Primary full-load amps</span></div><div class="stat"><b>${fmt(I2,2)} A</b><span>Secondary full-load amps</span></div><div class="stat"><b>${fmt(pct,1)}%</b><span>Loading at today's demand</span></div></div>
+  <div class="note" style="margin-top:1rem">Loading at today's demand: ${fmt(pct,1)}% of nameplate</div>
+  <div class="bar" role="img" aria-label="Transformer loaded ${fmt(pct,1)} percent"><span style="width:${Math.min(100,pct).toFixed(1)}%"></span></div>
+  ${warns.map(w=>`<div class="warn">${w}</div>`).join('')}
+  <h3>Calculation summary</h3>
+  <div class="tw"><table><tbody>
+  <tr><td>Load (kVA)</td><td class="n">${fmt(loadKVA,2)}</td></tr>
+  <tr><td>Growth margin</td><td class="n">${g}%</td></tr>
+  <tr><td>Required kVA (rounded up)</td><td class="n">${fmt(req,2)}</td></tr>
+  <tr><td>Selected standard size (kVA)</td><td class="n"><strong>${fmt(size,0,1)}</strong></td></tr></tbody></table></div>
+  <h3>Currents &amp; minimum conductor ampacity</h3>
+  <div class="tw"><table><thead><tr><th>Side</th><th class="n">Voltage</th><th class="n">Full-load amps</th><th class="n">Min. ampacity (125%)</th></tr></thead><tbody>
+  <tr><td>Primary</td><td class="n">${fmt(v1,0,2)} V</td><td class="n">${fmt(I1,2)}</td><td class="n">${fmt(ceil1(I1*1.25),1)} A</td></tr>
+  <tr><td>Secondary</td><td class="n">${fmt(v2,0,2)} V</td><td class="n">${fmt(I2,2)}</td><td class="n">${fmt(ceil1(I2*1.25),1)} A</td></tr></tbody></table></div>
+  <h3>Maximum fuse / breaker (NEC 450.3(B))</h3>
+  ${protHtml}
+  <p class="note">125% limits may be rounded up to the next standard size (NEC 240.6(A)); 167%, 250% and 300% limits are rounded down. Devices are maximums. Choose one that carries the load and tolerates 8–12× inrush, and size conductors from NEC 310.16 to match.</p>
+  <h3>Nearby standard sizes</h3>
+  <div class="tw"><table><thead><tr><th>Size</th><th class="n">Load at demand</th><th class="n">Primary FLA (A)</th><th class="n">Secondary FLA (A)</th></tr></thead><tbody>${near.join('')}</tbody></table></div>
+  <p class="note">Based on NEC (NFPA 70) 2020/2023 rules of thumb and common standard kVA ratings; local codes vary. Not engineering, permit or inspection approval. Have a licensed electrician or engineer verify before installation.</p>
+  <button type="button" class="copy" id="copyBtn">Copy results</button></div>`;
+
+  const pDev=rows.length&&v1<=1000?rows[0][3]:'n/a';
+  txt=`Transformer size: ${fmt(size,0,1)} kVA (${phTxt})\nLoad: ${fmt(loadKVA,2)} kVA + ${g}% growth = ${fmt(req,2)} kVA\n${fmt(v1,0,2)} V primary FLA: ${fmt(I1,2)} A (min conductor ${fmt(ceil1(I1*1.25),1)} A)\n${fmt(v2,0,2)} V secondary FLA: ${fmt(I2,2)} A (min conductor ${fmt(ceil1(I2*1.25),1)} A)\nMax primary device (primary-only): ${pDev}\nLoading at today's demand: ${fmt(pct,1)}%\nBased on NEC Table 450.3(B); verify with local code.`;
+  lastText=txt;
+  $('results').innerHTML=html;
+  setDiagram({pd,sd,pv:fmt(v1,0,2)+' V',sv:fmt(v2,0,2)+' V',pi:'I = '+fmt(I1,2)+' A',si:'I = '+fmt(I2,2)+' A',k:fmt(size,0,1)+' kVA',ph:ph===3?'3-phase':'1-phase'});
+}
+
+function run(){requestAnimationFrame(calculate)}
+$('f').addEventListener('submit',e=>{e.preventDefault();run()});
+$('calcBtn').addEventListener('click',e=>{e.preventDefault();run()});
+
+function modeUI(){
+  const m=$('mode').value;
+  $('loadL').textContent={kw:'Load (kW)',kva:'Load (kVA)',amps:'Load current on secondary (A)'}[m];
+  $('pfF').hidden=m!=='kw';
+}
+$('mode').addEventListener('change',modeUI);
+$('preset').addEventListener('change',()=>{
+  const v=$('preset').value;if(!v)return;
+  const p=v.split(',');$('phase').value=p[0];$('v1').value=p[1];$('v2').value=p[2];
+});
+['phase','v1','v2'].forEach(id=>$(id).addEventListener('input',()=>{$('preset').value=''}));
+$('growth').addEventListener('input',()=>{
+  $('gv').textContent=$('growth').value;
+  if(lastText)run();
+});
+
+$('results').addEventListener('click',e=>{
+  if(e.target.id!=='copyBtn')return;
+  const b=e.target;
+  const done=()=>{b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy results'},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,done)}
+  else{const t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(t);done()}
+});
+
+$('yr').textContent=new Date().getFullYear();
+modeUI();
+run();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
