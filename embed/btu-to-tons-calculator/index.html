@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free BTU to Tons Calculator | Toolwick</title>
+<meta name="description" content="Free BTU to tons calculator: convert BTU/h to tons of cooling (and tons to BTU/h) with kW, standard AC size and a quick-reference chart.">
+<link rel="canonical" href="https://toolwick.com/btu-to-tons-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;font-size:1.1rem;color:#0077b6;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.8rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram text{fill:#1a1a2e;font-family:inherit}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+.field{margin-bottom:1.25rem}
+input[type=text],select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;min-height:44px;font-family:inherit;color:#1a1a2e;background:#fff}
+input[type=range]{width:100%;min-height:44px;accent-color:#0077b6;margin:0}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.err input{border-color:#e74c3c}
+.msg{color:#c0392b;font-size:.85rem;margin-top:.35rem;min-height:0}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+button{font-family:inherit;font-size:1rem;cursor:pointer}
+.btn{width:100%;min-height:44px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-weight:600}
+.btn:hover{background:#006299}
+.btn2{min-height:44px;background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:10px 16px;font-size:.9rem;font-weight:500}
+.btn2:hover{background:#f0f7fb}
+#results{margin-top:1.5rem}
+.res{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.res{animation:none}}
+.key{text-align:center;background:#f8f9fa;border-radius:8px;padding:1.25rem 1rem;margin-bottom:1.25rem}
+.big{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.2;word-break:break-word}
+.sub{color:#444;font-size:.95rem;margin-top:.25rem}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+th.n,td.n{text-align:right;white-space:nowrap}
+tr.hl td{background:#e3f1f8;font-weight:700}
+.more{display:none}
+.all .more{display:table-row}
+.note{background:#f8f9fa;border-left:4px solid #0077b6;padding:.75rem 1rem;font-size:.9rem;color:#444;border-radius:0 6px 6px 0;margin:1rem 0}
+.row{display:flex;gap:.75rem;flex-wrap:wrap}
+.row button{flex:1 1 140px}
+h3{font-size:1.05rem;margin:1.25rem 0 .5rem}
+details{border-bottom:1px solid #e0e0e0;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;padding:.6rem 0;min-height:44px}
+details p{color:#333}
+ul{padding-left:1.25rem;margin:0 0 1rem}
+li{margin-bottom:.5rem}
+.formula{background:#f8f9fa;padding:.75rem 1rem;border-radius:6px;font-family:Consolas,Menlo,monospace;font-size:.9rem;overflow-x:auto;margin:0 0 1rem}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#666}
+footer a{color:#0077b6;text-decoration:underline;display:inline-block;min-height:44px;line-height:44px;margin-right:1rem}
+@media(max-width:640px){.card{padding:1.25rem}h1{font-size:1.5rem}.big{font-size:2rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/btu-to-tons-calculator/">
+<meta property="og:title" content="BTU to Tons Calculator">
+<meta property="og:description" content="Free BTU to tons calculator: convert BTU/h to tons of cooling (and tons to BTU/h) with kW, standard AC size and a quick-reference chart.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<h1>BTU to Tons Calculator</h1>
+<p>This BTU to tons calculator converts cooling or heating capacity in BTU per hour into tons of refrigeration (and back again), then shows the kilowatt equivalent and the next standard air conditioner size up.</p>
+
+<div class="card">
+<div class="diagram">
+<svg id="dg" viewBox="0 0 480 220" role="img" aria-labelledby="dgt">
+<title id="dgt">Diagram: BTU per hour divided by 12,000 equals tons of refrigeration</title>
+<rect x="10" y="15" width="130" height="70" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text id="dL" x="75" y="47" text-anchor="middle" font-size="18" font-weight="700">24,000</text>
+<text id="dLu" x="75" y="68" text-anchor="middle" font-size="13">BTU/h</text>
+<line x1="140" y1="50" x2="176" y2="50" stroke="#0077b6" stroke-width="2"/>
+<polygon points="180,50 171,45 171,55" fill="#0077b6"/>
+<rect x="180" y="15" width="120" height="70" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="2"/>
+<text id="dOp" x="240" y="47" text-anchor="middle" font-size="18" font-weight="700">÷ 12,000</text>
+<text x="240" y="68" text-anchor="middle" font-size="12">BTU/h per ton</text>
+<line x1="300" y1="50" x2="336" y2="50" stroke="#0077b6" stroke-width="2"/>
+<polygon points="340,50 331,45 331,55" fill="#0077b6"/>
+<rect x="340" y="15" width="130" height="70" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text id="dR" x="405" y="47" text-anchor="middle" font-size="18" font-weight="700" style="fill:#0077b6">2</text>
+<text id="dRu" x="405" y="68" text-anchor="middle" font-size="13">tons</text>
+<rect id="bf" x="40" y="125" width="160" height="34" fill="#0077b6" opacity=".25"/>
+<g stroke="#0077b6" stroke-width="1.5" fill="none"><rect x="40" y="125" width="80" height="34"/><rect x="120" y="125" width="80" height="34"/><rect x="200" y="125" width="80" height="34"/><rect x="280" y="125" width="80" height="34"/><rect x="360" y="125" width="80" height="34"/></g>
+<line id="mk" x1="200" y1="113" x2="200" y2="171" stroke="#0077b6" stroke-width="2" stroke-dasharray="5 4"/>
+<text id="mt" x="200" y="108" text-anchor="middle" font-size="14" font-weight="700" style="fill:#0077b6">2.00 tons</text>
+<g font-size="13" text-anchor="middle"><text x="40" y="188">0</text><text x="120" y="188">1</text><text x="200" y="188">2</text><text x="280" y="188">3</text><text x="360" y="188">4</text><text x="440" y="188">5 tons</text></g>
+<line x1="40" y1="195" x2="440" y2="195" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="240" y="213" text-anchor="middle" font-size="12">Each block = 1 ton = 12,000 BTU/h</text>
+</svg>
+</div>
+
+<form id="f" novalidate>
+<div class="field">
+<label for="mode">Conversion direction</label>
+<select id="mode"><option value="b2t">BTU/h to tons</option><option value="t2b">Tons to BTU/h</option></select>
+</div>
+<div class="field" id="vf">
+<label for="val" id="vl">Capacity or load (BTU/h)</label>
+<input type="text" id="val" inputmode="decimal" autocomplete="off" value="24,000" aria-describedby="verr">
+<div class="msg" id="verr"></div>
+</div>
+<div class="field">
+<label for="sl" id="sll">Quick adjust slider (BTU/h)</label>
+<input type="range" id="sl" min="6000" max="120000" step="1000" value="24000">
+<div class="ticks" aria-hidden="true"><span id="t1">6,000</span><span id="t2">63,000</span><span id="t3">120,000</span></div>
+</div>
+<button type="submit" class="btn" id="go">Convert</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<h2>How to Use This BTU to Tons Calculator</h2>
+<p>Pick a direction, type your number (commas are fine), and press Convert or hit Enter. You can also drag the slider to see the conversion update live. The tool returns the converted value, thermal kilowatts, watts, kcal/h, and the standard nominal equipment size at or above your number, plus a reference chart of common sizes.</p>
+
+<h2>Why This Matters</h2>
+<p>Air conditioners in North America are sold by the ton, but spec sheets, load calculations, and mini-split boxes are almost always printed in BTU/h. A contractor might hand you a load calculation of 33,000 BTU/h while the condenser you're pricing is labeled "3 ton." Without a quick conversion it's hard to tell whether that unit has enough capacity or is badly mismatched.</p>
+<p>Homeowners comparing quotes, HVAC students, property managers budgeting a replacement, and landlords sizing window or ductless units all run into this. A 9,000 BTU/h bedroom mini-split is just 0.75 ton, while a 5-ton system moves 60,000 BTU/h and typically needs serious electrical service and ductwork. Knowing the numbers helps you spot a quote that is oversized (which causes short cycling and clammy air) or undersized (which never catches up on a 95°F afternoon). It also makes comparing a ductless multi-zone system against a single central unit far easier. The same conversion applies to commercial chillers and rooftop units, where capacities run from 7.5 to several hundred tons.</p>
+
+<h2>How It's Calculated</h2>
+<p>One ton of refrigeration is defined as 12,000 BTU per hour. The figure comes from ice: melting one short ton (2,000 lb) of ice absorbs 288,000 BTU (2,000 lb × 144 BTU/lb), and spread over 24 hours that is 12,000 BTU every hour. Here "ton" measures heat-removal rate, not weight.</p>
+<div class="formula">Tons = BTU/h ÷ 12,000<br>BTU/h = Tons × 12,000<br>Watts = BTU/h × 0.29307107<br>kcal/h = BTU/h × 0.251996</div>
+<p>One ton therefore equals about 3.517 kW of thermal power. The "standard size" shown is a rule of thumb: the result is rounded <strong>up</strong> to the next common nominal size (0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5 tons and then larger commercial steps), so the suggested size is never below your number. Real equipment selection should follow ACCA Manual J (load) and Manual S (selection), and local codes vary. This tool is a unit conversion aid, not an engineering, permit, or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>Say a load calculation for a 1,800 sq ft house comes back at 33,000 BTU/h of sensible plus latent cooling.</p>
+<ul>
+<li>Tons = 33,000 ÷ 12,000 = <strong>2.75 tons</strong>.</li>
+<li>Thermal power: 33,000 × 0.29307107 = 9,671.35 W, or about 9.67 kW.</li>
+<li>kcal/h: 33,000 × 0.251996 = 8,315.87.</li>
+<li>Standard sizes: 2.5 tons (30,000 BTU/h) falls short, so the next size at or above is <strong>3 tons (36,000 BTU/h)</strong>.</li>
+</ul>
+<p>The 3-ton unit has about 9% extra capacity, a reasonable margin. Jumping to 4 tons would be roughly 45% oversized and likely to short-cycle.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Don't confuse weight tons with AC tons.</strong> A "ton" of cooling is 12,000 BTU/h. It has nothing to do with the 2,000 lb ton used for gravel or concrete.</li>
+<li><strong>Check that the number is per hour.</strong> BTU/h is a rate. A plain BTU is an amount of energy, and dividing it by 12,000 gives ton-hours, not tons.</li>
+<li><strong>Use output, not input, for furnaces.</strong> Heating equipment lists input BTU and output BTU. Convert the output figure, which is multiplied by the efficiency (AFUE).</li>
+<li><strong>Don't round down to save money.</strong> Rounding a 2.75-ton load to a 2.5-ton unit leaves you short on peak days. Go up one size at most, and confirm with a Manual J calculation. The <a href="/btu-heating-cooling-load-calculator/">BTU Heating &amp; Cooling Load Calculator</a> can give you a first estimate.</li>
+<li><strong>Beware square-foot shortcuts.</strong> Rules like 20 BTU per square foot ignore insulation, windows, climate, and ceiling height, and can be off by 30% or more.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How many BTU are in one ton of AC?</summary><p>One ton of air conditioning equals 12,000 BTU per hour. That is the standard definition used by manufacturers and the HVAC industry in the US.</p></details>
+<details><summary>How many tons is 24,000 BTU?</summary><p>24,000 BTU/h divided by 12,000 equals exactly 2 tons. A 24,000 BTU mini-split or window unit is a 2-ton unit.</p></details>
+<details><summary>Is an AC ton a measure of weight?</summary><p>No. It's a rate of heat removal. The name comes from the cooling effect of melting a ton of ice over 24 hours, but a 3-ton air conditioner doesn't weigh 3 tons.</p></details>
+<details><summary>What size AC do I need for 2,000 square feet?</summary><p>A rough rule of thumb gives about 3.5 to 4 tons in a moderate climate, but insulation, windows, sun exposure, and local weather can move that a lot. Have a contractor run a Manual J load calculation before buying.</p></details>
+<details><summary>Can I use this for heat pumps and furnaces?</summary><p>Yes, the math is the same: 12,000 BTU/h per ton. Heat pumps are labeled by cooling tons but their heating output differs with outdoor temperature, so check the manufacturer's capacity tables. For furnaces, use output BTU, not input.</p></details>
+<details><summary>Is a bigger air conditioner always better?</summary><p>No. An oversized unit cools the air quickly, shuts off before removing enough humidity, and cycles on and off, which wastes energy and wears out parts. Matching the capacity closely to the calculated load, rounded up to the next standard size, works best.</p></details>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/cubic-yards-to-tons-calculator/">Cubic Yards to Tons Calculator</a></li>
+<li><a href="/boiler-btu-output-pipe-size-calculator/">Boiler BTU Output &amp; Pipe Size Calculator</a></li>
+<li><a href="/btu-heating-cooling-load-calculator/">BTU Heating &amp; Cooling Load Calculator</a></li>
+<li><a href="/wind-load-calculator/">Wind Load Calculator (ASCE 7 Wind Pressure)</a></li>
+<li><a href="/transformer-size-calculator/">Transformer Size Calculator (kVA, Amps &amp; Fuse/Breaker)</a></li>
+<li><a href="/landscaping-cost-calculator/">Landscaping Cost Calculator</a></li>
+</ul>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/btu-to-tons-calculator/">Toolwick</a></p>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var R=12000,cur='b2t',lastText='';
+var SIZES=[0.5,0.75,1,1.5,2,2.5,3,3.5,4,5,7.5,10,15,20,25,30,40,50];
+function fmt(n,mn,mx){return n.toLocaleString('en-US',{minimumFractionDigits:mn,maximumFractionDigits:mx})}
+function tf(t){return fmt(t,2,t<0.01?6:3)}
+function num(){var raw=$('val').value.trim().replace(/,/g,'');return raw===''?null:Number(raw)}
+function cfgSlider(m){
+ var s=$('sl');
+ if(m==='b2t'){s.min=6000;s.max=120000;s.step=1000;$('t1').textContent='6,000';$('t2').textContent='63,000';$('t3').textContent='120,000';$('sll').textContent='Quick adjust slider (BTU/h)';$('vl').textContent='Capacity or load (BTU/h)'}
+ else{s.min=0.5;s.max=10;s.step=0.5;$('t1').textContent='0.5';$('t2').textContent='5.25';$('t3').textContent='10';$('sll').textContent='Quick adjust slider (tons)';$('vl').textContent='Capacity (tons)'}
+}
+function syncSlider(){var v=num();if(v!==null&&isFinite(v))$('sl').value=v}
+function diagram(d){
+ var L=$('dL'),Lu=$('dLu'),Op=$('dOp'),Rr=$('dR'),Ru=$('dRu');
+ if(!d){L.textContent='—';Rr.textContent='—';$('mt').textContent='';$('bf').setAttribute('width',0);$('mk').setAttribute('x1',40);$('mk').setAttribute('x2',40);return}
+ var sz=function(s){return s.length>11?12:18};
+ var l=d.mode==='b2t'?fmt(d.btu,0,2):fmt(d.tons,0,4),r=d.mode==='b2t'?tf(d.tons):fmt(d.btu,0,2);
+ L.textContent=l;L.setAttribute('font-size',sz(l));
+ Rr.textContent=r;Rr.setAttribute('font-size',sz(r));
+ Lu.textContent=d.mode==='b2t'?'BTU/h':'tons';Ru.textContent=d.mode==='b2t'?'tons':'BTU/h';
+ Op.textContent=d.mode==='b2t'?'÷ 12,000':'× 12,000';
+ var w=Math.min(d.tons,5)/5*400,x=40+w;
+ $('bf').setAttribute('width',w);$('mk').setAttribute('x1',x);$('mk').setAttribute('x2',x);
+ var mt=$('mt');mt.setAttribute('x',Math.min(Math.max(x,90),390));
+ mt.textContent=d.tons>5?tf(d.tons)+' tons (bar capped at 5)':tf(d.tons)+' tons';
+ $('dg').querySelector('title').textContent='Diagram: '+fmt(d.btu,0,2)+' BTU/h equals '+tf(d.tons)+' tons';
+}
+function calculate(){
+ var mode=$('mode').value,v=num(),err='';
+ if(v===null)err='Please enter a value.';
+ else if(!isFinite(v))err='Enter a number using digits only, for example 24000.';
+ else if(v<=0)err='Value must be greater than zero.';
+ else if((mode==='b2t'&&v>1e9)||(mode==='t2b'&&v>1e5))err='That number is too large. Try a realistic capacity.';
+ requestAnimationFrame(function(){
+  var res=$('results'),vf=$('vf');
+  if(err){vf.className='field err';$('verr').textContent=err;res.innerHTML='';lastText='';diagram(null);return}
+  vf.className='field';$('verr').textContent='';
+  var tons=mode==='t2b'?v:v/R,btu=mode==='t2b'?v*R:v;
+  var W=btu*0.29307107,kcal=btu*0.251996,rec,sm;
+  if(tons>50){rec=Math.ceil(tons/5)*5;sm=rec-5}
+  else{rec=SIZES.filter(function(s){return s>=tons-1e-9})[0];var lo=SIZES.filter(function(s){return s<tons-1e-9});sm=lo.length?lo[lo.length-1]:null}
+  var key,sub;
+  if(mode==='b2t'){key=tf(tons)+' tons';sub=fmt(btu,0,2)+' BTU/h ÷ 12,000 = '+tf(tons)+' tons'}
+  else{key=fmt(btu,0,2)+' BTU/h';sub=fmt(tons,0,4)+' tons × 12,000 = '+fmt(btu,0,2)+' BTU/h'}
+  var recTxt=fmt(rec,0,2)+' tons ('+fmt(rec*R,0,0)+' BTU/h)';
+  var smTxt=sm?fmt(sm,0,2)+' tons ('+fmt(sm*R,0,0)+' BTU/h)':'None (below smallest common size)';
+  var rows=[['Capacity (BTU/h)',fmt(btu,0,2)],['Tons of refrigeration',tf(tons)],['Thermal kilowatts (kW)',fmt(W/1000,2,3)],['Watts (W)',fmt(W,0,1)],['kcal per hour',fmt(kcal,0,1)],['Standard size at or above',recTxt],['Next standard size below',smTxt]];
+  var t1='<div class="tw"><table><thead><tr><th>Measure</th><th class="n">Value</th></tr></thead><tbody>';
+  rows.forEach(function(r){t1+='<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>'});
+  t1+='</tbody></table></div>';
+  var ref=[0.5,0.75,1,1.5,2,2.5,3,3.5,4,5,7.5,10,15,20],t2='<h3>Standard sizes quick reference</h3><div id="rw"><div class="tw"><table><thead><tr><th>Size (tons)</th><th class="n">BTU/h</th><th class="n">kW</th></tr></thead><tbody>';
+  ref.forEach(function(s,i){
+   t2+='<tr class="'+(s===rec?'hl ':'')+(i>=10?'more':'')+'"><td>'+fmt(s,0,2)+(s===rec?' (suggested)':'')+'</td><td class="n">'+fmt(s*R,0,0)+'</td><td class="n">'+fmt(s*R*0.29307107/1000,2,2)+'</td></tr>'});
+  t2+='</tbody></table></div><button type="button" class="btn2" data-act="toggle" id="tg">Show all sizes</button></div>';
+  lastText='BTU to Tons: '+sub+'. Thermal power: '+fmt(W/1000,2,3)+' kW. Standard size at or above: '+recTxt+'. (toolwick.com/btu-to-tons-calculator/)';
+  res.innerHTML='<div class="res"><div class="key"><div class="big">'+key+'</div><div class="sub">'+sub+'</div></div>'+t1+
+  '<div class="note">Suggested size is rounded <strong>up</strong> to the next standard nominal size using the 12,000 BTU/h per ton definition. Always confirm sizing with an ACCA Manual J load calculation; local codes vary. This is a conversion aid, not engineering or permit approval.</div>'+
+  '<div class="row"><button type="button" class="btn2" data-act="copy" id="cp">Copy result</button></div>'+t2+'</div>';
+  diagram({mode:mode,btu:btu,tons:tons});
+ });
+}
+$('f').addEventListener('submit',function(e){e.preventDefault();calculate()});
+$('f').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();calculate()}});
+$('val').addEventListener('input',syncSlider);
+$('sl').addEventListener('input',function(){
+ var v=Number($('sl').value);
+ $('val').value=cur==='b2t'?fmt(v,0,0):fmt(v,0,1);
+ calculate();
+});
+$('mode').addEventListener('change',function(){
+ var m=$('mode').value,v=num();
+ cfgSlider(m);
+ if(v!==null&&isFinite(v)&&v>0){var nv=m==='t2b'?v/R:v*R;$('val').value=fmt(nv,0,m==='t2b'?4:2)}
+ else $('val').value=m==='b2t'?'24,000':'2';
+ cur=m;syncSlider();calculate();
+});
+$('results').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ var a=b.getAttribute('data-act');
+ if(a==='toggle'){var w=$('rw');w.classList.toggle('all');b.textContent=w.classList.contains('all')?'Show fewer sizes':'Show all sizes'}
+ else if(a==='copy'){
+  var done=function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy result'},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){fb()})}else fb();
+  function fb(){var t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(t);done()}
+ }
+});
+$('yr').textContent=new Date().getFullYear();
+cfgSlider('b2t');syncSlider();calculate();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
