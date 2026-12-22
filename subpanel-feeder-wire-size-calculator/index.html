@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Subpanel Feeder Wire Size Calculator | Toolwick</title>
+<meta name="description" content="Free subpanel wire size calculator: find the right feeder wire gauge and breaker for your subpanel by load, distance, and voltage drop (NEC 310.16).">
+<link rel="canonical" href="https://toolwick.com/subpanel-feeder-wire-size-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Subpanel Feeder Wire Size Calculator", "url": "https://toolwick.com/subpanel-feeder-wire-size-calculator/", "description": "Free subpanel wire size calculator: find the right feeder wire gauge and breaker for your subpanel by load, distance, and voltage drop (NEC 310.16).", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Subpanel Feeder Wire Size Calculator", "item": "https://toolwick.com/subpanel-feeder-wire-size-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size wire do I need for a 60 amp subpanel?", "acceptedAnswer": {"@type": "Answer", "text": "For a short run (under about 100 feet) on 240 V, 6 AWG copper or 4 AWG aluminum is the usual answer at 75°C terminals. If the terminals are rated 60°C only, you will need 4 AWG copper. Longer runs may need larger wire to keep voltage drop under 3%."}}, {"@type": "Question", "name": "What size wire do I need for a 100 amp subpanel?", "acceptedAnswer": {"@type": "Answer", "text": "At 75°C terminals, 3 AWG copper or 1 AWG aluminum meets the ampacity requirement. Many installers use 2 AWG copper or 1/0 aluminum for extra margin on longer runs. At 60°C, 1 AWG copper is the minimum."}}, {"@type": "Question", "name": "How much voltage drop is acceptable for a subpanel feeder?", "acceptedAnswer": {"@type": "Answer", "text": "The NEC recommends a maximum of 3% on a feeder and 5% total from service to the farthest outlet. These are informational notes, not enforceable requirements, but they are good practice and many inspectors expect them for long runs."}}, {"@type": "Question", "name": "Can I use the next breaker size up from the wire's ampacity?", "acceptedAnswer": {"@type": "Answer", "text": "NEC 240.4(B) allows rounding up in some cases, but this calculator does not rely on it. It selects a wire whose ampacity meets or exceeds the breaker size, which is the safer and simpler approach."}}, {"@type": "Question", "name": "Does the neutral need to be the same size as the hot wires?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. NEC 220.61 allows a smaller neutral based on the calculated unbalanced load. Using the same size as the hots is conservative and avoids a separate calculation, which is why this tool suggests it."}}, {"@type": "Question", "name": "Is this calculator a substitute for a permit or inspection?", "acceptedAnswer": {"@type": "Answer", "text": "No. It follows NEC Table 310.16, 250.122, and 110.14(C) as a planning aid. Local amendments, code editions, and site conditions vary, so confirm with your local authority having jurisdiction or a licensed electrician before you buy or install anything."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0;padding:.9rem 0}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.8rem;line-height:1.25;margin:2rem 0 1rem}
+h2{font-size:1.35rem;margin:2rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.dia{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:1.5rem}
+.dia svg{width:100%;height:auto;display:block}
+svg text{fill:#1a1a2e;font-size:16px;font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1rem}
+.full{grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:1.25rem}}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;font:inherit;font-size:1rem;padding:12px 16px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#1a1a2e;min-height:46px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.bad{border-color:#e74c3c}
+.err{color:#c0392b;font-size:.85rem;margin-top:.3rem;min-height:0}
+.hint{font-size:.8rem;color:#666;margin-top:.3rem}
+input[type=range]{padding:0;border:0;min-height:44px;accent-color:#0077b6}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+button.go{width:100%;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer;min-height:48px;margin-top:1.5rem}
+button.go:hover{background:#006299}
+#results{margin-top:1.5rem}
+.res{animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.key{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1.25rem}
+.big{font-size:2.2rem;font-weight:800;color:#0077b6;line-height:1.2}
+.sub{color:#444;font-size:.95rem;margin-top:.35rem}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:.6rem .7rem;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:.6rem .7rem;border-bottom:1px solid #e8e8e8}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+td.n,th.n{text-align:right}
+tr.pick td{font-weight:700;background:#e6f3fa!important}
+.extra{display:none}.all .extra{display:table-row}
+.small{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer;min-height:44px}
+.small:hover{background:#f0f8fc}
+.errbox{background:#fdecea;border:1px solid #e74c3c;color:#8a1f11;border-radius:6px;padding:1rem}
+.note{font-size:.85rem;color:#555;background:#f8f9fa;border-left:3px solid #0077b6;padding:.75rem 1rem;margin-top:1rem}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap}
+details{border-bottom:1px solid #e0e0e0;padding:.75rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.5rem 0 0}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0}.rel li a{display:block;padding:.6rem 0;min-height:44px}
+.formula{background:#f8f9fa;padding:1rem;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #e0e0e0;margin-top:3rem;padding:1.5rem 0 2rem;font-size:.9rem;color:#666}
+footer a{display:inline-block;margin-right:1rem;min-height:44px;line-height:44px}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/subpanel-feeder-wire-size-calculator/">
+<meta property="og:title" content="Subpanel Feeder Wire Size Calculator">
+<meta property="og:description" content="Free subpanel wire size calculator: find the right feeder wire gauge and breaker for your subpanel by load, distance, and voltage drop (NEC 310.16).">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Subpanel Feeder Wire Size Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>This subpanel wire size calculator finds the minimum feeder wire gauge and breaker size for a subpanel based on your load, run length, voltage, conductor material, and temperature conditions. It follows NEC Table 310.16 ampacities and checks voltage drop, so you can see whether a long run needs a larger wire than ampacity alone requires.</p>
+
+<section class="card" aria-label="Subpanel feeder wire size calculator">
+<div class="dia">
+<svg id="diagram" viewBox="0 0 600 200" role="img" aria-labelledby="dgT dgD">
+<title id="dgT">Subpanel feeder diagram</title>
+<desc id="dgD">A main panel on the left connected by a feeder to a subpanel on the right, with the run distance dimensioned below.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<rect x="20" y="25" width="120" height="115" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2.5"/>
+<text x="80" y="50" text-anchor="middle" font-weight="700">Main panel</text>
+<rect x="40" y="65" width="80" height="34" rx="4" fill="#f0f8fc" stroke="#0077b6" stroke-width="1.5"/>
+<text id="dBrk" x="80" y="88" text-anchor="middle">— A</text>
+<text x="80" y="122" text-anchor="middle" font-size="13">feeder breaker</text>
+<rect x="460" y="25" width="120" height="115" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2.5"/>
+<text x="520" y="50" text-anchor="middle" font-weight="700">Subpanel</text>
+<text id="dLoad" x="520" y="86" text-anchor="middle">Load: — A</text>
+<text id="dVD" x="520" y="112" text-anchor="middle">Drop: —%</text>
+<line x1="140" y1="82" x2="460" y2="82" stroke="#0077b6" stroke-width="5"/>
+<text id="dSize" x="300" y="64" text-anchor="middle" font-weight="700">Wire: —</text>
+<text id="dWires" x="300" y="106" text-anchor="middle" font-size="13">hots + neutral + ground</text>
+<line x1="140" y1="140" x2="140" y2="180" stroke="#bdbdbd" stroke-dasharray="4 4"/>
+<line x1="460" y1="140" x2="460" y2="180" stroke="#bdbdbd" stroke-dasharray="4 4"/>
+<line x1="146" y1="168" x2="454" y2="168" stroke="#0077b6" stroke-width="1.8" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="dDist" x="300" y="158" text-anchor="middle">— ft one-way</text>
+</svg>
+</div>
+
+<form id="f" novalidate>
+<div class="grid">
+<div>
+<label for="load">Subpanel load (amps)</label>
+<input id="load" type="number" inputmode="decimal" min="0" step="any" value="60" aria-describedby="loadE">
+<div class="err" id="loadE"></div>
+</div>
+<div>
+<label for="cont">Load type</label>
+<select id="cont">
+<option value="1">Non-continuous (100%)</option>
+<option value="1.25">Continuous, 3+ hours (125%)</option>
+</select>
+</div>
+<div>
+<label for="dist">One-way distance (feet)</label>
+<input id="dist" type="number" inputmode="decimal" min="0" step="any" value="100" aria-describedby="distE">
+<div class="err" id="distE"></div>
+</div>
+<div>
+<label for="volt">System voltage</label>
+<select id="volt">
+<option value="240-1">240 V single-phase (120/240)</option>
+<option value="208-3">208 V three-phase</option>
+<option value="240-3">240 V three-phase</option>
+<option value="480-3">480 V three-phase</option>
+</select>
+</div>
+<div>
+<label for="mat">Conductor material</label>
+<select id="mat"><option value="cu">Copper</option><option value="al">Aluminum</option></select>
+</div>
+<div>
+<label for="term">Terminal temperature rating</label>
+<select id="term"><option value="75">75°C (marked on panel/lugs)</option><option value="60">60°C (unmarked or older)</option></select>
+</div>
+<div>
+<label for="amb">Ambient temperature</label>
+<select id="amb">
+<option value="0">Up to 30°C (86°F)</option>
+<option value="1">31–35°C (87–95°F)</option>
+<option value="2">36–40°C (96–104°F)</option>
+<option value="3">41–45°C (105–113°F)</option>
+<option value="4">46–50°C (114–122°F)</option>
+</select>
+</div>
+<div>
+<label for="ccc">Current-carrying conductors in conduit</label>
+<select id="ccc"><option value="0">3 or fewer</option><option value="1">4–6</option><option value="2">7–9</option></select>
+</div>
+<div class="full">
+<label for="brk">Feeder breaker size</label>
+<select id="brk" aria-describedby="brkE"></select>
+<div class="err" id="brkE"></div>
+</div>
+<div class="full">
+<label for="vd">Maximum voltage drop: <strong id="vdOut">3.0%</strong></label>
+<input id="vd" type="range" min="1" max="5" step="0.5" value="3">
+<div class="ticks" aria-hidden="true"><span>1%</span><span>3%</span><span>5%</span></div>
+<div class="hint">NEC 215.2 recommends 3% or less on a feeder (informational note).</div>
+</div>
+</div>
+<button type="submit" class="go" id="calcBtn">Calculate Wire Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</section>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/subpanel-feeder-wire-size-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Subpanel Feeder Wire Size Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/subpanel-feeder-wire-size-calculator/&quot;&gt;Subpanel Feeder Wire Size Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/subpanel-feeder-wire-size-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<section>
+<h2>How to Use This Subpanel Wire Size Calculator</h2>
+<p>Enter the amperage your subpanel will actually carry, the one-way distance from the main panel to the subpanel, and your system voltage. Choose copper or aluminum, the temperature rating of your terminals, and any ambient or conduit-fill conditions. The calculator returns the smallest conductor that satisfies both ampacity and your voltage drop limit, plus the feeder breaker, ground wire, and a size-by-size comparison table.</p>
+
+<h2>Why This Matters</h2>
+<p>A subpanel feeder is the one circuit in a house that every other circuit depends on. Undersized wire on a 60-amp garage subpanel runs warm under load, wastes energy, and can damage insulation over years. Oversized wire costs real money, since 100 feet of 4 AWG copper costs several times what 100 feet of 8 AWG does. Getting the size right the first time saves both.</p>
+<p>The most common situations are a detached garage or workshop (often 60 or 100 amps), a basement or addition panel (60 to 100 amps), an ADU or tiny house (100 to 125 amps), and a barn or outbuilding with a long run. Distance is where people get caught. A 60-amp feeder that is perfectly fine at 40 feet can lose nearly 5% of its voltage at 200 feet with the same wire, causing dimming lights, hot motors, and tripped compressors. In that case the ampacity table says one size, and voltage drop says another two sizes larger.</p>
+<p>Homeowners, electricians estimating a job, and DIYers pricing materials before a permit visit all use this kind of calculation. Treat the result as a planning number to bring to your inspector or licensed electrician, not as an approval.</p>
+
+<h2>How It's Calculated</h2>
+<p>The calculator uses the 2020/2023 NEC method in four steps:</p>
+<ol>
+<li><strong>Breaker size.</strong> Required amps = load × 1.00 (non-continuous) or × 1.25 (continuous). The breaker is the next standard size at or above that value (minimum 30 A in this tool). Standard sizes follow NEC 240.6(A).</li>
+<li><strong>Ampacity.</strong> Each conductor starts with its NEC Table 310.16 value for THHN/THWN-2 insulation (90°C column). That value is multiplied by the ambient-temperature correction and the conduit-fill adjustment, then capped at the 60°C or 75°C terminal column (NEC 110.14(C)). The result must be at least the breaker size. For safety, this tool sizes the wire to the breaker, not to the load, and does not use the "next size up" allowance of NEC 240.4(B).</li>
+<li><strong>Voltage drop.</strong> The approximate method is shown below.</li>
+<li><strong>Ground wire.</strong> NEC Table 250.122 by breaker size, increased in proportion when the hot conductors are upsized for voltage drop (250.122(B)).</li>
+</ol>
+<div class="formula">VD (volts) = factor × K × I × L ÷ CM<br>factor = 2 (single-phase) or 1.732 (three-phase)<br>K = 12.9 (copper) or 21.2 (aluminum), ohm-cmil/ft<br>I = load amps, L = one-way feet, CM = circular mils<br>VD % = VD ÷ system voltage × 100</div>
+<p>The smallest size passing both ampacity and your voltage drop limit is the recommendation. All values are rounded conservatively: to the larger wire, the larger breaker, and the larger voltage drop.</p>
+
+<h2>Worked Example</h2>
+<p>A detached garage subpanel carries 60 amps of non-continuous load, 100 feet from the main panel, on a 240 V single-phase system, using copper conductors with 75°C terminals, 30°C ambient, and a 3% voltage drop limit.</p>
+<ol>
+<li>Required amps = 60 × 1.00 = 60 A, so the breaker is 60 A.</li>
+<li>Copper 10 AWG at 75°C is 35 A and 8 AWG is 50 A, so both are too small. 6 AWG is 65 A, which passes (the 90°C value of 75 A is capped at the 75°C terminal value of 65 A).</li>
+<li>Voltage drop for 6 AWG (26,240 cmil) = 2 × 12.9 × 60 × 100 ÷ 26,240 = 5.90 V, which is 5.90 ÷ 240 = 2.46%. That is under 3%, so it passes.</li>
+<li>Ground wire for a 60 A breaker is 10 AWG copper.</li>
+</ol>
+<p>Result: <strong>6 AWG copper</strong> with a 60 A breaker. Double the run to 200 feet and 6 AWG drops 4.9%, so the answer rises to 3 AWG copper, with the ground upsized to 6 AWG.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Use distance one way.</strong> The formula already doubles it for the return path. Entering the round-trip length overstates voltage drop.</li>
+<li><strong>Measure the real route.</strong> Wire runs follow walls, trenches, and conduit bends, not a straight line. Add 10 to 15% to your tape measure or plan distance.</li>
+<li><strong>Check your terminal rating.</strong> If the panel or breaker lugs are not marked 75°C, choose 60°C. Many older panels and some small breakers are 60°C only.</li>
+<li><strong>Use a four-wire feeder.</strong> Subpanels need separate neutral and ground conductors, with the neutral and ground bonded only at the main panel.</li>
+<li><strong>Size aluminum carefully.</strong> Aluminum is usually two sizes larger than copper, needs anti-oxidant compound, and requires AL-rated lugs torqued to specification.</li>
+<li><strong>Underground runs change the rules.</strong> Direct-burial cable, conduit depth, and wet-location insulation are separate requirements not covered here.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What size wire do I need for a 60 amp subpanel?</summary><p>For a short run (under about 100 feet) on 240 V, 6 AWG copper or 4 AWG aluminum is the usual answer at 75°C terminals. If the terminals are rated 60°C only, you will need 4 AWG copper. Longer runs may need larger wire to keep voltage drop under 3%.</p></details>
+<details><summary>What size wire do I need for a 100 amp subpanel?</summary><p>At 75°C terminals, 3 AWG copper or 1 AWG aluminum meets the ampacity requirement. Many installers use 2 AWG copper or 1/0 aluminum for extra margin on longer runs. At 60°C, 1 AWG copper is the minimum.</p></details>
+<details><summary>How much voltage drop is acceptable for a subpanel feeder?</summary><p>The NEC recommends a maximum of 3% on a feeder and 5% total from service to the farthest outlet. These are informational notes, not enforceable requirements, but they are good practice and many inspectors expect them for long runs.</p></details>
+<details><summary>Can I use the next breaker size up from the wire's ampacity?</summary><p>NEC 240.4(B) allows rounding up in some cases, but this calculator does not rely on it. It selects a wire whose ampacity meets or exceeds the breaker size, which is the safer and simpler approach.</p></details>
+<details><summary>Does the neutral need to be the same size as the hot wires?</summary><p>Not always. NEC 220.61 allows a smaller neutral based on the calculated unbalanced load. Using the same size as the hots is conservative and avoids a separate calculation, which is why this tool suggests it.</p></details>
+<details><summary>Is this calculator a substitute for a permit or inspection?</summary><p>No. It follows NEC Table 310.16, 250.122, and 110.14(C) as a planning aid. Local amendments, code editions, and site conditions vary, so confirm with your local authority having jurisdiction or a licensed electrician before you buy or install anything.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/ev-charger-wire-breaker-size-calculator/">EV Charger Wire &amp; Breaker Size Calculator</a></li>
+<li><a href="/wire-gauge-ampacity-calculator/">Wire Gauge &amp; Ampacity Calculator</a></li>
+<li><a href="/wire-fence-calculator/">Wire Fence Calculator</a></li>
+<li><a href="/welding-rod-wire-consumption-calculator/">Welding Rod &amp; Wire Consumption Calculator</a></li>
+<li><a href="/btu-to-tons-calculator/">BTU to Tons Calculator</a></li>
+<li><a href="/wind-load-calculator/">Wind Load Calculator (ASCE 7 Wind Pressure)</a></li>
+</ul>
+</section>
+
+<div class="ad-slot" id="ad-bottom"></div>
+</main>
+
+<footer>
+<div class="wrap">
+<p><a href="/about/">About</a><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a></p>
+<p>© <span id="yr">2025</span> toolwick.com. For planning only; not engineering, permit, or inspection approval. Local codes vary.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n,d){d=d||0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+$('yr').textContent=new Date().getFullYear();
+// [label, circular mils, 60C, 75C, 90C] — NEC Table 310.16
+var CU=[['10',10380,30,35,40],['8',16510,40,50,55],['6',26240,55,65,75],['4',41740,70,85,95],['3',52620,85,100,115],['2',66360,95,115,130],['1',83690,110,130,145],['1/0',105600,125,150,170],['2/0',133100,145,175,195],['3/0',167800,165,200,225],['4/0',211600,195,230,260],['250',250000,215,255,290],['300',300000,240,285,320],['350',350000,260,310,350],['400',400000,280,335,380],['500',500000,320,380,430],['600',600000,350,420,475],['750',750000,400,475,535]];
+var AL=[['8',16510,35,40,45],['6',26240,40,50,55],['4',41740,55,65,75],['3',52620,65,75,85],['2',66360,75,90,100],['1',83690,85,100,115],['1/0',105600,100,120,135],['2/0',133100,115,135,150],['3/0',167800,130,155,175],['4/0',211600,150,180,205],['250',250000,170,205,230],['300',300000,195,230,260],['350',350000,210,250,280],['400',400000,225,270,305],['500',500000,260,310,350],['600',600000,285,340,385],['750',750000,320,385,435]];
+var BRK=[30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400];
+var F90=[1,.96,.91,.87,.82],ADJ=[1,.8,.7];
+var lbl=function(s){return (s.length>=3&&s.indexOf('/')<0)?s+' kcmil':s+' AWG'};
+var fids=['load','dist','brk'];
+var last='';
+
+var o='<option value="auto">Auto (smallest standard size for the load)</option>';
+BRK.forEach(function(b){o+='<option value="'+b+'">'+b+' A</option>'});
+$('brk').innerHTML=o;
+
+$('vd').addEventListener('input',function(){$('vdOut').textContent=parseFloat(this.value).toFixed(1)+'%'});
+
+function clearErr(){fids.forEach(function(i){$(i).classList.remove('bad');$(i).removeAttribute('aria-invalid');$(i+'E').textContent=''})}
+function err(i,m){$(i).classList.add('bad');$(i).setAttribute('aria-invalid','true');$(i+'E').textContent=m}
+function resetDia(){
+  $('dBrk').textContent='— A';$('dLoad').textContent='Load: — A';$('dVD').textContent='Drop: —%';
+  $('dSize').textContent='Wire: —';$('dDist').textContent='— ft one-way';$('dWires').textContent='hots + neutral + ground';
+}
+function fail(msg){
+  $('results').innerHTML='<div class="res errbox">'+msg+'</div>';resetDia();last='';
+}
+
+function calc(){
+  clearErr();
+  var load=parseFloat($('load').value),dist=parseFloat($('dist').value),ok=true;
+  if(!(load>0)){err('load','Enter a load greater than 0 amps.');ok=false}
+  else if(load>400){err('load','This tool covers feeders up to 400 A. Larger feeders need parallel conductors and an engineer.');ok=false}
+  if(!(dist>0)){err('dist','Enter a one-way distance greater than 0 feet.');ok=false}
+  else if(dist>2000){err('dist','Enter a distance of 2,000 feet or less.');ok=false}
+  var req=ok?load*parseFloat($('cont').value):0,b=0;
+  if(ok){
+    var selB=$('brk').value;
+    var auto=null;
+    for(var i=0;i<BRK.length;i++){if(BRK[i]>=req){auto=BRK[i];break}}
+    if(selB==='auto'){
+      if(auto===null){err('load','Required breaker exceeds 400 A. Use parallel conductors and consult an engineer.');ok=false}
+      else b=auto;
+    }else{
+      b=+selB;
+      if(b+1e-9<req){err('brk','A '+b+' A breaker is smaller than the required '+fmt(req,1)+' A. Choose a larger breaker or Auto.');ok=false}
+    }
+  }
+  if(!ok){$('results').innerHTML='';resetDia();last='';return}
+
+  var mat=$('mat').value,tbl=mat==='cu'?CU:AL,K=mat==='cu'?12.9:21.2;
+  var vp=$('volt').value.split('-'),V=+vp[0],ph=+vp[1],fac=ph===3?Math.sqrt(3):2;
+  var ti=$('term').value==='60'?2:3,maxVd=parseFloat($('vd').value);
+  var der=F90[+$('amb').value]*ADJ[+$('ccc').value];
+  var rows=tbl.map(function(r){
+    var eff=Math.min(r[4]*der,r[ti]);
+    var vd=fac*K*load*dist/r[1];
+    return {l:lbl(r[0]),cm:r[1],eff:eff,vd:vd,pct:vd/V*100,a:eff+1e-9>=b};
+  });
+  var ai=-1,ri=-1,i2;
+  for(i2=0;i2<rows.length;i2++){
+    if(ai<0&&rows[i2].a)ai=i2;
+    if(rows[i2].a&&rows[i2].pct<=maxVd+1e-9){ri=i2;break}
+  }
+  if(ai<0){fail('<strong>No single conductor up to 750 kcmil qualifies</strong> after temperature, conduit-fill, and terminal limits for a '+b+' A breaker. Use parallel conductors (NEC 310.10(H)) or consult a licensed electrician or engineer.');return}
+  if(ri<0){fail('<strong>Voltage drop stays above '+maxVd.toFixed(1)+'%</strong> even with 750 kcmil at this distance. Shorten the run, raise the voltage, relax the limit, or consult an engineer.');return}
+
+  var rec=rows[ri],matN=mat==='cu'?'Copper':'Aluminum',matS=mat==='cu'?'Cu':'Al';
+  var gb=b<=60?0:b<=100?1:b<=200?2:b<=300?3:4;
+  var gs=(mat==='cu'?['10','8','6','4','3']:['8','6','4','2','1'])[gb];
+  var gcm=tbl.filter(function(r){return r[0]===gs})[0][1];
+  var gUp=ri>ai;
+  if(gUp)gcm=gcm*rec.cm/rows[ai].cm;
+  var gi=0;
+  for(i2=0;i2<tbl.length;i2++){if(tbl[i2][1]>=gcm-1e-6){gi=i2;break}}
+  if(gi>ri)gi=ri;
+  var gl=lbl(tbl[gi][0]);
+  var pctD=Math.ceil(rec.pct*100)/100,vdV=Math.ceil(rec.vd*100)/100;
+  var effD=Math.floor(rec.eff*10)/10;
+  var gov=ri>ai?'Voltage drop (ampacity alone allows '+rows[ai].l+')':'Ampacity';
+  var sys=V+' V '+(ph===3?'three-phase':'single-phase');
+  var vis=Math.max(10,ri+2),tr='';
+  rows.forEach(function(r,k){
+    var st=k===ri?'Recommended':!r.a?'Too small (ampacity)':r.pct>maxVd+1e-9?'Too much drop':'OK (larger)';
+    tr+='<tr class="'+(k===ri?'pick':'')+(k>=vis?' extra':'')+'"><td>'+r.l+'</td><td class="n">'+fmt(Math.floor(r.eff*10)/10,1)+'</td><td class="n">'+fmt(Math.ceil(r.pct*100)/100,2)+'%</td><td class="n">'+fmt(Math.ceil(r.vd*100)/100,2)+'</td><td>'+st+'</td></tr>';
+  });
+  var more=rows.length>vis?'<button type="button" class="small" id="showAll">Show all sizes</button>':'';
+  var txt='Subpanel feeder: '+rec.l+' '+matN+', '+b+' A breaker, ground '+gl+' '+matN+'. '+sys+', '+fmt(load,1)+' A load, '+fmt(dist,0)+' ft one-way, voltage drop '+fmt(pctD,2)+'% (limit '+maxVd.toFixed(1)+'%). NEC 310.16 based; verify with local code.';
+  last=txt;
+  var html='<div class="res"><div class="key"><div class="big">'+rec.l+' '+matN+'</div><div class="sub">with a '+b+' A feeder breaker &middot; '+sys+'</div></div>'+
+  '<div class="tw"><table><thead><tr><th>Item</th><th class="n">Result</th></tr></thead><tbody>'+
+  '<tr><td>Required amps ('+(parseFloat($('cont').value)>1?'125%':'100%')+')</td><td class="n">'+fmt(req,1)+' A</td></tr>'+
+  '<tr><td>Feeder breaker (standard size)</td><td class="n">'+b+' A</td></tr>'+
+  '<tr><td>Adjusted conductor ampacity</td><td class="n">'+fmt(effD,1)+' A</td></tr>'+
+  '<tr><td>Voltage drop at '+fmt(load,1)+' A</td><td class="n">'+fmt(vdV,2)+' V ('+fmt(pctD,2)+'%)</td></tr>'+
+  '<tr><td>Ground wire (NEC 250.122)</td><td class="n">'+gl+' '+matS+(gUp?' (upsized)':'')+'</td></tr>'+
+  '<tr><td>Neutral (conservative)</td><td class="n">'+rec.l+' '+matS+'</td></tr>'+
+  '<tr><td>Size set by</td><td class="n">'+gov+'</td></tr>'+
+  '</tbody></table></div>'+
+  '<h2 style="font-size:1.1rem">Conductor size comparison</h2>'+
+  '<div class="tw" id="cmpWrap"><table id="cmp"><thead><tr><th>Size</th><th class="n">Ampacity (A)</th><th class="n">Drop %</th><th class="n">Drop (V)</th><th>Status</th></tr></thead><tbody>'+tr+'</tbody></table></div>'+
+  '<div class="bar">'+more+'<button type="button" class="small" id="copyBtn">Copy result</button></div>'+
+  '<div class="note">Based on NEC Table 310.16 (90°C THHN/THWN-2 conductors, derated and capped at the '+(ti===2?'60':'75')+'°C terminal column), NEC 110.14(C), and 250.122. The wire is sized to the breaker, not the load. Local codes and editions vary. This is a planning aid, not engineering, permit, or inspection approval.'+(gUp?' Ground was increased in proportion to the upsized conductors (NEC 250.122(B)).':'')+'</div></div>';
+
+  requestAnimationFrame(function(){
+    $('results').innerHTML=html;
+    $('dBrk').textContent=b+' A';
+    $('dLoad').textContent='Load: '+fmt(load,1)+' A';
+    $('dVD').textContent='Drop: '+fmt(pctD,2)+'%';
+    $('dSize').textContent='Wire: '+rec.l.replace(' AWG','')+' '+(rec.l.indexOf('AWG')>0?'AWG ':'')+matS;
+    $('dSize').textContent='Wire: '+rec.l+' '+matS;
+    $('dDist').textContent=fmt(dist,0)+' ft one-way';
+    $('dWires').textContent=(ph===3?'3 hots':'2 hots')+' + neutral + ground';
+  });
+}
+
+$('f').addEventListener('submit',function(e){e.preventDefault();requestAnimationFrame(calc)});
+$('results').addEventListener('click',function(e){
+  var t=e.target;
+  if(t.id==='showAll'){$('cmpWrap').classList.add('all');$('cmp').classList.add('all');t.style.display='none'}
+  if(t.id==='copyBtn'&&last){
+    var done=function(){t.textContent='Copied!';setTimeout(function(){t.textContent='Copy result'},2000)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(last).then(done,done)}
+    else{var ta=document.createElement('textarea');ta.value=last;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done()}
+  }
+});
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
