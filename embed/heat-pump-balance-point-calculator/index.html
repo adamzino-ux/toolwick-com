@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Heat Pump Balance Point Calculator | Toolwick</title>
+<meta name="description" content="Free heat pump balance point calculator: find the outdoor temperature where heat pump output equals your home's heat loss, plus backup heat needed.">
+<link rel="canonical" href="https://toolwick.com/heat-pump-balance-point-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1a2e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #e0e0e0}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.8rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+p a,li a,footer a{text-decoration:underline}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:1.5rem 0 2rem}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.legend{font-size:.8rem;color:#666;margin:.25rem .5rem}
+.t{font-size:14px;fill:#1a1a2e;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tb{font-weight:700}.tbl{fill:#0077b6}
+.grid{display:grid;gap:1rem;margin-bottom:1rem}
+@media(min-width:641px){.grid{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=number]{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;min-height:44px;font-family:inherit;color:#1a1a2e;background:#fff}
+input:focus,input:focus-visible,button:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.err{border-color:#e74c3c}
+.hint{font-size:.8rem;color:#666;margin-top:.25rem}
+.errmsg{font-size:.82rem;color:#c0392b;margin-top:.25rem}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:#0077b6}
+.ticks{display:flex;justify-content:space-between;font-size:.75rem;color:#666;margin-top:-.25rem}
+.slide{margin:.5rem 0 1.25rem}
+button{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;width:100%;font-family:inherit}
+button:hover{background:#006299}
+button.sec{background:#fff;color:#0077b6;border:1px solid #0077b6;width:auto;padding:8px 16px;font-size:.9rem;margin-top:1rem;margin-right:.5rem}
+button.sec:hover{background:#f0f7fb}
+#results{margin-top:1.5rem}
+.res-inner{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.keybox{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1.5rem}
+.keybox .lbl{font-size:.85rem;color:#444;font-weight:500}
+.key{font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.2}
+.keybox .sub{font-size:.88rem;color:#444;margin-top:.25rem}
+.bar{background:#e8eaed;border-radius:6px;height:14px;overflow:hidden;margin:.25rem 0 1.5rem}
+.bar span{display:block;height:100%;background:#0077b6}
+.barl{font-size:.85rem;color:#444;font-weight:500}
+.tw{overflow-x:auto;margin-bottom:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #eee}
+tbody tr:nth-child(odd){background:#fafafa}tbody tr:nth-child(even){background:#fff}
+th.n,td.n{text-align:right}
+.x{display:none}.all .x{display:table-row}
+h3{font-size:1rem;margin:1.5rem 0 .5rem}
+.warn{background:#fff8e6;border:1px solid #f0d58a;border-radius:6px;padding:.75rem 1rem;font-size:.85rem;color:#4a3b00;margin:1rem 0}
+.warn strong{color:#4a3b00}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e0e0e0;padding:.75rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.5rem 0 0}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0}.rel li{margin-bottom:.25rem}.rel li a{display:inline-block;padding:.4rem 0;min-height:44px;font-weight:600}
+.rel li span{display:block;font-size:.88rem;color:#555;margin-top:-.6rem}
+.f{background:#f8f9fa;padding:.75rem 1rem;border-radius:6px;display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;margin:0 0 1rem;overflow-x:auto}
+.safety{margin:1.25rem 0;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00}
+footer{border-top:1px solid #e0e0e0;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.88rem;color:#666}
+footer a{margin-right:1rem;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:480px){.card{padding:1.25rem}h1{font-size:1.5rem}.key{font-size:2rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/heat-pump-balance-point-calculator/">
+<meta property="og:title" content="Heat Pump Balance Point Calculator">
+<meta property="og:description" content="Free heat pump balance point calculator: find the outdoor temperature where heat pump output equals your home's heat loss, plus backup heat needed.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<h1>Heat Pump Balance Point Calculator</h1>
+<p>This heat pump balance point calculator finds the outdoor temperature where your heat pump's output exactly equals your home's heat loss, and how much backup heat you need below that point.</p>
+
+<div class="card">
+<div class="diagram">
+<svg id="diagram" viewBox="0 0 600 310" role="img" aria-label="Chart of home heat loss and heat pump output versus outdoor temperature"></svg>
+<p class="legend" id="legend">Dark line: home heat loss. Blue line: heat pump output. Circle: balance point.</p>
+</div>
+
+<div class="grid">
+<div><label for="dl">Design heating load (BTU/h)</label><input type="number" id="dl" value="30000" step="any" inputmode="decimal" aria-describedby="dlErr dlHint"><div class="errmsg" id="dlErr"></div><div class="hint" id="dlHint">From a Manual J load calculation.</div></div>
+<div><label for="td">Design outdoor temp (°F)</label><input type="number" id="td" value="10" step="any" aria-describedby="tdErr tdHint"><div class="errmsg" id="tdErr"></div><div class="hint" id="tdHint">Local 99% winter design temperature. Output below 17 °F is extrapolated.</div></div>
+<div><label for="tb">No-load outdoor temp (°F)</label><input type="number" id="tb" value="65" step="any" aria-describedby="tbErr tbHint"><div class="errmsg" id="tbErr"></div><div class="hint" id="tbHint">Outdoor temp where heating load is zero (60–65 °F typical).</div></div>
+<div><label for="c47">Heat pump output at 47 °F (BTU/h)</label><input type="number" id="c47" value="36000" step="any" inputmode="decimal" aria-describedby="c47Err c47Hint"><div class="errmsg" id="c47Err"></div><div class="hint" id="c47Hint">1 ton = 12,000 BTU/h. See <a href="/btu-to-tons-calculator/">BTU to tons</a>.</div></div>
+<div><label for="c17">Heat pump output at 17 °F (BTU/h)</label><input type="number" id="c17" value="22000" step="any" inputmode="decimal" aria-describedby="c17Err c17Hint"><div class="errmsg" id="c17Err"></div><div class="hint" id="c17Hint">From the AHRI or manufacturer data sheet.</div></div>
+</div>
+
+<div class="slide">
+<label for="adj">Heating load change (air sealing, insulation): <output id="adjOut" for="adj">0%</output></label>
+<input type="range" id="adj" min="-30" max="20" step="5" value="0">
+<div class="ticks"><span>−30%</span><span>0%</span><span>+20%</span></div>
+</div>
+
+<button id="calcBtn" type="button">Calculate Balance Point</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<div class="safety" role="note">Planning estimate only. Building and electrical codes vary by location. Equipment selection and backup heater circuits should be confirmed by a licensed HVAC contractor or electrician. This is not engineering, permit or inspection approval.</div>
+
+<h2>How to Use This Heat Pump Balance Point Calculator</h2>
+<p>Enter your home's design heating load and design temperature (both from a Manual J load calculation), the outdoor temperature at which your house needs no heat, and your heat pump's rated output at 47 °F and 17 °F. The calculator returns the balance point temperature, the output at that point, how much of the design load the heat pump covers on the coldest day, and the backup heat you should plan for. The slider lets you test how weatherization changes the answer, and the comparison table shows the same result at several load levels.</p>
+
+<h2>Why This Matters</h2>
+<p>A heat pump's output falls as it gets colder outside, while your house loses more heat. The two lines cross at the balance point. Above that temperature the heat pump alone keeps up. Below it, the system needs backup heat (electric strips, a gas furnace, or a hydronic boiler) or it runs nonstop and the house slowly cools.</p>
+<p>This is the number that decides whether a heat pump is a good fit. A 3-ton unit with a 21 °F balance point in a home with a 10 °F design temperature will lean on backup heat on the coldest nights, and that backup is much more expensive per BTU. Contractors use the balance point to size backup heat and set dual-fuel lockout temperatures. Homeowners use it to compare a standard unit with a cold-climate model, or to see whether a $2,000 air-sealing job lowers the balance point enough to avoid a bigger system. Getting it wrong shows up as high winter bills or a cold house during a cold snap.</p>
+
+<h2>How It's Calculated</h2>
+<p>Both curves are treated as straight lines. Heating load is zero at the no-load temperature and reaches the design load at the design temperature:</p>
+<span class="f">Load(T) = k × (T_noload − T), where k = Design load ÷ (T_noload − T_design)</span>
+<p>Heat pump output is a straight line through the two rated points, 47 °F and 17 °F, the standard AHRI 210/240 heating rating conditions:</p>
+<span class="f">Output(T) = Cap47 + m × (T − 47), where m = (Cap47 − Cap17) ÷ 30</span>
+<p>Setting Load(T) = Output(T) and solving gives:</p>
+<span class="f">T_balance = (k × T_noload − Cap47 + 47 × m) ÷ (m + k)</span>
+<p>Backup heat at the design temperature is the design load minus the output there, converted at 3,412 BTU/h per kW. To stay on the safe side, the tool rounds the balance point up to the next 0.1 °F (a warmer value), rounds shortfalls up, and rounds heater size up to the next 5 kW step. The heater current assumes a single-phase 240 V supply and applies the 125% factor for fixed electric space heating (NEC 424.3(B)); conductor ampacity is then chosen from NEC Table 310.16. Use the minimum circuit ampacity on the heater's nameplate for the real installation. Output below 17 °F is extended in a straight line, but real capacity usually drops faster, so treat results for cold design temperatures as a best case. Codes vary by location.</p>
+
+<h2>Worked Example</h2>
+<p>Take a home with a 30,000 BTU/h design load at a 10 °F design temperature, a 65 °F no-load temperature, and a heat pump rated 36,000 BTU/h at 47 °F and 22,000 BTU/h at 17 °F.</p>
+<ul>
+<li>Load slope: k = 30,000 ÷ (65 − 10) = 545.5 BTU/h per °F.</li>
+<li>Output slope: m = (36,000 − 22,000) ÷ 30 = 466.7 BTU/h per °F.</li>
+<li>Balance point: T = (545.5 × 65 − 36,000 + 47 × 466.7) ÷ (466.7 + 545.5) = 21.13 °F, shown as 21.2 °F after rounding up to the next 0.1 °F.</li>
+<li>Output at the balance point: about 23,928 BTU/h.</li>
+<li>Output at 10 °F: 36,000 − 37 × 466.7 ≈ 18,733 BTU/h, which covers 62.4% of the 30,000 BTU/h load.</li>
+<li>Backup at design: 30,000 − 18,733 = 11,267 BTU/h, or 3.4 kW (3.30 kW rounded up to 0.1). The next 5 kW step draws 20.9 A at 240 V, and the 125% circuit minimum is about 26.1 A. Have a licensed electrician size the actual circuit.</li>
+<li>Because 10 °F is below 17 °F, that output figure is extrapolated, so the real backup need could be higher. The calculator shows a warning in this case.</li>
+</ul>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Use real capacity data.</strong> Take the 47 °F and 17 °F outputs from the AHRI certificate or the manufacturer's expanded performance table for your exact indoor/outdoor combination, not the nominal tonnage on the nameplate.</li>
+<li><strong>Don't guess the design load.</strong> Rules of thumb like "25 BTU per square foot" can be off by 40% either way. Run a Manual J calculation, or at least use your actual winter fuel bills.</li>
+<li><strong>Use the right design temperature.</strong> Use the 99% design temperature for your town (ASHRAE data), not the all-time record low.</li>
+<li><strong>Be skeptical below 17 °F.</strong> If your design temperature is under 17 °F, look up the unit's rated output at that temperature in its expanded performance table and compare it with the extrapolated number shown here.</li>
+<li><strong>Don't oversize to chase a lower balance point.</strong> An oversized unit short-cycles in mild weather. A variable-speed or cold-climate model keeps more capacity at low temperatures.</li>
+<li><strong>Cut the load first.</strong> Try the slider: a 20% load reduction from air sealing and attic insulation often moves the balance point down by 5 °F or more.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What is a heat pump balance point?</summary><p>It is the outdoor temperature at which the heat pump's heating output equals the home's heat loss. Above it, the heat pump can carry the whole load. Below it, backup heat must make up the difference.</p></details>
+<details><summary>What is a good balance point for a heat pump?</summary><p>Lower is better, and ideally below your local design temperature so little or no backup is needed. Standard units often balance around 25–35 °F, while cold-climate models can balance near 0–15 °F in a well-insulated home.</p></details>
+<details><summary>Where do I find heat pump capacity at 47 °F and 17 °F?</summary><p>Look at the AHRI certificate, the manufacturer's submittal sheet, or the expanded performance tables for your exact model pairing. Heating capacity is rated at those two outdoor temperatures under AHRI 210/240.</p></details>
+<details><summary>Does the heat pump stop working below the balance point?</summary><p>No. It keeps running and delivering heat, just not enough to hold the thermostat setting alone. The backup heat supplies the shortfall, so the home stays warm but costs more to heat.</p></details>
+<details><summary>How can I lower my balance point?</summary><p>Reduce the heating load with air sealing, insulation, duct sealing and better windows, or choose a heat pump that holds more capacity at low temperatures. Both moves lower the temperature where the lines cross.</p></details>
+<details><summary>Can this replace a Manual J or Manual S calculation?</summary><p>No. It is a quick planning estimate using straight-line approximations. Equipment selection and backup heater circuits should follow Manual J/S and your local code, and be checked by a licensed contractor or electrician.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/btu-to-tons-calculator/">BTU to Tons Calculator</a><span>Convert your heat pump output or design load between BTU/h and tons.</span></li>
+<li><a href="/subpanel-feeder-wire-size-calculator/">Subpanel Feeder Wire Size Calculator</a><span>Size the feeder if backup heat or a heat pump needs a new subpanel.</span></li>
+<li><a href="/ev-charger-wire-breaker-size-calculator/">EV Charger Wire &amp; Breaker Size Calculator</a><span>Another 240 V continuous load that shares your panel capacity.</span></li>
+<li><a href="/bathroom-exhaust-fan-cfm-calculator/">Bathroom Exhaust Fan CFM Calculator</a><span>Ventilation sizing for a home that gets tighter after air sealing.</span></li>
+<li><a href="/sump-pump-sizing-calculator/">Sump Pump Sizing Calculator</a><span>Size the pump for a basement or crawlspace mechanical area.</span></li>
+<li><a href="/wind-load-calculator/">Wind Load Calculator (ASCE 7 Wind Pressure)</a><span>Check wind pressure when mounting outdoor equipment or building structures.</span></li>
+</ul>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/heat-pump-balance-point-calculator/">Toolwick</a></p>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n,d){d=d||0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var fT=function(x){return fmt(x,Number.isInteger(x)?0:1)};
+var c1=function(x){return Math.ceil(x*10-1e-9)/10};
+var ids=['dl','td','tb','c47','c17'];
+var lastText='';
+$('yr').textContent=new Date().getFullYear();
+
+function num(id){var s=$(id).value.trim();return s===''?NaN:Number(s)}
+function setErr(id,msg){$(id+'Err').textContent=msg;$(id).classList.add('err');$(id).setAttribute('aria-invalid','true')}
+function clearErr(){ids.forEach(function(i){$(i+'Err').textContent='';$(i).classList.remove('err');$(i).removeAttribute('aria-invalid')})}
+
+function read(){
+  clearErr();var ok=true;
+  var v={dl:num('dl'),td:num('td'),tb:num('tb'),c47:num('c47'),c17:num('c17')};
+  function chk(id,lo,hi,msg){var x=v[id];if(!isFinite(x)){setErr(id,'Enter a number.');ok=false}else if(x<lo||x>hi){setErr(id,msg);ok=false}}
+  chk('dl',1000,500000,'Enter a load between 1,000 and 500,000 BTU/h.');
+  chk('td',-40,50,'Enter a design temperature between −40 and 50 °F.');
+  chk('tb',40,75,'Enter a no-load temperature between 40 and 75 °F.');
+  chk('c47',1000,500000,'Enter an output between 1,000 and 500,000 BTU/h.');
+  chk('c17',1,500000,'Enter an output above 0 BTU/h.');
+  if(ok&&v.td>=v.tb){setErr('td','Design temperature must be lower than the no-load temperature.');ok=false}
+  if(ok&&v.c17>v.c47){setErr('c17','Output at 17 °F cannot exceed output at 47 °F. Check the data sheet.');ok=false}
+  return ok?v:null;
+}
+
+function model(v,f){
+  var L=v.dl*f,k=L/(v.tb-v.td),m=(v.c47-v.c17)/30;
+  var T=Math.min((k*v.tb-v.c47+47*m)/(m+k),v.tb);
+  return{L:L,k:k,m:m,T:T,
+    cap:function(t){return Math.max(0,v.c47+m*(t-47))},
+    load:function(t){return t>=v.tb?0:k*(v.tb-t)}};
+}
+
+function draw(v,md,ph){
+  var X0=64,X1=582,Y0=248,Y1=50,td=v.td,tb=v.tb,L=md.L;
+  var xmin=td-5,xmax=Math.max(tb,47)+2;
+  var ymax=1.15*Math.max(L,md.cap(xmax),1);
+  var sx=function(t){return X0+(t-xmin)/(xmax-xmin)*(X1-X0)};
+  var sy=function(a){return Y0-a/ymax*(Y0-Y1)};
+  var T=md.T,has=!ph&&T>td;
+  var s='<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0077b6"/></marker></defs>';
+  s+='<line x1="'+X0+'" y1="'+sy(L)+'" x2="'+sx(td)+'" y2="'+sy(L)+'" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  s+='<line x1="'+sx(td)+'" y1="'+sy(L)+'" x2="'+sx(td)+'" y2="'+Y0+'" stroke="#e0e0e0" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  s+='<line x1="'+sx(tb)+'" y1="'+Y0+'" x2="'+sx(tb)+'" y2="'+(Y0-6)+'" stroke="#e0e0e0" stroke-width="1.5"/>';
+  s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+Y0+'" stroke="#1a1a2e" stroke-width="1.5"/>';
+  s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+Y1+'" stroke="#1a1a2e" stroke-width="1.5"/>';
+  s+='<line x1="'+sx(td)+'" y1="'+sy(L)+'" x2="'+sx(tb)+'" y2="'+Y0+'" stroke="#1a1a2e" stroke-width="2.5"/>';
+  var ts=xmin;if(md.m>0){var t0=47-v.c47/md.m;if(t0>ts)ts=t0}
+  s+='<line x1="'+sx(ts)+'" y1="'+sy(md.cap(ts))+'" x2="'+sx(xmax)+'" y2="'+sy(md.cap(xmax))+'" stroke="#0077b6" stroke-width="3.5"/>';
+  var sh=Math.max(0,L-md.cap(td));
+  if(sh>0.02*ymax){
+    var xa=sx(td),ya=sy(md.cap(td)),yb=sy(L);
+    s+='<line x1="'+xa+'" y1="'+(ya-3)+'" x2="'+xa+'" y2="'+(yb+3)+'" stroke="#0077b6" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+    s+='<text class="t" x="'+(xa+9)+'" y="'+((ya+yb)/2+5)+'">'+(ph?'Backup gap':'Backup '+fmt(Math.ceil(sh))+' BTU/h')+'</text>';
+  }
+  s+='<text class="t tb" x="300" y="22" text-anchor="middle" style="font-size:15px">'+
+    (ph?'Enter your numbers to plot the balance point':has?'Balance point: '+fmt(c1(T),1)+' °F at '+fmt(Math.round(md.load(T)))+' BTU/h':'No balance point above the design temperature')+'</text>';
+  s+='<text class="t" x="'+X0+'" y="42" text-anchor="start">BTU/h</text>';
+  s+='<text class="t" x="'+(X0-6)+'" y="'+(sy(L)+5)+'" text-anchor="end" style="font-size:13px">'+(ph?'Design':fmt(Math.round(L)))+'</text>';
+  s+='<text class="t" x="'+(sx(td)+10)+'" y="'+(sy(L)-9)+'">Heat loss</text>';
+  s+='<text class="t tbl" x="'+(X1-2)+'" y="'+(sy(md.cap(xmax))-10)+'" text-anchor="end">Heat pump output</text>';
+  s+='<text class="t" x="'+sx(td)+'" y="'+(Y0+20)+'" text-anchor="middle">'+(ph?'Design':fT(td)+' °F')+'</text>';
+  s+='<text class="t" x="'+sx(tb)+'" y="'+(Y0+20)+'" text-anchor="middle">'+(ph?'No-load':fT(tb)+' °F')+'</text>';
+  if(has){
+    var bx=sx(T),by=sy(md.load(T));
+    s+='<line x1="'+bx+'" y1="'+by+'" x2="'+bx+'" y2="'+Y0+'" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    s+='<line x1="'+X0+'" y1="'+by+'" x2="'+bx+'" y2="'+by+'" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    s+='<circle cx="'+bx+'" cy="'+by+'" r="7" fill="#fff" stroke="#0077b6" stroke-width="3.5"/>';
+    s+='<text class="t tb tbl" x="'+Math.min(510,Math.max(90,bx))+'" y="'+(Y0+43)+'" text-anchor="middle">Balance '+fmt(c1(T),1)+' °F</text>';
+  }
+  $('diagram').innerHTML=s;
+  $('diagram').setAttribute('aria-label',ph?'Chart of home heat loss and heat pump output versus outdoor temperature':
+    'Chart: heat loss and heat pump output versus outdoor temperature. '+(has?'They cross at '+fmt(c1(T),1)+' degrees Fahrenheit.':'No crossing above the design temperature.'));
+}
+
+function calculate(){
+  var v=read();
+  if(!v){
+    lastText='';
+    var dv={td:10,tb:65,c47:36000,c17:22000,dl:30000};
+    requestAnimationFrame(function(){$('results').innerHTML='';draw(dv,model(dv,1),true)});
+    return;
+  }
+  var adj=Number($('adj').value),f=1+adj/100,md=model(v,f);
+  var T=md.T,inRange=T>v.td,tp=c1(T);
+  var capD=md.cap(v.td),loadD=md.L,short=Math.max(0,loadD-capD);
+  var cov=Math.min(100,Math.floor(capD/loadD*1000)/10);
+  var kw=short/3412.14,kwUp=short>0?Math.ceil(kw/5-1e-9)*5:0;
+  var rawAmps=kwUp*1000/240,amps=Math.ceil(rawAmps*10-1e-9)/10,circ=Math.ceil(rawAmps*1.25*10-1e-9)/10;
+  var extrap=v.td<17;
+  var keyTxt=inRange?fmt(tp,1)+' °F':'Below '+fT(v.td)+' °F';
+  var subTxt=inRange?'Output equals heat loss at '+fmt(Math.round(md.load(T)))+' BTU/h. Below this temperature the heat pump alone cannot meet the load, so backup heat runs.':
+    'The heat pump alone meets the load down to your design temperature (crossover is below it, about '+fmt(c1(T),1)+' °F).';
+  var h='<div class="res-inner"><div class="keybox"><div class="lbl">Balance point (rounded up to 0.1 °F)</div><div class="key">'+keyTxt+'</div><div class="sub">'+subTxt+'</div></div>';
+  if(extrap)h+='<div class="warn" role="alert"><strong>Design temperature is below 17 °F.</strong> Heat pump output at '+fT(v.td)+' °F ('+fmt(Math.floor(capD))+' BTU/h) is extended in a straight line from the 47 °F and 17 °F ratings. Real capacity usually falls faster in deep cold, so the true balance point may be warmer and the backup heat needed larger than shown. Check the manufacturer\'s expanded performance table at '+fT(v.td)+' °F and treat these figures as a best case.</div>';
+  h+='<div class="barl">Heat pump covers '+fmt(cov,1)+'% of the design load at '+fT(v.td)+' °F'+(extrap?' (best case)':'')+'</div><div class="bar" role="img" aria-label="'+fmt(cov,1)+' percent covered"><span style="width:'+cov+'%"></span></div>';
+  h+='<div class="tw" tabindex="0" role="region" aria-label="Results table"><table><thead><tr><th>Result</th><th class="n">Value</th></tr></thead><tbody>';
+  var rows=[
+    ['Balance point (rounded up to 0.1 °F)',inRange?fmt(tp,1)+' °F':'Below design temp'],
+    ['Output = heat loss at balance point',inRange?fmt(Math.round(md.load(T)))+' BTU/h':'—'],
+    ['Design heating load used'+(adj?' ('+(adj>0?'+':'')+adj+'%)':''),fmt(Math.round(loadD))+' BTU/h'],
+    ['Heat pump output at '+fT(v.td)+' °F'+(extrap?' (extrapolated)':''),fmt(Math.floor(capD))+' BTU/h'],
+    ['Backup heat needed at design temp',short>0?fmt(Math.ceil(short))+' BTU/h ('+fmt(c1(kw),1)+' kW)':'None'],
+    ['Backup heater, next 5 kW step up',kwUp?fmt(kwUp)+' kW':'None needed'],
+    ['Heater current at 240 V / 125% circuit minimum',kwUp?fmt(amps,1)+' A / '+fmt(circ,1)+' A':'—']
+  ];
+  rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>'});
+  h+='</tbody></table></div>';
+  h+='<h3>What if the home&rsquo;s load changes?</h3><div class="tw" tabindex="0" role="region" aria-label="Load change comparison table"><table><thead><tr><th>Change from current load</th><th class="n">Design load</th><th class="n">Balance point</th><th class="n">Backup at design</th></tr></thead><tbody>';
+  [-30,-20,-10,0,10].forEach(function(p){
+    var m2=model(v,(1+p/100)*f),sh2=Math.max(0,m2.L-m2.cap(v.td));
+    h+='<tr><td>'+(p>0?'+':p<0?'−':'')+Math.abs(p)+'%'+(p===0?' (current)':'')+'</td><td class="n">'+fmt(Math.round(m2.L))+'</td><td class="n">'+(m2.T>v.td?fmt(c1(m2.T),1)+' °F':'Below '+fT(v.td)+' °F')+'</td><td class="n">'+(sh2>0?fmt(c1(sh2/3412.14),1)+' kW':'None')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<h3>Load vs. output by outdoor temperature</h3><div class="tw" tabindex="0" role="region" aria-label="Load versus output table"><table id="tt"><thead><tr><th>Outdoor temp</th><th class="n">Heat loss</th><th class="n">HP output</th><th class="n">Difference</th></tr></thead><tbody>';
+  var temps=[],t=Math.floor((v.tb-0.001)/5)*5;
+  for(;t>v.td;t-=5)temps.push(t);
+  temps.push(v.td);
+  temps.forEach(function(tt,i){
+    var ld=md.load(tt),cp=md.cap(tt),d=cp-ld;
+    var ds=d>=-0.5?'+'+fmt(Math.floor(d+0.5)):'−'+fmt(Math.ceil(-d))+' (backup)';
+    h+='<tr'+(i>=10?' class="x"':'')+'><td>'+fT(tt)+' °F'+(tt<17?'*':'')+'</td><td class="n">'+fmt(Math.ceil(ld))+'</td><td class="n">'+fmt(Math.floor(cp))+'</td><td class="n">'+ds+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  if(extrap)h+='<p class="hint">* Output below 17 °F is extrapolated, not rated.</p>';
+  if(temps.length>10)h+='<button type="button" class="sec" id="showAll">Show all '+temps.length+' rows</button>';
+  h+='<button type="button" class="sec" id="copyBtn">Copy results</button>';
+  h+='<div class="warn">Planning estimate only. It assumes straight-line load and output curves between rated points. Confirm equipment and backup heater circuits (NEC 424.3(B) and Table 310.16) with a Manual J/S calculation and a licensed professional; local codes vary.</div></div>';
+  lastText='Heat pump balance point: '+(inRange?fmt(tp,1)+' °F at '+fmt(Math.round(md.load(T)))+' BTU/h':'below design temp '+fT(v.td)+' °F')+
+    '\nDesign load: '+fmt(Math.round(loadD))+' BTU/h at '+fT(v.td)+' °F\nHeat pump output at design temp: '+fmt(Math.floor(capD))+' BTU/h ('+fmt(cov,1)+'% of load)'+(extrap?' [extrapolated below 17 °F; real output may be lower]':'')+'\nBackup needed: '+(short>0?fmt(Math.ceil(short))+' BTU/h ('+fmt(c1(kw),1)+' kW; suggest '+kwUp+' kW)':'none')+'\nCalculated at toolwick.com/heat-pump-balance-point-calculator/';
+  requestAnimationFrame(function(){$('results').innerHTML=h;draw(v,md,false)});
+}
+
+function copyText(btn){
+  var done=function(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy results'},2000)};
+  var fb=function(){var ta=document.createElement('textarea');ta.value=lastText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done()};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fb)}else fb();
+}
+
+$('calcBtn').addEventListener('click',calculate);
+ids.forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();calculate()}})});
+$('adj').addEventListener('input',function(){var a=Number(this.value);$('adjOut').textContent=(a>0?'+':a<0?'−':'')+Math.abs(a)+'%';calculate()});
+$('results').addEventListener('click',function(e){
+  var id=e.target.id;
+  if(id==='showAll'){var tb=$('tt');tb.classList.toggle('all');e.target.textContent=tb.classList.contains('all')?'Show fewer rows':'Show all rows'}
+  if(id==='copyBtn'&&lastText)copyText(e.target);
+});
+calculate();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
