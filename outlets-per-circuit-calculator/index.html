@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Outlets Per Circuit Calculator | Toolwick</title>
+<meta name="description" content="Free how many outlets per circuit calculator: find the max outlets on a 15A or 20A breaker, circuits needed, and wire size, using NEC 180 VA planning.">
+<link rel="canonical" href="https://toolwick.com/outlets-per-circuit-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Outlets Per Circuit Calculator", "url": "https://toolwick.com/outlets-per-circuit-calculator/", "description": "Free how many outlets per circuit calculator: find the max outlets on a 15A or 20A breaker, circuits needed, and wire size, using NEC 180 VA planning.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Outlets Per Circuit Calculator", "item": "https://toolwick.com/outlets-per-circuit-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many outlets can you put on a 15 amp circuit?", "acceptedAnswer": {"@type": "Answer", "text": "Using 180 VA per outlet and an 80% limit, the conservative answer is 8 outlets. At a 100% limit for non-continuous loads the arithmetic allows 10. The NEC has no fixed cap for homes, so use fewer outlets where heavy loads are expected."}}, {"@type": "Question", "name": "How many outlets can you put on a 20 amp circuit?", "acceptedAnswer": {"@type": "Answer", "text": "At 80% loading and 180 VA each, a 20 A circuit supports 10 outlets. At 100% it is 13 (2,400 ÷ 180 = 13.3, rounded down). Your actual devices and local rules should drive the final decision."}}, {"@type": "Question", "name": "Is there a legal limit on outlets per circuit?", "acceptedAnswer": {"@type": "Answer", "text": "For dwellings the NEC does not set a maximum number of receptacles per circuit. Load is estimated by square footage under NEC 220.12. The 180 VA per receptacle rule applies to non-dwelling load calculations, and many people use it as a safe planning figure. Local codes may be stricter, so check with your inspector."}}, {"@type": "Question", "name": "Does a duplex outlet count as one outlet or two?", "acceptedAnswer": {"@type": "Answer", "text": "One. The NEC counts a single or multiple receptacle on one yoke as 180 VA. A standard two-socket duplex counts once, which is how this calculator counts it."}}, {"@type": "Question", "name": "Can lights and outlets share the same circuit?", "acceptedAnswer": {"@type": "Answer", "text": "In many general living areas, yes. Enter the lighting watts and the calculator subtracts them from the usable capacity. Kitchen small-appliance, bathroom, laundry, and garage circuits have rules that restrict or prohibit other outlets, so keep lights off them."}}, {"@type": "Question", "name": "Can I upgrade a 15 A circuit to 20 A?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the wire is at least 12 AWG copper for its entire run and all connected devices are suitable. If any 14 AWG wire is in the circuit, the breaker must stay at 15 A. A licensed electrician can verify what is inside your walls."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.35rem;margin:2.5rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:1.5rem 0 2rem}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:1.5rem}
+.diagram svg{display:block;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=number],select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;color:#1a1a2e;background:#fff;min-height:44px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{width:100%;min-height:44px;accent-color:#0077b6;margin:0}
+.invalid{border-color:#e74c3c!important}
+.err{color:#c0392b;font-size:.85rem;margin-top:.35rem}
+.hint{color:#666;font-size:.8rem;margin-top:.3rem}
+.hidden{display:none}
+button{font-family:inherit;font-size:1rem;cursor:pointer}
+.btn{width:100%;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;min-height:44px;font-weight:600;margin-top:1.5rem}
+.btn:hover{background:#006299}
+.btn2{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:10px 16px;min-height:44px;margin-top:.75rem;width:100%}
+.btn2:hover{background:#f0f8ff}
+#results{margin-top:1.5rem}
+.fade{animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+.key{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1.25rem}
+.big{font-size:3.25rem;font-weight:700;color:#0077b6;line-height:1.1}
+.sub{color:#444;font-size:.95rem;margin-top:.4rem}
+.stats{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.25rem}
+.stat{flex:1 1 140px;background:#f8f9fa;border-radius:8px;padding:.9rem;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:#0077b6}
+.stat span{font-size:.8rem;color:#555}
+.msg{border-left:4px solid #0077b6;background:#f8f9fa;padding:.75rem 1rem;margin:0 0 .75rem;font-size:.92rem;border-radius:0 6px 6px 0}
+.msg.warn{border-color:#d35400;background:#fff4e5;color:#6b3000}
+.msg.bad{border-color:#c0392b;background:#fdecea;color:#7b1f14}
+h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:.6rem .75rem;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:.6rem .75rem;border-bottom:1px solid #e8e8e8}
+tr:nth-child(even) td{background:#fafafa}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+th.num{text-align:right}
+.xtra{display:none}
+.all .xtra{display:table-row}
+.copy{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px 14px;min-height:44px;font-size:.85rem;color:#444;margin-top:1rem}
+.copy:hover{background:#f4f4f4}
+.formula{background:#f8f9fa;border-radius:6px;padding:1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto;margin:0 0 1rem}
+ul,ol{padding-left:1.25rem;margin:0 0 1rem}
+li{margin-bottom:.5rem}
+details{border-bottom:1px solid #e8e8e8;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;padding:.7rem 0;min-height:44px}
+details p{color:#333}
+.ad-slot{min-height:0;margin:0}
+.rel{list-style:none;padding:0;display:grid;gap:.5rem}
+.rel a{display:block;padding:.75rem 1rem;background:#f8f9fa;border-radius:6px;min-height:44px}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;color:#666;font-size:.88rem}
+footer a{color:#0077b6;text-decoration:underline;margin-right:1rem;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:480px){.card{padding:1.25rem}.big{font-size:2.75rem}h1{font-size:1.6rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/outlets-per-circuit-calculator/">
+<meta property="og:title" content="Outlets Per Circuit Calculator">
+<meta property="og:description" content="Free how many outlets per circuit calculator: find the max outlets on a 15A or 20A breaker, circuits needed, and wire size, using NEC 180 VA planning.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<h1>Outlets Per Circuit Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>This how many outlets per circuit calculator shows the maximum number of receptacles you can plan on a 15 A or 20 A, 120 V branch circuit, how many circuits your room needs, and the minimum copper wire size. It uses the common NEC 180 VA-per-outlet planning figure with a conservative 80% loading limit.</p>
+
+<div class="card">
+<div class="diagram"><svg id="diagram" viewBox="0 0 480 240" role="img" aria-label="Diagram of a breaker feeding a row of outlets" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker></defs>
+<rect x="8" y="50" width="84" height="110" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="50" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a2e">PANEL</text>
+<g id="dyn"></g></svg></div>
+
+<div class="grid">
+<div><label for="amps">Breaker size</label><select id="amps"><option value="15">15 A (14 AWG copper)</option><option value="20" selected>20 A (12 AWG copper)</option></select></div>
+<div><label for="room">Room or circuit type</label><select id="room">
+<option value="gen">Living room, bedroom, hallway</option>
+<option value="office">Home office / entertainment</option>
+<option value="kit">Kitchen countertop</option>
+<option value="bath">Bathroom</option>
+<option value="laundry">Laundry room</option>
+<option value="garage">Garage / workshop</option></select></div>
+<div><label for="limit">Circuit loading limit</label><select id="limit"><option value="80" selected>80% — recommended (conservative)</option><option value="100">100% — non-continuous loads only</option></select></div>
+<div><label for="perOutlet">Load assumed per outlet</label><select id="perOutlet"><option value="180" selected>180 VA — NEC planning standard</option><option value="240">240 VA — computers, TV, heavier use</option><option value="360">360 VA — workshop, frequent appliances</option><option value="600">600 VA — heavy plug-in appliances</option><option value="custom">Custom value…</option></select></div>
+<div id="customBox" class="hidden"><label for="custom">Custom load per outlet (VA)</label><input type="number" id="custom" min="180" step="any" inputmode="decimal" value="240" aria-describedby="customErr"><div class="err" id="customErr"></div><div class="hint">Minimum 180 VA.</div></div>
+<div><label for="lighting">Lighting / fixed load on each circuit (W)</label><input type="number" id="lighting" min="0" step="any" inputmode="decimal" value="0" aria-describedby="lightingErr"><div class="err" id="lightingErr"></div><div class="hint">Ceiling lights, fans, etc. sharing the circuit.</div></div>
+<div class="full"><label for="total">Total outlets planned: <strong id="totalOut">12</strong></label><input type="range" id="total" min="1" max="100" value="12"></div>
+</div>
+<button type="button" class="btn" id="calcBtn">Calculate Outlets Per Circuit</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/outlets-per-circuit-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Outlets Per Circuit Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/outlets-per-circuit-calculator/&quot;&gt;Outlets Per Circuit Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/outlets-per-circuit-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<h2>How to Use This Outlets Per Circuit Calculator</h2>
+<p>Choose your breaker size, the room type, and how heavily you expect to load each receptacle. Add any lighting watts that share the circuit, then use the slider to set how many outlets you plan to install. The results show the maximum outlets per circuit, the circuits you need, a circuit-by-circuit load table, and a side-by-side comparison of 15 A and 20 A options. Results update as you change the fields.</p>
+
+<h2>Why This Matters</h2>
+<p>Overloaded branch circuits are one of the most common reasons breakers trip and one of the quieter causes of overheated wiring. A 15 A circuit in a bedroom is usually fine for lamps and phone chargers. The same circuit feeding a home office with two computers, a monitor stack, a space heater, and a printer is a different story. Knowing how many outlets a circuit can reasonably serve helps you plan before drywall goes up, when adding a circuit costs a few hundred dollars instead of a few thousand.</p>
+<p>Homeowners use this kind of estimate when finishing a basement, converting a garage into a workshop, or adding a home office. Electricians use it to lay out panel schedules and to decide whether a 20 A circuit with 12 AWG wire is worth the small extra material cost. Landlords and renovators use it to sanity-check older 15 A circuits that now run modern loads. For example, a 20 A circuit loaded to 80% carries 16 A, or 1,920 VA. At 180 VA per outlet that is 10 outlets, while a 15 A circuit tops out at 8. If you want 24 outlets in a room, the difference between needing three circuits or four is real money and real panel space.</p>
+
+<h2>How It's Calculated</h2>
+<div class="formula">Circuit capacity (VA) = breaker amps × 120 V<br>Usable VA = capacity × loading limit (80% or 100%)<br>Max outlets = floor((Usable VA − lighting VA) ÷ VA per outlet)<br>Circuits needed = ceil(total outlets ÷ max outlets), at least the room minimum</div>
+<p>The 180 VA figure comes from NEC 220.14(I), which counts each single or multiple receptacle on one yoke (a duplex counts once) as 180 volt-amperes in load calculations. The 80% limit reflects the 125% continuous-load rule in NEC 210.19(A)(1) and 210.20(A): a load that runs three hours or more should not exceed 80% of the breaker rating. Minimum wire sizes follow NEC 240.4(D) and Table 310.16 for copper (14 AWG for 15 A, 12 AWG for 20 A). Room notes cite NEC 210.11(C), 210.12, 210.52, and 210.8 using 2020/2023 numbering.</p>
+<p>The calculator always rounds down the number of outlets and rounds up the number of circuits. Outlets are spread evenly across circuits so no circuit carries more than the maximum. The NEC does not set a fixed maximum receptacle count for dwellings, and local amendments and older editions differ. Treat the output as a planning estimate, not a permit, inspection, or engineering approval.</p>
+
+<h2>Worked Example</h2>
+<p>Suppose you are wiring a home office with 24 outlets on 20 A circuits, using the default 180 VA per outlet, 80% loading, and no lighting on those circuits.</p>
+<ol>
+<li>Circuit capacity: 20 A × 120 V = 2,400 VA.</li>
+<li>Usable at 80%: 2,400 × 0.80 = 1,920 VA.</li>
+<li>Max outlets: 1,920 ÷ 180 = 10.67, rounded down to <strong>10</strong>.</li>
+<li>Circuits for 24 outlets: 24 ÷ 10 = 2.4, rounded up to <strong>3</strong>.</li>
+<li>Even split: 8 outlets per circuit, which is 1,440 VA or 12 A, about 60% of the breaker.</li>
+</ol>
+<p>If each circuit also carries 300 W of lighting, usable capacity for outlets drops to 1,620 VA. That gives 9 outlets per circuit and still 3 circuits. On 15 A circuits the same room tops out at 8 outlets each, so you would again need 3 circuits for 24 outlets (3 × 8 = 24), with no spare capacity.</p>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Count yokes, not receptacles.</strong> A duplex outlet is one outlet at 180 VA. A quad box with two duplex devices is two.</li>
+<li><strong>Plan on actual use, not just the minimum.</strong> Workshops, offices, and entertainment centers often justify 240 VA or more per outlet, so raise the per-outlet value.</li>
+<li><strong>Do not swap a 15 A breaker for a 20 A one</strong> unless every conductor on that circuit is 12 AWG copper or larger. Check the wire before touching the breaker.</li>
+<li><strong>Remember required dedicated circuits.</strong> Kitchen countertops, bathrooms, laundry, and garages need 20 A circuits with specific rules, and the kitchen needs at least two.</li>
+<li><strong>Leave headroom.</strong> Filling a circuit exactly to its maximum leaves no room for future gadgets. Aim for a little under the maximum, especially for continuous loads.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How many outlets can you put on a 15 amp circuit?</summary><p>Using 180 VA per outlet and an 80% limit, the conservative answer is 8 outlets. At a 100% limit for non-continuous loads the arithmetic allows 10. The NEC has no fixed cap for homes, so use fewer outlets where heavy loads are expected.</p></details>
+<details><summary>How many outlets can you put on a 20 amp circuit?</summary><p>At 80% loading and 180 VA each, a 20 A circuit supports 10 outlets. At 100% it is 13 (2,400 ÷ 180 = 13.3, rounded down). Your actual devices and local rules should drive the final decision.</p></details>
+<details><summary>Is there a legal limit on outlets per circuit?</summary><p>For dwellings the NEC does not set a maximum number of receptacles per circuit. Load is estimated by square footage under NEC 220.12. The 180 VA per receptacle rule applies to non-dwelling load calculations, and many people use it as a safe planning figure. Local codes may be stricter, so check with your inspector.</p></details>
+<details><summary>Does a duplex outlet count as one outlet or two?</summary><p>One. The NEC counts a single or multiple receptacle on one yoke as 180 VA. A standard two-socket duplex counts once, which is how this calculator counts it.</p></details>
+<details><summary>Can lights and outlets share the same circuit?</summary><p>In many general living areas, yes. Enter the lighting watts and the calculator subtracts them from the usable capacity. Kitchen small-appliance, bathroom, laundry, and garage circuits have rules that restrict or prohibit other outlets, so keep lights off them.</p></details>
+<details><summary>Can I upgrade a 15 A circuit to 20 A?</summary><p>Only if the wire is at least 12 AWG copper for its entire run and all connected devices are suitable. If any 14 AWG wire is in the circuit, the breaker must stay at 15 A. A licensed electrician can verify what is inside your walls.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/roofing-nails-per-square-calculator/">Roofing Nails Per Square Calculator</a></li>
+<li><a href="/slope-percent-to-degrees-inches-per-foot-calculator/">Slope Percent to Degrees &amp; Inches-per-Foot Calculator</a></li>
+<li><a href="/concrete-bags-per-cubic-yard-calculator/">Concrete Bags Per Cubic Yard Calculator</a></li>
+<li><a href="/electrical-load-calculator/">Electrical Load &amp; Circuit Breaker Calculator</a></li>
+<li><a href="/heat-pump-balance-point-calculator/">Heat Pump Balance Point Calculator</a></li>
+<li><a href="/bathroom-exhaust-fan-cfm-calculator/">Bathroom Exhaust Fan CFM Calculator</a></li>
+</ul>
+
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer>
+<a href="/about/">About</a><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a><a href="/contact/">Contact</a>
+<div>© <span id="yr">2025</span> toolwick.com. Planning estimates only; not electrical advice, a permit, or inspection approval. Local codes vary.</div>
+</footer>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ROOMS={
+gen:{n:'Living room / bedroom / hallway',m20:false,minC:1,note:'Bedroom and living-area circuits generally need AFCI protection (NEC 210.12), and receptacles are spaced so no wall point is more than 6 ft from one (NEC 210.52(A)).'},
+office:{n:'Home office / entertainment',m20:false,minC:1,note:'Computers, monitors and AV gear often run for hours. Use 80% loading and consider 240 VA or more per outlet. AFCI protection is generally required (NEC 210.12).'},
+kit:{n:'Kitchen countertop',m20:true,minC:2,note:'Kitchen countertop receptacles need at least two 20 A small-appliance circuits with GFCI protection (NEC 210.11(C)(1), 210.52(B), 210.8). Keep lighting off them.'},
+bath:{n:'Bathroom',m20:true,minC:1,note:'Bathroom receptacles need a 20 A circuit with GFCI protection (NEC 210.11(C)(3), 210.8).'},
+laundry:{n:'Laundry room',m20:true,minC:1,note:'Laundry receptacles need a dedicated 20 A circuit (NEC 210.11(C)(2)) with GFCI protection where required.'},
+garage:{n:'Garage / workshop',m20:true,minC:1,note:'Garage receptacles need at least one 20 A circuit with no other outlets (NEC 210.11(C)(4)) and GFCI protection (NEC 210.8).'}
+};
+const WIRE={15:'14 AWG copper',20:'12 AWG copper'};
+let lastText='';
+function maxOut(a,p,per,l){const av=120*a*p/100-l;return av<per?0:Math.floor(av/per)}
+function setErr(id,m){const f=$(id),e=$(id+'Err');if(m){f.classList.add('invalid');f.setAttribute('aria-invalid','true')}else{f.classList.remove('invalid');f.removeAttribute('aria-invalid')}e.textContent=m}
+function draw(a,p,per,l,mx,cap,load,wire){
+const n=Math.min(mx,13),pc=cap>0?Math.min(1,load/cap):0;
+let s='<rect x="20" y="69" width="60" height="36" rx="4" fill="#0077b6"/><text x="50" y="93" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">'+a+' A</text><text x="50" y="130" text-anchor="middle" font-size="14" fill="#1a1a2e">120 V</text>';
+s+='<text x="115" y="44" font-size="14" fill="#1a1a2e">Usable: '+fmt(cap)+' VA ('+a+' A × 120 V × '+p+'%)</text>';
+s+='<text x="115" y="72" font-size="14" fill="#1a1a2e">'+wire+' minimum</text>';
+s+='<line x1="80" y1="87" x2="472" y2="87" stroke="#0077b6" stroke-width="3"/>';
+if(n>0){
+for(let i=0;i<n;i++){const x=115+i*27;
+s+='<line x1="'+(x+9)+'" y1="87" x2="'+(x+9)+'" y2="106" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="'+x+'" y="106" width="18" height="28" rx="3" fill="#fff" stroke="#0077b6" stroke-width="2"/><line x1="'+(x+5)+'" y1="114" x2="'+(x+5)+'" y2="121" stroke="#1a1a2e" stroke-width="2"/><line x1="'+(x+13)+'" y1="114" x2="'+(x+13)+'" y2="121" stroke="#1a1a2e" stroke-width="2"/><circle cx="'+(x+9)+'" cy="127" r="2" fill="#1a1a2e"/>'}
+const x1=115,x2=115+(n-1)*27+18;
+s+='<line x1="'+x1+'" y1="136" x2="'+x1+'" y2="154" stroke="#e0e0e0" stroke-dasharray="4 3"/><line x1="'+x2+'" y1="136" x2="'+x2+'" y2="154" stroke="#e0e0e0" stroke-dasharray="4 3"/>';
+s+='<line x1="'+x1+'" y1="148" x2="'+x2+'" y2="148" stroke="#0077b6" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+s+='<text x="115" y="170" font-size="14" font-weight="600" fill="#1a1a2e">'+mx+' outlet'+(mx>1?'s':'')+' × '+fmt(per)+' VA = '+fmt(mx*per)+' VA</text>';
+}else{s+='<text x="115" y="125" font-size="14" font-weight="600" fill="#c0392b">No outlets fit at this load</text>'}
+s+='<text x="8" y="198" font-size="13" fill="#1a1a2e">Load</text><rect x="115" y="186" width="355" height="14" rx="3" fill="#e0e0e0"/><rect x="115" y="186" width="'+(355*pc).toFixed(1)+'" height="14" rx="3" fill="#0077b6"/>';
+s+='<text x="115" y="222" font-size="14" fill="#1a1a2e">'+fmt(load)+' of '+fmt(cap)+' usable VA ('+fmt(pc*100)+'%)</text>';
+$('dyn').innerHTML=s;
+$('diagram').setAttribute('aria-label',a+' amp breaker, '+fmt(cap)+' VA usable, '+mx+' outlets at '+fmt(per)+' VA each, '+wire+' minimum');
+}
+function calculate(){
+const a=+$('amps').value,p=+$('limit').value,rk=$('room').value,room=ROOMS[rk],total=+$('total').value;
+const custom=$('perOutlet').value==='custom',cap=120*a*p/100;
+const per=custom?Number($('custom').value):+$('perOutlet').value;
+let e1='',e2='';
+if(custom){
+if($('custom').value.trim()===''||$('custom').validity.badInput||!isFinite(per))e1='Enter the load per outlet in VA, for example 240.';
+else if(per<180)e1='Use at least 180 VA, the NEC planning minimum per receptacle.';
+else if(per>100000)e1='That number is too large. Enter a realistic VA per outlet.';
+}
+const lr=$('lighting').value.trim(),light=lr===''?0:Number(lr);
+if($('lighting').validity.badInput||!isFinite(light)||light<0)e2='Enter 0 or a positive number of watts.';
+else if(light>100000)e2='That number is too large. Enter the lighting watts on one circuit.';
+setErr('custom',e1);setErr('lighting',e2);
+if(e1||e2){$('results').innerHTML='';return}
+const mx=maxOut(a,p,per,light),load=mx*per+light,avail=Math.max(0,cap-light);
+const circ=mx>0?Math.max(Math.ceil(total/mx),room.minC):0;
+let msgs='';
+if(room.m20&&a<20)msgs+='<div class="msg bad"><strong>Code check:</strong> this location needs a 20 A circuit. Select 20 A before planning from these numbers.</div>';
+if(mx===0)msgs+='<div class="msg bad"><strong>No outlets fit.</strong> The lighting load plus one outlet exceeds the usable capacity. Move the lighting to another circuit or use a lower per-outlet load.</div>';
+if(rk==='kit'&&light>0)msgs+='<div class="msg warn">Kitchen small-appliance circuits generally cannot also serve lighting. The calculator subtracted it anyway to stay conservative.</div>';
+if(p===100)msgs+='<div class="msg warn">100% loading is only appropriate for non-continuous loads. Use 80% for anything that runs three hours or more (NEC 210.19(A)(1), 210.20(A)).</div>';
+if(mx>0&&circ>Math.ceil(total/mx))msgs+='<div class="msg">This location requires at least '+room.minC+' circuits, so the plan uses '+circ+'.</div>';
+msgs+='<div class="msg">'+room.note+'</div>';
+let rows='';
+if(circ){const b=Math.floor(total/circ),x=total%circ;
+for(let i=0;i<circ;i++){const n=b+(i<x?1:0),l=n*per+light;
+rows+='<tr'+(i>=10?' class="xtra"':'')+'><td>'+(i+1)+'</td><td class="num">'+n+'</td><td class="num">'+fmt(l)+'</td><td class="num">'+fmt(l/120,1)+'</td><td class="num">'+fmt(l/(120*a)*100)+'%</td></tr>'}}
+let sc='';
+[[15,80],[20,80],[15,100],[20,100]].forEach(v=>{const m=maxOut(v[0],v[1],per,light),c=m>0?Math.max(Math.ceil(total/m),room.minC):null,cur=v[0]===a&&v[1]===p;
+sc+='<tr><td>'+v[0]+' A @ '+v[1]+'%'+(cur?' (selected)':'')+'</td><td class="num">'+m+'</td><td class="num">'+(c===null?'—':c)+'</td><td>'+WIRE[v[0]]+'</td></tr>'});
+const T=(l,v)=>'<tr><td>'+l+'</td><td class="num">'+v+'</td></tr>';
+let h='<div class="fade"><div class="key"><div class="big">'+mx+'</div><div class="sub">max outlets per circuit<br>('+a+' A, 120 V, '+p+'% loading, '+fmt(per)+' VA per outlet)</div></div>';
+h+='<div class="stats"><div class="stat"><b>'+(circ||'—')+'</b><span>circuits for '+total+' outlets</span></div><div class="stat"><b>'+WIRE[a].replace(' copper','')+'</b><span>minimum copper wire</span></div></div>'+msgs;
+h+='<h3>Circuit details</h3><div class="tw"><table><thead><tr><th>Item</th><th class="num">Value</th></tr></thead><tbody>'+
+T('Breaker rating',a+' A at 120 V')+T('Circuit capacity',fmt(120*a)+' VA')+T('Loading limit',p+'%')+T('Usable capacity',fmt(cap)+' VA')+
+T('Lighting / fixed load',fmt(light)+' VA')+T('Available for outlets',fmt(avail)+' VA')+T('Load per outlet',fmt(per)+' VA ('+fmt(per/120,2)+' A)')+
+T('Load at max outlets',fmt(load)+' VA ('+fmt(load/120,1)+' A)')+T('Minimum wire',WIRE[a])+'</tbody></table></div>';
+if(circ){h+='<h3>Load per circuit ('+total+' outlets, '+circ+' circuits)</h3><div class="tw" id="planWrap"><table><thead><tr><th>Circuit</th><th class="num">Outlets</th><th class="num">Load (VA)</th><th class="num">Amps</th><th class="num">% of breaker</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+if(circ>10)h+='<button type="button" class="btn2" id="showAll">Show all '+circ+' circuits</button>'}
+h+='<h3>Compare breaker options</h3><div class="tw"><table><thead><tr><th>Option</th><th class="num">Max outlets</th><th class="num">Circuits</th><th>Min. wire</th></tr></thead><tbody>'+sc+'</tbody></table></div>';
+h+='<p class="hint" style="margin-top:1rem">Planning estimate based on the NEC 180 VA-per-receptacle figure (220.14(I)) and 80% continuous-load limit (210.19, 210.20). Local codes and editions vary. Have a licensed electrician verify the design and pull permits.</p>';
+h+='<button type="button" class="copy" id="copyBtn">Copy results</button></div>';
+lastText='Outlets per circuit: '+mx+' ('+a+' A, 120 V, '+p+'% limit, '+fmt(per)+' VA/outlet, '+fmt(light)+' W lighting)\nRoom: '+room.n+'\nCircuits for '+total+' outlets: '+(circ||'n/a')+'\nMinimum wire: '+WIRE[a]+'\nUsable capacity: '+fmt(cap)+' VA\nPlanning estimate only; verify with local code and a licensed electrician.';
+$('results').innerHTML=h;
+draw(a,p,per,light,mx,cap,load,WIRE[a]);
+}
+function run(){requestAnimationFrame(calculate)}
+$('calcBtn').addEventListener('click',run);
+['amps','room','limit','perOutlet','custom','lighting','total'].forEach(id=>{
+$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}});
+$(id).addEventListener('change',run)});
+$('total').addEventListener('input',()=>{$('totalOut').textContent=$('total').value;run()});
+$('perOutlet').addEventListener('change',()=>{$('customBox').classList.toggle('hidden',$('perOutlet').value!=='custom')});
+$('results').addEventListener('click',e=>{
+if(e.target.id==='showAll'){const w=$('planWrap');const on=w.classList.toggle('all');e.target.textContent=on?'Show first 10 circuits':'Show all circuits'}
+if(e.target.id==='copyBtn'){const b=e.target;const done=()=>{b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy results'},2000)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,()=>{})}
+else{const t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(t)}}});
+$('yr').textContent=new Date().getFullYear();
+run();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
