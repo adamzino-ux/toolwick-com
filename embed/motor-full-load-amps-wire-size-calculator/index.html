@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Motor Full Load Amps &amp; Wire Size Calculator | Toolwick</title>
+<meta name="description" content="Free motor full load amps calculator: get NEC table FLA, minimum wire size, breaker, overload and voltage drop for single- and three-phase motors.">
+<link rel="canonical" href="https://toolwick.com/motor-full-load-amps-wire-size-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Motor Full Load Amps &amp; Wire Size Calculator">
+<meta property="og:description" content="Free motor full load amps calculator: get NEC table FLA, minimum wire size, breaker, overload and voltage drop for single- and three-phase motors.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #eee}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.15rem}
+h1{font-size:1.75rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2.5rem 0 .75rem;line-height:1.3}
+p{margin:0 0 1rem}
+a{color:#0077b6;text-decoration:underline}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:1.5rem 0 2rem}
+.diagram{background:#f8f9fa;border:1px solid #e0e0e0;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{display:block;width:100%;height:auto}
+.grid{display:grid;gap:1rem}
+.full{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=number],select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;color:#1a1a2e;background:#fff}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible,input[type=range]:focus-visible,.tw:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input[type=range]{width:100%;min-height:44px;accent-color:#0077b6;margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+.row{display:flex;gap:.5rem}.row input{flex:1;min-width:0}.row select{width:90px;flex:none;padding-left:10px;padding-right:6px}
+.hint{font-size:.8rem;color:#666;margin-top:.3rem}
+.err input,.err select{border-color:#e74c3c}
+.msg{color:#c0392b;font-size:.85rem;margin-top:.3rem}
+button{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;font-family:inherit}
+button:hover{background:#006299}
+#calcBtn{width:100%;margin-top:1.25rem}
+#results{margin-top:1.5rem}
+.res{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.25rem}
+.stat{background:#f8f9fa;border-radius:8px;padding:1rem;border:1px solid #e0e0e0}
+.stat .lbl{display:block;font-size:.85rem;color:#555}
+.stat .big{display:block;font-size:2rem;font-weight:800;color:#0077b6;line-height:1.2;margin-top:.2rem;overflow-wrap:anywhere}
+.tw{overflow-x:auto;margin:.5rem 0 1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8;vertical-align:top}
+tr:nth-child(even) td{background:#fafafa}
+.r{text-align:right}th.r{text-align:right}
+.res h3{font-size:1.05rem;margin:1.25rem 0 .25rem}
+.warn{background:#fff8e1;border:1px solid #f0d98c;border-radius:6px;padding:.75rem 1rem;margin:.75rem 0;font-size:.9rem;color:#5c4400}
+.note{font-size:.82rem;color:#666}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;padding:8px 16px;font-size:.9rem;min-height:44px}
+.copy:hover{background:#eef7fc}
+.sec{background:#f8f9fa;border-radius:8px;padding:1.25rem 1.5rem;margin:2rem 0}
+.safety{border-left:4px solid #0077b6;background:#f8f9fa;padding:1rem 1.25rem;margin:1.5rem 0;font-size:.92rem}
+details{border-bottom:1px solid #e0e0e0;padding:.75rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:.25rem 0 .5rem}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+.ad-slot{min-height:0;margin:0}
+footer{border-top:1px solid #eee;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.9rem;color:#666}
+footer a{margin-right:1rem;display:inline-block;padding:.5rem 0;text-decoration:underline}
+code{background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:.9em}
+.fine{font-size:.8rem;color:#666;margin:.75rem 0 0}
+@media(min-width:641px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.card{padding:1.25rem}h1{font-size:1.5rem}.stat .big{font-size:1.7rem}}
+</style>
+<meta property="og:url" content="https://toolwick.com/motor-full-load-amps-wire-size-calculator/">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<main>
+<h1>Motor Full Load Amps &amp; Wire Size Calculator</h1>
+<p>Use this motor full load amps calculator to look up the NEC table FLA for any standard single-phase or three-phase motor, then size the branch-circuit wire, breaker, overload setting, disconnect and ground conductor, with a voltage drop check for your run length.</p>
+
+<div class="card">
+<div class="diagram">
+<svg viewBox="0 0 600 266" role="img" aria-labelledby="dt">
+<title id="dt">Motor circuit diagram: panel breaker, wire run, disconnect and motor</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="#0077b6"/></marker></defs>
+<rect x="10" y="70" width="110" height="120" rx="4" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="65" y="94" text-anchor="middle" font-size="17" fill="#1a1a2e">PANEL</text>
+<rect x="28" y="113" width="74" height="34" fill="#f8f9fa" stroke="#0077b6" stroke-width="2"/>
+<text id="svgBrk" x="65" y="137" text-anchor="middle" font-size="20" font-weight="700" fill="#1a1a2e">— A</text>
+<text x="65" y="175" text-anchor="middle" font-size="16" fill="#1a1a2e">Breaker</text>
+<line x1="120" y1="130" x2="510" y2="130" stroke="#0077b6" stroke-width="4"/>
+<rect x="410" y="113" width="58" height="34" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="439" y="135" text-anchor="middle" font-size="15" fill="#1a1a2e">DISC</text>
+<circle cx="548" cy="130" r="38" fill="#fff" stroke="#0077b6" stroke-width="3"/>
+<text x="548" y="141" text-anchor="middle" font-size="32" font-weight="700" fill="#0077b6">M</text>
+<text id="svgWire" x="265" y="108" text-anchor="middle" font-size="20" font-weight="700" fill="#0077b6">Wire: —</text>
+<text id="svgHp" x="548" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a2e">— HP</text>
+<text id="svgFla" x="548" y="53" text-anchor="middle" font-size="16" fill="#1a1a2e">FLA — A</text>
+<text id="svgV" x="548" y="76" text-anchor="middle" font-size="16" fill="#1a1a2e">— V</text>
+<line x1="120" y1="190" x2="120" y2="214" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="510" y1="170" x2="510" y2="214" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="122" y1="205" x2="508" y2="205" stroke="#0077b6" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="svgLen" x="315" y="233" text-anchor="middle" font-size="18" fill="#1a1a2e">Length: —</text>
+<text id="svgVd" x="315" y="257" text-anchor="middle" font-size="17" fill="#1a1a2e">Voltage drop: —</text>
+</svg>
+</div>
+
+<form id="f" novalidate>
+<div class="grid">
+<div><label for="phase">Motor phase</label><select id="phase"><option value="3" selected>Three-phase AC induction</option><option value="1">Single-phase AC</option></select></div>
+<div><label for="volt">Supply voltage</label><select id="volt"></select></div>
+<div><label for="hp">Motor horsepower</label><select id="hp"></select></div>
+<div id="lenBox"><label for="len">One-way distance, panel to motor</label>
+<div class="row"><input type="number" id="len" value="150" min="0" step="any" inputmode="decimal" aria-describedby="lenE"><select id="unit" aria-label="Distance unit"><option value="ft">ft</option><option value="m">m</option></select></div>
+<div class="msg" id="lenE" role="alert"></div></div>
+<div><label for="mat">Conductor material</label><select id="mat"><option value="cu">Copper</option><option value="al">Aluminum / copper-clad</option></select></div>
+<div><label for="ins">Wire insulation rating</label><select id="ins"><option value="90" selected>90°C (THHN, THWN-2, XHHW-2)</option><option value="75">75°C (THW, THWN, XHHW)</option><option value="60">60°C (TW, UF)</option></select></div>
+<div><label for="term">Terminal temperature rating</label><select id="term"><option value="75" selected>75°C (typical, NEMA B/C/D/E motors)</option><option value="60">60°C (use if unsure)</option></select></div>
+<div><label for="amb">Ambient temperature</label><select id="amb"><option value="30" selected>30°C (86°F) or below</option><option value="35">up to 35°C (95°F)</option><option value="40">up to 40°C (104°F)</option><option value="45">up to 45°C (113°F)</option><option value="50">up to 50°C (122°F)</option><option value="55">up to 55°C (131°F)</option><option value="60">up to 60°C (140°F)</option></select></div>
+<div><label for="bun">Current-carrying conductors in raceway</label><select id="bun"><option value="1" selected>1–3 (typical 3-wire motor circuit)</option><option value="0.8">4–6</option><option value="0.7">7–9</option><option value="0.5">10–20</option><option value="0.45">21–30</option></select></div>
+<div><label for="sf">Overload basis (motor nameplate)</label><select id="sf"><option value="125" selected>Service factor ≥ 1.15 or temp rise ≤ 40°C (125%)</option><option value="115">All other motors (115%)</option></select></div>
+<div class="full"><label for="vd">Max voltage drop target: <strong id="vdOut">3%</strong></label><input type="range" id="vd" min="1" max="5" step="0.5" value="3"><div class="ticks"><span>1%</span><span>3%</span><span>5%</span></div></div>
+<div class="full"><label for="np">Nameplate FLA (optional, used for overload only)</label><input type="number" id="np" min="0" step="any" inputmode="decimal" placeholder="e.g. 27.0" aria-describedby="npE"><div class="hint">Wire and breaker always use the NEC table FLA. Leave blank to base the overload on the table value.</div><div class="msg" id="npE" role="alert"></div></div>
+</div>
+<button type="submit" id="calcBtn">Calculate Motor Amps &amp; Wire Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<p class="fine">Estimates only. Not engineering, permit or inspection approval.</p>
+</form>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<div class="safety"><strong>Safety note:</strong> Results follow NEC (NFPA 70) Tables 430.248 and 430.250, Article 430 and Table 310.16 (values are consistent across the 2017, 2020 and 2023 editions). Local codes and amendments vary. This tool is an estimating aid, not engineering, permit or inspection approval. Have a licensed electrician verify the design and confirm it with your authority having jurisdiction.</div>
+
+<h2>How to Use This Motor Full Load Amps &amp; Wire Size Calculator</h2>
+<p>Pick the motor phase, supply voltage and horsepower. The calculator reads the full load amps (FLA) straight from the NEC motor tables. Then enter the one-way distance from panel to motor, the conductor material, insulation and terminal ratings, ambient temperature and the number of current-carrying conductors in the raceway. Move the slider to set your voltage drop target.</p>
+<p>The output shows table FLA, minimum conductor ampacity, the recommended wire size (upsized for voltage drop when needed), the equipment grounding conductor, maximum breaker and fuse sizes, overload relay setting, minimum disconnect rating and a table of wire sizes at other distances. Use the Copy button to paste the summary into your notes or work order.</p>
+
+<h2>Why This Matters</h2>
+<p>Motor circuits are not sized like ordinary lighting or receptacle circuits. A motor draws five to eight times its running current for a fraction of a second at start-up, so the breaker is allowed to be much larger than the wire it protects, while the wire itself must be sized from a standardized current rather than the number printed on the motor. Getting either wrong causes real problems: undersized wire overheats and drops voltage, and a motor starved of voltage runs hotter and fails early.</p>
+<p>Typical users include electricians pricing a job, facility managers adding a 10 HP compressor to a shop, farmers wiring a 5 HP well pump 300 feet from the panel, and HVAC technicians replacing a failed blower motor. A 5 HP, 230 V single-phase pump motor has a table FLA of 28 A, so the conductors need at least 35 A of ampacity. Run that 300 feet and the voltage-drop check pushes you from 10 AWG (about 8.8% drop) up to 4 AWG copper (about 2.2% drop), a difference that can add hundreds of dollars in copper. Running these numbers before you order material avoids expensive surprises and failed inspections.</p>
+
+<h2>How It's Calculated</h2>
+<p>Everything starts with the NEC table FLA. Article 430 requires the table value, not the nameplate, for sizing conductors and short-circuit protection (430.6(A)(1)). The remaining steps are:</p>
+<ul>
+<li><strong>Minimum conductor ampacity:</strong> <code>FLA × 1.25</code> for continuous-duty single motors (430.22).</li>
+<li><strong>Wire size:</strong> the smallest conductor in Table 310.16 where (a) the ampacity in the terminal-temperature column is at least the required ampacity (110.14(C)) and (b) the insulation-column ampacity multiplied by the ambient correction factor and the conductor-count adjustment factor (310.15(B)) is also at least the required ampacity.</li>
+<li><strong>Voltage drop:</strong> single-phase <code>VD = 2 × I × R × L ÷ 1000</code>; three-phase <code>VD = 1.732 × I × R × L ÷ 1000</code>, with R in ohms per 1,000 ft from NEC Chapter 9 Table 8 and I equal to FLA. The wire is upsized until the drop is within your target. This uses DC resistance, so very large conductors may show slightly more drop in practice.</li>
+<li><strong>Breaker and fuses (430.52, Table 430.52):</strong> inverse-time breaker 250% of FLA, dual-element fuse 175%, non-time-delay fuse 300%, instantaneous-trip breaker 800%. Each result is rounded up to the next standard size in 240.6(A), as the code permits. These are maximums; a smaller device is fine if it carries the starting current.</li>
+<li><strong>Overload (430.32):</strong> 125% of nameplate FLA (or 115%), with a maximum of 140% (or 130%) if the first setting will not start the load.</li>
+<li><strong>Disconnect (430.109):</strong> at least <code>FLA × 1.15</code>, rounded up.</li>
+<li><strong>Ground conductor:</strong> Table 250.122 by breaker size, increased proportionally by circular mil area when you upsize the circuit conductors for voltage drop (250.122(B)), but never larger than the circuit conductors.</li>
+</ul>
+
+<h2>Worked Example</h2>
+<p>A 10 HP, 230 V three-phase motor sits 150 ft from the panel. Wiring is copper THHN (90°C) in conduit with 75°C terminals, 30°C ambient, 3 current-carrying conductors and a 3% voltage drop target.</p>
+<ul>
+<li>Table 430.250 gives FLA = <strong>28 A</strong>.</li>
+<li>Minimum ampacity: 28 × 1.25 = <strong>35 A</strong>.</li>
+<li>The 75°C column for 10 AWG copper is 35 A, which meets the need. At 90°C with no derating, 40 A also passes. Wire by ampacity: <strong>10 AWG</strong>.</li>
+<li>Voltage drop for 10 AWG: 1.732 × 28 × 150 × 1.21 ÷ 1000 = 8.80 V, or 3.83% of 230 V. That exceeds 3%, so step up to 8 AWG: 1.732 × 28 × 150 × 0.764 ÷ 1000 = 5.56 V, or 2.42%. Recommended wire: <strong>8 AWG copper</strong>.</li>
+<li>Breaker: 28 × 2.5 = 70 A, a standard size, so the maximum inverse-time breaker is <strong>70 A</strong>.</li>
+<li>Ground: a 70 A device calls for 8 AWG. Proportional upsizing would give a larger wire, but the ground never needs to exceed the circuit conductors, so <strong>8 AWG</strong>.</li>
+<li>Disconnect: 28 × 1.15 = <strong>32.2 A</strong> minimum. Overload: with a nameplate of 27.0 A and a 1.15 service factor, 27.0 × 1.25 = <strong>33.75 A</strong>.</li>
+</ul>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Do not size wire from the nameplate.</strong> The nameplate FLA is for the overload relay. Conductors and short-circuit protection use the NEC table value.</li>
+<li><strong>Check terminal ratings.</strong> Using the 90°C column for the final ampacity on 60°C or 75°C terminals is a classic inspection failure. This tool limits the result to the terminal column. If you are unsure, choose 60°C.</li>
+<li><strong>Do not ignore long runs.</strong> Beyond about 100 ft the voltage-drop requirement, not ampacity, often sets the wire size. A motor at 90% of its rated voltage draws more current and runs hot.</li>
+<li><strong>Upsize the ground too.</strong> If you increase the phase conductors for voltage drop, the equipment grounding conductor must grow proportionally.</li>
+<li><strong>Mind the scope.</strong> The tables cover standard-speed induction motors. Multispeed, synchronous, wound-rotor, high-torque and VFD-fed motors follow different rules and often need nameplate current or inverter-duty cable.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How do I find the full load amps of a motor?</summary><p>For wire and breaker sizing, look up the horsepower and voltage in NEC Table 430.248 (single-phase) or 430.250 (three-phase). This calculator does that lookup for you. The nameplate FLA is used separately for overload protection.</p></details>
+<details><summary>Why is the table FLA different from my motor nameplate?</summary><p>The NEC tables list typical values for standard induction motors, while the nameplate shows the tested value for your specific motor. High-efficiency motors often have a nameplate FLA below the table value. The code still requires the table value for conductors and branch-circuit protection.</p></details>
+<details><summary>Why is the wire sized at 125% of FLA?</summary><p>Section 430.22 requires motor branch-circuit conductors to carry at least 125% of the motor's full load current. This margin covers heat from continuous running and normal voltage variation.</p></details>
+<details><summary>Can the breaker be larger than the wire ampacity?</summary><p>Yes, for motor circuits. Article 430 allows an inverse-time breaker up to 250% of FLA because the device must ride through starting current. Overload protection is provided by the motor's overload relay, not by the breaker.</p></details>
+<details><summary>What voltage drop is acceptable for a motor?</summary><p>The NEC gives 3% on a branch circuit and 5% total feeder plus branch as recommendations (informational notes), not mandatory rules. Many designers use 3% or less for motors so they start properly. Use the slider to test different targets.</p></details>
+<details><summary>Does this calculator cover VFD or multispeed motors?</summary><p>No. Variable-speed, multispeed, synchronous and wound-rotor motors use nameplate current and different Article 430 rules. For those, follow the drive or motor manufacturer's installation instructions and have a qualified person size the circuit.</p></details>
+
+<div class="sec">
+<h2 style="margin-top:0">Related Tools</h2>
+<ul>
+<li><a href="/subpanel-feeder-wire-size-calculator/">Subpanel Feeder Wire Size Calculator</a></li>
+<li><a href="/ev-charger-wire-breaker-size-calculator/">EV Charger Wire &amp; Breaker Size Calculator</a></li>
+<li><a href="/wind-load-calculator/">Wind Load Calculator (ASCE 7 Wind Pressure)</a></li>
+<li><a href="/transformer-size-calculator/">Transformer Size Calculator (kVA, Amps &amp; Fuse/Breaker)</a></li>
+<li><a href="/wire-fence-calculator/">Wire Fence Calculator</a></li>
+<li><a href="/three-phase-power-calculator/">Three Phase Power Calculator (Amps, kW &amp; kVA)</a></li>
+</ul>
+</div>
+</main>
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/motor-full-load-amps-wire-size-calculator/">Toolwick</a></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const HPS={1:['1/6','1/4','1/3','1/2','3/4','1','1.5','2','3','5','7.5','10'],3:['1/2','3/4','1','1.5','2','3','5','7.5','10','15','20','25','30','40','50','60','75','100','125','150','200']};
+const VOLTS={1:[115,200,208,230],3:[200,208,230,460,575]};
+const VL={115:'115 V (110–120 V)',230:'230 V (220–240 V)',460:'460 V (440–480 V)',575:'575 V (550–600 V)'};
+const FLA={1:[[4.4,2.5,2.4,2.2],[5.8,3.3,3.2,2.9],[7.2,4.1,4,3.6],[9.8,5.6,5.4,4.9],[13.8,7.9,7.6,6.9],[16,9.2,8.8,8],[20,11.5,11,10],[24,13.8,13.2,12],[34,19.6,18.7,17],[56,32.2,30.8,28],[80,46,44,40],[100,57.5,55,50]],
+3:[[2.5,2.4,2.2,1.1,.9],[3.7,3.5,3.2,1.6,1.3],[4.8,4.6,4.2,2.1,1.7],[6.9,6.6,6,3,2.4],[7.8,7.5,6.8,3.4,2.7],[11,10.6,9.6,4.8,3.9],[17.5,16.7,15.2,7.6,6.1],[25.3,24.2,22,11,9],[32.2,30.8,28,14,11],[48.3,46.2,42,21,17],[62.1,59.4,54,27,22],[78.2,74.8,68,34,27],[92,88,80,40,32],[119.6,114.4,104,52,41],[149.5,143,130,65,52],[177.1,169.4,154,77,62],[220.3,210.7,192,96,77],[285,273,248,124,99],[358.8,343.2,312,156,125],[414,396,360,180,144],[552,528,480,240,192]]};
+// name,cu60,cu75,cu90,al60,al75,al90,Rcu,Ral,cmil
+const W=[['14',15,20,25,0,0,0,3.07,0,4110],['12',20,25,30,15,20,25,1.93,3.18,6530],['10',30,35,40,25,30,35,1.21,2,10380],['8',40,50,55,30,40,45,.764,1.26,16510],['6',55,65,75,40,50,55,.491,.808,26240],['4',70,85,95,55,65,75,.308,.508,41740],['3',85,100,115,65,75,85,.245,.403,52620],['2',95,115,130,75,90,100,.194,.319,66360],['1',110,130,145,85,100,115,.154,.253,83690],['1/0',125,150,170,100,120,135,.122,.201,105600],['2/0',145,175,195,115,135,150,.0967,.159,133100],['3/0',165,200,225,130,155,175,.0766,.126,167800],['4/0',195,230,260,150,180,205,.0608,.1,211600],['250',215,255,290,170,205,230,.0515,.0847,250000],['300',240,285,320,195,230,260,.0429,.0707,300000],['350',260,310,350,210,250,280,.0367,.0605,350000],['400',280,335,380,225,270,305,.0321,.0529,400000],['500',320,380,430,260,310,350,.0258,.0424,500000],['600',350,420,475,285,340,385,.0214,.0353,600000],['700',385,460,520,315,375,425,.0184,.0303,700000],['750',400,475,535,320,385,435,.0171,.0282,750000],['800',410,490,555,330,395,445,.0161,.0265,800000],['900',435,520,585,355,425,480,.0143,.0235,900000],['1000',455,545,615,375,445,500,.0129,.0212,1000000]];
+const TF={30:[1,1,1],35:[.91,.94,.96],40:[.82,.88,.91],45:[.71,.82,.87],50:[.58,.75,.82],55:[.41,.67,.76],60:[0,.58,.71]};
+const STD=[15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400,450,500,600,700,800,1000,1200,1600,2000,2500,3000,4000,5000,6000];
+const FUSE=[1,3,6,10].concat(STD);
+const EG=[[15,'14','12'],[20,'12','10'],[60,'10','8'],[100,'8','6'],[200,'6','4'],[300,'4','2'],[400,'3','1'],[500,'2','1/0'],[600,'1','2/0'],[800,'1/0','3/0'],[1000,'2/0','4/0'],[1200,'3/0','250'],[1600,'4/0','350'],[2000,'250','400']];
+const up=(x,l)=>{for(const s of l)if(s>=x-1e-9)return s;return Math.ceil(x)};
+const fmt=(n,a,b)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:a,maximumFractionDigits:b===undefined?a:b});
+const fa=n=>fmt(n,0,2);
+const ceil1=x=>Math.ceil(x*10-1e-9)/10;
+let lastText='';
+
+function fillSel(){
+ const p=$('phase').value,vs=$('volt'),hs=$('hp'),prevV=vs.value,prevH=hs.value;
+ vs.innerHTML=VOLTS[p].map(v=>'<option value="'+v+'">'+(VL[v]||v+' V')+'</option>').join('');
+ hs.innerHTML=HPS[p].map(h=>'<option value="'+h+'">'+h+' HP</option>').join('');
+ if(VOLTS[p].indexOf(+prevV)>-1)vs.value=prevV;
+ if(HPS[p].indexOf(prevH)>-1)hs.value=prevH;
+}
+$('phase').addEventListener('change',fillSel);
+$('vd').addEventListener('input',()=>{$('vdOut').textContent=$('vd').value+'%'});
+$('yr').textContent=new Date().getFullYear();
+fillSel();$('volt').value='230';$('hp').value='10';
+
+function setErr(id,m){const e=$(id+'E');e.textContent=m;$(id).parentNode.classList.add('err');$(id).setAttribute('aria-invalid','true')}
+function clrErr(){['len','np'].forEach(i=>{$(i+'E').textContent='';$(i).removeAttribute('aria-invalid')});document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'))}
+function svgSet(o){$('svgBrk').textContent=o.brk;$('svgWire').textContent=o.wire;$('svgLen').textContent=o.len;$('svgVd').textContent=o.vd;$('svgHp').textContent=o.hp;$('svgFla').textContent=o.fla;$('svgV').textContent=o.v}
+const svgReset=()=>svgSet({brk:'— A',wire:'Wire: —',len:'Length: —',vd:'Voltage drop: —',hp:'— HP',fla:'FLA — A',v:'— V'});
+
+function calc(){
+ clrErr();
+ const ph=+$('phase').value,V=+$('volt').value,hpv=$('hp').value;
+ const vi=VOLTS[ph].indexOf(V),hi=HPS[ph].indexOf(hpv);
+ let ok=true,Lraw=$('len').value.trim(),unit=$('unit').value,L=Number(Lraw),Lft=0;
+ if(Lraw===''||!isFinite(L)||L<=0){setErr('len','Enter a one-way distance greater than 0.');ok=false}
+ else{Lft=unit==='m'?L*3.28084:L;if(Lft>5000){setErr('len','Distances over 5,000 ft (1,524 m) are outside this tool\'s range.');ok=false}}
+ const npRaw=$('np').value.trim();let np=null;
+ if(npRaw!==''){np=Number(npRaw);if(!isFinite(np)||np<=0||np>2000){setErr('np','Enter a nameplate current between 0.1 and 2,000 A, or leave blank.');ok=false}}
+ if(vi<0||hi<0){ok=false}
+ if(!ok){$('results').innerHTML='';svgReset();const b=document.querySelector('.err input');if(b)b.focus();return}
+ const fla=FLA[ph][hi][vi];
+ const mat=$('mat').value,ins=+$('ins').value,term=+$('term').value,amb=+$('amb').value,bun=+$('bun').value;
+ const ci=t=>t===60?0:t===75?1:2;
+ const tf=TF[amb][ci(ins)],base=mat==='cu'?1:4,insCol=base+ci(ins),tCol=base+ci(Math.min(ins,term));
+ const target=+$('vd').value,start=mat==='cu'?0:1;
+ const req=fla*1.25;
+ const wn=i=>W[i][0]+(i<13?' AWG':' kcmil')+(mat==='cu'?' Cu':' Al');
+ const R=i=>W[i][mat==='cu'?7:8];
+ const vdv=(i,lf)=>(ph===3?1.7320508:2)*fla*R(i)*lf/1000;
+ let bi=-1;
+ for(let i=start;i<W.length;i++){if(W[i][tCol]>=req-1e-9&&W[i][insCol]*tf*bun>=req-1e-9){bi=i;break}}
+ const fit=(b,lf)=>{let f=b;while(vdv(f,lf)/V*100>target&&f<W.length-1)f++;return f};
+ const rows=[],warns=[];
+ const r=(a,b)=>rows.push('<tr><td>'+a+'</td><td class="r">'+b+'</td></tr>');
+ const bk=up(fla*2.5,STD);
+ let fi=-1,vv=0,vp=0,egc='—';
+ r('Motor FLA (NEC Table '+(ph===3?'430.250':'430.248')+')',fa(fla)+' A');
+ r('Minimum conductor ampacity (125% × FLA)',fmt(req,2)+' A');
+ if(bi<0){
+  warns.push('No single conductor up to 1,000 kcmil meets the ampacity requirement under these conditions. Use parallel conductors (NEC 310.10(G)) designed by a qualified engineer, or change insulation, terminal rating or conductor count.');
+  r('Wire by ampacity','Exceeds single-conductor table');
+ }else{
+  fi=fit(bi,Lft);vv=vdv(fi,Lft);vp=vv/V*100;
+  const derAmp=W[bi][insCol]*tf*bun;
+  r('Wire by ampacity (with derating)',wn(bi)+'<br><span class="note">'+fa(W[bi][tCol])+' A at terminal limit; '+fmt(derAmp,1)+' A after correction</span>');
+  r('Recommended wire (incl. voltage drop)','<strong>'+wn(fi)+'</strong>');
+  r('Voltage drop at full load, '+fmt(L,0,2)+' '+unit,fmt(vv,2)+' V ('+fmt(vp,2)+'%)');
+  if(vp>target+1e-9)warns.push('Even 1,000 kcmil exceeds your '+target+'% voltage drop target at this distance. Consider parallel conductors, a higher voltage or a closer supply.');
+  const row=EG.find(x=>x[0]>=bk);
+  if(row){let ei=W.findIndex(w=>w[0]===row[mat==='cu'?1:2]);
+   if(fi>bi){const t=W[ei][9]*W[fi][9]/W[bi][9];let j=ei;while(j<W.length-1&&W[j][9]<t-1e-6)j++;ei=j}
+   ei=Math.min(ei,fi);
+   egc=W[ei][0]+(ei<13?' AWG':' kcmil')+(mat==='cu'?' Cu':' Al');
+  }else egc='See NEC Table 250.122';
+  r('Equipment grounding conductor (Table 250.122)',egc);
+ }
+ r('Max inverse-time breaker (250% → next standard)','<strong>'+fmt(bk,0)+' A</strong>');
+ const nb=np||fla,sfp=+$('sf').value,ovl=nb*sfp/100,ovm=nb*(sfp===125?1.4:1.3);
+ r('Overload setting ('+sfp+'% of '+(np?'nameplate':'table')+' FLA)',fmt(ovl,2)+' A');
+ r('Overload absolute maximum ('+(sfp===125?'140':'130')+'%)',fmt(ovm,2)+' A');
+ r('Minimum disconnect rating (115% × FLA)',fmt(ceil1(fla*1.15),1)+' A or '+hpv+' HP rated');
+ if(!np)warns.push('No nameplate FLA entered, so the overload setting uses the table FLA. Replace it with the value on your motor nameplate.');
+ if(tf<1||bun<1)warns.push('Derating applied: ambient factor '+tf+' and conductor-count factor '+bun+'.');
+ if(tf===0)warns.push('This insulation rating cannot be used at the selected ambient temperature.');
+ const dv=[['Inverse-time circuit breaker',250,STD],['Dual-element (time-delay) fuse',175,FUSE],['Non-time-delay fuse',300,FUSE],['Instantaneous-trip breaker (MCP)',800,null]];
+ const drows=dv.map(d=>{const c=fla*d[1]/100;return '<tr><td>'+d[0]+'</td><td class="r">'+d[1]+'%</td><td class="r">'+fmt(c,2)+'</td><td class="r">'+(d[2]?fmt(up(c,d[2]),0)+' A':'≤ '+fmt(c,1)+' A (adjustable)')+'</td></tr>'}).join('');
+ let dist='';
+ if(bi>=0){
+  const ls=unit==='m'?[10,25,50,100,150,200]:[25,50,100,150,200,300,500];
+  dist='<h3>Wire size by distance (target '+target+'% drop)</h3><div class="tw" tabindex="0" role="region" aria-label="Wire size by distance table"><table><thead><tr><th>One-way distance</th><th>Wire</th><th class="r">Drop</th></tr></thead><tbody>'+ls.map(x=>{const lf=unit==='m'?x*3.28084:x,f=fit(bi,lf);return '<tr><td>'+fmt(x,0)+' '+unit+'</td><td>'+wn(f)+'</td><td class="r">'+fmt(vdv(f,lf)/V*100,2)+'%</td></tr>'}).join('')+'</tbody></table></div>';
+ }
+ const hero='<div class="hero"><div class="stat"><span class="lbl">Motor full load amps</span><span class="big">'+fa(fla)+' A</span></div><div class="stat"><span class="lbl">Recommended wire</span><span class="big">'+(bi<0?'Parallel sets':wn(fi))+'</span></div></div>';
+ const html='<div class="res">'+hero+warns.map(w=>'<div class="warn">'+w+'</div>').join('')+
+ '<div class="tw" tabindex="0" role="region" aria-label="Results table"><table><thead><tr><th>Item</th><th class="r">Result</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'+
+ '<h3>Short-circuit protection options (NEC 430.52)</h3><div class="tw" tabindex="0" role="region" aria-label="Protection options table"><table><thead><tr><th>Device</th><th class="r">% FLA</th><th class="r">Calc. amps</th><th class="r">Max size</th></tr></thead><tbody>'+drows+'</tbody></table></div>'+
+ '<p class="note">Breaker and fuse sizes are maximums rounded up to the next standard rating (NEC 430.52(C)(1) Exception 1). A smaller device is acceptable if it carries starting current. Verify the design with a licensed electrician and your local authority; local codes vary.</p>'+dist+
+ '<button type="button" class="copy" id="copyBtn">Copy results</button></div>';
+ lastText='Motor circuit: '+hpv+' HP, '+V+' V, '+(ph===3?'three':'single')+'-phase\nTable FLA: '+fa(fla)+' A\nMin conductor ampacity (125%): '+fmt(req,2)+' A\n'+(bi<0?'Wire: exceeds single-conductor table, use parallel sets':'Wire: '+wn(fi)+' ('+fmt(L,0,2)+' '+unit+', '+fmt(vp,2)+'% drop)\nGround: '+egc)+'\nMax inverse-time breaker: '+bk+' A\nOverload setting: '+fmt(ovl,2)+' A (max '+fmt(ovm,2)+' A)\nMin disconnect: '+fmt(ceil1(fla*1.15),1)+' A\nBased on NEC 430.248/430.250, 430.22, 430.52, 310.16. Verify with a licensed electrician; local codes vary.';
+ requestAnimationFrame(()=>{
+  $('results').innerHTML=html;
+  svgSet({brk:fmt(bk,0)+' A',wire:'Wire: '+(bi<0?'parallel sets':wn(fi)),len:'Length: '+fmt(L,0,2)+' '+unit,vd:bi<0?'Voltage drop: —':'Voltage drop: '+fmt(vp,2)+'%',hp:hpv+' HP',fla:'FLA '+fa(fla)+' A',v:V+' V '+(ph===3?'3-ph':'1-ph')});
+ });
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();calc()});
+$('results').addEventListener('click',e=>{
+ if(e.target.id!=='copyBtn')return;
+ const b=e.target,done=()=>{b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy results'},2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,()=>{})}
+ else{const t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(t)}
+});
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
