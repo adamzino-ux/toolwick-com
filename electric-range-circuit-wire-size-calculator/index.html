@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free Electric Range Circuit &amp; Wire Size Calculator | Toolwick</title>
+<meta name="description" content="Free electric range wire size calculator: find the right breaker, wire gauge, neutral and ground for your range using NEC 220.55 and voltage drop.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://toolwick.com/electric-range-circuit-wire-size-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Electric Range Circuit & Wire Size Calculator", "url": "https://toolwick.com/electric-range-circuit-wire-size-calculator/", "description": "Free electric range wire size calculator: find the right breaker, wire gauge, neutral and ground for your range using NEC 220.55 and voltage drop.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Electric Range Circuit & Wire Size Calculator", "item": "https://toolwick.com/electric-range-circuit-wire-size-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size wire do I need for an electric range?", "acceptedAnswer": {"@type": "Answer", "text": "Most ranges use a 40 A or 50 A circuit. With copper NM-B cable (60°C column), that means 8 AWG for 40 A and 6 AWG for 50 A. With THHN in conduit and 75°C terminals, 8 AWG copper can also carry 50 A."}}, {"@type": "Question", "name": "Can I use a 40 amp breaker for a 50 amp range?", "acceptedAnswer": {"@type": "Answer", "text": "The NEC demand calculation often allows 40 A for ranges up to 12 kW. However, the manufacturer's installation instructions may require 50 A, and you must follow them. When in doubt, enter the manual's value in the optional field and let the tool size to it."}}, {"@type": "Question", "name": "Do I need a 3-wire or 4-wire cable for an electric range?", "acceptedAnswer": {"@type": "Answer", "text": "New installations require 4 conductors: two hots, a neutral and an equipment ground. Older 3-wire circuits that combine neutral and ground were allowed in existing homes but are not allowed for new circuits."}}, {"@type": "Question", "name": "Can I use aluminum wire for an electric range?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the terminals are listed for aluminum. Aluminum carries less current per gauge, so you usually go up one or two sizes, for example 6 AWG aluminum for 40 A in the 60°C column. Voltage drop is also larger, so long runs may need a bigger gauge."}}, {"@type": "Question", "name": "Does a 208 V supply change the wire size?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The same kW at a lower voltage draws more current, so the breaker and wire can be one size larger than at 240 V. This calculator uses the same kW at 208 V, which is the conservative assumption."}}, {"@type": "Question", "name": "How far can I run range wire before voltage drop matters?", "acceptedAnswer": {"@type": "Answer", "text": "On a 40 A circuit with 8 AWG copper, a run of 35 ft loses under 1%. Past roughly 100 ft the drop approaches the 3% recommendation and you may need to size up. The calculator checks this automatically."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:#1a1a2e;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #e0e0e0;padding:.9rem 0}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.75rem;line-height:1.25;margin:2rem 0 .75rem}
+h2{font-size:1.3rem;margin:2rem 0 .75rem;line-height:1.3}
+h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
+p{margin:0 0 1rem}
+a{color:#0077b6;text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:1.5rem}
+.diagram svg{display:block;width:100%;height:auto;max-width:480px;margin:0 auto}
+.diagram text{font-family:inherit}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;background:#fff;color:#1a1a2e}
+input:focus,select:focus{outline:2px solid #0077b6;outline-offset:1px;border-color:#0077b6}
+input.err{border-color:#e74c3c}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;min-height:44px}
+.field{margin-bottom:1.25rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.inline{display:flex;gap:.5rem}
+.inline select{width:92px;flex:none}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666;margin-top:-.25rem}
+.msg{color:#c0392b;font-size:.85rem;margin-top:.35rem;min-height:0}
+.hint{font-size:.8rem;color:#666;margin-top:.35rem}
+button{min-height:44px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+button:hover{background:#006299}
+#calcBtn{width:100%}
+#results{margin-top:1.5rem}
+.res-in{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.res-in{animation:none}}
+.keys{display:flex;gap:1rem;margin-bottom:1rem}
+.key{flex:1;background:#f8f9fa;border-radius:8px;padding:1rem;text-align:center}
+.kl{display:block;font-size:.85rem;color:#444;font-weight:500}
+.kv{display:block;font-size:2rem;font-weight:800;color:#0077b6;line-height:1.2;margin:.25rem 0}
+.ks{display:block;font-size:.8rem;color:#666}
+.tw{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+th.n,td.n{text-align:right}
+tr.sel td{font-weight:700}
+.note{background:#f8f9fa;border-left:4px solid #0077b6;padding:.85rem 1rem;font-size:.9rem;margin:1rem 0;border-radius:0 6px 6px 0}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;padding:8px 16px;min-height:44px;font-size:.9rem}
+.copy:hover{background:#eef7fb}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e0e0e0;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding:.6rem 0}
+details p{margin:0 0 1rem}
+.rel{list-style:none;padding:0;margin:0}
+.rel li{border-bottom:1px solid #eee}
+.rel a{display:block;padding:.7rem 0;min-height:44px}
+footer{border-top:1px solid #e0e0e0;margin-top:3rem;padding:1.5rem 0;font-size:.9rem;color:#666}
+footer a{color:#0077b6;margin-right:.75rem;display:inline-block;min-height:44px;line-height:44px}
+@media(max-width:640px){
+.row{grid-template-columns:1fr}
+.keys{flex-direction:column}
+.card{padding:1.25rem}
+h1{font-size:1.5rem}
+button{width:100%}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/electric-range-circuit-wire-size-calculator/">
+<meta property="og:title" content="Electric Range Circuit &amp; Wire Size Calculator">
+<meta property="og:description" content="Free electric range wire size calculator: find the right breaker, wire gauge, neutral and ground for your range using NEC 220.55 and voltage drop.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<div class="wrap">
+<h1>Electric Range Circuit & Wire Size Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p>Find the correct electric range wire size, breaker, neutral and ground for your kitchen in seconds. Enter the range's kW rating and the distance from the panel. The result follows NEC demand rules and includes a voltage-drop check.</p>
+
+<div class="card">
+<div class="diagram">
+<svg viewBox="0 0 480 250" role="img" aria-labelledby="dT dD">
+<title id="dT">Electric range branch circuit diagram</title>
+<desc id="dD">A panel breaker connected by a branch circuit to an electric range, with the one-way run length dimensioned below.</desc>
+<text x="60" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a2e">PANEL</text>
+<rect x="10" y="30" width="100" height="160" rx="4" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<rect x="30" y="75" width="60" height="50" rx="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text id="s-brk" x="60" y="106" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a2e">— A</text>
+<text x="60" y="150" text-anchor="middle" font-size="12" fill="#1a1a2e">2-pole breaker</text>
+<line x1="110" y1="100" x2="370" y2="100" stroke="#0077b6" stroke-width="4"/>
+<path d="M225 112l10-24M237 112l10-24M249 112l10-24" stroke="#0077b6" stroke-width="2" fill="none"/>
+<text id="s-wire" x="240" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">— wire</text>
+<text id="s-vd" x="240" y="135" text-anchor="middle" font-size="13" fill="#1a1a2e">voltage drop —</text>
+<text x="420" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a2e">RANGE</text>
+<rect x="370" y="30" width="100" height="160" rx="4" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<g fill="none" stroke="#0077b6" stroke-width="1.5"><circle cx="395" cy="55" r="11"/><circle cx="445" cy="55" r="11"/><circle cx="395" cy="83" r="11"/><circle cx="445" cy="83" r="11"/><rect x="388" y="112" width="64" height="58" rx="4"/></g>
+<text id="s-kw" x="420" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">— kW</text>
+<g stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5 4"><line x1="110" y1="190" x2="110" y2="224"/><line x1="370" y1="190" x2="370" y2="224"/></g>
+<line x1="118" y1="215" x2="362" y2="215" stroke="#0077b6" stroke-width="1.5"/>
+<polygon points="110,215 121,210 121,220" fill="#0077b6"/><polygon points="370,215 359,210 359,220" fill="#0077b6"/>
+<text id="s-len" x="240" y="240" text-anchor="middle" font-size="14" fill="#1a1a2e">— one-way</text>
+</svg>
+</div>
+
+<div class="field">
+<label for="type">Appliance type</label>
+<select id="type">
+<option value="range" selected>Range, or cooktop + wall oven(s) on one circuit</option>
+<option value="single">Single wall oven or single cooktop on its own circuit</option>
+</select>
+</div>
+
+<div class="field">
+<label for="kw">Nameplate rating (kW)</label>
+<input id="kw" type="number" inputmode="decimal" step="0.01" value="12" aria-describedby="e-kw">
+<div class="msg" id="e-kw"></div>
+<label for="kwR" style="margin-top:.5rem">Quick-adjust rating</label>
+<input id="kwR" type="range" min="1.75" max="27" step="0.25" value="12">
+<div class="ticks" aria-hidden="true"><span>1.75 kW</span><span>14 kW</span><span>27 kW</span></div>
+<div class="hint">Find it on the data plate (often behind the storage drawer). For cooktop + oven combinations, add the nameplate ratings together.</div>
+</div>
+
+<div class="row">
+<div class="field">
+<label for="volt">Supply voltage</label>
+<select id="volt"><option value="240" selected>240 V (120/240 V residential)</option><option value="208">208 V (120/208 V)</option></select>
+</div>
+<div class="field">
+<label for="mat">Conductor material</label>
+<select id="mat"><option value="cu" selected>Copper</option><option value="al">Aluminum / copper-clad aluminum</option></select>
+</div>
+</div>
+
+<div class="field">
+<label for="temp">Ampacity column (temperature rating)</label>
+<select id="temp">
+<option value="60" selected>60°C — NM-B cable or unmarked terminals (conservative)</option>
+<option value="75">75°C — THHN/THWN in conduit, 75°C-rated terminals</option>
+</select>
+</div>
+
+<div class="row">
+<div class="field">
+<label for="len">One-way distance, panel to range</label>
+<div class="inline">
+<input id="len" type="number" inputmode="decimal" step="any" value="35" aria-describedby="e-len">
+<select id="unit" aria-label="Distance unit"><option value="ft" selected>feet</option><option value="m">meters</option></select>
+</div>
+<div class="msg" id="e-len"></div>
+</div>
+<div class="field">
+<label for="vd">Maximum voltage drop</label>
+<select id="vd"><option value="2">2%</option><option value="3" selected>3% (NEC-recommended)</option><option value="5">5%</option></select>
+</div>
+</div>
+
+<div class="field">
+<label for="mfr">Manufacturer's required breaker, if listed (A) — optional</label>
+<input id="mfr" type="number" inputmode="numeric" step="1" placeholder="e.g. 50" aria-describedby="e-mfr">
+<div class="msg" id="e-mfr"></div>
+<div class="hint">If the installation manual calls for a larger breaker than the code minimum, enter it. The result never goes below it.</div>
+</div>
+
+<button id="calcBtn" type="button">Calculate Circuit & Wire Size</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/electric-range-circuit-wire-size-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Electric Range Circuit &amp;amp; Wire Size Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/electric-range-circuit-wire-size-calculator/&quot;&gt;Electric Range Circuit &amp;amp; Wire Size Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/electric-range-circuit-wire-size-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<h2>How to Use This Electric Range Circuit & Wire Size Calculator</h2>
+<p>Enter the nameplate rating of your range in kilowatts, pick your supply voltage, conductor material and ampacity column, then enter the one-way distance from the panel. The calculator returns the breaker size, the smallest wire that carries the load, the wire size after a voltage-drop check, the smallest permitted neutral, the equipment grounding conductor and a typical receptacle. Use the optional manufacturer field so the answer never falls below what the installation manual requires.</p>
+
+<h2>Why This Matters</h2>
+<p>An electric range is one of the largest loads in a home. A 12 kW range can draw 50 amps at 240 volts when every element and the oven are on, which is more than most dryers or water heaters. Wire that is too small heats up inside walls, degrades its insulation over years, and is a real fire risk. Wire that is slightly oversized costs only a few dollars more per foot.</p>
+<p>People look up electric range wire size in a handful of situations. The most common is swapping a gas range for electric, where the kitchen only has a 120 V outlet and a new 240 V circuit has to be run. Others are moving a range to an island 40 feet from the panel, adding a cooktop and double wall oven to one circuit, or pricing copper before a remodel. The difference between 8 AWG and 6 AWG copper is noticeable on a long run, so knowing which gauge the code actually requires saves money without cutting safety.</p>
+<p>Electricians and inspectors use the same logic: a demand load, a breaker, a conductor that matches it, and a check on voltage drop for long runs.</p>
+
+<h2>How It's Calculated</h2>
+<p>This tool follows the 2020/2023 National Electrical Code (NEC). Local amendments vary, so always confirm with your jurisdiction.</p>
+<ol>
+<li><strong>Demand load (NEC Table 220.55).</strong> For one range under 8.75 kW the load is 80% of nameplate. From 8.75 to 12 kW it is 8 kW. Above 12 kW, up to 27 kW, it is 8 kW plus 5% for each kW over 12. This tool rounds any fraction of a kW up, which is the conservative side. A single wall oven or cooktop on its own circuit uses its full nameplate rating.</li>
+<li><strong>Demand current.</strong> I = (demand kW × 1,000) ÷ volts.</li>
+<li><strong>Minimum circuit rating (NEC 210.19(A)(3)).</strong> It must be at least the demand current, and at least 40 A for a range rated 8.75 kW or more. Any manufacturer value you enter is also applied.</li>
+<li><strong>Breaker.</strong> The next standard size up (NEC 240.6(A)): 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90 or 100 A.</li>
+<li><strong>Wire ampacity (NEC 310.16).</strong> The wire must carry at least the breaker rating in the column you chose. Small conductors are capped by NEC 240.4(D): 14 AWG copper at 15 A, 12 AWG at 20 A, 10 AWG at 30 A, and 12 AWG and 10 AWG aluminum at 15 A and 25 A.</li>
+<li><strong>Voltage drop.</strong> VD = 2 × K × I × L ÷ CM, where K is 12.9 (copper) or 21.2 (aluminum), I is the demand current, L is the one-way length in feet and CM is the wire's circular mils. If the drop exceeds your limit, the wire is upsized until it passes.</li>
+<li><strong>Neutral and ground.</strong> For a range of 8.75 kW or more the neutral may be reduced to 70% of the circuit rating, but not below 10 AWG (210.19(A)(3) Ex. 2). The equipment grounding conductor comes from Table 250.122 and is increased proportionally if the hot wires are upsized (250.122(B)).</li>
+</ol>
+<div class="note">Rounding always goes to the larger breaker and the larger wire. Results are an estimate, not engineering, permit or inspection approval. Ambient temperature above 86°F (30°C), conduit fill and bundled cables can require further derating that this tool does not model.</div>
+
+<h2>Worked Example</h2>
+<p>A homeowner is installing a 12 kW range 35 ft from the panel, using copper NM-B cable (60°C column) on a 240 V supply with a 3% drop limit. These are the calculator's default inputs.</p>
+<ol>
+<li>Demand load: a 12 kW range falls in the 8.75–12 kW band, so the demand is 8 kW.</li>
+<li>Demand current: 8,000 ÷ 240 = 33.3 A.</li>
+<li>Minimum circuit: 33.3 A, but a range of 8.75 kW or more needs at least 40 A, so 40 A.</li>
+<li>Breaker: 40 A, 2-pole.</li>
+<li>Wire: 8 AWG copper carries 40 A in the 60°C column, so 8 AWG meets the ampacity requirement.</li>
+<li>Voltage drop: 2 × 12.9 × 33.3 × 35 ÷ 16,510 = 1.82 V, or 0.76% of 240 V. That is under 3%, so 8 AWG stays.</li>
+<li>Neutral: 70% of 40 A is 28 A, so 10 AWG is the smallest permitted (30 A). Most installers use full-size 8/3 cable with ground anyway. The equipment ground is 10 AWG copper.</li>
+</ol>
+<p>If this range's manual calls for a 50 A breaker, enter 50 in the optional field. The tool then selects a 50 A breaker and 6 AWG copper (55 A at 60°C).</p>
+
+<h2>Tips & Common Mistakes</h2>
+<ul>
+<li><strong>Don't use 10 AWG for a range circuit.</strong> It is limited to 30 A, which is too small for nearly every modern range.</li>
+<li><strong>NM-B cable uses the 60°C column</strong> even though its insulation is rated 90°C. That is why 50 A on NM-B needs 6 AWG copper, not 8 AWG.</li>
+<li><strong>Read the manual.</strong> Manufacturers' instructions are part of the listing. If they call for 50 A, use 50 A, even if the demand-load math allows 40 A.</li>
+<li><strong>Run four wires.</strong> New range circuits need two hots, a neutral and a separate ground (a 4-wire circuit and NEMA 14-50 or 14-30 style receptacle). Old 3-wire runs are not permitted for new work.</li>
+<li><strong>Measure the real route.</strong> Distance means the wire path through studs, joists and up and down walls, not a straight line to the panel. Add 10–15% to your tape measurement.</li>
+<li><strong>Aluminum needs larger gauges</strong> and antioxidant compound on terminations. Use only fittings listed for aluminum.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What size wire do I need for an electric range?</summary><p>Most ranges use a 40 A or 50 A circuit. With copper NM-B cable (60°C column), that means 8 AWG for 40 A and 6 AWG for 50 A. With THHN in conduit and 75°C terminals, 8 AWG copper can also carry 50 A.</p></details>
+<details><summary>Can I use a 40 amp breaker for a 50 amp range?</summary><p>The NEC demand calculation often allows 40 A for ranges up to 12 kW. However, the manufacturer's installation instructions may require 50 A, and you must follow them. When in doubt, enter the manual's value in the optional field and let the tool size to it.</p></details>
+<details><summary>Do I need a 3-wire or 4-wire cable for an electric range?</summary><p>New installations require 4 conductors: two hots, a neutral and an equipment ground. Older 3-wire circuits that combine neutral and ground were allowed in existing homes but are not allowed for new circuits.</p></details>
+<details><summary>Can I use aluminum wire for an electric range?</summary><p>Yes, if the terminals are listed for aluminum. Aluminum carries less current per gauge, so you usually go up one or two sizes, for example 6 AWG aluminum for 40 A in the 60°C column. Voltage drop is also larger, so long runs may need a bigger gauge.</p></details>
+<details><summary>Does a 208 V supply change the wire size?</summary><p>Yes. The same kW at a lower voltage draws more current, so the breaker and wire can be one size larger than at 240 V. This calculator uses the same kW at 208 V, which is the conservative assumption.</p></details>
+<details><summary>How far can I run range wire before voltage drop matters?</summary><p>On a 40 A circuit with 8 AWG copper, a run of 35 ft loses under 1%. Past roughly 100 ft the drop approaches the 3% recommendation and you may need to size up. The calculator checks this automatically.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/motor-full-load-amps-wire-size-calculator/">Motor Full Load Amps & Wire Size Calculator</a></li>
+<li><a href="/outlets-per-circuit-calculator/">Outlets Per Circuit Calculator</a></li>
+<li><a href="/subpanel-feeder-wire-size-calculator/">Subpanel Feeder Wire Size Calculator</a></li>
+<li><a href="/ev-charger-wire-breaker-size-calculator/">EV Charger Wire & Breaker Size Calculator</a></li>
+<li><a href="/wire-fence-calculator/">Wire Fence Calculator</a></li>
+<li><a href="/range-hood-cfm-calculator/">Range Hood CFM Calculator</a></li>
+</ul>
+
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer>
+<p><a href="/about/">About</a> | <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> | <a href="/contact/">Contact</a></p>
+<p>© <span id="yr">2025</span> toolwick.com. Estimates only; local codes vary. Have a licensed electrician verify the installation.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+// name, circular mils, Cu60, Cu75, Al60, Al75 (NEC 310.16)
+var S=[['14',4110,15,20,null,null],['12',6530,20,25,15,20],['10',10380,30,35,25,30],['8',16510,40,50,30,40],['6',26240,55,65,40,50],['4',41740,70,85,55,65],['3',52620,85,100,65,75],['2',66360,95,115,75,90],['1',83690,110,130,85,100],['1/0',105600,125,150,100,120],['2/0',133100,145,175,115,135],['3/0',167800,165,200,130,155],['4/0',211600,195,230,150,180]];
+var CAP={cu:{'14':15,'12':20,'10':30},al:{'12':15,'10':25}};
+var BRK=[15,20,25,30,35,40,45,50,60,70,80,90,100];
+var K={cu:12.9,al:21.2};
+var mat='cu',temp='60',last='';
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fv(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})}
+function amp(i){var s=S[i],b=s[2+(mat==='al'?2:0)+(temp==='75'?1:0)];if(b==null)return 0;var c=CAP[mat][s[0]];return c?Math.min(b,c):b}
+function nm(i){return S[i][0]+' AWG '+(mat==='cu'?'Cu':'Al')}
+function idx(n){for(var i=0;i<S.length;i++)if(S[i][0]===n)return i;return -1}
+function err(id,m){$(id).classList.add('err');$(id).setAttribute('aria-invalid','true');$('e-'+id).textContent=m}
+function clearErr(){['kw','len','mfr'].forEach(function(id){$(id).classList.remove('err');$(id).removeAttribute('aria-invalid');$('e-'+id).textContent=''})}
+function diag(b,w,v,l,k){$('s-brk').textContent=b;$('s-wire').textContent=w;$('s-vd').textContent=v;$('s-len').textContent=l;$('s-kw').textContent=k}
+function calc(){
+ clearErr();
+ var type=$('type').value,kw=parseFloat($('kw').value),V=+$('volt').value;
+ mat=$('mat').value;temp=$('temp').value;
+ var lenRaw=parseFloat($('len').value),unit=$('unit').value,maxVD=+$('vd').value;
+ var mS=$('mfr').value.trim(),mfr=mS===''?0:parseFloat(mS),bad=false;
+ var lenFt=unit==='m'?lenRaw*3.28084:lenRaw;
+ if(!isFinite(kw)||kw<1.75||kw>27){err('kw','Enter a rating between 1.75 and 27 kW. Larger loads need a full load calculation by an electrician.');bad=true}
+ if(!isFinite(lenRaw)||lenRaw<=0){err('len','Enter a distance greater than zero.');bad=true}
+ else if(lenFt>1000){err('len','Runs over 1,000 ft (305 m) are outside this tool. Consult an electrician.');bad=true}
+ if(mS!==''&&(!isFinite(mfr)||mfr<15||mfr>100)){err('mfr','Enter a breaker size between 15 and 100 A, or leave blank.');bad=true}
+ if(bad){requestAnimationFrame(function(){$('results').innerHTML='';diag('— A','— wire','voltage drop —','— one-way','— kW')});return}
+ var dkw,basis,isR=type==='range';
+ if(!isR){dkw=kw;basis='Nameplate rating (Table 220.55 Note 4)'}
+ else if(kw<8.75){dkw=0.8*kw;basis='80% of nameplate (Table 220.55)'}
+ else if(kw<=12){dkw=8;basis='8 kW, Column C (Table 220.55)'}
+ else{var n=Math.ceil(kw-12-1e-9);dkw=8*(1+0.05*n);basis='8 kW + 5% × '+n+' kW over 12 (Table 220.55)'}
+ var dA=dkw*1000/V,minA=dA,r40=false;
+ if(isR&&kw>=8.75){if(minA<40)r40=true;minA=Math.max(minA,40)}
+ if(mfr)minA=Math.max(minA,mfr);
+ var brk=0;for(var b=0;b<BRK.length;b++){if(BRK[b]>=minA-1e-9){brk=BRK[b];break}}
+ var i0=-1;for(var i=0;i<S.length;i++){if(amp(i)>=brk){i0=i;break}}
+ if(!brk||i0<0){requestAnimationFrame(function(){err('kw','This load is outside the tool range. Consult an electrician.');$('results').innerHTML=''});return}
+ function vdv(i){return 2*K[mat]*dA*lenFt/S[i][1]}
+ var i1=i0;while(i1<S.length&&vdv(i1)/V*100>maxVD)i1++;
+ if(i1>=S.length){requestAnimationFrame(function(){err('len','Even 4/0 AWG exceeds a '+maxVD+'% drop over this distance. Shorten the run, raise the drop limit, or ask an electrician about a larger conductor.');$('results').innerHTML='';diag('— A','— wire','voltage drop —','— one-way','— kW')});return}
+ var vd=vdv(i1),vp=vd/V*100;
+ // neutral
+ var j=i1;
+ if(isR&&kw>=8.75){j=idx('10');var need=0.7*brk;while(j<i1&&amp(j)<need)j++;j=Math.min(j,i1)}
+ // ground
+ var gn=brk<=15?(mat==='cu'?'14':'12'):brk<=20?(mat==='cu'?'12':'10'):brk<=60?(mat==='cu'?'10':'8'):(mat==='cu'?'8':'6');
+ var e=idx(gn),egcUp=false;
+ if(i1>i0){var tg=S[e][1]*S[i1][1]/S[i0][1];while(e<i1&&S[e][1]<tg-1e-6)e++;e=Math.min(e,i1);egcUp=true}
+ var rec=brk<=30?'NEMA 14-30R (30 A, 4-wire)':brk<=50?'NEMA 14-50R (50 A, 4-wire)':brk===60?'NEMA 14-60R (60 A, 4-wire)':'Hard-wire (no standard receptacle)';
+ var cable=(temp==='60'&&i1<=7)?' (e.g. '+S[i1][0]+'/3 with ground NM-B)':'';
+ var col=temp+'°C';
+ var unitS=unit==='m'?'m':'ft',lenTxt=fv(lenRaw)+' '+unitS+' one-way';
+ function row(a,b){return '<tr><td>'+a+'</td><td class="n">'+b+'</td></tr>'}
+ var h='<div class="res-in"><div class="keys"><div class="key"><span class="kl">Breaker</span><span class="kv">'+brk+' A</span><span class="ks">2-pole, standard size</span></div>'+
+ '<div class="key"><span class="kl">Wire (hots)</span><span class="kv">'+nm(i1)+'</span><span class="ks">4-wire: 2 hots, neutral, ground'+cable+'</span></div></div>';
+ h+='<h3>Circuit details</h3><div class="tw"><table><thead><tr><th>Item</th><th class="n">Result</th></tr></thead><tbody>'+
+ row('Nameplate rating',fv(kw)+' kW at '+V+' V')+
+ row('Demand load used ('+basis+')',fmt(dkw,2)+' kW')+
+ row('Demand current',fmt(dA,1)+' A')+
+ row('Minimum circuit rating',fmt(minA,1)+' A')+
+ row('Breaker size',brk+' A')+
+ row('Smallest wire by ampacity ('+col+' column)',nm(i0)+' ('+amp(i0)+' A)')+
+ row('Wire after voltage-drop check',nm(i1)+' ('+amp(i1)+' A)')+
+ row('Voltage drop at '+fv(lenRaw)+' '+unitS,fmt(vd,2)+' V ('+fmt(vp,2)+'%)')+
+ row('Neutral ('+(j<i1?'smallest permitted':'same as hots')+')',nm(j))+
+ row('Equipment ground'+(egcUp?' (upsized)':''),nm(e))+
+ row('Typical receptacle',rec)+
+ '</tbody></table></div>';
+ var end=Math.min(S.length-1,Math.max(i0+4,i1+1)),t='';
+ for(var q=i0;q<=end;q++){var vv=vdv(q),st=q<i1?'Too much drop':q===i1?'Recommended':'OK (larger)';
+  t+='<tr'+(q===i1?' class="sel"':'')+'><td>'+nm(q)+'</td><td class="n">'+amp(q)+'</td><td class="n">'+fmt(vv,2)+'</td><td class="n">'+fmt(vv/V*100,2)+'%</td><td>'+st+'</td></tr>'}
+ h+='<h3>Wire size comparison</h3><div class="tw"><table><thead><tr><th>Size</th><th class="n">Ampacity (A)</th><th class="n">Drop (V)</th><th class="n">Drop (%)</th><th>Status</th></tr></thead><tbody>'+t+'</tbody></table></div>';
+ var notes=[];
+ if(r40)notes.push('A range of 8.75 kW or more needs at least a 40 A circuit (NEC 210.19(A)(3)); this raised the breaker above the calculated '+fmt(dA,1)+' A.');
+ if(mfr&&mfr>=brk)notes.push('Your manufacturer value of '+mfr+' A set the breaker size.');
+ if(isR&&kw<8.75)notes.push('For a small range, consider a 40 A circuit so a larger range can be installed later without rewiring.');
+ if(egcUp)notes.push('Wire was upsized for voltage drop, so the ground is increased in proportion (NEC 250.122(B)). Use individual conductors if cable ground is too small.');
+ if(j<i1)notes.push('Neutral reduction is permitted only for ranges using Column C demand; most installers run a full-size neutral anyway.');
+ notes.push('Based on NEC 2020/2023 Tables 220.55, 310.16 and 250.122. Local codes vary. This is an estimate, not engineering, permit or inspection approval. Follow the range manufacturer\'s instructions and have the work inspected.');
+ h+='<div class="note">'+notes.join('<br><br>')+'</div><button type="button" class="copy" id="copyBtn">Copy results</button></div>';
+ last='Electric range circuit (NEC-based estimate)\nRange: '+fv(kw)+' kW at '+V+' V\nDemand: '+fmt(dkw,2)+' kW = '+fmt(dA,1)+' A\nBreaker: '+brk+' A 2-pole\nWire: '+nm(i1)+' (4-wire: 2 hots, neutral, ground)\nNeutral: '+nm(j)+'; Ground: '+nm(e)+'\nDistance: '+lenTxt+'; voltage drop '+fmt(vp,2)+'%\nLocal codes vary. Verify with your inspector or a licensed electrician.';
+ requestAnimationFrame(function(){
+  $('results').innerHTML=h;
+  diag(brk+' A',nm(i1),'voltage drop '+fmt(vp,2)+'%',lenTxt,fv(kw)+' kW');
+ });
+}
+function go(){requestAnimationFrame(calc)}
+$('calcBtn').addEventListener('click',go);
+['type','kw','volt','mat','temp','len','unit','vd','mfr'].forEach(function(id){$(id).addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();go()}})});
+$('kwR').addEventListener('input',function(){$('kw').value=$('kwR').value;go()});
+$('kw').addEventListener('input',function(){var v=parseFloat($('kw').value);if(isFinite(v)&&v>=1.75&&v<=27)$('kwR').value=v});
+document.addEventListener('click',function(ev){
+ if(ev.target.id!=='copyBtn')return;
+ var btn=ev.target;
+ function done(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy results'},2000)}
+ function fb(){var ta=document.createElement('textarea');ta.value=last;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(ta);done()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(last).then(done,fb)}else fb();
+});
+$('yr').textContent=new Date().getFullYear();
+go();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
