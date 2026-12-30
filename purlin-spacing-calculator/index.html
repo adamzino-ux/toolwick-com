@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Purlin Spacing Calculator | Toolwick</title>
+<meta name="description" content="Free purlin spacing calculator: find on-center purlin spacing, number of purlin lines, layout positions and lumber span checks for any roof pitch.">
+<link rel="canonical" href="https://toolwick.com/purlin-spacing-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Purlin Spacing Calculator", "url": "https://toolwick.com/purlin-spacing-calculator/", "description": "Free purlin spacing calculator: find on-center purlin spacing, number of purlin lines, layout positions and lumber span checks for any roof pitch.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Toolwick", "url": "https://toolwick.com/", "logo": "https://toolwick.com/logo.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Toolwick", "item": "https://toolwick.com/"}, {"@type": "ListItem", "position": 2, "name": "Purlin Spacing Calculator", "item": "https://toolwick.com/purlin-spacing-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the standard purlin spacing?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single standard. Exposed-fastener light-gauge metal is commonly supported at 24 in. on center, heavier structural panels at 4 to 5 ft, and plywood sheathing at 24 in. Always match the spacing to the panel's published span table."}}, {"@type": "Question", "name": "How far apart should purlins be for a metal roof?", "acceptedAnswer": {"@type": "Answer", "text": "For 29 ga corrugated or ribbed panels over open framing, 24 in. is a cautious choice. 26 ga structural panels often reach 4 to 5 ft, and standing seam can go further depending on the profile and load. Confirm with the manufacturer."}}, {"@type": "Question", "name": "What is the difference between purlins, rafters and girts?", "acceptedAnswer": {"@type": "Answer", "text": "Rafters run up the slope from eave to ridge, and purlins run across them, parallel to the ridge. Girts are the wall equivalent, horizontal members that carry siding. All three are sized by span, spacing and load."}}, {"@type": "Question", "name": "How do I lay out purlin spacing on a sloped roof?", "acceptedAnswer": {"@type": "Answer", "text": "Snap a chalk line at the eave edge, then measure up the rafter using the \"along slope\" distances in the layout table. Mark every rafter at the same distance so each purlin line stays straight and parallel to the ridge."}}, {"@type": "Question", "name": "Can I use 2×4 purlins?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes, if the frame spacing is short and the load is light. The member check shows the maximum spacing a 2×4 allows over your span. If that number is very small, step up to a 2×6 or deeper."}}, {"@type": "Question", "name": "Does this calculator replace an engineer's design?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses rule-of-thumb panel limits and a simplified lumber check for planning and material estimates. Permit drawings, high snow or wind loads, and unusual framing need a licensed engineer and local code review."}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+.nav{border-bottom:1px solid #e0e0e0;padding:.5rem 0}
+.brand{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.15rem;display:inline-block;line-height:44px}
+h1{font-size:1.9rem;line-height:1.2;margin:2rem 0 .75rem}
+.lead{margin:0 0 2rem;color:#333}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.dgbox{background:#f8f9fa;border-radius:8px;padding:.5rem .5rem .25rem;margin-bottom:1.5rem}
+.dgbox svg{width:100%;height:auto;display:block}
+.hint{font-size:.85rem;color:#666;margin:.25rem 0 .5rem;text-align:center}
+.fld{margin-bottom:1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:1rem;min-height:44px;background:#fff;color:#1a1a2e}
+input:focus,select:focus{outline:2px solid #0077b6;outline-offset:1px;border-color:#0077b6}
+.bad{border-color:#e74c3c!important}
+.err{color:#c0392b;font-size:.85rem;margin-top:.3rem}
+.err:empty{display:none}
+.fh{font-size:.8rem;color:#666;margin-top:.3rem}
+.grp{font-weight:600;font-size:.95rem;margin:1.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid #e0e0e0}
+.grp:first-of-type{margin-top:0}
+.btn{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer;width:100%;min-height:44px}
+.btn:hover{background:#006299}
+.btn:focus-visible,.sec:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.sec{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;padding:10px 16px;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;min-height:44px;width:100%;margin-top:.5rem}
+.sec:hover{background:#f0f7fb}
+#results{margin-top:1.5rem}
+.res{animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.res{animation:none}}
+.key{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin:0 0 1.5rem}
+.kl{font-size:.9rem;color:#444;font-weight:500}
+.kn{font-size:2.5rem;font-weight:700;color:#0077b6;line-height:1.2}
+.ks{font-size:.9rem;color:#555}
+.rh{font-weight:600;margin:1.5rem 0 .25rem}
+.tw{overflow-x:auto;margin:.25rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+.tw table{min-width:340px}
+th{background:#f0f0f0;text-align:left;padding:.6rem .75rem;border-bottom:1px solid #ddd;font-weight:600}
+td{padding:.55rem .75rem;border-bottom:1px solid #eee}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tw:not(.all) tr.x{display:none}
+.warn{background:#fff8e6;border-left:4px solid #e0a100;padding:.75rem 1rem;margin:1rem 0;font-size:.9rem;border-radius:4px}
+.ok{background:#eaf6ee;border-left-color:#2e8b57}
+.note{font-size:.85rem;color:#666}
+.ad-slot{min-height:0;margin:0}
+.content h2{font-size:1.35rem;margin:2.5rem 0 .75rem;line-height:1.3}
+.content p,.content li{color:#222}
+.content a,footer a,.rel a{color:#0077b6;text-decoration:underline}
+.formula{background:#f8f9fa;border-radius:6px;padding:.75rem 1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto;margin:.75rem 0;color:#1a1a2e}
+details{border-bottom:1px solid #e0e0e0}
+summary{cursor:pointer;font-weight:600;padding:.75rem 0;min-height:44px}
+details p{margin:0 0 1rem}
+.rel{padding-left:1.2rem}
+.rel li{margin:.4rem 0}
+footer{margin-top:3rem;padding:1.5rem 0 2.5rem;border-top:1px solid #e0e0e0;font-size:.9rem;color:#666;background:#f8f9fa}
+footer p{margin:.25rem 0}
+@media(max-width:640px){.wrap{padding:0 1rem}.card{padding:1.25rem}.row{grid-template-columns:1fr}h1{font-size:1.6rem}.kn{font-size:2.1rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/purlin-spacing-calculator/">
+<meta property="og:title" content="Purlin Spacing Calculator">
+<meta property="og:description" content="Free purlin spacing calculator: find on-center purlin spacing, number of purlin lines, layout positions and lumber span checks for any roof pitch.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6658979295707401" crossorigin="anonymous"></script>
+<style id="ad-css">.ad-slot{margin:2rem auto;text-align:center;clear:both}.ad-slot:empty{margin:0}.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#666;margin-bottom:.35rem}ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}</style>
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+</head>
+<body>
+<header id="site-header" style="background:#ffffff;border-bottom:3px solid #0077b6;margin:0 0 1.25rem"><div style="max-width:1100px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><a href="/" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:#0077b6;font-weight:700;font-size:1.15rem"><img src="/favicon.svg" width="28" height="28" alt="" style="display:block;border-radius:6px">Toolwick</a><a href="/" style="color:#0077b6;font-size:.9rem;text-decoration:underline">All calculators</a></div></header>
+<nav class="nav"><div class="wrap"><a class="brand" href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Purlin Spacing Calculator</h1>
+<p class="embed-jump" style="margin:.25rem 0 .75rem"><a href="#embed" style="display:inline-block;padding:.3rem .75rem;border:1px solid #0077b6;border-radius:999px;color:#0077b6;font-size:.85rem;font-weight:600;text-decoration:none">&lt;/&gt; Embed this calculator on your site</a></p>
+<p class="lead">Use this purlin spacing calculator to find the on-center spacing, number of purlin lines and exact layout marks for a sloped roof. It works from your roof pitch, run and roofing material, and can check a lumber purlin against your frame spacing and design load.</p>
+
+<div class="card">
+<div class="dgbox">
+<svg viewBox="0 0 540 285" role="img" aria-labelledby="dgt dgdesc">
+<title id="dgt">Roof slope side view showing purlin spacing</title>
+<desc id="dgdesc">Side view of one roof slope with evenly spaced purlins, slope length, rise, run and angle labels.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a2e"/></marker></defs>
+<g id="dg" font-size="17" fill="#1a1a2e"></g>
+</svg>
+<p class="hint">Side view of one slope. Blue squares are purlin lines; labels update when you calculate.</p>
+</div>
+
+<form id="f" novalidate>
+<div class="grp">Roof geometry</div>
+<div class="row">
+<div class="fld"><label for="unit">Units</label><select id="unit"><option value="imp">Imperial (ft, in)</option><option value="met">Metric (m, mm)</option></select></div>
+<div class="fld"><label for="slopes">Roof type</label><select id="slopes"><option value="2">Gable (two slopes)</option><option value="1">Shed / single slope</option></select></div>
+</div>
+<div class="row">
+<div class="fld"><label for="run">Horizontal run, eave to ridge (<span class="ul">ft</span>)</label><input id="run" type="number" step="any" inputmode="decimal" value="12" aria-describedby="run-e"><div class="fh">Gable: use half the building width.</div><div class="err" id="run-e"></div></div>
+<div class="fld"><label for="oh">Eave overhang, horizontal (<span class="ul">ft</span>)</label><input id="oh" type="number" step="any" inputmode="decimal" value="1" aria-describedby="oh-e"><div class="err" id="oh-e"></div></div>
+</div>
+<div class="row">
+<div class="fld"><label for="pitch">Roof pitch</label><input id="pitch" type="number" step="any" inputmode="decimal" value="4" aria-describedby="pitch-e"><div class="err" id="pitch-e"></div></div>
+<div class="fld"><label for="ptype">Pitch format</label><select id="ptype"><option value="rise">Rise per 12 (e.g. 4 = 4:12)</option><option value="deg">Degrees</option></select></div>
+</div>
+<div class="row">
+<div class="fld"><label for="len">Roof length along purlins (<span class="ul">ft</span>)</label><input id="len" type="number" step="any" inputmode="decimal" value="24" aria-describedby="len-e"><div class="err" id="len-e"></div></div>
+<div class="fld"><label for="stock">Purlin stock length (<span class="ul">ft</span>)</label><input id="stock" type="number" step="any" inputmode="decimal" value="16" aria-describedby="stock-e"><div class="err" id="stock-e"></div></div>
+</div>
+
+<div class="grp">Roofing and purlin member</div>
+<div class="fld"><label for="mat">Roofing material</label><select id="mat"></select></div>
+<div class="fld" id="custom-w" hidden><label for="custom">Custom maximum spacing (<span class="us">in</span>)</label><input id="custom" type="number" step="any" inputmode="decimal" value="24" aria-describedby="custom-e"><div class="fh">Use the span from your panel manufacturer's table.</div><div class="err" id="custom-e"></div></div>
+<div class="fld"><label for="size">Purlin lumber size (optional member check)</label><select id="size" aria-describedby="size-e"></select><div class="err" id="size-e"></div></div>
+<div class="row" id="lum-w">
+<div class="fld"><label for="fs">Frame / rafter spacing the purlin spans (<span class="ul">ft</span>)</label><input id="fs" type="number" step="any" inputmode="decimal" value="6" aria-describedby="fs-e"><div class="err" id="fs-e"></div></div>
+<div class="fld"><label for="load">Design roof load (<span class="up">psf</span>)</label><input id="load" type="number" step="any" inputmode="decimal" value="30" aria-describedby="load-e"><div class="fh">Dead + snow/live, from local code.</div><div class="err" id="load-e"></div></div>
+</div>
+<button class="btn" type="submit" id="go">Calculate purlin spacing</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+<div class="ad-slot" id="ad-mid"></div>
+<section class="embed-box" id="embed" aria-labelledby="embed-h" style="max-width:640px;margin:1.75rem auto;padding:1rem 1.25rem;border:2px solid #0077b6;border-radius:10px;background:#fff;color:#1a1a1a;font-size:.95rem;line-height:1.5;box-sizing:border-box"><h2 id="embed-h" style="margin:0 0 .35rem;font-size:1.15rem;color:#0077b6">&lt;/&gt; Embed this calculator on your site</h2><p style="margin:0 0 .6rem">Free for any website, blog, classroom or intranet. No sign-up, no ads inside the embed. Copy the code and paste it into your page.</p><textarea readonly rows="3" aria-label="Embed code" onclick="this.select()" style="width:100%;box-sizing:border-box;font:12px/1.4 monospace;padding:.5rem;border:1px solid #bbb;border-radius:6px;background:#f7f7f7;color:#1a1a1a">&lt;iframe src=&quot;https://toolwick.com/embed/purlin-spacing-calculator/&quot; width=&quot;100%&quot; height=&quot;760&quot; loading=&quot;lazy&quot; title=&quot;Purlin Spacing Calculator&quot; style=&quot;border:1px solid #ddd;border-radius:8px;max-width:720px&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:4px 0 0&quot;&gt;&lt;a href=&quot;https://toolwick.com/purlin-spacing-calculator/&quot;&gt;Purlin Spacing Calculator&lt;/a&gt; by &lt;a href=&quot;https://toolwick.com/&quot;&gt;Toolwick&lt;/a&gt;&lt;/p&gt;</textarea><div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:.5rem"><button type="button" onclick="var t=this.parentNode.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied!'" style="padding:.55rem 1.1rem;min-height:44px;border:0;border-radius:6px;background:#0077b6;color:#fff;font-weight:700;font-size:.95rem;cursor:pointer">Copy embed code</button><a href="/embed/purlin-spacing-calculator/" target="_blank" rel="noopener" style="color:#0077b6;text-decoration:underline">Preview the embed</a></div></section>
+
+<section class="content">
+<h2>How to Use This Purlin Spacing Calculator</h2>
+<p>Enter the horizontal run from eave to ridge (half the building width for a gable roof), the eave overhang, the roof pitch and the length of the roof along the purlins. Choose your roofing material to apply its typical maximum on-center spacing, then optionally pick a lumber purlin size, the frame spacing it spans and your design load. Press Calculate to get equal on-center spacing, the number of purlin lines, layout marks measured from the eave, and a stock-length estimate.</p>
+
+<h2>Why This Matters</h2>
+<p>Purlins are the horizontal members that sit across rafters, trusses or steel frames and carry the roof covering. Space them too far apart and metal panels sag or flutter, polycarbonate cracks at the fasteners, and a heavy snow load can overstress the panel. Space them too close and you pay for lumber, screws and labor you never needed.</p>
+<p>Take a 24 ft by 40 ft pole barn with a 4:12 roof and a 1 ft overhang. Each slope is about 13.7 ft long. With 29 ga ribbed metal at 24 in. on center, that is 8 purlin lines per side, or 16 in total. Switch to 26 ga structural panels at up to 48 in. and you need only 5 lines per side, or 10 in total, saving roughly 240 linear feet of lumber across the 40 ft length. The reverse mistake is just as costly. Buying for 48 in. spacing and then installing light-gauge panels means tearing the roof apart later.</p>
+<p>Barn builders, carport and shed DIYers, pergola designers, metal roof installers and estimators all need this number before ordering. Getting the layout right up front also means every panel lap lands on a purlin, which keeps the roof watertight.</p>
+
+<h2>How It's Calculated</h2>
+<p>First the tool converts pitch to an angle and finds the length of the slope, including the overhang:</p>
+<div class="formula">θ = arctan(rise ÷ 12)<br>Slope length = (run + overhang) ÷ cos θ</div>
+<p>Then it divides the slope into equal spaces no larger than the governing maximum:</p>
+<div class="formula">Spaces n = ceil(slope length ÷ max spacing)<br>Actual spacing = slope length ÷ n<br>Purlin lines per slope = n + 1</div>
+<p>The governing maximum is the smaller of the roofing material limit and, if you choose a lumber size, the purlin's own limit. For a simply supported purlin of span L carrying a uniform line load w, the tool checks three limits using Hem-Fir/SPF No. 2 style values (Fb 850 psi, Fv 135 psi, E 1,300,000 psi) with no adjustment factors:</p>
+<div class="formula">Bending: w ≤ 8·Fb·S ÷ L²<br>Deflection (L/180): w ≤ 384·E·I ÷ (900·L³)<br>Shear: w ≤ 4·Fv·A ÷ (3·L)<br>w = load × spacing</div>
+<p>Everything rounds to the safe side: the number of spaces rounds up, spacing and spans round down, and stock pieces round up. The roofing limits are generic rule-of-thumb values, and the lumber check follows simplified NDS-style allowable-stress design. Local codes vary, and this is a planning aid, not engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>These are the default inputs: 12 ft run, 1 ft overhang, 4:12 pitch, gable roof, 24 ft long, 29 ga ribbed metal, 2×6 purlins on frames 6 ft apart, 30 psf load, 16 ft stock.</p>
+<ol>
+<li>Angle: arctan(4 ÷ 12) = 18.43°, and cos θ = 0.9487.</li>
+<li>Slope length: (12 + 1) × 12 in. = 156 in., and 156 ÷ 0.9487 = 164.44 in. (13.70 ft).</li>
+<li>Roofing limit is 24 in. The 2×6 limit is about 47.6 in. (bending at a 72 in. span), so roofing governs.</li>
+<li>Spaces: 164.44 ÷ 24 = 6.85, rounded up to 7. Actual spacing is 164.44 ÷ 7 = 23.49 in., about 23 7/16 in. on a tape.</li>
+<li>Lines: 8 per slope, 16 for the gable. Length: 16 × 24 ft = 384 ft, or 32 pieces of 16 ft (2 per line).</li>
+<li>Member check: the line load is 30 × 23.49 ÷ 144 = 4.89 lb/in., which uses about 50% of the 2×6's bending capacity at a 72 in. span. The maximum span at this spacing is about 8 ft 6 in.</li>
+</ol>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Measure along the slope, not horizontally.</strong> Purlin marks are distances up the rafter from the eave edge. Using plan-view distances puts them too close together on steep roofs.</li>
+<li><strong>The panel maker's span table beats any default.</strong> The material limits here are conservative generic values. Gauge, rib profile and load all change the real number.</li>
+<li><strong>Use your local design load.</strong> Snow loads range from under 20 psf to over 80 psf. Ask your building department rather than guessing.</li>
+<li><strong>Splice over supports and add waste.</strong> Break purlins on frames or rafters, lap or clip them properly, and add 5 to 10 percent for cuts and defects.</li>
+<li><strong>Brace against roll.</strong> Purlins on a slope want to rotate. Use blocking, clips or sag rods as your design requires, and check any overhang cantilever separately.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What is the standard purlin spacing?</summary><p>There is no single standard. Exposed-fastener light-gauge metal is commonly supported at 24 in. on center, heavier structural panels at 4 to 5 ft, and plywood sheathing at 24 in. Always match the spacing to the panel's published span table.</p></details>
+<details><summary>How far apart should purlins be for a metal roof?</summary><p>For 29 ga corrugated or ribbed panels over open framing, 24 in. is a cautious choice. 26 ga structural panels often reach 4 to 5 ft, and standing seam can go further depending on the profile and load. Confirm with the manufacturer.</p></details>
+<details><summary>What is the difference between purlins, rafters and girts?</summary><p>Rafters run up the slope from eave to ridge, and purlins run across them, parallel to the ridge. Girts are the wall equivalent, horizontal members that carry siding. All three are sized by span, spacing and load.</p></details>
+<details><summary>How do I lay out purlin spacing on a sloped roof?</summary><p>Snap a chalk line at the eave edge, then measure up the rafter using the "along slope" distances in the layout table. Mark every rafter at the same distance so each purlin line stays straight and parallel to the ridge.</p></details>
+<details><summary>Can I use 2×4 purlins?</summary><p>Sometimes, if the frame spacing is short and the load is light. The member check shows the maximum spacing a 2×4 allows over your span. If that number is very small, step up to a 2×6 or deeper.</p></details>
+<details><summary>Does this calculator replace an engineer's design?</summary><p>No. It uses rule-of-thumb panel limits and a simplified lumber check for planning and material estimates. Permit drawings, high snow or wind loads, and unusual framing need a licensed engineer and local code review.</p></details>
+</section>
+
+<section>
+<h2 class="rhh" style="font-size:1.35rem;margin:2.5rem 0 .75rem">Related Tools</h2>
+<ul class="rel">
+<li><a href="/joist-spacing-layout-calculator/">Joist Spacing &amp; Layout Calculator</a></li>
+<li><a href="/fence-post-spacing-concrete-calculator/">Fence Post Spacing &amp; Concrete Calculator</a></li>
+<li><a href="/deck-railing-baluster-spacing-calculator/">Deck Railing &amp; Baluster Spacing Calculator</a></li>
+<li><a href="/ceiling-drywall-hanger-spacing-load-calculator/">Ceiling Drywall Hanger Spacing &amp; Load Calculator</a></li>
+<li><a href="/drywall-screw-spacing-quantity-calculator/">Drywall Screw Spacing &amp; Quantity Calculator</a></li>
+<li><a href="/roof-truss-span-spacing-calculator/">Truss Span &amp; Spacing Calculator</a></li>
+</ul>
+</section>
+</main>
+
+<div class="ad-slot" id="ad-bottom"></div>
+
+<footer><div class="wrap">
+<p><a href="/about/">About</a> | <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/accessibility/">Accessibility</a> | <a href="/contact/">Contact</a></p>
+<p>© <span id="yr">2025</span> toolwick.com</p>
+</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const MATS=[
+['m29','29 ga corrugated / ribbed metal (exposed fastener)','29 ga ribbed metal',24],
+['m26','26 ga structural ribbed metal panel','26 ga structural metal',48],
+['ss','24 ga standing seam metal','Standing seam metal',60],
+['poly','Corrugated polycarbonate / fiberglass','Polycarbonate / fiberglass',24],
+['fc','Corrugated fiber-cement sheet','Fiber-cement sheet',48],
+['osb','Plywood / OSB sheathing (15/32 in. min, 24/16 rated)','Plywood / OSB sheathing',24]
+];
+const LUM=[['none','No member check (roofing limit only)',0,0],['t4','2×4 (38×89 mm)',1.5,3.5],['t6','2×6 (38×140 mm)',1.5,5.5],['t8','2×8 (38×184 mm)',1.5,7.25],['t10','2×10 (38×235 mm)',1.5,9.25],['t12','2×12 (38×286 mm)',1.5,11.25],['f6','4×6 (89×140 mm)',3.5,5.5],['f8','4×8 (89×184 mm)',3.5,7.25]];
+const FB=850,FV=135,EM=1300000;
+let lastText='';
+$('mat').innerHTML=MATS.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('')+'<option value="custom">Custom maximum spacing…</option>';
+$('size').innerHTML=LUM.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('');
+$('size').value='t6';
+const fmt=(n,d,m)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:m===undefined?d:m});
+const num=id=>{const s=$(id).value.replace(/,/g,'').trim();return s===''?NaN:Number(s)};
+const imp=()=>$('unit').value==='imp';
+function red(t){let d=16,n=t;while(n%2===0&&d>1){n/=2;d/=2}return[n,d]}
+function fr(x,fl){const t=fl?Math.floor(x*16+1e-6):Math.round(x*16),w=Math.floor(t/16),r=t%16;if(!r)return w+'″';const f=red(r);return(w?w+' ':'')+f[0]+'/'+f[1]+'″'}
+function fi(x){const t=Math.round(x*16),w=Math.floor(t/16),r=t%16,ft=Math.floor(w/12),i=w%12;let f='';if(r){const q=red(r);f=' '+q[0]+'/'+q[1]}return ft+'′ '+i+f+'″'}
+function clearErr(){document.querySelectorAll('.err').forEach(e=>{e.textContent=''});document.querySelectorAll('input,select').forEach(e=>{e.classList.remove('bad');e.removeAttribute('aria-invalid')})}
+function draw(o){
+const th=o?o.th:0.32,n=o?o.n:6,T=Math.tan(th),c=Math.cos(th),s=Math.sin(th),dg=th*180/Math.PI;
+const W=T<0.01?270:Math.min(270,125/T),H=W*T,ex=118,ey=185,rx=ex+W,ry=ey-H;
+const P=i=>[ex+W*i/n,ey-H*i/n],f=v=>v.toFixed(1);
+const L=o||{runTxt:'',riseTxt:'',lsTxt:'',sTxt:'spacing',angTxt:'θ'};
+const tx=(x,y,t,e)=>'<text x="'+f(x)+'" y="'+f(y)+'" '+(e||'')+'>'+t+'</text>';
+let g='<g stroke="#e0e0e0" stroke-width="2" stroke-dasharray="5 4" fill="none"><line x1="'+ex+'" y1="'+ey+'" x2="'+f(rx)+'" y2="'+ey+'"/><line x1="'+ex+'" y1="'+ey+'" x2="'+ex+'" y2="243"/><line x1="'+f(rx)+'" y1="'+f(ry)+'" x2="'+f(rx)+'" y2="243"/></g>';
+g+='<path d="M'+ex+' 243L'+f(rx)+' 243" stroke="#1a1a2e" stroke-width="1.3" marker-start="url(#ah)" marker-end="url(#ah)"/>';
+g+=tx((ex+rx)/2,268,'Run + overhang '+L.runTxt,'text-anchor="middle"');
+if(H>=16){g+='<path d="M'+f(rx)+' '+f(ry)+'L'+f(rx)+' '+ey+'" stroke="#1a1a2e" stroke-width="1.3" marker-start="url(#ah)" marker-end="url(#ah)"/>';g+=tx(rx+10,(ry+ey)/2+5,'Rise '+L.riseTxt)}else g+=tx(rx+10,ey-8,'Rise '+L.riseTxt);
+const d=34,ox=-s*d,oy=-c*d,A=[ex+ox,ey+oy],B=[rx+ox,ry+oy];
+g+='<g stroke="#e0e0e0" stroke-width="1.5"><line x1="'+ex+'" y1="'+ey+'" x2="'+f(ex+ox*1.12)+'" y2="'+f(ey+oy*1.12)+'"/><line x1="'+f(rx)+'" y1="'+f(ry)+'" x2="'+f(rx+ox*1.12)+'" y2="'+f(ry+oy*1.12)+'"/></g>';
+g+='<path d="M'+f(A[0])+' '+f(A[1])+'L'+f(B[0])+' '+f(B[1])+'" stroke="#1a1a2e" stroke-width="1.3" marker-start="url(#ah)" marker-end="url(#ah)"/>';
+let mx=(A[0]+B[0])/2-s*10,my=(A[1]+B[1])/2-c*10;
+g+=tx(mx,my,'Slope '+L.lsTxt,'text-anchor="middle" transform="rotate('+f(-dg)+' '+f(mx)+' '+f(my)+')"');
+g+='<line x1="'+ex+'" y1="'+ey+'" x2="'+f(rx)+'" y2="'+f(ry)+'" stroke="#0077b6" stroke-width="3" stroke-linecap="round"/>';
+const sq=Math.max(2.5,Math.min(9,W/n*0.65));
+for(let i=0;i<=n;i++){const p=P(i),cx=p[0]+s*(sq/2+2),cy=p[1]+c*(sq/2+2);g+='<rect x="'+f(cx-sq/2)+'" y="'+f(cy-sq/2)+'" width="'+f(sq)+'" height="'+f(sq)+'" fill="#0077b6" transform="rotate('+f(-dg)+' '+f(cx)+' '+f(cy)+')"/>'}
+const k=Math.floor((n-1)/2),p1=P(k),p2=P(k+1),d2=24;
+const a1=[p1[0]+s*d2,p1[1]+c*d2],a2=[p2[0]+s*d2,p2[1]+c*d2];
+g+='<g stroke="#e0e0e0" stroke-width="1.5"><line x1="'+f(p1[0]+s*14)+'" y1="'+f(p1[1]+c*14)+'" x2="'+f(a1[0]+s*5)+'" y2="'+f(a1[1]+c*5)+'"/><line x1="'+f(p2[0]+s*14)+'" y1="'+f(p2[1]+c*14)+'" x2="'+f(a2[0]+s*5)+'" y2="'+f(a2[1]+c*5)+'"/></g>';
+g+='<path d="M'+f(a1[0])+' '+f(a1[1])+'L'+f(a2[0])+' '+f(a2[1])+'" stroke="#1a1a2e" stroke-width="1.3" marker-start="url(#ah)" marker-end="url(#ah)"/>';
+mx=(a1[0]+a2[0])/2+s*18;my=(a1[1]+a2[1])/2+c*18;
+g+=tx(mx,my,L.sTxt,'text-anchor="middle" transform="rotate('+f(-dg)+' '+f(mx)+' '+f(my)+')"');
+if(th>0.01){const r=46;g+='<path d="M'+(ex+r)+' '+ey+'A'+r+' '+r+' 0 0 0 '+f(ex+r*c)+' '+f(ey-r*s)+'" fill="none" stroke="#1a1a2e" stroke-width="1.3"/>'}
+g+=tx(ex-10,ey+22,L.angTxt,'text-anchor="end"');
+$('dg').innerHTML=g;
+if(o)$('dgdesc').textContent='One roof slope, '+o.lsTxt+' long, with '+(n+1)+' purlin lines spaced '+o.sTxt+'.';
+}
+function calc(){
+clearErr();
+const I=imp(),R=$('results');let ok=true;
+const bad=(id,m)=>{ok=false;$(id).classList.add('bad');$(id).setAttribute('aria-invalid','true');$(id+'-e').textContent=m};
+const chk=(id,v,ri,rm,uI,uM,nm)=>{const r=I?ri:rm;if(isNaN(v)||v<r[0]||v>r[1])bad(id,'Enter '+nm+' between '+fmt(r[0],0,2)+' and '+fmt(r[1],0,2)+' '+(I?uI:uM)+'.')};
+const run=num('run'),oh=num('oh'),p=num('pitch'),len=num('len'),stock=num('stock'),pt=$('ptype').value,mat=$('mat').value,sz=$('size').value,slopes=+$('slopes').value;
+chk('run',run,[1,200],[0.3,60],'ft','m','a run');
+chk('oh',oh,[0,10],[0,3],'ft','m','an overhang');
+if(pt==='rise')chk('pitch',p,[0,24],[0,24],'(rise per 12)','(rise per 12)','a pitch');else chk('pitch',p,[0,60],[0,60],'degrees','degrees','a pitch');
+chk('len',len,[1,1000],[0.3,300],'ft','m','a roof length');
+chk('stock',stock,[1,40],[0.3,12],'ft','m','a stock length');
+let cu=NaN;
+if(mat==='custom'){cu=num('custom');chk('custom',cu,[6,120],[150,3000],'in','mm','a spacing');if(!isNaN(cu)&&!I)cu=cu/25.4}
+const lm=LUM.find(m=>m[0]===sz);let fs=NaN,q=NaN;
+if(sz!=='none'){fs=num('fs');q=num('load');chk('fs',fs,[1,40],[0.3,12],'ft','m','a frame spacing');chk('load',q,[1,300],[0.05,15],'psf','kPa','a load')}
+if(!ok){R.innerHTML='<div class="warn res">Please correct the highlighted fields to see your purlin layout.</div>';draw(null);lastText='';return}
+const toIn=v=>I?v*12:v/0.0254;
+const th=pt==='rise'?Math.atan(p/12):p*Math.PI/180;
+const hz=toIn(run)+toIn(oh),Ls=hz/Math.cos(th),rise=hz*Math.tan(th),lenIn=toIn(len),stIn=toIn(stock);
+const sMat=mat==='custom'?cu:MATS.find(m=>m[0]===mat)[3];
+let sLum=Infinity,cap=null,crit='',fsIn=0,qp=0;
+if(sz!=='none'){
+fsIn=toIn(fs);qp=I?q:q/0.04788;const b=lm[2],d=lm[3],S=b*d*d/6,Ii=b*d*d*d/12,A=b*d;
+const wb=8*FB*S/(fsIn*fsIn),wd=384*EM*Ii/(900*fsIn*fsIn*fsIn),wv=4*FV*A/(3*fsIn),wm=Math.min(wb,wd,wv);
+crit=wm===wb?'bending':wm===wd?'deflection (L/180)':'shear';
+cap={S,Ii,A,wm};sLum=wm*144/qp;
+if(sLum<3){bad('size','This purlin cannot carry that load over that span at a practical spacing (under 3 in. / 75 mm). Choose a deeper purlin or reduce the frame spacing.');R.innerHTML='<div class="warn res">Please correct the highlighted fields to see your purlin layout.</div>';draw(null);lastText='';return}
+}
+const sMax=Math.min(sMat,sLum),n=Math.max(1,Math.ceil(Ls/sMax-1e-9)),sAct=Ls/n;
+const lines=(n+1)*slopes,perLine=Math.ceil(lenIn/stIn-1e-9),pieces=lines*perLine;
+const dS=x=>I?fmt(Math.floor(x*100+1e-6)/100,0,2)+' in':fmt(Math.floor(x*25.4+1e-6),0)+' mm';
+const dL=x=>I?fmt(x/12,2)+' ft':fmt(x*0.0254,2)+' m';
+const dP=x=>I?fi(x):fmt(Math.round(x*25.4),0)+' mm';
+const dF=x=>I?fi(Math.floor(x+1e-6)):fmt(Math.floor(x*25.4+1e-6),0)+' mm';
+const deg=th*180/Math.PI,r12=12*Math.tan(th),matName=mat==='custom'?'Custom':MATS.find(m=>m[0]===mat)[2];
+const rows=[];
+rows.push(['Slope length (eave edge to ridge)',dL(Ls)+(I?' ('+fi(Ls)+')':'')]);
+rows.push(['Roof angle / pitch',fmt(deg,1)+'° ('+fmt(r12,2)+' : 12)']);
+rows.push(['Rise (eave to ridge)',dL(rise)]);
+rows.push(['Roofing limit, max on center ('+matName+')',dS(sMat)]);
+let warns='',memb='';
+if(cap){
+rows.push(['Purlin limit, max on center ('+lm[1].split(' (')[0]+')',dS(sLum)+' ('+crit+')']);
+const w=qp*sAct/144,Lb=Math.sqrt(8*FB*cap.S/w),Ld=Math.cbrt(384*EM*cap.Ii/(900*w)),Lv=4*FV*cap.A/(3*w),Lm=Math.min(Lb,Ld,Lv),ut=Math.ceil(w/cap.wm*100-1e-9),pass=Lm>=fsIn-1e-6;
+memb=(pass?'Pass':'FAIL')+' — '+fmt(ut,0)+'% used; max span '+dF(Lm)+' vs '+dP(fsIn)+' frames';
+if(sLum<sMat)warns+='<div class="warn">The purlin size, not the roofing, limits spacing here. A deeper purlin or closer frames would allow wider spacing.</div>';
+if(!pass)warns+='<div class="warn">The member check did not pass. Use a deeper purlin or reduce the frame spacing.</div>';
+}
+rows.push(['Governing max spacing',dS(sMax)+(sMax===sLum&&sLum<sMat?' (purlin size)':' (roofing)')]);
+rows.push(['Equal spaces per slope',fmt(n,0)]);
+rows.push(['Purlin lines per slope',fmt(n+1,0)]);
+rows.push(['Total purlin lines ('+slopes+(slopes===1?' slope':' slopes')+')',fmt(lines,0)]);
+rows.push(['Total purlin length',dL(lines*lenIn)]);
+rows.push(['Stock pieces at '+dL(stIn)+' (add 5–10% waste)',fmt(pieces,0)]);
+if(memb)rows.push(['Member check',memb]);
+if(sMax<6)warns+='<div class="warn">Spacing under 6 in. (150 mm) is unusual. Re-check your inputs and consider a larger purlin.</div>';
+if(r12<3&&['m29','m26','poly','fc'].indexOf(mat)>-1)warns+='<div class="warn">Exposed-fastener panels usually need at least a 3:12 pitch. Check the manufacturer for low-slope requirements.</div>';
+const sum=rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td></tr>').join('');
+let lay='';
+for(let i=0;i<=n;i++){const a=Ls*i/n;lay+='<tr'+(i>=12?' class="x"':'')+'><td>'+(i+1)+(i===0?' (eave)':i===n?' (ridge)':'')+'</td><td class="num">'+dP(a)+'</td><td class="num">'+dP(a*Math.cos(th))+'</td><td class="num">'+dP(a*Math.sin(th))+'</td></tr>'}
+const cmp=MATS.map(m=>{const sm=Math.min(m[3],sLum),nn=Math.max(1,Math.ceil(Ls/sm-1e-9));return'<tr'+(m[0]===mat?' style="font-weight:600"':'')+'><td>'+m[2]+'</td><td class="num">'+dS(sm)+'</td><td class="num">'+fmt(nn+1,0)+'</td><td class="num">'+dS(Ls/nn)+'</td></tr>'}).join('');
+const keySub=(I?'≈ '+fr(sAct,true)+' on a tape (rounded down) · ':'')+fmt(n,0)+' equal spaces · '+fmt(n+1,0)+' lines per slope';
+const html='<div class="res"><div class="key"><div class="kl">Purlin spacing (on center)</div><div class="kn">'+dS(sAct)+'</div><div class="ks">'+keySub+'</div></div>'
++warns+'<div class="rh">Summary</div><div class="tw"><table><thead><tr><th>Item</th><th class="num">Value</th></tr></thead><tbody>'+sum+'</tbody></table></div>'
++'<div class="rh">Layout: measure from the eave edge</div><div class="tw lay"><table><thead><tr><th>Purlin line</th><th class="num">Along slope</th><th class="num">Horizontal</th><th class="num">Rise</th></tr></thead><tbody>'+lay+'</tbody></table></div>'
++(n+1>12?'<button type="button" class="sec" id="sa" aria-expanded="false" data-n="'+(n+1)+'">Show all '+(n+1)+' rows</button>':'')
++'<div class="rh">Compare roofing options (same roof)</div><div class="tw"><table><thead><tr><th>Roofing</th><th class="num">Max o.c.</th><th class="num">Lines / slope</th><th class="num">Actual o.c.</th></tr></thead><tbody>'+cmp+'</tbody></table></div>'
++'<button type="button" class="sec" id="cp">Copy results</button>'
++'<p class="note" style="margin-top:1rem">Planning estimate only, not engineering, permit or inspection approval. Roofing limits are conservative rule-of-thumb values; the lumber check is simplified NDS-style allowable stress (Hem-Fir/SPF No. 2: Fb 850, Fv 135, E 1.3M psi, L/180, simple span, no adjustment factors). Local codes vary. Confirm with the panel manufacturer and your building department or a licensed engineer.</p></div>';
+lastText='Purlin spacing: '+dS(sAct)+' on center ('+n+' equal spaces, '+(n+1)+' lines per slope)\nSlope length: '+dL(Ls)+'\nPitch: '+fmt(deg,1)+'° ('+fmt(r12,2)+':12)\nRoofing: '+matName+', max '+dS(sMat)+'\nTotal purlin lines: '+lines+'\nTotal purlin length: '+dL(lines*lenIn)+'\nStock pieces at '+dL(stIn)+': '+pieces+(memb?'\nMember check: '+memb:'')+'\nPlanning estimate only; verify with manufacturer and local code.';
+R.innerHTML=html;
+draw({th:th,n:n,runTxt:dL(hz),riseTxt:dL(rise),lsTxt:dL(Ls),sTxt:dS(sAct)+' o.c.',angTxt:'θ = '+fmt(deg,1)+'°'});
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();requestAnimationFrame(calc)});
+$('results').addEventListener('click',e=>{
+const t=e.target;
+if(t.id==='sa'){const w=$('results').querySelector('.tw.lay');w.classList.toggle('all');const a=w.classList.contains('all');t.textContent=a?'Show fewer rows':'Show all '+t.dataset.n+' rows';t.setAttribute('aria-expanded',a)}
+if(t.id==='cp'){
+const done=()=>{t.textContent='Copied!';setTimeout(()=>{t.textContent='Copy results'},2000)};
+const fb=()=>{const ta=document.createElement('textarea');ta.value=lastText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}document.body.removeChild(ta);done()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lastText).then(done,fb);else fb();
+}
+});
+function conv(id,f,d){const v=num(id);if(!isNaN(v))$(id).value=String(+(v*f).toFixed(d))}
+$('unit').addEventListener('change',()=>{
+const I=imp(),f=I?1/0.3048:0.3048;
+['run','oh','len','fs','stock'].forEach(id=>conv(id,f,2));
+conv('custom',I?1/25.4:25.4,I?2:0);conv('load',I?1/0.04788:0.04788,I?0:2);
+document.querySelectorAll('.ul').forEach(e=>{e.textContent=I?'ft':'m'});
+document.querySelectorAll('.us').forEach(e=>{e.textContent=I?'in':'mm'});
+document.querySelectorAll('.up').forEach(e=>{e.textContent=I?'psf':'kPa'});
+clearErr();$('results').innerHTML='';lastText='';draw(null);
+});
+$('ptype').addEventListener('change',()=>{const v=num('pitch');if(!isNaN(v)){$('pitch').value=$('ptype').value==='deg'?String(+(Math.atan(v/12)*180/Math.PI).toFixed(1)):String(+(12*Math.tan(v*Math.PI/180)).toFixed(2))}});
+$('mat').addEventListener('change',()=>{$('custom-w').hidden=$('mat').value!=='custom'});
+$('size').addEventListener('change',()=>{$('lum-w').hidden=$('size').value==='none'});
+$('yr').textContent=new Date().getFullYear();
+draw(null);
+requestAnimationFrame(calc);
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
