@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Roof Heat Cable Calculator | Toolwick</title>
+<meta name="description" content="Free roof heat cable calculator: find how many feet of de-icing cable your eave, gutter and downspouts need, plus watts, amps, breaker size and running cost.">
+<link rel="canonical" href="https://toolwick.com/roof-heat-cable-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65;font-size:16px}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{padding:1rem 0;border-bottom:1px solid #e0e0e0}
+nav a{font-weight:700;color:#0077b6;text-decoration:none;font-size:1.1rem;display:inline-block;min-height:44px;line-height:44px}
+h1{font-size:1.9rem;line-height:1.25;margin:2rem 0 1rem}
+h2{font-size:1.35rem;margin:2.5rem 0 .75rem;line-height:1.3}
+h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:2rem 0}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.75rem;margin-bottom:1.5rem}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram text{font-family:inherit;fill:#1a1a2e;font-size:11px}
+.cap{font-size:.85rem;color:#666;margin:.5rem 0 0;text-align:center}
+.grid{display:grid;grid-template-columns:1fr;gap:0 1rem}
+@media(min-width:641px){.grid{grid-template-columns:1fr 1fr}}
+.f{margin-bottom:1.1rem}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input[type=number],select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font-size:1rem;font-family:inherit;background:#fff;color:#1a1a2e}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,input[type=range]:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input:focus,select:focus{border-color:#0077b6}
+input.err,select.err{border-color:#e74c3c}
+input:disabled,select:disabled{background:#f0f0f0;color:#666}
+.msg{color:#c0392b;font-size:.82rem;margin:.3rem 0 0;min-height:0}
+.msg:empty{display:none}
+.hint{font-size:.8rem;color:#666;margin:.3rem 0 0}
+.chk{display:flex;align-items:center;gap:.6rem;min-height:44px;margin-bottom:.5rem}
+.chk input{width:22px;height:22px;margin:0}
+.chk label{margin:0;font-size:.95rem}
+input[type=range]{width:100%;min-height:44px;accent-color:#0077b6}
+.ticks{display:flex;justify-content:space-between;font-size:.78rem;color:#666;margin-top:-.4rem}
+.btn{background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer;width:100%;min-height:44px;font-family:inherit}
+.btn:hover{background:#006299}
+.btn.sm{width:auto;font-size:.85rem;padding:8px 16px;background:#fff;color:#0077b6;border:1px solid #0077b6}
+.btn.sm:hover{background:#f0f8fc}
+#results{margin-top:2rem}
+.res-inner{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.big{background:#f8f9fa;border-radius:8px;padding:1.25rem;text-align:center;margin-bottom:1rem}
+.big .k{display:block;font-size:2.4rem;font-weight:800;color:#0077b6;line-height:1.1}
+.big .l{font-size:.9rem;color:#444}
+.tw{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:#f0f0f0;text-align:left;padding:10px 12px;border-bottom:1px solid #ddd;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #e8e8e8}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+th.n,td.n{text-align:right}
+tr.tot td{font-weight:700}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:6px;padding:.8rem 1rem;font-size:.88rem;margin-bottom:1rem}
+.note{font-size:.85rem;color:#555}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e0e0e0;padding:.25rem 0}
+summary{cursor:pointer;font-weight:600;padding:.75rem 0;min-height:44px}
+details p{color:#333}
+ul{padding-left:1.2rem}
+li{margin-bottom:.5rem}
+.rel{list-style:none;padding:0;display:grid;gap:.5rem}
+.rel a{display:block;padding:.7rem 1rem;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:6px;min-height:44px}
+.formula{background:#f8f9fa;border-left:4px solid #0077b6;padding:.8rem 1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;overflow-x:auto;margin-bottom:1rem;line-height:1.8}
+footer{border-top:1px solid #e0e0e0;margin-top:3rem;padding:1.5rem 0 2.5rem;font-size:.88rem;color:#555;text-align:center}
+footer a{display:inline-block;padding:.5rem .4rem;min-height:44px}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/roof-heat-cable-calculator/">
+<meta property="og:title" content="Roof Heat Cable Calculator">
+<meta property="og:description" content="Free roof heat cable calculator: find how many feet of de-icing cable your eave, gutter and downspouts need, plus watts, amps, breaker size and running cost.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<div class="wrap">
+<h1>Roof Heat Cable Calculator</h1>
+<p>Use this roof heat cable calculator to work out how many feet of de-icing cable your roof edge, gutter and downspouts need, then get the total watts, amps, circuit size and seasonal running cost. It is built for ice dam prevention on sloped roofs, using the standard zigzag layout along the eave.</p>
+
+<div class="card">
+<div class="diagram">
+<svg viewBox="0 0 560 262" role="img" aria-label="Plan view of a roof eave showing the zigzag heat cable layout with height, spacing, overhang and eave length dimensions">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a2e"/></marker></defs>
+<rect x="100" y="20" width="320" height="180" fill="#fff" stroke="#e0e0e0"/>
+<text x="260" y="45" text-anchor="middle" fill="#666" style="fill:#666">Roof surface (looking down)</text>
+<line x1="100" y1="150" x2="432" y2="150" stroke="#888" stroke-dasharray="5 4"/>
+<text x="442" y="154" style="font-size:10px">Wall line</text>
+<rect x="100" y="200" width="320" height="10" fill="#e0e0e0" stroke="#bbb"/>
+<line x1="100" y1="205" x2="420" y2="205" stroke="#0077b6" stroke-width="2" stroke-dasharray="6 3"/>
+<line x1="100" y1="200" x2="420" y2="200" stroke="#1a1a2e" stroke-width="2"/>
+<polyline points="100,200 140,110 180,200 220,110 260,200 300,110 340,200 380,110 420,200" fill="none" stroke="#0077b6" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="82" y1="200" x2="82" y2="110" stroke="#1a1a2e" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="76" y="150" text-anchor="end">Zigzag</text><text x="76" y="163" text-anchor="end">height</text><text x="76" y="176" text-anchor="end" id="tH" style="font-weight:700">H</text>
+<line x1="100" y1="98" x2="140" y2="98" stroke="#1a1a2e" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="120" y="90" text-anchor="middle" id="tS" style="font-weight:700">s</text>
+<line x1="434" y1="200" x2="434" y2="150" stroke="#1a1a2e" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="442" y="180" style="font-size:10px">Overhang</text><text x="442" y="192" style="font-size:10px" id="tOv">on slope</text>
+<line x1="434" y1="150" x2="434" y2="110" stroke="#1a1a2e" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="442" y="124" style="font-size:10px">Past wall</text><text x="442" y="136" style="font-size:10px" id="tExt">ext</text>
+<text x="104" y="224" style="font-size:10px">Gutter with heat cable run</text>
+<line x1="100" y1="240" x2="420" y2="240" stroke="#1a1a2e" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="260" y="256" text-anchor="middle" id="tL" style="font-weight:700">Eave length</text>
+</svg>
+<p class="cap">Diagram labels update with your values when you calculate.</p>
+</div>
+
+<div class="grid">
+<div class="f"><label for="eave">Eave length to heat (ft)</label><input type="number" id="eave" value="40" min="1" step="any" inputmode="decimal" aria-describedby="eaveErr"><p class="msg" id="eaveErr"></p></div>
+<div class="f"><label for="overhang">Roof overhang, horizontal (in)</label><input type="number" id="overhang" value="12" min="0" step="any" inputmode="decimal" aria-describedby="overhangErr"><p class="msg" id="overhangErr"></p></div>
+<div class="f"><label for="pitch">Roof pitch (rise per 12 in run)</label><input type="number" id="pitch" value="6" min="0" step="any" inputmode="decimal" aria-describedby="pitchErr"><p class="msg" id="pitchErr"></p></div>
+<div class="f"><label for="ext">Extension past wall line (in)</label><input type="number" id="ext" value="12" min="0" step="any" inputmode="decimal" aria-describedby="extErr extH"><p class="hint" id="extH">12–24 in is typical.</p><p class="msg" id="extErr"></p></div>
+<div class="f"><label for="spacing">Horizontal spacing per leg, s (in)</label><input type="number" id="spacing" value="12" min="6" step="any" inputmode="decimal" aria-describedby="spacingErr"><p class="msg" id="spacingErr"></p></div>
+<div class="f"><label for="wpf">Cable output</label><select id="wpf"><option value="3">3 W/ft</option><option value="5" selected>5 W/ft (common)</option><option value="8">8 W/ft</option></select></div>
+</div>
+
+<div class="chk"><input type="checkbox" id="gOn" checked><label for="gOn">Include gutter cable</label></div>
+<div class="grid">
+<div class="f"><label for="gLen">Gutter length (ft)</label><input type="number" id="gLen" value="40" min="0" step="any" inputmode="decimal" aria-describedby="gLenErr"><p class="msg" id="gLenErr"></p></div>
+<div class="f"><label for="gRuns">Cable runs in gutter</label><select id="gRuns"><option value="1" selected>1 run (up to ~5 in gutter)</option><option value="2">2 runs (wider gutter)</option></select></div>
+<div class="f"><label for="dsN">Number of downspouts</label><input type="number" id="dsN" value="2" min="0" step="1" inputmode="numeric" aria-describedby="dsNErr"><p class="msg" id="dsNErr"></p></div>
+<div class="f"><label for="dsH">Downspout height (ft)</label><input type="number" id="dsH" value="10" min="0" step="any" inputmode="decimal" aria-describedby="dsHErr"><p class="msg" id="dsHErr"></p></div>
+<div class="f"><label for="volt">Supply voltage</label><select id="volt"><option value="120" selected>120 V</option><option value="240">240 V</option></select></div>
+<div class="f"><label for="rate">Electricity rate ($ per kWh)</label><input type="number" id="rate" value="0.16" min="0" step="0.01" inputmode="decimal" aria-describedby="rateErr"><p class="msg" id="rateErr"></p></div>
+</div>
+<div class="f"><label for="hours">Heater run-time per winter: <output id="hoursOut">100</output> hours</label><input type="range" id="hours" min="10" max="500" step="10" value="100"><div class="ticks" aria-hidden="true"><span>10</span><span>250</span><span>500</span></div></div>
+<button class="btn" id="calcBtn" type="button">Calculate Heat Cable</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<h2>How to Use This Roof Heat Cable Calculator</h2>
+<p>Enter the length of eave you want to protect, the horizontal overhang, the roof pitch, and how far up the roof the cable should reach beyond the exterior wall line. Add your gutter length and downspouts if they are part of the system, then choose your voltage and cable wattage. The calculator returns a recommended cable length (rounded up), the electrical load, a conservative circuit size, and what it should cost to run for the hours you select.</p>
+
+<h2>Why This Matters</h2>
+<p>Ice dams form when heat escaping from the house melts snow on the upper roof, and the meltwater refreezes at the cold eave. The ridge of ice grows, backs water up under the shingles, and leaks into walls and ceilings. A single insurance claim for ice dam water damage commonly runs from $5,000 to $15,000, which makes a $200 to $400 cable kit look cheap by comparison.</p>
+<p>Heat cable does not cure the underlying cause, which is usually air leakage and thin attic insulation. What it does is keep a narrow channel open so meltwater can drain off the roof and out through the gutter. It is most useful on roofs where fixing the insulation is impractical, such as low-slope sections, cathedral ceilings, and valleys.</p>
+<p>The biggest mistake people make is buying cable by guesswork. A 40 ft eave with a 12 in overhang does not need 40 ft of cable. Laid in a zigzag, it needs more than twice that. Buy too little and you will have bare patches where ice forms. Buy too much and you either overload the circuit or have to cut and splice cable that is not designed to be cut. Getting the length right before you shop also tells you whether one circuit is enough or whether you need to plan two.</p>
+
+<h2>How It's Calculated</h2>
+<p>The roof-edge cable is laid as a triangle wave along the eave. Each leg climbs the roof slope to a peak and then returns to the eave. The calculator follows these steps:</p>
+<div class="formula">Slope factor = √(1 + (pitch ÷ 12)²)<br>H = overhang × slope factor + extension past wall<br>Legs = ⌈eave length × 12 ÷ s⌉<br>Leg length = √(H² + s²)<br>Roof cable (ft) = legs × leg length ÷ 12<br>Gutter cable = gutter length × runs<br>Downspout cable = downspouts × (2 × height + 2 ft)<br>Recommended = (sum × 1.05) rounded up to the next 5 ft</div>
+<p>The 5% allowance covers corners, clip slack and the connection to the power lead. Downspouts get a down-and-back run plus 2 ft to reach the drain opening. Electrical load uses the rounded-up length: watts = length × W/ft, amps = watts ÷ volts.</p>
+<p>For circuit sizing, the tool treats the cable as a continuous load (125% of running current, per NEC 210.20(A) and 426.4). If one circuit would need more than 20 A, it splits the cable into equal circuits. Each breaker is rounded up to the next standard size from NEC 240.6(A), and copper wire is selected from the 60°C column of NEC 310.16 and 240.4(D): 14 AWG for 15 A, 12 AWG for 20 A. Local codes and the cable manufacturer's instructions can be stricter. Heat tracing and de-icing cable generally also requires ground-fault protection of equipment (NEC 426.28), so check the manufacturer's label and your local rules. This is a planning estimate, not an engineering, permit or inspection approval.</p>
+
+<h2>Worked Example</h2>
+<p>Take a 40 ft eave with a 12 in overhang, a 6/12 pitch, cable extending 12 in past the wall line, and 12 in spacing per leg. The gutter is 40 ft with one run, and there are two 10 ft downspouts on 120 V, 5 W/ft cable.</p>
+<ul>
+<li>Slope factor = √(1 + 0.5²) = 1.118, so the overhang along the slope is 13.4 in.</li>
+<li>H = 13.4 + 12 = 25.4 in. Leg length = √(25.4² + 12²) = 28.1 in.</li>
+<li>Legs = 480 ÷ 12 = 40, so roof cable = 40 × 28.1 ÷ 12 = 93.7 ft.</li>
+<li>Gutter = 40 ft. Downspouts = 2 × (2 × 10 + 2) = 44 ft. Subtotal = 177.7 ft.</li>
+<li>With 5% allowance: 186.6 ft, rounded up to <strong>190 ft</strong>.</li>
+<li>Load = 190 × 5 = 950 W, which is 7.9 A at 120 V. Continuous (×1.25) = 9.9 A, so one 15 A circuit with 14 AWG copper.</li>
+<li>Running 100 hours at $0.16/kWh: 0.95 kW × 100 h = 95 kWh, or about $15.20 per winter.</li>
+</ul>
+
+<h2>Tips &amp; Common Mistakes</h2>
+<ul>
+<li><strong>Never cut or overlap cable</strong> unless the product says it is cut-to-length. Overlapping or crossing self-limiting and constant-wattage cable can cause overheating and fires. Pick the next size up and tuck the extra into the gutter.</li>
+<li><strong>Use a thermostat or moisture sensor.</strong> Cable that runs all winter costs several times more than cable that runs only during freezing, wet weather.</li>
+<li><strong>Extend the cable past the warm wall line.</strong> Ice dams form where the roof turns from warm to cold, so cable that stops at the overhang leaves the dam line unprotected.</li>
+<li><strong>Do not forget the drain path.</strong> A heated roof edge that drains into a frozen gutter or downspout just moves the ice dam down. Heat the whole path.</li>
+<li><strong>Use a GFCI or ground-fault protected circuit and check the maximum circuit length</strong> on the cable's label. If the tool shows multiple circuits, run them separately rather than joining cables.</li>
+<li><strong>Fix the cause too.</strong> Air sealing the attic floor and adding insulation reduces how much cable you need and what it costs to run.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>How many feet of heat cable do I need per foot of roof edge?</summary><p>For a typical 12 in overhang and a 6/12 pitch, about 2.3 ft of cable per foot of eave in a zigzag layout. Deeper overhangs, steeper roofs, and wider extension past the wall all raise that number. This roof heat cable calculator works the exact figure from your dimensions.</p></details>
+<details><summary>How much does it cost to run roof heat cable?</summary><p>Multiply cable watts by hours of use, divide by 1,000, then multiply by your rate. A 950 W system running 100 hours at $0.16 per kWh costs about $15 a season. Cable left on in a heavy winter for 400 hours would cost about $61.</p></details>
+<details><summary>What size breaker do I need for roof de-icing cable?</summary><p>Add up the running current, multiply by 1.25 because the load is continuous, and round up to the next standard breaker. Most residential systems land on a 15 A or 20 A circuit. Always follow the cable manufacturer's maximum circuit rating and your local electrical code.</p></details>
+<details><summary>Should I heat the gutter and downspouts too?</summary><p>Yes, in most cases. Meltwater needs a clear path off the roof, and a frozen gutter or downspout will back ice up into the eave. Wide gutters often get two cable runs, and downspouts usually get a down-and-back loop.</p></details>
+<details><summary>Can I cut heat cable to length?</summary><p>Only if the manufacturer says so and you use the approved end kit. Many roof cables are fixed-length and must never be cut or overlapped. If your result falls between sizes, round up and tuck the surplus into the gutter without crossing cable.</p></details>
+<details><summary>Does heat cable replace attic insulation and ventilation?</summary><p>No. Cable manages the symptom by keeping a drain channel open. The root cause is warm attic air melting snow, which is solved by air sealing, insulation and ventilation. Use both approaches for the best result and the lowest running costs.</p></details>
+
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/heat-pump-balance-point-calculator/">Heat Pump Balance Point Calculator</a></li>
+<li><a href="/shed-roof-calculator/">Shed Roof Calculator</a></li>
+<li><a href="/hip-roof-calculator/">Hip Roof Calculator</a></li>
+<li><a href="/gambrel-roof-calculator/">Gambrel Roof Calculator</a></li>
+<li><a href="/roof-cricket-calculator/">Roof Cricket Calculator</a></li>
+<li><a href="/roof-overhang-calculator/">Roof Overhang Calculator</a></li>
+</ul>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/roof-heat-cable-calculator/">Toolwick</a></p>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n,d){d=d||0;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var bad=false,summary='';
+$('yr').textContent=new Date().getFullYear();
+function setErr(id,m){var e=$(id);e.classList.toggle('err',!!m);e.setAttribute('aria-invalid',m?'true':'false');$(id+'Err').textContent=m||''}
+function num(id,min,max,label,int){
+  setErr(id,'');var raw=$(id).value.trim();
+  if(raw===''){setErr(id,'Enter '+label+'.');bad=true;return 0}
+  var v=Number(raw);
+  if(!isFinite(v)||v<min||v>max){setErr(id,'Value must be between '+fmt(min)+' and '+fmt(max)+'.');bad=true;return 0}
+  if(int&&Math.floor(v)!==v){setErr(id,'Enter a whole number.');bad=true;return 0}
+  return v}
+function run(){
+  bad=false;
+  var eave=num('eave',1,1000,'the eave length'),ov=num('overhang',0,72,'the overhang'),pitch=num('pitch',0,24,'the roof pitch'),
+  ext=num('ext',0,48,'the extension'),s=num('spacing',6,48,'the spacing'),
+  dsN=num('dsN',0,20,'the number of downspouts',true),dsH=num('dsH',0,60,'the downspout height'),rate=num('rate',0,2,'the electricity rate');
+  var gOn=$('gOn').checked,gLen=0;
+  if(gOn){gLen=num('gLen',0,1000,'the gutter length')}else{setErr('gLen','')}
+  if(!bad&&ov+ext<=0){setErr('ext','Overhang and extension cannot both be zero.');bad=true}
+  if(bad){$('results').innerHTML='';summary='';return}
+  var wpf=+$('wpf').value,V=+$('volt').value,runs=+$('gRuns').value,hrs=+$('hours').value;
+  var sf=Math.sqrt(1+Math.pow(pitch/12,2)),ovS=ov*sf,H=ovS+ext;
+  var legs=Math.ceil(eave*12/s-1e-9),leg=Math.sqrt(H*H+s*s),roof=legs*leg/12;
+  var gut=gOn?gLen*runs:0,ds=dsN*(2*dsH+2),sub=roof+gut+ds;
+  var allow=sub*0.05,rec=Math.max(5,Math.ceil(sub*1.05/5-1e-9)*5);
+  var W=rec*wpf,A=W/V,cont=A*1.25,N=Math.max(1,Math.ceil(cont/20-1e-9)),perMin=cont/N,brk=perMin<=15?15:20,awg=brk===15?'14 AWG':'12 AWG';
+  var perLen=rec/N,kw=W/1000;
+  var hs=[25,50,100,200,400];if(hs.indexOf(hrs)<0)hs.push(hrs);hs.sort(function(a,b){return a-b});
+  var rows='';hs.forEach(function(h){var k=kw*h,b=h===hrs;rows+='<tr'+(b?' class="tot"':'')+'><td>'+fmt(h)+(b?' (your setting)':'')+'</td><td class="n">'+fmt(k,1)+'</td><td class="n">$'+fmt(k*rate,2)+'</td></tr>'});
+  var html='<div class="res-inner"><div class="big"><span class="k">'+fmt(rec)+' ft</span><span class="l">recommended heat cable length (rounded up)</span></div>';
+  if(N>1)html+='<div class="warn"><strong>Split into '+N+' circuits.</strong> One circuit would exceed 20 A continuous. Use '+N+' separate cables of about '+fmt(perLen,0)+' ft each, never joined together.</div>';
+  if(H>48)html+='<div class="warn">Zigzag height of '+fmt(H,1)+' in is large. Confirm the cable manufacturer allows this layout.</div>';
+  html+='<h3>Cable length breakdown</h3><div class="tw"><table><thead><tr><th>Section</th><th class="n">Length (ft)</th><th>Basis</th></tr></thead><tbody>'
+  +'<tr><td>Roof-edge zigzag</td><td class="n">'+fmt(roof,1)+'</td><td>'+fmt(legs)+' legs &times; '+fmt(leg,1)+' in</td></tr>'
+  +'<tr><td>Gutter</td><td class="n">'+fmt(gut,1)+'</td><td>'+(gOn?fmt(gLen,1)+' ft &times; '+runs+' run'+(runs>1?'s':''):'Not included')+'</td></tr>'
+  +'<tr><td>Downspouts</td><td class="n">'+fmt(ds,1)+'</td><td>'+fmt(dsN)+' &times; (2 &times; '+fmt(dsH,1)+' ft + 2 ft)</td></tr>'
+  +'<tr><td>Allowance (5%)</td><td class="n">'+fmt(allow,1)+'</td><td>Corners, slack, leads</td></tr>'
+  +'<tr class="tot"><td>Recommended purchase</td><td class="n">'+fmt(rec)+'</td><td>Rounded up to 5 ft</td></tr></tbody></table></div>'
+  +'<h3>Electrical load</h3><div class="tw"><table><thead><tr><th>Item</th><th class="n">Value</th></tr></thead><tbody>'
+  +'<tr><td>Total power</td><td class="n">'+fmt(W)+' W</td></tr>'
+  +'<tr><td>Running current at '+V+' V</td><td class="n">'+fmt(A,1)+' A</td></tr>'
+  +'<tr><td>Continuous load &times; 1.25</td><td class="n">'+fmt(cont,1)+' A</td></tr>'
+  +'<tr><td>Circuits needed</td><td class="n">'+N+'</td></tr>'
+  +'<tr><td>Breaker per circuit (rounded up)</td><td class="n">'+brk+' A'+(V===240?', 2-pole':'')+'</td></tr>'
+  +'<tr><td>Minimum copper wire per circuit</td><td class="n">'+awg+'</td></tr></tbody></table></div>'
+  +'<h3>Estimated operating cost</h3><div class="tw"><table><thead><tr><th>Run hours per winter</th><th class="n">kWh</th><th class="n">Cost</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+  +'<p class="note">Planning estimate based on NEC 210.20(A), 240.6(A), 310.16 (60°C copper) and 426.4/426.28 for de-icing equipment. Local codes vary, and the cable manufacturer\'s instructions and maximum circuit length take priority. Confirm ground-fault protection and have a licensed electrician verify the installation. This is not a permit or inspection approval.</p>'
+  +'<button class="btn sm" id="copyBtn" type="button">Copy results</button></div>';
+  summary='Roof Heat Cable Calculator\nRecommended cable: '+fmt(rec)+' ft (roof '+fmt(roof,1)+' + gutter '+fmt(gut,1)+' + downspouts '+fmt(ds,1)+' + 5% allowance)\nLoad: '+fmt(W)+' W, '+fmt(A,1)+' A at '+V+' V ('+fmt(cont,1)+' A continuous)\nCircuits: '+N+' x '+brk+' A breaker, minimum '+awg+' copper\nCost at '+fmt(hrs)+' h/winter: $'+fmt(kw*hrs*rate,2)+'\nZigzag height H = '+fmt(H,1)+' in. Local codes vary; confirm with a licensed electrician.';
+  requestAnimationFrame(function(){
+    $('results').innerHTML=html;
+    $('tH').textContent='H = '+fmt(H,1)+' in';
+    $('tS').textContent='s = '+fmt(s,1)+' in';
+    $('tL').textContent='Eave length L = '+fmt(eave,1)+' ft';
+    $('tOv').textContent=fmt(ovS,1)+' in (slope)';
+    $('tExt').textContent=fmt(ext,1)+' in';
+  });
+}
+function go(){requestAnimationFrame(run)}
+$('calcBtn').addEventListener('click',go);
+document.querySelectorAll('input[type=number],select').forEach(function(e){e.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();go()}})});
+$('hours').addEventListener('input',function(){$('hoursOut').textContent=this.value;go()});
+$('gOn').addEventListener('change',function(){var on=this.checked;$('gLen').disabled=!on;$('gRuns').disabled=!on;go()});
+$('results').addEventListener('click',function(e){
+  var b=e.target.closest('#copyBtn');if(!b)return;
+  var done=function(){b.textContent='Copied!';setTimeout(function(){var x=$('copyBtn');if(x)x.textContent='Copy results'},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(summary).then(done,function(){fb()})}else fb();
+  function fb(){var t=document.createElement('textarea');t.value=summary;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){}document.body.removeChild(t)}
+});
+go();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
