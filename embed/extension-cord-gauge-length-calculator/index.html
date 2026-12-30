@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Extension Cord Gauge &amp; Length Calculator | Toolwick</title>
+<meta name="description" content="Free extension cord gauge calculator: enter voltage, load and cord length to find the minimum AWG wire size, voltage drop and maximum safe length.">
+<link rel="canonical" href="https://toolwick.com/extension-cord-gauge-length-calculator/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#fff;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:0 1.5rem}
+nav{border-bottom:1px solid #eee}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1.1rem;color:#0077b6;text-decoration:none}
+h1{font-size:1.75rem;line-height:1.25;margin:1.5rem 0 .75rem}
+h2{font-size:1.35rem;line-height:1.3;margin:2rem 0 .75rem}
+p{margin:0 0 1rem}
+a{color:#0077b6}
+.intro{color:#333}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin:1.5rem 0 2rem}
+.diagram{background:#f8f9fa;border-radius:8px;padding:.5rem;margin-bottom:1.5rem}
+.diagram svg{display:block;width:100%;height:auto}
+label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.35rem}
+input,select{width:100%;min-height:44px;padding:12px 16px;border:1px solid #ddd;border-radius:6px;font:inherit;background:#fff;color:#1a1a2e}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+input.invalid{border-color:#e74c3c}
+.err{color:#c0392b;font-size:.85rem;margin-top:.35rem;min-height:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.field{margin-bottom:1.1rem}
+.row{display:flex;gap:.5rem}
+.row select{width:88px;flex:none;padding-left:10px;padding-right:6px}
+input[type=range]{padding:0;border:0;accent-color:#0077b6;background:transparent}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:#666}
+.chk{display:flex;align-items:center;gap:.6rem;min-height:44px;margin-bottom:.5rem}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:#0077b6}
+.chk label{margin:0;font-size:.95rem;color:#444}
+.hint{font-size:.82rem;color:#666;margin-top:.3rem}
+button.primary{width:100%;min-height:48px;background:#0077b6;color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;font-weight:600;cursor:pointer}
+button.primary:hover{background:#006299}
+#results{margin-top:1.5rem}
+.fade{animation:fin .3s ease}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+.lbl{font-size:.85rem;font-weight:600;color:#444;text-transform:uppercase;letter-spacing:.04em;margin:0}
+.big{font-size:2.6rem;font-weight:800;color:#0077b6;line-height:1.15;margin:.2rem 0}
+.sub{color:#444;margin:0 0 1rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
+.stat{background:#f8f9fa;border-radius:6px;padding:.75rem 1rem}
+.stat b{display:block;font-size:1.15rem}
+.stat span{font-size:.82rem;color:#555}
+.bar{height:10px;background:#e4e7ea;border-radius:5px;overflow:hidden;margin:.3rem 0 .2rem}
+.bar i{display:block;height:100%;background:#0077b6}
+.warn{background:#fff8e1;border-left:4px solid #f39c12;padding:.6rem 1rem;border-radius:4px;margin:.6rem 0;font-size:.92rem}
+.bad{background:#fdecea;border-left-color:#e74c3c}
+.tw{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:480px}
+th{background:#f0f0f0;text-align:right;padding:.6rem .7rem;border-bottom:1px solid #ddd;font-weight:600}
+td{padding:.6rem .7rem;border-bottom:1px solid #e6e6e6;text-align:right}
+th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+tbody tr:nth-child(odd){background:#fafafa}
+tbody tr:nth-child(even){background:#fff}
+tr.rec td{background:#e6f3fa;font-weight:700}
+.okc{color:#1b7a3d;font-weight:600}.nc{color:#c0392b;font-weight:600}
+.copy{background:#fff;color:#0077b6;border:1px solid #0077b6;border-radius:6px;min-height:44px;padding:8px 16px;font:inherit;font-size:.9rem;cursor:pointer}
+.copy:hover{background:#f0f8fc}
+.disc{font-size:.85rem;color:#555;margin:1rem 0 0}
+.ad-slot{min-height:0;margin:0}
+details{border-bottom:1px solid #e6e6e6}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding:.6rem 0;display:flex;align-items:center}
+details p{color:#333}
+ul{padding-left:1.25rem}li{margin-bottom:.5rem}
+.rel li{margin-bottom:.4rem}
+footer{border-top:1px solid #eee;margin-top:2rem;padding:1.5rem 0 2rem;font-size:.9rem;color:#555}
+footer a{color:#0077b6;display:inline-block;min-height:24px;margin-right:.75rem}
+code{background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:.9em}
+.formula{background:#f8f9fa;border-radius:6px;padding:.75rem 1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:1.25rem}.stats{grid-template-columns:1fr 1fr}.big{font-size:2.2rem}h1{font-size:1.5rem}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolwick.com/extension-cord-gauge-length-calculator/">
+<meta property="og:title" content="Extension Cord Gauge &amp; Length Calculator">
+<meta property="og:description" content="Free extension cord gauge calculator: enter voltage, load and cord length to find the minimum AWG wire size, voltage drop and maximum safe length.">
+<meta property="og:site_name" content="Toolwick">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="a11y-css">input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0b57d0!important;outline-offset:1px;box-shadow:0 0 0 4px #fff!important}footer a,.footer a,p a,li p a,.safety-notice a,.terms-note a{text-decoration:underline}</style>
+<meta name="robots" content="noindex, follow">
+<base target="_blank">
+</head>
+<body>
+<nav><div class="wrap"><a href="/">Toolwick</a></div></nav>
+<main class="wrap">
+<h1>Extension Cord Gauge & Length Calculator</h1>
+<p class="intro">This extension cord gauge calculator tells you the minimum wire gauge (AWG) you need for a given voltage, load and cord length, and how long a cord of each gauge can safely run. It always rounds up to the next heavier standard gauge, so you never end up with a cord that overheats or starves your tool of voltage.</p>
+
+<div class="card">
+<div class="diagram">
+<svg viewBox="0 0 480 225" role="img" aria-labelledby="svgT svgD">
+<title id="svgT">Extension cord diagram</title>
+<desc id="svgD">A power source on the left connects through an extension cord to a load on the right. Labels show the supply voltage, recommended gauge, voltage drop, cord length and load current.</desc>
+<rect x="8" y="72" width="38" height="66" rx="6" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+<rect x="21" y="92" width="4" height="12" fill="#1a1a2e"/><rect x="31" y="92" width="4" height="12" fill="#1a1a2e"/><circle cx="27" cy="120" r="3" fill="#1a1a2e"/>
+<text id="dSrc" x="27" y="160" text-anchor="middle" font-size="14" fill="#1a1a2e">120 V</text>
+<path d="M46 105 C100 62,150 148,232 105 S370 62,420 105" fill="none" stroke="#0077b6" stroke-width="5" stroke-linecap="round"/>
+<text id="dGauge" x="232" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0077b6">— AWG</text>
+<text id="dDrop" x="232" y="56" text-anchor="middle" font-size="14" fill="#1a1a2e">Voltage drop —</text>
+<rect x="420" y="65" width="54" height="80" rx="8" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+<text x="447" y="96" text-anchor="middle" font-size="13" fill="#1a1a2e">LOAD</text>
+<text id="dAmps" x="447" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">— A</text>
+<text id="dVload" x="447" y="166" text-anchor="middle" font-size="14" fill="#1a1a2e">— V</text>
+<line x1="46" y1="150" x2="46" y2="198" stroke="#bbb" stroke-dasharray="4 3"/>
+<line x1="420" y1="150" x2="420" y2="198" stroke="#bbb" stroke-dasharray="4 3"/>
+<line x1="50" y1="188" x2="416" y2="188" stroke="#0077b6" stroke-width="2"/>
+<polygon points="50,188 60,183 60,193" fill="#0077b6"/><polygon points="416,188 406,183 406,193" fill="#0077b6"/>
+<text id="dLen" x="232" y="212" text-anchor="middle" font-size="15" fill="#1a1a2e">Cord length: — ft</text>
+</svg>
+</div>
+
+<form id="f" novalidate>
+<div class="grid">
+<div class="field"><label for="volt">Supply voltage</label>
+<select id="volt"><option value="120" selected>120 V (US outlet)</option><option value="208">208 V</option><option value="240">240 V</option></select></div>
+<div class="field"><label for="drop">Maximum voltage drop</label>
+<select id="drop"><option value="2">2% (sensitive gear)</option><option value="3" selected>3% (recommended)</option><option value="5">5% (absolute limit)</option></select></div>
+</div>
+<div class="field"><label for="load">Load you will plug in</label>
+<div class="row"><input id="load" type="number" inputmode="decimal" min="0" step="any" value="1500" aria-describedby="loadErr"><select id="lunit" aria-label="Load unit"><option value="W" selected>Watts</option><option value="A">Amps</option></select></div>
+<div class="err" id="loadErr" role="alert"></div>
+<div class="hint">Use the nameplate rating. For motors, enter the running amps.</div></div>
+<div class="field"><label for="len">Extension cord length</label>
+<div class="row"><input id="len" type="number" inputmode="decimal" min="0" step="any" value="50" aria-describedby="lenErr"><select id="unit" aria-label="Length unit"><option value="ft" selected>Feet</option><option value="m">Meters</option></select></div>
+<div class="err" id="lenErr" role="alert"></div></div>
+<div class="field"><label for="slide">Quick-adjust length</label>
+<input id="slide" type="range" min="1" max="300" step="1" value="50">
+<div class="ticks" aria-hidden="true"><span id="t1">1</span><span id="t2">150</span><span id="t3">300</span></div></div>
+<div class="field"><label for="ltype">Type of load</label>
+<select id="ltype"><option value="1" selected>Steady: heater, lights, electronics</option><option value="1.25">Motor: saw, compressor, pump (+25%)</option></select></div>
+<div class="chk"><input type="checkbox" id="cont"><label for="cont">Runs continuously for 3+ hours (+25% margin)</label></div>
+<button type="submit" class="primary" id="calcBtn">Calculate Cord Gauge</button><p class="terms-note" style="flex-basis:100%;width:100%;font-size:.75rem;color:#6b6b6b;margin:.5rem 0 0;line-height:1.4">Estimates only. By using this calculator you agree to our <a href="/terms/">Terms</a>.</p>
+</form>
+
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+<p class="disc">Planning estimate only, based on conservative values from NEC Table 400.5(A)(1) and NEC Chapter 9 Table 8 (copper, 75°C). Local codes and manufacturer ratings vary. This is not engineering, permit or inspection approval.</p>
+</div>
+
+<aside class="safety-notice" role="note" style="max-width:640px;margin:1.25rem auto;padding:.8rem 1rem;border-left:3px solid #e0a800;background:#fff8e1;font-size:.85rem;line-height:1.5;color:#4a3b00">Estimates for planning only. Building codes and conditions vary by location. Verify results with your local building department, and use a licensed electrician, engineer or contractor for electrical, structural, gas and excavation work. See our <a href="/terms/">terms</a>.</aside>
+
+<section>
+<h2>How to Use This Extension Cord Gauge Calculator</h2>
+<p>Pick your supply voltage, enter the load as watts or amps, and enter the length of the cord you plan to use. Choose how much voltage drop you will accept (3% is the usual target) and tell the tool whether the load is a motor or runs continuously. The calculator returns the minimum AWG gauge, the voltage your tool will actually receive, the longest cord that gauge can handle at your load, and a comparison table of every common gauge from 18 AWG to 4 AWG.</p>
+
+<h2>Why This Matters</h2>
+<p>Extension cords cause thousands of home fires every year, and a large share trace back to one mistake: a cord that is too thin for the job. A thin conductor has more resistance, so it turns part of the electricity into heat. A 16 AWG cord feeding a 1,500 W space heater, for example, runs close to its limit even when it is short, and the plug end can soften or melt after an hour.</p>
+<p>Length matters as much as thickness. A cord that is fine at 25 feet can be wrong at 100 feet because resistance grows with every foot, and the current travels out and back. The result is voltage drop. A circular saw on a long, thin cord may only see 108 V instead of 120 V, which makes the motor draw more current, run hot and wear out early. Contractors running tools across a job site, homeowners powering a pressure washer, and people running a generator to a camper all face the same question: which gauge, at which length? This calculator answers it before you buy or borrow a cord.</p>
+
+<h2>How It's Calculated</h2>
+<p>First the load is converted to current: amps = watts ÷ volts (power factor assumed 1.0, which is conservative for resistive loads). The sizing current then applies safety margins: ×1.25 for motor loads and ×1.25 for continuous use, multiplied together if both apply.</p>
+<div class="formula">Sizing current = load amps × motor factor × continuous factor<br>Voltage drop (V) = 2 × length (ft) × sizing current × R ÷ 1,000<br>Drop % = voltage drop ÷ supply voltage × 100<br>Max length (ft) = (limit % × volts × 1,000) ÷ (2 × sizing current × R)</div>
+<p><code>R</code> is the conductor resistance in ohms per 1,000 ft from NEC Chapter 9, Table 8 (uncoated stranded copper at 75°C): 18 AWG 7.77, 16 AWG 4.89, 14 AWG 3.07, 12 AWG 1.93, 10 AWG 1.21, 8 AWG 0.764, 6 AWG 0.491, 4 AWG 0.308. The factor of 2 accounts for the current traveling out on the hot conductor and back on the neutral.</p>
+<p>Each gauge must pass two tests. Its current rating must be at least the sizing current, using conservative cord ampacities consistent with NEC Table 400.5(A)(1): 18 AWG 7 A, 16 AWG 10 A, 14 AWG 15 A, 12 AWG 20 A, 10 AWG 25 A, 8 AWG 35 A, 6 AWG 45 A, 4 AWG 60 A. Its voltage drop must also stay under your limit. The smallest gauge that passes both is recommended, and maximum lengths are rounded down to the whole foot. The 3% target follows the voltage-drop recommendation in the NEC informational notes (2020/2023 editions), which are guidance rather than mandatory rules.</p>
+
+<h2>Worked Example</h2>
+<p>You want to run a 1,500 W heater on a 120 V outlet using a 50 ft cord, with a 3% drop limit, no motor and no continuous-use margin.</p>
+<ul>
+<li><b>Current:</b> 1,500 ÷ 120 = 12.5 A. With no margins, the sizing current is 12.5 A.</li>
+<li><b>Ampacity check:</b> 16 AWG (10 A) fails. 14 AWG (15 A) passes.</li>
+<li><b>14 AWG drop:</b> 2 × 50 × 12.5 × 3.07 ÷ 1,000 = 3.84 V, which is 3.20%. That is over 3%, so 14 AWG fails.</li>
+<li><b>12 AWG drop:</b> 2 × 50 × 12.5 × 1.93 ÷ 1,000 = 2.41 V, which is 2.01%. This passes.</li>
+<li><b>Result:</b> 12 AWG minimum. The heater receives about 117.6 V. The maximum length for 12 AWG at this load is (0.03 × 120 × 1,000) ÷ (2 × 12.5 × 1.93) = 74.6, rounded down to 74 ft.</li>
+</ul>
+<p>Note that the 14 AWG cord would have been adequate on current alone. Voltage drop is what pushed the answer up one size.</p>
+
+<h2>Tips & Common Mistakes</h2>
+<ul>
+<li><b>Never use a cord coiled on a reel at full load.</b> A coiled cord cannot shed heat. Unwind the entire length, or use a cord rated well above your load.</li>
+<li><b>Gauge is not the whole story.</b> The plug and connector must be rated for the current too. A heavy 10 AWG cord with a light-duty plug is still limited by that plug.</li>
+<li><b>Do not daisy-chain cords.</b> Two 50 ft cords behave like one 100 ft cord, and every connection adds resistance and a failure point. Enter the total length.</li>
+<li><b>Lower AWG number means thicker wire.</b> 10 AWG is much heavier than 16 AWG. When in doubt, choose the thicker cord.</li>
+<li><b>Match outdoor use to outdoor-rated cords.</b> Look for "W" on the jacket (for example SJTW or SOW). Cold weather stiffens jackets, and sunlight degrades cheap ones.</li>
+<li><b>Treat extension cords as temporary.</b> If you rely on one every day, have a licensed electrician install a proper outlet.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<details><summary>What gauge extension cord do I need for 15 amps?</summary><p>A 15 A load needs at least 14 AWG for current rating, but 12 AWG is the safer choice, especially for runs over 25 feet or continuous use. Use this extension cord gauge calculator to check your exact length, because voltage drop often pushes 15 A loads up to 12 AWG or 10 AWG.</p></details>
+<details><summary>How long can a 12-gauge extension cord be?</summary><p>At 120 V, a 12 AWG cord can run roughly 74 feet carrying 12.5 A, about 93 feet at 10 A and about 62 feet at 15 A while staying within 3% voltage drop. Lighter loads allow longer cords, and heavier loads shorten the safe length quickly.</p></details>
+<details><summary>Is a 14-gauge cord okay for a space heater?</summary><p>Most 1,500 W heaters draw 12.5 A, so a short 14 AWG cord can handle the current, but heaters run for hours and heat the plug. Many heater manufacturers recommend plugging directly into the wall. If you must use a cord, choose 12 AWG and keep it as short as possible.</p></details>
+<details><summary>What is an acceptable voltage drop for an extension cord?</summary><p>Aim for 3% or less, which is 3.6 V on a 120 V circuit. Going up to 5% is the outer limit for the whole circuit, so using all of it on a cord leaves nothing for the building wiring. Motors are especially sensitive and should stay at 3% or lower.</p></details>
+<details><summary>Why does the calculator add 25% for motors and continuous loads?</summary><p>Motors draw more current when starting, and continuous loads (3 hours or more) heat conductors more than short ones. The NEC uses a 125% factor for both situations in its wiring rules. Applying it here gives you a thicker, cooler-running cord.</p></details>
+<details><summary>Does a thicker extension cord save electricity?</summary><p>Slightly. Less resistance means less energy wasted as heat in the cord, and your tool gets closer to its rated voltage. The savings are small, but the cooler operation and longer tool life are the real benefits.</p></details>
+</section>
+
+<section>
+<h2>Related Tools</h2>
+<ul class="rel">
+<li><a href="/sheet-metal-gauge-thickness-calculator/">Sheet Metal Gauge Thickness Calculator</a></li>
+<li><a href="/arc-length-calculator/">Arc Length Calculator (Radius, Chord & Rise)</a></li>
+<li><a href="/wheelchair-ramp-slope-length-calculator/">Wheelchair Ramp Slope & Length Calculator</a></li>
+<li><a href="/ridge-vent-length-calculator/">Ridge Vent Length Calculator</a></li>
+<li><a href="/wire-gauge-ampacity-calculator/">Wire Gauge & Ampacity Calculator</a></li>
+<li><a href="/roof-pitch-rafter-calculator/">Roof Pitch & Rafter Length Calculator</a></li>
+</ul>
+</section>
+</main>
+
+<div class="wrap"></div>
+
+<p style="text-align:center;font-size:13px;margin:1rem 0">Calculator by <a href="https://toolwick.com/extension-cord-gauge-length-calculator/">Toolwick</a></p>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var G=[{a:18,r:7.77,i:7},{a:16,r:4.89,i:10},{a:14,r:3.07,i:15},{a:12,r:1.93,i:20},{a:10,r:1.21,i:25},{a:8,r:.764,i:35},{a:6,r:.491,i:45},{a:4,r:.308,i:60}];
+var FT=3.28084,prevUnit='ft',summary='';
+$('yr').textContent=new Date().getFullYear();
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fl(n){return Math.floor(n+1e-9)}
+function calculate(){
+  var V=+$('volt').value,lu=$('lunit').value,un=$('unit').value,lim=+$('drop').value;
+  var load=parseFloat($('load').value),len=parseFloat($('len').value),errs={};
+  var amps=NaN;
+  if(!isFinite(load)||load<=0){errs.load='Enter a load greater than zero.'}
+  else{amps=lu==='W'?load/V:load;if(amps>200)errs.load='That is over 200 A, beyond what a portable cord can serve. Use fixed wiring.'}
+  var lenFt=un==='m'?len*FT:len;
+  if(!isFinite(len)||len<=0)errs.len='Enter a cord length greater than zero.';
+  else if(lenFt>2000)errs.len='Enter a length of 2,000 ft (610 m) or less.';
+  var bad=errs.load||errs.len;
+  var motor=+$('ltype').value,cont=$('cont').checked?1.25:1;
+  var Is=amps*motor*cont,rows=[],rec=null;
+  if(!bad){
+    rows=G.map(function(g){
+      var vd=2*lenFt*Is*g.r/1000,p=vd/V*100,aok=Is<=g.i,vok=p<=lim;
+      var mx=aok?fl(lim/100*V*1000/(2*Is*g.r)):null;
+      return{a:g.a,i:g.i,vd:vd,p:p,aok:aok,vok:vok,mx:mx};
+    });
+    rec=rows.filter(function(r){return r.aok&&r.vok})[0]||null;
+  }
+  requestAnimationFrame(function(){
+    ['load','len'].forEach(function(k){
+      var e=$(k),m=$(k+'Err');
+      e.classList.toggle('invalid',!!errs[k]);
+      e.setAttribute('aria-invalid',errs[k]?'true':'false');
+      m.textContent=errs[k]||'';
+    });
+    var R=$('results');
+    if(bad){
+      R.innerHTML='';summary='';
+      $('dGauge').textContent='— AWG';$('dDrop').textContent='Voltage drop —';$('dAmps').textContent='— A';$('dVload').textContent='— V';
+      return;
+    }
+    var ud=un==='m'?'m':'ft',lenTxt=fmt(len,len%1?1:0)+' '+ud;
+    $('dSrc').textContent=V+' V';
+    $('dLen').textContent='Cord length: '+lenTxt;
+    $('dAmps').textContent=fmt(Is,1)+' A';
+    var h='<div class="fade">';
+    var minAmp=rows.filter(function(r){return r.aok})[0];
+    if(rec){
+      $('dGauge').textContent=rec.a+' AWG';
+      $('dDrop').textContent='Voltage drop '+fmt(rec.p,1)+'%';
+      $('dVload').textContent=fmt(V-rec.vd,1)+' V';
+      var why=(minAmp&&minAmp.a===rec.a)?'Limited by the current rating of the cord.':'Limited by voltage drop over this length (current rating alone would allow a thinner cord).';
+      var mxd=un==='m'?fl(rec.mx*0.3048):rec.mx;
+      var mxTxt=fmt(rec.mx,0)+' ft ('+fmt(fl(rec.mx*0.3048),0)+' m)';
+      h+='<p class="lbl">Minimum recommended cord gauge</p><div class="big">'+rec.a+' AWG</div><p class="sub">'+why+' Use this gauge or heavier.</p>';
+      h+='<div class="stats"><div class="stat"><b>'+fmt(Is,2)+' A</b><span>Sizing current</span></div>'+
+        '<div class="stat"><b>'+fmt(rec.vd,2)+' V ('+fmt(rec.p,2)+'%)</b><span>Voltage drop at '+lenTxt+'</span></div>'+
+        '<div class="stat"><b>'+fmt(V-rec.vd,1)+' V</b><span>Voltage at the load</span></div>'+
+        '<div class="stat"><b>'+mxTxt+'</b><span>Max length at this load</span></div></div>';
+      h+='<div class="lbl" style="text-transform:none;letter-spacing:0">Voltage drop used: '+fmt(rec.p,2)+'% of '+lim+'% allowed</div><div class="bar" role="img" aria-label="Voltage drop '+fmt(rec.p,2)+' percent of '+lim+' percent allowed"><i style="width:'+Math.min(100,rec.p/lim*100).toFixed(1)+'%"></i></div>';
+      summary='Extension cord: '+rec.a+' AWG minimum ('+V+' V, '+fmt(Is,2)+' A sizing current, '+lenTxt+', '+lim+'% max drop). Voltage drop '+fmt(rec.vd,2)+' V ('+fmt(rec.p,2)+'%). Max length at this gauge: '+mxTxt+'. Planning estimate only; verify with local code.';
+    }else{
+      $('dGauge').textContent='No cord size fits';
+      $('dDrop').textContent='Shorten run or cut load';
+      $('dVload').textContent='— V';
+      h+='<p class="lbl">Result</p><div class="big">No portable cord fits</div><p class="sub">Even 4 AWG cannot carry '+fmt(Is,1)+' A over '+lenTxt+' within '+lim+'% drop. Shorten the run, reduce the load, use a higher voltage, or have an electrician install permanent wiring.</p>';
+      summary='No extension cord size meets '+lim+'% drop for '+fmt(Is,2)+' A over '+lenTxt+' at '+V+' V. Shorten the run, lower the load, or install permanent wiring.';
+    }
+    var n=[];
+    if(!rec)n.push(['bad','Do not substitute a thinner cord. Moving the power source closer is usually the easiest fix.']);
+    if(V<=120&&Is>15)n.push(['','Sizing current is above 15 A. A standard 15 A plug and outlet will not do; you need a 20 A rated cord, a higher-rated connector, or a 240 V supply.']);
+    if(V<=120&&amps>15)n.push(['bad','The load alone exceeds 15 A, so it needs a 20 A or larger circuit. Check the breaker as well as the cord.']);
+    if(rec&&rec.a>=18)n.push(['','18 AWG cords are for light loads such as lamps and chargers. Never use them for heaters or power tools.']);
+    if(lenFt>100)n.push(['','Long run: consider a heavier gauge than the minimum, or move the power source closer.']);
+    n.push(['','Check that the cord plug and connector are rated for the current, and fully uncoil any reel before use.']);
+    n.forEach(function(x){h+='<div class="warn '+x[0]+'">'+x[1]+'</div>'});
+    h+='<div class="tw"><table><thead><tr><th>Gauge</th><th>Rated amps</th><th>Drop (V)</th><th>Drop %</th><th>Max length ('+ud+')</th><th>Status</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var st=!r.aok?'<span class="nc">Overloaded</span>':(!r.vok?'<span class="nc">Too much drop</span>':'<span class="okc">OK</span>');
+      var ml=r.mx===null?'—':fmt(un==='m'?fl(r.mx*0.3048):r.mx,0);
+      h+='<tr'+(rec&&rec.a===r.a?' class="rec"':'')+'><td>'+r.a+' AWG'+(rec&&rec.a===r.a?' ✓':'')+'</td><td>'+r.i+'</td><td>'+fmt(r.vd,2)+'</td><td>'+fmt(r.p,2)+'%</td><td>'+ml+'</td><td>'+st+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+    h+='<button type="button" class="copy" id="copyBtn">Copy result</button></div>';
+    R.innerHTML=h;
+    $('copyBtn').addEventListener('click',copyIt);
+  });
+}
+function copyIt(){
+  var b=$('copyBtn');
+  function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy result'},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(summary).then(done,fb)}else fb();
+  function fb(){var t=document.createElement('textarea');t.value=summary;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+}
+function setSlider(){
+  var m=$('unit').value==='m',s=$('slide');
+  s.max=m?100:300;s.step=m?0.5:1;
+  $('t2').textContent=m?'50':'150';$('t3').textContent=m?'100':'300';
+}
+$('f').addEventListener('submit',function(e){e.preventDefault();calculate()});
+$('f').querySelectorAll('input,select').forEach(function(el){
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();calculate()}});
+});
+$('slide').addEventListener('input',function(){$('len').value=this.value;calculate()});
+$('len').addEventListener('input',function(){var v=parseFloat(this.value);if(isFinite(v))$('slide').value=v});
+$('unit').addEventListener('change',function(){
+  var v=parseFloat($('len').value),u=this.value;
+  if(isFinite(v)&&u!==prevUnit){
+    v=u==='m'?v*0.3048:v*FT;
+    $('len').value=Math.round(v*10)/10;
+  }
+  prevUnit=u;setSlider();
+  var nv=parseFloat($('len').value);if(isFinite(nv))$('slide').value=nv;
+  calculate();
+});
+['volt','drop','lunit','ltype','cont'].forEach(function(i){$(i).addEventListener('change',calculate)});
+setSlider();calculate();
+})();
+</script>
+<script id="a11y-js">(function(){function run(){
+var d=document,ctl=d.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea');
+function named(e){if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return true;
+if(e.id){try{if(d.querySelector('label[for="'+CSS.escape(e.id)+'"]'))return true}catch(x){}}return false}
+function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+function orphan(e){var p=e.previousElementSibling;while(p){if(p.tagName==='LABEL'&&!p.htmlFor&&!p.querySelector('input,select,textarea'))return p;
+if(p.matches('input,select,textarea'))return null;p=p.previousElementSibling}
+var s=e.parentElement&&e.parentElement.querySelector(':scope>label:not([for])');return s&&!s.querySelector('input,select,textarea')?s:null}
+function lab(e){if(!e)return'';if(e.getAttribute('aria-label'))return e.getAttribute('aria-label');
+if(e.id){var l=d.querySelector('label[for="'+e.id+'"]');if(l)return txt(l)}var w=e.closest('label');return w?txt(w):''}
+for(var i=0;i<ctl.length;i++){var e=ctl[i];if(named(e))continue;var o=orphan(e);
+if(o&&e.id){o.htmlFor=e.id;continue}if(o){e.setAttribute('aria-label',txt(o));continue}
+var n='';if(e.tagName==='SELECT'){var p=e.previousElementSibling;while(p&&!p.matches('input,select,textarea'))p=p.previousElementSibling;
+var b=lab(p);if(b)n=b+' unit'}
+if(!n)n=e.getAttribute('placeholder')&&isNaN(e.getAttribute('placeholder'))?e.getAttribute('placeholder'):'';
+if(!n&&e.id)n=e.id.replace(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b(range|slider|input|sel)\b/gi,'').trim();
+if(n)e.setAttribute('aria-label',n.charAt(0).toUpperCase()+n.slice(1))}
+if(!d.querySelector('[aria-live]')){var r=d.querySelector('#results,#result,#resultsSection,#results-section,#output,#resultBox,#result-box,.results,.result-hero,.result,[id^=result]');
+if(r){r.setAttribute('aria-live','polite');r.setAttribute('aria-atomic','true')}}scroll()}
+function scroll(){var a=document.querySelectorAll('div,section,figure,pre');for(var i=0;i<a.length;i++){var e=a[i];
+if(e.hasAttribute('tabindex')||e.scrollWidth<=e.clientWidth+1)continue;var o=getComputedStyle(e).overflowX;if(o!=='auto'&&o!=='scroll')continue;
+if(e.querySelector('a[href],button,input,select,textarea,[tabindex]'))continue;e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','region');
+if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.querySelector('table')?'Scrollable table':'Scrollable content')}}
+var t;function later(){clearTimeout(t);t=setTimeout(scroll,400)}document.addEventListener('click',later);document.addEventListener('keyup',later);window.addEventListener('resize',later);window.addEventListener('load',later);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>
+</body>
+</html>
